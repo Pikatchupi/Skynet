@@ -61,3 +61,10 @@ Inventario audio adicional JAR-01: varios altavoces USB, incluido uno pequeño y
 Independientes del benchmark y de la disponibilidad de Hermes. No confundir con los cuatro enchufes medidores pendientes de llegada.
 
 | HA-05 | WiFi IoT dedicada (2,4 GHz), estudiar VLAN y firewall MikroTik, acceso controlado HA/MQTT | APLAZADO, prioridad baja: para cuando no haya tareas más importantes. No condiciona instalación de nuevos enchufes. |
+
+## Monitorización energética del laboratorio
+| ID | Tarea | Estado |
+|---|---|---|
+| HA-06 | Medir consumo real y coste eléctrico del laboratorio con HA/Tasmota | Pendiente. Equipos candidatos: Skynet, resto de mesa (portátil, pantalla, luces), PBS1, NAS, dos impresoras 3D y tercera casi terminada. Distribución de enchufes provisional. |
+| SKY-14 | Medir consumo de Skynet en reposo, inferencia y benchmark; kWh por tarea, tokens/Wh y coste por hora | Pendiente tras instalar medidor. Comparar perfiles sin alterar benchmark de fiabilidad vigente; eficiencia después de fiabilidad. Usar precio real del kWh. |
+Evitar cortes accidentales en servidores y verificar potencia/corriente de arranque admisible del enchufe. No interrumpir benchmark activo para instalar medidor. No confundir estimaciones de potencia con mediciones reales.
