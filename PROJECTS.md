@@ -12,14 +12,14 @@ Actualizado 2026-12-02. Estados basados en confirmaciones del usuario y pruebas 
 | SKY-06 | Imágenes y vídeo local | FUTURO | Después de fiabilidad DBA/Sysadmin. |
 | PBS-01 | Flag suspensión nocturna | COMPLETADO 2026-12-02 | Mecanismo validado. |
 | PBS-02 | Reactivar ciclo nocturno PBS | PENDIENTE CONDICIONAL | Retirar flag tras benchmark; ver CURRENT_STATE.md. |
-| PASS-01 | KeePass + SFTPGo WebDAV | EN CURSO, último estado conocido | Verificar estado antes de continuar. |
-| HA-01 | Enchufes medidores locales | ESTADO POR RECONCILIAR | Confirmar avances antes de tratarlo como pendiente. |
+| PASS-01 | KeePass + SFTPGo WebDAV | COMPLETADO, confirmado 2026-12-02 | Ninguna tarea técnica pendiente. |
+| HA-01 | Enchufes medidores locales | PRIMER ENCHUFE FUNCIONANDO | Cuatro adicionales previstos para 2026-12-03; decidir ubicación e instalar. |
 | SKY-07 | Publicación upstream MCP Windows | APLAZADO | Prioridad muy baja, no abordar ahora. |
 
-No incluir tareas completadas o aplazadas en listas de pendientes activos. No incluir trabajo corporativo ni secretos en este repositorio personal. Añadir proyectos conforme se trabajen.
+No incluir tareas completadas o aplazadas en listas de pendientes activos. Las comprobaciones de cierre no equivalen a reimplementar una tarea. No incluir trabajo corporativo ni secretos en este repositorio personal. Añadir proyectos conforme se trabajen.
 
 ## Desglose de pendientes y mejoras — 2026-12-02
-Prioridades propuestas, no compromiso de ejecución. Los estados de KeePass y HA requieren reconciliación antes de actuar.
+Prioridades propuestas, no compromiso de ejecución. Estados de KeePass, HA y concurrencia PBS reconciliados con confirmaciones del usuario del 2026-12-02.
 | ID | Tarea | Estado |
 |---|---|---|
 | SKY-08 | Analizar benchmark, errores, selección y holdout finalistas | Pendiente tras ejecución |
@@ -28,9 +28,10 @@ Prioridades propuestas, no compromiso de ejecución. Los estados de KeePass y HA
 | SKY-11 | Optimizar velocidad, VRAM, consumo; MTP/DFlash | Fase posterior |
 | SKY-12 | Seleccionar configuraciones definitivas | Fase posterior |
 | SKY-13 | Restaurar servicio habitual de inferencia | Pendiente tras benchmark |
-| PBS-03 | Limitar concurrencia manual durante transición de apagado | Pendiente histórico, verificar estado |
-| PASS-02 | Validar Windows y Android WebDAV | Estado por reconciliar |
-| HA-02 | Integrar medidores locales en Home Assistant | Estado por reconciliar |
+| PBS-03 | Limitar concurrencia manual durante transición de apagado | IMPLEMENTADO 2026-12-01; solo queda comprobar y cerrar, no reimplementar |
+| PASS-02 | Validar Windows y Android WebDAV | COMPLETADO, confirmado 2026-12-02 |
+| PASS-03 | Organizar base de datos personal KeePass | Pendiente de organización por el usuario; no requiere cambios de infraestructura |
+| HA-02 | Integrar medidores locales en Home Assistant | Primer enchufe integrado y funcionando; repetir con cuatro nuevos cuando lleguen |
 | VIS-01 | Interpolación splash a 24 FPS | Opcional, baja |
 | VIS-02 | Personalizar login y nombre visible SKYNET | Opcional, verificar estado |
 | VIS-03 | Transición animada splash-avatar | Opcional, baja |
