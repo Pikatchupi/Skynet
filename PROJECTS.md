@@ -52,3 +52,10 @@ No dar por decididos componentes de audio definitivos ni atribuir volumen bajo a
 Inventario adicional JAR-01 (confirmado usuario 2026-12-02): micrófono de cañón en Gijón, interfaz Behringer y otros micrófonos disponibles. Modelos exactos no confirmados. Comparar hardware existente, ganancia, ruido, directividad, distancia de reconocimiento y requisitos de alimentación antes de comprar o decidir montaje definitivo.
 
 Inventario audio adicional JAR-01: varios altavoces USB, incluido uno pequeño ya visto; buscar entre material existente. Objetivo de montaje: integrar audio JARVIS en caja del NAS. JAR-05 (opcional, tras seleccionar hardware): diseñar e imprimir cubierta 3D a medida para integración estética de altavoz/micrófono y cableado, preservar ventilación, reducir vibraciones, ruido de discos/ventiladores y eco acústico. Sin compras ni diseño definitivo hasta probar componentes.
+
+## Domótica — tareas rápidas adicionales (2026-12-02)
+| ID | Tarea | Estado |
+|---|---|---|
+| HA-03 | Incorporar a Home Assistant otro Tasmota de las luces ambientales del salón | Pendiente; tarea rápida para ratos muertos. |
+| HA-04 | Incorporar a Home Assistant los Tasmota de las impresoras 3D | Pendiente; tarea rápida para ratos muertos. Número de dispositivos no confirmado. |
+Independientes del benchmark y de la disponibilidad de Hermes. No confundir con los cuatro enchufes medidores pendientes de llegada.
