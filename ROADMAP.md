@@ -8,9 +8,9 @@ Partir de configuraciones exitosas reproducibles, contrastar documentación ofic
 - [x] Inventario de hardware, modelos y motor.
 - [x] Benchmark inicial y exploración GPT-OSS.
 - [x] Diagnóstico JSON Schema frente a herramientas.
-- [ ] Preparar perfiles contrastados (fase actual).
-- [ ] Validar arranque, contexto, plantilla y herramientas de cada perfil.
-- [ ] Ejecutar cribado nocturno.
+- [x] Preparar perfiles contrastados.
+- [x] Validación preliminar de los seis perfiles; 30 casos ejecutados.
+- [ ] Ejecutar cribado nocturno — EN CURSO desde 2026-12-02 22:46 CET; ver CURRENT_STATE.md.
 - [ ] Comparar resultados y validar mejores perfiles con holdout.
 - [ ] Evaluar nuevos candidatos.
 - [ ] Validar tareas reales Hermes, incluyendo tareas largas.
@@ -19,3 +19,5 @@ Partir de configuraciones exitosas reproducibles, contrastar documentación ofic
 
 Investigación externa: actividad transversal permanente.
 Actualizar CURRENT_STATE.md y CHANGELOG.md tras cada hito. Al retomar un chat, leer primero estos documentos. Distinguir siempre propuesta, ejecución y verificación.
+
+Consultar AGENTS.md y PROJECTS.md al retomar cualquier proyecto técnico.
