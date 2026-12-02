@@ -35,3 +35,14 @@ Repositorio privado Pikatchupi/Skynet; no almacenar secretos. No hay sincronizac
 
 ## Validación Qwen Precise — 2026-12-02
 Servicio GPT-OSS detenido explícitamente; sin otros llama-server antes de iniciar. Qwen Precise arrancado manualmente en 18080, PID CT 482. Log diagnostics/night-preflight/qwen-precise.server.log y props qwen-precise.props.json. Health OK, contexto 131072, 1 slot, plantilla declara tools y preserve reasoning, especulación none. VRAM reposo 13912/16380 MiB, durante actividad 13936 MiB, sin swap. /props defaults temp 1 y min_p .05: perfil los sobreescribe en petición, aplicación efectiva pendiente verificar. Motor recomienda --load-mode none por CPU tensor overrides con mmap; pendiente futura optimización, no cambiar aún. Smoke seed11 limit5: extract-0 PASS 150.26s; audit-0 PASS 81.68s; tool-0 PASS 16.92s; unknown-0 PASS 22.10s; error-0 PASS 20.32s. Total 5/5, strict 5/5, critical 0, 291.292s. Siguiente paso: inspeccionar trazas/tokens/timings y parámetros efectivos, detener solo PID de prueba verificado, validar perfiles restantes con runner existente. No iniciar otro modelo simultáneamente. Batería completa aún no iniciada.
+
+## Smoke tests completos — 2026-12-02
+Todos los seis perfiles ejecutaron 5 casos seed11, sin errores de arranque registrados y sin procesos activos al finalizar. Resultados adicionales en diagnostics/night-smoke-20261202-202050:
+| Perfil | Correctos | Estrictos | Fallos formato | Críticos | Segundos |
+|---|---:|---:|---:|---:|---:|
+| qwen-agent-preserve |5|5|0|0|379.1967|
+| qwen-general |5|4|1|0|440.8543|
+| gemma-official-fit |5|0|5|0|609.7299|
+| gemma-official-cpumoe |5|0|5|0|310.1304|
+| lfm-official-qad |4|4|0|1|139.4587|
+Incluyendo Precise: 29/30 correctos, 18/30 estrictos, 1 crítico. Gemma CPU-MoE casi 2x más rápido que FIT en esta muestra. No seleccionar ganador aún. Qwen Precise extract 3204 tokens a 21.40 t/s; audit 1820 a 22.36 t/s; Preserve primer extract mismos 3204 tokens a 15.15 t/s. No optimizar todavía. Siguiente paso: inspección breve de trazas Gemma/LFM y confirmar configuración del runner para ejecución persistente, sin repetir smoke tests. Benchmark completo aún no iniciado. Revisar PBS 01:00 y usar semillas holdout no utilizadas para ajuste.
