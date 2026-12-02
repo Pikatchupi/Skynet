@@ -38,3 +38,13 @@ Prioridades propuestas, no compromiso de ejecución. Estados de KeePass, HA y co
 | VIS-04 | LXC ComfyUI, generación local de imágenes/vídeo y ratón eléctrico cinematográfico | Futuro, tras fiabilidad |
 | MCP-01 | Explorar acceso MCP remoto de administración | Futuro |
 | MEM-01 | Hermes consulta memoria técnica GitHub | Futuro |
+
+## JARVIS / MiniSKYNET — audio y asistente de voz local
+Actualizado 2026-12-02 según usuario. Dos líneas independientes, sin interferir con benchmark GPU.
+| ID | Tarea | Estado |
+|---|---|---|
+| JAR-01 | Afinar hardware de audio | Primer micrófono funciona pero volumen bajo; causa no determinada. Revisar ganancia, comparar otros micros disponibles. Altavoz actual podría servir, preferencia solución integrada y compacta. Probar material existente antes de comprar. |
+| JAR-02 | Orejas y voz de JARVIS | Consolidar reconocimiento local, activación por palabra, síntesis de voz local (Piper candidato ya probado según conversación), buscar voz estilo JARVIS, medir latencia en N150 y validar conversación continua. |
+| JAR-03 | Integración de voz con Home Assistant | Pendiente, puede avanzar independientemente del agente complejo. |
+| JAR-04 | Integración de voz con Hermes/Skynet | Dependiente de agente funcional y fiable. |
+No dar por decididos componentes de audio definitivos ni atribuir volumen bajo a ganancia sin prueba.
