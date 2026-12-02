@@ -59,3 +59,5 @@ Inventario audio adicional JAR-01: varios altavoces USB, incluido uno pequeño y
 | HA-03 | Incorporar a Home Assistant otro Tasmota de las luces ambientales del salón | Pendiente; tarea rápida para ratos muertos. |
 | HA-04 | Incorporar a Home Assistant los Tasmota de las impresoras 3D | Pendiente; tarea rápida para ratos muertos. Número de dispositivos no confirmado. |
 Independientes del benchmark y de la disponibilidad de Hermes. No confundir con los cuatro enchufes medidores pendientes de llegada.
+
+| HA-05 | WiFi IoT dedicada (2,4 GHz), estudiar VLAN y firewall MikroTik, acceso controlado HA/MQTT | APLAZADO, prioridad baja: para cuando no haya tareas más importantes. No condiciona instalación de nuevos enchufes. |
