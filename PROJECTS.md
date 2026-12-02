@@ -48,3 +48,5 @@ Actualizado 2026-12-02 según usuario. Dos líneas independientes, sin interferi
 | JAR-03 | Integración de voz con Home Assistant | Pendiente, puede avanzar independientemente del agente complejo. |
 | JAR-04 | Integración de voz con Hermes/Skynet | Dependiente de agente funcional y fiable. |
 No dar por decididos componentes de audio definitivos ni atribuir volumen bajo a ganancia sin prueba.
+
+Inventario adicional JAR-01 (confirmado usuario 2026-12-02): micrófono de cañón en Gijón, interfaz Behringer y otros micrófonos disponibles. Modelos exactos no confirmados. Comparar hardware existente, ganancia, ruido, directividad, distancia de reconocimiento y requisitos de alimentación antes de comprar o decidir montaje definitivo.
