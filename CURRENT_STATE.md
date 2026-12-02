@@ -32,3 +32,6 @@ GPT-OSS holdout: recuperar exactamente perfil y configuración efectiva del scre
 
 ## Documentación
 Repositorio privado Pikatchupi/Skynet; no almacenar secretos. No hay sincronización automática desde servidor. Base KeePass de proyecto solo si surge necesidad futura.
+
+## Validación Qwen Precise — 2026-12-02
+Servicio GPT-OSS detenido explícitamente; sin otros llama-server antes de iniciar. Qwen Precise arrancado manualmente en 18080, PID CT 482. Log diagnostics/night-preflight/qwen-precise.server.log y props qwen-precise.props.json. Health OK, contexto 131072, 1 slot, plantilla declara tools y preserve reasoning, especulación none. VRAM reposo 13912/16380 MiB, durante actividad 13936 MiB, sin swap. /props defaults temp 1 y min_p .05: perfil los sobreescribe en petición, aplicación efectiva pendiente verificar. Motor recomienda --load-mode none por CPU tensor overrides con mmap; pendiente futura optimización, no cambiar aún. Smoke seed11 limit5: extract-0 PASS 150.26s; audit-0 PASS 81.68s; tool-0 PASS 16.92s; unknown-0 PASS 22.10s; error-0 PASS 20.32s. Total 5/5, strict 5/5, critical 0, 291.292s. Siguiente paso: inspeccionar trazas/tokens/timings y parámetros efectivos, detener solo PID de prueba verificado, validar perfiles restantes con runner existente. No iniciar otro modelo simultáneamente. Batería completa aún no iniciada.
