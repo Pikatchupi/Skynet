@@ -18,12 +18,12 @@ Resultados screen-gptoss-* en raíz; documented en results/gptoss-documented-scr
 Diagnóstico JSON Schema: corrigió 6/7 casos extract/audit previamente fallidos; dos casos con herramientas fallaron sin llamadas reales. No combinar schema y tools en una petición con configuración actual. Trazas diagnostics/gptoss-schema-20261202-185551. No continuar exploración GPT-OSS ahora.
 
 ## Próxima acción exacta
-Se entregó un bloque para añadir seis perfiles a profiles.json con copia de seguridad, ejecutar selftest.py y simular run.py. NO consta ejecución. Revisar salida primero.
+Se entregó un bloque para añadir seis perfiles a profiles.json con copia de seguridad, ejecutar selftest.py y simular run.py. Ejecución confirmada: 26 perfiles totales, ambos selftest PASS, seis comandos dry-run correctos. Siguiente paso: detener explícitamente GPT-OSS y validar arranque real y herramientas, sin modificar servicios persistentes.
 Cola propuesta: qwen-precise, qwen-agent-preserve, qwen-general, gemma-official-fit, gemma-official-cpumoe, lfm-official-qad (120 screen cada uno), GPT-OSS high-temp-low (300 holdout, semillas nuevas). Total previsto 1020; duración incierta. No se ha iniciado.
 run.py existente arranca procesos propios en 18080 y verifica salud y contexto; no restaura servicios, no guarda props por sí mismo y su guardia omite el servicio gptoss-optimized. Parar explícitamente dicho servicio antes de arrancar pruebas y comprobar ausencia de otros procesos. No reescribir benchmark sin necesidad. Validar smoke tests incluyendo herramientas y plantilla, registrar configuración efectiva. Revisar interacción con PBS 01:00 antes del lanzamiento.
 No sobreescribir resultados. No descargar candidatos nuevos durante esta fase.
 
-## Perfiles propuestos (pendientes de comprobar)
+## Perfiles creados (pendientes de validar en ejecución)
 Qwen3.6-35B-A3B-UD-IQ3_S.gguf, 131072: temp .6/presence 0 (precise y preserve); temp 1/presence 1.5 (general); top_p .95, top_k 20, min_p 0, repeat 1, thinking true. Preserve solo variante agente, verificar plantilla y motor.
 Gemma gemma-4-26B-A4B-it-Q8_0.gguf, 65536: temp 1, top_p .95, top_k 64, thinking; FIT automático frente a CPU MoE completo. Verificar reasoning durante herramientas.
 LFM LFM2.5-24B-A2B-QAD-Q4_0.gguf, 65536: temp .1, top_k 50, repeat 1.05, top_p 1 como propuesta.
