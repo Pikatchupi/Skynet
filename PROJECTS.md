@@ -17,3 +17,23 @@ Actualizado 2026-12-02. Estados basados en confirmaciones del usuario y pruebas 
 | SKY-07 | Publicación upstream MCP Windows | APLAZADO | Prioridad muy baja, no abordar ahora. |
 
 No incluir tareas completadas o aplazadas en listas de pendientes activos. No incluir trabajo corporativo ni secretos en este repositorio personal. Añadir proyectos conforme se trabajen.
+
+## Desglose de pendientes y mejoras — 2026-12-02
+Prioridades propuestas, no compromiso de ejecución. Los estados de KeePass y HA requieren reconciliación antes de actuar.
+| ID | Tarea | Estado |
+|---|---|---|
+| SKY-08 | Analizar benchmark, errores, selección y holdout finalistas | Pendiente tras ejecución |
+| SKY-09 | Evaluar nuevos candidatos, incluido MiMo-V2.6-Distill-Qwen-9B Q8_0 (sin descargar) | Pendiente tras benchmark |
+| SKY-10 | Validar Hermes DBA/Sysadmin y tareas largas encadenadas | Pendiente tras fiabilidad |
+| SKY-11 | Optimizar velocidad, VRAM, consumo; MTP/DFlash | Fase posterior |
+| SKY-12 | Seleccionar configuraciones definitivas | Fase posterior |
+| SKY-13 | Restaurar servicio habitual de inferencia | Pendiente tras benchmark |
+| PBS-03 | Limitar concurrencia manual durante transición de apagado | Pendiente histórico, verificar estado |
+| PASS-02 | Validar Windows y Android WebDAV | Estado por reconciliar |
+| HA-02 | Integrar medidores locales en Home Assistant | Estado por reconciliar |
+| VIS-01 | Interpolación splash a 24 FPS | Opcional, baja |
+| VIS-02 | Personalizar login y nombre visible SKYNET | Opcional, verificar estado |
+| VIS-03 | Transición animada splash-avatar | Opcional, baja |
+| VIS-04 | LXC ComfyUI, generación local de imágenes/vídeo y ratón eléctrico cinematográfico | Futuro, tras fiabilidad |
+| MCP-01 | Explorar acceso MCP remoto de administración | Futuro |
+| MEM-01 | Hermes consulta memoria técnica GitHub | Futuro |
