@@ -50,3 +50,5 @@ Actualizado 2026-12-02 según usuario. Dos líneas independientes, sin interferi
 No dar por decididos componentes de audio definitivos ni atribuir volumen bajo a ganancia sin prueba.
 
 Inventario adicional JAR-01 (confirmado usuario 2026-12-02): micrófono de cañón en Gijón, interfaz Behringer y otros micrófonos disponibles. Modelos exactos no confirmados. Comparar hardware existente, ganancia, ruido, directividad, distancia de reconocimiento y requisitos de alimentación antes de comprar o decidir montaje definitivo.
+
+Inventario audio adicional JAR-01: varios altavoces USB, incluido uno pequeño ya visto; buscar entre material existente. Objetivo de montaje: integrar audio JARVIS en caja del NAS. JAR-05 (opcional, tras seleccionar hardware): diseñar e imprimir cubierta 3D a medida para integración estética de altavoz/micrófono y cableado, preservar ventilación, reducir vibraciones, ruido de discos/ventiladores y eco acústico. Sin compras ni diseño definitivo hasta probar componentes.
