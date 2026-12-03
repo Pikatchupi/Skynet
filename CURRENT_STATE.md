@@ -1,6 +1,6 @@
 # Punto de control — 2026-12-03
 
-**ESTADO VIGENTE:** benchmark nocturno terminado, 1020/1020. Gemma CPU MoE ganador del screening; fase actual aceleración controlada: S01 tuner terminado; candidato 6912 MiB/share 0, 38.2 t/s en tuner, pendiente validar con benchmark. No repetir screening original ni modificar benchmark por Markdown. PBS y restauración del servicio habitual pendientes de verificar; no asumir reactivación.
+**ESTADO VIGENTE:** benchmark nocturno terminado, 1020/1020. Gemma CPU MoE ganador del screening; fase actual aceleración controlada: S01 validación reducida completada 90/90, cero críticos; pendiente extraer métricas y comparación emparejada. No repetir screening original ni modificar benchmark por Markdown. PBS y restauración del servicio habitual pendientes de verificar; no asumir reactivación.
 
 ## Resultados nocturnos
 Ruta local CT250: /opt/skynet-benchmark/skynet-reliability/results/night-20261202-214603. Fin 14:37:34 UTC según log. Screen 120 por perfil, 8 casos por categoría x 3 semillas (11/29/47); herramientas simuladas Proxmox.
@@ -104,3 +104,6 @@ Ejecución persistente nohup en LXC250, directorio `/opt/skynet-benchmark/skynet
 
 ## Decisión estratégica 2026-12-03
 Gemma primero: finalizar S01 y aceleración/fiabilidad, validar competencia técnica y poner Open WebUI/Hermes en marcha. Después investigar otros candidatos existentes y futuros por noches, gradualmente con el mismo roadbook, sin bloquear el uso diario. Diseñar coordinación PBS, exclusión GPU y recuperación del servicio incluso ante fallo antes de automatizar. S01 perfil gemma-speed-s01 creado con copia de seguridad; primer lanzamiento falló por directorio precreado (run.py exige inexistente), corregido comando quitando mkdir y usando tee "${OUT}.log" fuera del directorio. Validación con --split screen --seeds 11,29,47 --limit 30 --execute; resultado todavía no comunicado. No iniciar pruebas concurrentes.
+
+## S01 validación reducida completada — 2026-12-03
+Perfil gemma-speed-s01, BASE + --moe-cache-mib 6912 --moe-cache-cpu-share 0. Runner terminó 90/90 contenido, strict_pass 1, format_fail 89, critical 0, seconds 2277.720525978031, 25.308 s/caso. --limit 30 selecciona 30 casos antes de tres semillas 11/29/47; 18/18 por categoría, índices 0–5. BASE 120/120 y 45.30 s/caso: reducción orientativa 44.1%, no comparación emparejada aún. TG 38.2 t/s corresponde al tuner, no a validación. Próximo paso exacto: extraer TG/PP de server.log S01 y comparar los mismos 90 casos BASE/S01, sin inferencias nuevas; después decidir siguiente ajuste. S01 supera validación reducida; 30 casos restantes y holdout independiente aún pendientes para finalista. No repetir 90 por defecto ni cambiar Markdown. Perfil base intacto.
