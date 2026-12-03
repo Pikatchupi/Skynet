@@ -13,3 +13,5 @@
 - Baseline extraído de log sin nuevas inferencias: 14.83 TG t/s, 102.20 PP t/s, 192 inferencias, 77527 tokens generados, 45.30 s/caso.
 - Confirmado inventario aceleración b12413 y recursos reales CT250. Investigación externa registrada, S01 tuner MoE preparado y comando entregado; resultado no confirmado. MTP/DFlash y ngram pendientes.
 - Decisión: priorizar Gemma, conservar Q8_0 y configuración original, comparar perfiles derivados, validar fiabilidad y luego competencia técnica real.
+
+- Acordada estrategia permanente de motor operativo Gemma primero y laboratorio nocturno de otros candidatos después, con mismo roadbook y promoción basada en evidencias. Automatización y coordinación PBS pendientes; no interrumpir S01.
