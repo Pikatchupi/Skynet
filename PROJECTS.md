@@ -88,3 +88,6 @@ HA: Skynet Sonoff S60 Tasmota 16.0.0, ENERGY Total y Power configurados en panel
 
 ## Actualización Skynet 2026-12-03 (prevalece sobre estados anteriores)
 SKY-01: screening nocturno COMPLETADO, 1020/1020; Gemma CPU MoE 120/120 contenido, cero críticos. SKY-08: comparativa completada; holdout GPT-OSS 282/300; holdout Gemma pendiente. SKY-11: EN CURSO aceleración Gemma, baseline 14.83 t/s, S01 comando entregado, ejecución pendiente confirmar. SKY-09: otros modelos aparcados temporalmente. SKY-10: competencia técnica y agentes reales pendientes, no probados aún. SKY-13/PBS-02: verificar restauración servicio y flag PBS, no confirmada. Fuente y próximo paso exacto: CURRENT_STATE.md. No repetir benchmark ni corregir Markdown sin necesidad real.
+
+## Estrategia Skynet 2026-12-03
+SKY-11 sigue prioridad inmediata: Gemma primero hasta uso real. SKY-09 investigación permanente nocturna de modelos existentes y futuros después de puesta en marcha, mismo roadbook, progresiva. Nuevo pendiente condicionado: diseñar runner nocturno con coordinación PBS, exclusión GPU, restauración y comprobación del servicio operativo ante éxito o fallo. No implementado. No desviar S01.
