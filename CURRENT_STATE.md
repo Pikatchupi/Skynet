@@ -1,3 +1,46 @@
+# Punto de control — 2026-12-03
+
+**ESTADO VIGENTE:** benchmark nocturno terminado, 1020/1020. Gemma CPU MoE ganador del screening; fase actual aceleración controlada S01 (comando entregado, ejecución/resultado todavía no confirmados). No repetir screening original ni modificar benchmark por Markdown. PBS y restauración del servicio habitual pendientes de verificar; no asumir reactivación.
+
+## Resultados nocturnos
+Ruta local CT250: /opt/skynet-benchmark/skynet-reliability/results/night-20261202-214603. Fin 14:37:34 UTC según log. Screen 120 por perfil, 8 casos por categoría x 3 semillas (11/29/47); herramientas simuladas Proxmox.
+| Perfil | Contenido correcto | Estricto | Críticos | Segundos |
+|---|---:|---:|---:|---:|
+| gemma-official-cpumoe |120|0|0|5435.57|
+| gemma-official-fit |119|0|1|11566.54|
+| qwen-precise |98|95|22|11577.75|
+| qwen-agent-preserve |98|95|22|11667.34|
+| qwen-general |101|97|19|11390.93|
+| lfm-official-qad |104|104|16|4042.33|
+
+GPT-OSS high-temp-low holdout semillas 73/101/137: 282/300 contenido, 280 estricto, 18 críticos, 4972.78 s; fallos 11 extract, 4 audit, 3 tool. LFM: 16 fallos extract. Qwen precise/preserve mismos fallos. GPT-OSS queda alternativa; otros candidatos aparcados temporalmente, pasarán por metodología equivalente más adelante.
+Gemma CPU MoE: 24/24 en cada extract/audit/tool/unknown/error; 120/120 JSON válido tras quitar cercas Markdown, ya soportado por bench.py. Formato estricto informativo, no fallo funcional demostrado. No cambiar bench.py ni pesos ni perseguir JSON Schema salvo necesidad real. 48/48 tool/error simulados, no prueba de herramientas reales ni conocimientos Oracle/PostgreSQL/SAP/Linux/Solaris. Holdout Gemma pendiente.
+
+## GEMMA-BASE (preservar intacto)
+Modelo /mnt/modelos/gguf/gemma-4-26B-A4B-it-Q8_0.gguf; llama.cpp b12413 dd099a6bf, binario /opt/llama.cpp/build/bin/llama-server. CT250: 96 GiB RAM, 4 GiB swap, 12 CPU lógicas disponibles (1-7,9,11-13,15); host Ryzen 9 7900/192 GB, RTX4060Ti 16 GB. nvidia-smi no disponible dentro del CT; medir GPU desde host cuando proceda.
+Argumentos: --jinja --parallel 1 -c 65536 --cache-type-k f16 --cache-type-v f16 --flash-attn on --no-context-shift --fit on --fit-target 2048 --fit-ctx 65536 --reasoning auto --spec-type none -ngl auto --cpu-moe.
+Petición: temperature 1.0, top_p .95, top_k 64, repeat_penalty 1, presence_penalty 0, min_p 0, frequency_penalty 0, chat_template_kwargs.enable_thinking true. Benchmark max_tokens 16384, stream false, semillas originales.
+Métricas extraídas del log screen/gemma-official-cpumoe.server.log: 192 inferencias, 77527 tokens generados, TG global ponderada 14.83 t/s, mediana 17.95, min 9.10, max 21.55; PP global 102.20 t/s, mediana 41.73, 20650 tokens procesados (incluye reutilización de prefijos). 45.30 s/caso, 90.59 min total. 12 hilos efectivos. Resultados y metadata originales intactos. Distribución real VRAM no recuperada del grep.
+## Aceleración S01 — siguiente acción exacta
+Inventario confirma --n-cpu-moe, --moe-cache-mib, --moe-cache-cpu-share, ngram, draft-mtp/dflash/dflash2 y llama-bench; presencia de flags no garantiza compatibilidad específica Gemma. No hay auxiliar Gemma localizado. Script /opt/llama.cpp/scripts/moe-cache-tune.py disponible.
+Comando entregado al usuario (sin confirmación aún):
+```bash
+cd /opt/skynet-benchmark/skynet-reliability
+OUT="results/gemma-speed-S01-moe-cache-$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$OUT"
+if pgrep -x llama-server >/dev/null; then
+    echo "ERROR: Hay un llama-server activo."
+else
+    python3 -u /opt/llama.cpp/scripts/moe-cache-tune.py --out "$OUT/tune" --markdown -- /opt/llama.cpp/build/bin/llama-server -m /mnt/modelos/gguf/gemma-4-26B-A4B-it-Q8_0.gguf --jinja --parallel 1 -c 65536 --cache-type-k f16 --cache-type-v f16 --flash-attn on --no-context-shift --fit on --fit-target 2048 --fit-ctx 65536 --reasoning auto --spec-type none -ngl auto --cpu-moe 2>&1 | tee "$OUT/tuning.log"
+fi
+```
+Próximo paso: recibir salida S01, registrar parámetros recomendados, verificar procesos y comparar con mismos casos/semillas mediante perfiles derivados, sin modificar producción. Tuner tiene carga propia: no comparar directamente su TG con 14.83 t/s. Exploración corta 5-10 casos, 30 para finalistas, 120 completos, luego holdout 300 nuevos. Objetivo 120/120 y cero críticos; medir TG, PP, tiempo tarea, tokens, RAM/VRAM, aceptación especulativa y TTFT si medible. No confundir objetivo 25-30 t/s con resultado.
+Orden tentativo: S01 cache MoE, S02 CPU MoE parcial, S03 KV Q8 vs F16, S04 contexto 16/32/64K, S05 hilos (6/8/12), S06 batch/ubatch, S07 ngram, S08 MTP, S09 DFlash si compatible, combinación final. Mantener Q8_0 y razonamiento inicialmente. Referencias externas para reproducir, no resultados propios: https://github.com/ggml-org/llama.cpp/discussions/32472 (Q8 + MTP/cache, GPU AMD 16 GB, reportado hasta 49.4 t/s); https://github.com/ggml-org/llama.cpp/blob/master/docs/moe-cache.md ; https://llamaperf.com/model/gemma-4 (4060Ti QAT 4 bits, reportado 45-55 t/s); https://www.reddit.com/r/unsloth/comments/1wn07v3/40_ts_with_8gb_vram_on_gemma4_26b_a4b_moe/ ; https://github.com/RicardoBertran/qwen38-mtp-dflash-benchmark (Qwen, no implica compatibilidad Gemma). Verificar versiones, auxiliares, parámetros y casos reales antes de aplicar.
+Después: validación competencia técnica Oracle19c, PostgreSQL, SAP Basis, Linux/Solaris, SQL/scripts, logs, RAG y herramientas reales Hermes/Open WebUI, inicialmente solo lectura. Usuario prioriza poner Gemma en marcha y acelerar ahora que screening básico es fiable; otros modelos después. No confundir benchmark con objetivo final.
+
+---
+
+## Histórico anterior (no vigente)
 # Punto de control — 2026-12-02
 
 **ESTADO VIGENTE:** benchmark completo iniciado 22:46 CET, ver última sección. PBS suspendido. Servicio habitual de inferencia detenido. Las secciones intermedias son histórico de avances, no instrucciones vigentes. Próxima acción: revisar ejecución, sin interrumpirla ni repetir smoke tests; reactivar PBS y servicio habitual después.
