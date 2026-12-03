@@ -21,3 +21,13 @@ Investigación externa: actividad transversal permanente.
 Actualizar CURRENT_STATE.md y CHANGELOG.md tras cada hito. Al retomar un chat, leer primero estos documentos. Distinguir siempre propuesta, ejecución y verificación.
 
 Consultar AGENTS.md y PROJECTS.md al retomar cualquier proyecto técnico.
+
+## Revisión 2026-12-03 (prevalece sobre estados anteriores)
+- [x] Cribado nocturno terminado: 1020/1020, comparativa y holdout GPT-OSS registrados.
+- [x] Selección provisional Gemma CPU MoE (120/120 contenido, cero críticos), baseline 14.83 TG t/s.
+- [ ] EN CURSO: acelerar Gemma con cambios controlados; S01 tuner MoE, después CPU MoE parcial, KV/contexto, hilos/batch, ngram, MTP/DFlash según compatibilidad. Comando entregado, resultado pendiente.
+- [ ] Validar finalistas con misma batería y holdout Gemma nuevo; Markdown no es fallo funcional por sí solo.
+- [ ] Validar competencia técnica y herramientas reales, Open WebUI/Hermes, RAG y tareas largas.
+- [ ] Repetir metodología con otros modelos, GPT-OSS alternativa, nuevos candidatos después.
+- [ ] Configuración definitiva y eficiencia energética.
+Usuario autoriza adelantar aceleración tras screening fiable, preservando baseline y criterio de fiabilidad; no implica que competencia técnica o agentes estén ya validados. Ver CURRENT_STATE.md.
