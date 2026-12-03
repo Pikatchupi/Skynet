@@ -80,3 +80,5 @@ Ambos son objetivos originales. El benchmark actual es un medio para lograrlos, 
 
 ## Branding: saludo personalizado (2026-12-02)
 COMPLETADO: `Hello, Human.` mediante /opt/skynet-branding/loader.js en CT252, desplegado en static/loader.js y frontend/static/loader.js de Open WebUI; frontend/index.html referencia loader.js?v=skynet5 para invalidar caché. Usuario confirma funcionamiento. Regla actual cubre Hello/Hola y nombre de la cuenta actual; no es universal para otros nombres/idiomas. Español no verificado visualmente de forma separada. Splash/avatar conservados, sin reinicio. No volver a listar saludo como pendiente.
+
+Actualización 2026-12-03: usuario confirma que Skynet YA tiene instalado un monitor de consumo. No presentar instalación del medidor de Skynet como pendiente. Siguiente paso: consultar mediciones existentes en HA y configurar coste eléctrico con tarifa real; entidad y tarifa aún por verificar.
