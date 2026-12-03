@@ -173,3 +173,6 @@ Usuario confirma coordinador PID2933, runner PID2939, llama-server PID2950; scre
 
 ## PBS coordinación S11 — comprobación parcial 2026-12-03
 prxovi1 crontab mantiene 0 1 * * * /usr/local/sbin/pbs-nightly.sh. Log 2026-12-03 01:00:01 confirma backup suspendido por benchmark Skynet desde 2026-12-02 22:42:52, ninguna operación PBS. No demuestra que marcador siga presente ahora; comprobar script y marcador real con solo lectura, no editar cron. Log 2026-12-02 01:07:40 backup job finished with errors, coordinador interrumpido, no ordena apagar PBS; incidencia separada pendiente investigar y verificar estado PBS sin interrumpir S11. Restaurar programación efectiva una vez concluida validación y comprobar servicio principal.
+
+## PBS suspensión vigente verificada — 2026-12-03
+prxovi1 script /usr/local/sbin/pbs-nightly.sh comprueba DISABLE_FLAG=/var/lib/pbs-nightly/disabled. Usuario confirma fichero regular existente root:root modo600, contenido Benchmark de fiabilidad Skynet - 2026-12-02 22:42:52. Cron 01:00 permanece activo pero marcador impide backup mientras exista. No cambios realizados. S11 en curso. Al finalizar revisar resultados, restaurar backup retirando marcador de forma controlada y comprobar incidencia del 02/12 y estado PBS. No olvidar restauración del servicio principal.
