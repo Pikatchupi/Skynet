@@ -1,6 +1,6 @@
 # Punto de control — 2026-12-03
 
-**ESTADO VIGENTE:** benchmark nocturno terminado, 1020/1020. Gemma CPU MoE ganador del screening; fase actual aceleración controlada S01 (comando entregado, ejecución/resultado todavía no confirmados). No repetir screening original ni modificar benchmark por Markdown. PBS y restauración del servicio habitual pendientes de verificar; no asumir reactivación.
+**ESTADO VIGENTE:** benchmark nocturno terminado, 1020/1020. Gemma CPU MoE ganador del screening; fase actual aceleración controlada: S01 tuner terminado; candidato 6912 MiB/share 0, 38.2 t/s en tuner, pendiente validar con benchmark. No repetir screening original ni modificar benchmark por Markdown. PBS y restauración del servicio habitual pendientes de verificar; no asumir reactivación.
 
 ## Resultados nocturnos
 Ruta local CT250: /opt/skynet-benchmark/skynet-reliability/results/night-20261202-214603. Fin 14:37:34 UTC según log. Screen 120 por perfil, 8 casos por categoría x 3 semillas (11/29/47); herramientas simuladas Proxmox.
@@ -39,6 +39,10 @@ Orden tentativo: S01 cache MoE, S02 CPU MoE parcial, S03 KV Q8 vs F16, S04 conte
 Después: validación competencia técnica Oracle19c, PostgreSQL, SAP Basis, Linux/Solaris, SQL/scripts, logs, RAG y herramientas reales Hermes/Open WebUI, inicialmente solo lectura. Usuario prioriza poner Gemma en marcha y acelerar ahora que screening básico es fiable; otros modelos después. No confundir benchmark con objetivo final.
 
 ---
+
+
+## S01 completado — 2026-12-03
+Ruta results/gemma-speed-S01-moe-cache-20261203-151200/tune. Tuner midió cache MiB/share/TG/hit: 2304/0/18.0/75%; 2304/.5/9.0/63%; 2304/.95/7.8/59%; 6912/0/38.2/94%; 6912/.5/6.2/91%; 6912/.95/9.9/90%. Expertos 23141 MiB, CUDA0 libre 15855 MiB, máximo cache estimado 10433 MiB. Modelo predictivo no ajusta (39.5%, ancho de banda CPU negativo -49.2 GiB/s; aviso de posible carga concurrente), no usar predicciones como mediciones. Conservar directorio, no borrar ni repetir automáticamente. Candidato S01: añadir --moe-cache-mib 6912 --moe-cache-cpu-share 0 a GEMMA-BASE; velocidad 38.2 t/s medida solo en tuner, no comparable directamente con baseline 14.83 del benchmark; fiabilidad pendiente. Próximo paso: inspeccionar CLI runner y perfiles, crear perfil derivado y ejecutar muestra original controlada antes de seleccionar o continuar ajustes. Mantener pesos, sampling, contexto y benchmark intactos. Usuario exige indicar objetivo, métrica y posición en hoja de ruta antes de cada prueba; aparcar hallazgos ajenos al objetivo.
 
 ## Histórico anterior (no vigente)
 # Punto de control — 2026-12-02
