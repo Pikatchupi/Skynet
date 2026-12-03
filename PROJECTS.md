@@ -66,7 +66,7 @@ Independientes del benchmark y de la disponibilidad de Hermes. No confundir con 
 | ID | Tarea | Estado |
 |---|---|---|
 | HA-06 | Medir consumo real y coste eléctrico del laboratorio con HA/Tasmota | Pendiente. Equipos candidatos: Skynet, resto de mesa (portátil, pantalla, luces), PBS1, NAS, dos impresoras 3D y tercera casi terminada. Distribución de enchufes provisional. |
-| SKY-14 | Medir consumo de Skynet en reposo, inferencia y benchmark; kWh por tarea, tokens/Wh y coste por hora | Pendiente tras instalar medidor. Comparar perfiles sin alterar benchmark de fiabilidad vigente; eficiencia después de fiabilidad. Usar precio real del kWh. |
+| SKY-14 | Medir consumo de Skynet en reposo, inferencia y benchmark; kWh por tarea, tokens/Wh y coste por hora | Medidor instalado; mediciones en curso. Comparar perfiles sin alterar benchmark de fiabilidad vigente; eficiencia después de fiabilidad. Usar precio real del kWh. |
 Evitar cortes accidentales en servidores y verificar potencia/corriente de arranque admisible del enchufe. No interrumpir benchmark activo para instalar medidor. No confundir estimaciones de potencia con mediciones reales.
 
 ## Objetivo funcional principal de Skynet — DBA proactivo (2026-12-02)
@@ -82,3 +82,6 @@ Ambos son objetivos originales. El benchmark actual es un medio para lograrlos, 
 COMPLETADO: `Hello, Human.` mediante /opt/skynet-branding/loader.js en CT252, desplegado en static/loader.js y frontend/static/loader.js de Open WebUI; frontend/index.html referencia loader.js?v=skynet5 para invalidar caché. Usuario confirma funcionamiento. Regla actual cubre Hello/Hola y nombre de la cuenta actual; no es universal para otros nombres/idiomas. Español no verificado visualmente de forma separada. Splash/avatar conservados, sin reinicio. No volver a listar saludo como pendiente.
 
 Actualización 2026-12-03: usuario confirma que Skynet YA tiene instalado un monitor de consumo. No presentar instalación del medidor de Skynet como pendiente. Siguiente paso: consultar mediciones existentes en HA y configurar coste eléctrico con tarifa real; entidad y tarifa aún por verificar.
+
+## Cierre de sesión 2026-12-03 madrugada
+HA: Skynet Sonoff S60 Tasmota 16.0.0, ENERGY Total y Power configurados en panel Energy como dispositivo individual y conexión de red parcial (solo equipos medidos, no vivienda completa). Precio estático introducido 0.1796 EUR/kWh; factura energía 0.141216 antes de impuestos, impuesto eléctrico 5.1126963%, IVA 21%. Summary visible con 0.15 kWh y coste 0.00 EUR aún pendiente de validación estadística; potencia observada 145–160 W durante benchmark. No instalar HACS/Powercalc ni helpers por ahora. Al ampliar medidores evitar doble contabilización. Pendiente comprobar costes acumulados. Benchmark último control 80/1020, Qwen Precise activo, sin failure.txt; no intervenir. PBS sigue suspendido hasta finalizar. Branding: broma temporal en CT252 con alias bromaon/bromaoff; restaurar interfaz normal cuando termine la broma, no confundir con funcionalidad de autenticación. No se ha confirmado ejecución de bromaoff. Los scripts restauran versiones completas del loader, revisar si cambia branding.
