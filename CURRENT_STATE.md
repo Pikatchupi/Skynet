@@ -167,3 +167,6 @@ Segundo intento DFlash 9216 MiB: los tres perfiles fallan con cudaMalloc OOM al 
 
 ## S11 lanzamiento solicitado y PID confirmado — 2026-12-03
 Usuario ejecutó gemma-final-validation.sh mediante nohup, PID 2933, log gemma-final-S11-20261203-203705.log; screen seguido de holdout, seeds 11,29,47, perfil gemma-speed-s08-3 intacto, sin limit. PID devuelto pero ejecución efectiva todavía pendiente de verificar con ps, tail y pgrep. Esperados 480 casos, verificar recuentos reales. Comprobar programación PBS antes de solapamiento nocturno; no lanzar otros modelos. Siguiente paso: verificar arranque, después revisar resultados completos y PP/TG, aceptación, errores y críticos; no desplegar servicio antes de validación.
+
+## S11 arranque verificado — 2026-12-03
+Usuario confirma coordinador PID2933, runner PID2939, llama-server PID2950; screen iniciado 20:37:05 UTC, ruta results/gemma-final-S11-20261203-203705/screen, parámetros S08-3 correctos, seeds 11,29,47, sin limit. Sin errores visibles ni casos completados aún. Siguiente paso: comprobar primeros resultados y programación PBS en prxovi1 (solo lectura), dejar ejecución sin cambios, revisar screen/holdout completos. No confundir arranque con validación superada.
