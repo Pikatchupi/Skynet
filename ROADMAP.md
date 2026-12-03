@@ -31,3 +31,6 @@ Consultar AGENTS.md y PROJECTS.md al retomar cualquier proyecto técnico.
 - [ ] Repetir metodología con otros modelos, GPT-OSS alternativa, nuevos candidatos después.
 - [ ] Configuración definitiva y eficiencia energética.
 Usuario autoriza adelantar aceleración tras screening fiable, preservando baseline y criterio de fiabilidad; no implica que competencia técnica o agentes estén ya validados. Ver CURRENT_STATE.md.
+
+## Estrategia permanente acordada 2026-12-03: producción y laboratorio
+Prioridad inmediata sin desviaciones: terminar aceleración y validación Gemma, competencia técnica, poner Open WebUI y Hermes en uso real con tareas inicialmente de solo lectura. No esperar al resto de candidatos. Una vez operativo, línea de investigación nocturna independiente: evaluar modelos existentes y nuevos gradualmente con el mismo roadbook (investigación oficial/comunitaria, baseline, screening, ajustes controlados, validación independiente, competencia técnica y herramientas reales). Comparar contra configuración operativa con cargas equivalentes; promover solo tras validación, conservar rollback. Coordinar con PBS y consumo; exclusión GPU, ventana de mantenimiento, restauración del servicio operativo incluso ante fallos y verificación de health. Automatización nocturna aún propuesta, no implementada ni autorizada para ejecución inmediata. No interrumpir S01.
