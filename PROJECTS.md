@@ -91,3 +91,10 @@ SKY-01: screening nocturno COMPLETADO, 1020/1020; Gemma CPU MoE 120/120 contenid
 
 ## Estrategia Skynet 2026-12-03
 SKY-11 sigue prioridad inmediata: Gemma primero hasta uso real. SKY-09 investigación permanente nocturna de modelos existentes y futuros después de puesta en marcha, mismo roadbook, progresiva. Nuevo pendiente condicionado: diseñar runner nocturno con coordinación PBS, exclusión GPU, restauración y comprobación del servicio operativo ante éxito o fallo. No implementado. No desviar S01.
+
+## Actualización 2026-12-05 — RAG Skynet
+| ID | Tarea | Estado | Siguiente acción |
+|---|---|---|---|
+| SKY-15 | RAG nativo Open WebUI | APARCADO / baseline parcial R20 | Retomar solo si se decide; checkpoint completo CURRENT_STATE.md |
+| SKY-16 | Evaluación motor RAG especializado | ACTIVO, no instalado | Inventario Proxmox, verificar RAGFlow estable y requisitos; pruebas aisladas, Haystack segundo candidato |
+No repetir R14–R20 ni reindexar biblioteca por defecto. Gemma preservada; validación agente depende de RAG fiable. Esta prioridad prevalece sobre pendientes RAG anteriores.
