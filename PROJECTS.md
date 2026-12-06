@@ -98,3 +98,12 @@ SKY-11 sigue prioridad inmediata: Gemma primero hasta uso real. SKY-09 investiga
 | SKY-15 | RAG nativo Open WebUI | APARCADO / baseline parcial R20 | Retomar solo si se decide; checkpoint completo CURRENT_STATE.md |
 | SKY-16 | Evaluación motor RAG especializado | ACTIVO, no instalado | Inventario Proxmox, verificar RAGFlow estable y requisitos; pruebas aisladas, Haystack segundo candidato |
 No repetir R14–R20 ni reindexar biblioteca por defecto. Gemma preservada; validación agente depende de RAG fiable. Esta prioridad prevalece sobre pendientes RAG anteriores.
+
+## Actualización 2026-12-06 — cierre madrugada Skynet
+| ID | Tarea | Estado | Siguiente acción |
+|---|---|---|---|
+| SKY-15 | Open WebUI RAG R20 | APARCADO / baseline parcial | No repetir ni modificar por defecto |
+| SKY-16 | Motor RAG especializado | ACTIVO: RAGFlow VM254 y Haystack CT255 instalados | Verificar indexaciones RF-A/HS-A en curso; benchmark aislado |
+| SKY-17 | Comparar recuperación real y elegir motor | PENDIENTE tras indexación | Exactitud técnica, tablas multipágina, citas, versiones, bilingüe, evidencia ausente |
+| SKY-18 | Integración RAG ganador con Gemma/Hermes | PENDIENTE tras fiabilidad | Validar API y tareas reales read-only |
+Gemma S08-3 benchmark contenido/velocidad completado; no reabrir sin evidencia. Qwen4/Strata y nuevos modelos después de RAG fiable. No aumentar recursos ni cambiar parsers durante indexación actual. CURRENT_STATE.md y ROADMAP.md prevalecen.
