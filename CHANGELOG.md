@@ -195,3 +195,6 @@ Recuperadas 7 ventanas PostgreSQL18.7 en123.89ms, W1 reutilizada, único bloqueo
 
 ## 2026-12-06 — A07-F3 PASS estructural/temporal
 SearXNG 0.722s,5/5 páginas, W17 anuncio18.7 del12/11/2026, gate permite revisión semántica. Detectados duplicado W14/W1 y falso criterio de suficiencia por recencia sin relevancia (W13). A08-A script research-synthesis-v1.py publicado para contraste real controlado D2/D7/W17, pendiente ejecución. A07-G pendiente. Sin cambios en servicios.
+
+## 2026-12-06 — A08-A revisado y A07-G preparado
+Síntesis Gemma80.81s,2384 completion, PASS con reservas (contraste y temporalidad). Perfil GPT-OSS high-temp-low recuperado de profiles.json real; script replay publicado, arranque temporal18080 propuesto, ejecución pendiente. No modificar servicios persistentes ni repetir búsquedas.
