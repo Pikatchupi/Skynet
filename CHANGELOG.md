@@ -183,3 +183,6 @@ Usuario confirma S03 smoke V2 /opt/haystack/benchmark/results/gemma-rag-smoke-v2
 
 ## 2026-12-06 — A04–A07 investigación real y diagnóstico de grounding
 Routing 8/8 tras seguimiento; Haystack ORA-01552 60 ms y respuesta fundamentada en D1; SearXNG 48 resultados/28 válidos únicos/20 inválidos, 650 ms, Gemma elige W1 oficial; Trafilatura 2.4.0 entorno aislado, 155 ms descarga/12 ms extracción. A07-B/C FAIL y A07-D PARTIAL; limpieza de contexto elimina afirmaciones de versiones no verificadas, no garantiza interpretación ni suficiencia. Se decide separar descubrimiento/evidencia/síntesis/verificación y controlar cierre externamente. Informe [A04–A07](rag/agent/results/20261206/A04-A07-REPORT.md). Trazas y scripts anteriores locales pendientes; no repetir. Siguiente A07-E. Sin cambios en inferencia ni servicios.
+
+## 2026-12-06 — A07-E cerrado y A07-F preparado
+E1 4096 tokens,93.89s,length sin salida. E2 5677 tokens,118.97s,stop; auditoría JSON detecta ausencia local no demostrada pero no detecta interpretación GIN/B-tree/BRIN ni insuficiencia temporal. No repetir misma estrategia. A07-F script offline publicado con 3 replays y 8 controles sintéticos; ejecución aún pendiente. Sin modificaciones de servicios. Informe A04–A07 actualizado, trazas locales preservadas.
