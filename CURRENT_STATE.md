@@ -1,5 +1,9 @@
 # Punto de control — 2026-12-03
 
+## 2026-12-06 — A07-G1 truncado; siguiente síntesis GPT-OSS
+Usuario confirma GPT-OSS high-temp-low accesible18080. Auditoría 8192 tokens/110.04s,length, contenido vacío,37361 caracteres de razonamiento. Detecta ausencia local sin respaldo pero comparte errores GIN/B-tree/BRIN y recencia con Gemma; redundancia. No repetir auditoría exhaustiva ahora. Próximo paso exacto CT255: git pull --ff-only; python3 -u rag/agent/probes/research-gptoss-replay-v1.py --case synthesis. Misma evidencia y mensajes A08-A, configuración propia validada. Después revisar y restaurar Gemma CT250; no modificar units. No afirmar utilidad de auditor multimodelo ni inferioridad general. Trazas locales preservadas.
+
+
 ## 2026-12-06 — A08-A PASS con reservas; siguiente A07-G
 Síntesis Gemma D2/D7/W17 real:80.81s,14116 prompt/2384 completion,stop. Revisión manual respalda hechos principales, contraste mejorable, previsión GA19 histórica no verificada posteriormente, sección D2 sin encabezado exacto de versión. No repetir recuperación. CT250 Gemma activo8080; GPT-OSS optimizado systemd difiere del perfil ganador. Usuario confirma profiles.json high-temp-low (64K, temp.3, reasoning_effort high, min_p0, flash auto, no-context-shift, F16 KV, fit-target2048). Script rag/agent/probes/research-gptoss-replay-v1.py publicado. Próximo paso: detener Gemma controladamente, verificar ausencia llama-server, arrancar GPT-OSS temporal18080 con parámetros del perfil y verificar health/model/log. Luego CT255 git pull --ff-only; python3 -u rag/agent/probes/research-gptoss-replay-v1.py --case audit. Ejecución no confirmada. Restaurar Gemma al finalizar, sin cambios persistentes. Comparación de síntesis pendiente.
 
