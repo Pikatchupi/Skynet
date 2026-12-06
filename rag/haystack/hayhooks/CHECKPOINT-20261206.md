@@ -31,3 +31,14 @@ Decision: retain Gemma and existing stack; no further model benchmark or neural 
 
 ## Next steps
 Freeze model configuration and infrastructure. Prioritize usable technical webchat with existing components. Investigate document structure/selection quality (cover pages, overlapping windows, precise reference lookup) and evidence-grounded answers before further changes. Reuse existing frozen evidence and logs, avoid repeating experiments. Keep local-only scope, no new model/service/core patches. Followup retrieval and native reasoning/usage presentation remain unresolved. Before sharing UI with colleagues, restrict Hayhooks access and review backups/authentication. Memory and web research workflows are subsequent phases, not current prerequisites.
+
+## Cleanup phases 1–2 (latest user-confirmed host output; supersedes earlier process status)
+- CT256 GTE temporary process stopped; only BGE-M3 CPU PID 42820 remains on 6381. User reported phase 1 complete (includes removal of GTE model directory and Pyversity packages); phase 2 pip check clean. Keep CPU and GPU TEI. Direct package-absence and model-directory rechecks optional for closure.
+- VM254 RAGFlow stopped, onboot0, disk tank-sata03:vm-254-disk-0 22.2 GiB used, 100G provisioned. Not destroyed.
+- Custom skynet-rag-api unit disabled and moved to /opt/haystack/retired by phase 2; Hayhooks /v1/models returns skynet-tecnico. No custom API fallback.
+- Host memory before 104 GiB used / 83 available; after 60 GiB used / 127 available. Swap29 MiB unchanged.
+- CT255 active NVMe root tank-fikwot-rag:subvol-255-disk-0 5.15 GiB used; unused0 SATA tank-sata03:subvol-255-disk-0 3.31 GiB retained pending backup/recovery verification. CT255 onboot0, important startup review pending.
+- CT252 old Open WebUI running, onboot1, root12.3 GiB + data2.89 GiB. CT257 new UI running onboot1, root5.46 GiB + data464 KiB. Unique old chats/config/branding/knowledge may remain; do not destroy or assume migration. Candidate reversible shutdown after checking clients and data.
+- CT900 Hermes-test stopped, onboot0, 4.27 GiB used. Review purpose before removal.
+- PBS unavailable during initial audit; normal powered-off pattern possible, no verified recent backup from this output. No destructive VM/volume/index actions until recovery needs and backup checked. OpenSearch active cosine index 51810 docs preserved; other experimental indexes retained pending dependency/rebuild checks. No new installation or benchmark.
+- Next: verify current consumer endpoints/old UI data and backup inventory; reversible stop of old UI if no dependencies; confirm auto-start of retained stack and backup coverage; reconcile central project documents. Research prior to any implementation per ROADMAP methodology.
