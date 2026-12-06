@@ -1,5 +1,13 @@
 # Hoja de ruta Skynet
 
+## 2026-12-06 — A07-F replay completado
+- [x] A07-F1: 3 replays + 8 controles, todos correctos; 0.666 ms.
+- [ ] ACTIVO A07-F2: recuperar documentación local real PostgreSQL18.7 y verificar cambio de cobertura estructural usando W1 archivada.
+- [ ] A07-F3: registro de eventos y control previo de permisos/presupuesto; búsqueda web reciente con evidencia real; política automática pendiente.
+- [ ] A07-G: comparación semántica entre modelos con pruebas equivalentes.
+- [ ] A08: investigación integral autónoma local/web.
+
+
 ## 2026-12-06 — actualización A07-E/F (prevalece sobre estado anterior)
 - [x] A07-E auditoría aislada Gemma: E1 truncada, E2 completa pero FAIL de fiabilidad; no repetir.
 - [ ] ACTIVO A07-F: ejecutar research-gate-v1.py offline; validar replay y controles positivos/negativos antes de conectar registro real y control previo de herramientas, objetivos y presupuesto.
