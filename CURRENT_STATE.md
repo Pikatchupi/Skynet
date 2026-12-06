@@ -1,5 +1,9 @@
 # Punto de control — 2026-12-03
 
+## 2026-12-06 — A07-E cerrado; prioridad ACTIVA A07-F
+E1 4096 tokens/93.89s truncado, E2 5677 tokens/118.97s stop con presupuesto8192, mismo seed42 y contexto. Detecta ausencia local no demostrada, omite error GIN/B-tree/BRIN y actualidad, contraste incompleto; PASS operativo/FAIL fiabilidad. No repetir auditoría Gemma en mismas condiciones. Próximo paso exacto en Haystack: git pull --ff-only y python3 -u rag/agent/probes/research-gate-v1.py. A07-F replay offline, 3 respuestas existentes + 8 controles sintéticos; umbral 90 días manual y eventos reconstruidos, no validación semántica ni orquestador productivo. Script publicado, ejecución pendiente. Detalle informe A04–A07. Sin tocar servicios, modelos, índice ni parámetros. Trazas y siete scripts anteriores siguen locales pendientes de revisión/versionado.
+
+
 ## 2026-12-06 — estado vigente investigación agéntica A04–A07
 A04 routing 8/8 tras seguimiento secuencial; A05 Haystack real ORA-01552 PASS controlado; A06 SearXNG real y selección oficial PASS; A07-A Trafilatura 2.4.0 PASS. A07-B/C FAIL verificación y A07-D PARTIAL: contexto limpio elimina datos de snippets y fixture, pero no verifica actualidad ni completa investigación; afirma ausencia local sin búsqueda real y confunde paralelismo GIN/B-tree/BRIN. No modificar Gemma S08-3, índice ni servicios. Detalles, métricas y rutas originales: [informe A04–A07](rag/agent/results/20261206/A04-A07-REPORT.md). Próximo paso exacto: ejecutar A07-E verificador con respuesta A07-D y W1 guardados, sin nuevas búsquedas, sin herramientas y sin razonamiento previo. Revisar resultados antes de A07-F. Trazas brutas y siete scripts anteriores permanecen en Haystack pendientes de revisión/versionado; no repetir inferencias. ChatGPT gestiona documentación y scripts nuevos directamente en GitHub; usuario ejecuta pruebas locales y sincroniza. No subir logs brutos sin revisar.
 
