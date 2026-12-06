@@ -17,4 +17,23 @@
 - Advanced web research and inference speed remain secondary to reliability.
 
 ## Status
-Iterative experiment published, not yet executed. This checkpoint is additive; existing global state/roadmap/changelog have not been rewritten.
+Iterative experiment executed. This checkpoint is additive; existing global state/roadmap/changelog have not been rewritten.
+
+## Iterative correction — final results
+Run: `practical-rag-iterative-20261206-194240-657469`. All four completed with finish stop. Manual preliminary grading based on terminal answers; full recovered passages not independently inspected.
+
+| Case | Baseline | Iterative | Retrieval ms | New contexts | Words | Generation s | Completion tokens |
+|---|---|---|---:|---:|---:|---:|---:|
+| C01 | Partial | Partial | 146.4 | 3 | 2793 | 89.39 | 3529 |
+| C02 | Fail | Pass | 118.8 | 3 | 2623 | 35.41 | 1196 |
+| C03 | Pass | Pass | 71.71 | 1 | 893 | 30.53 | 1274 |
+| C04 | Fail/truncated | Fail | 116.7 | 6 | 5144 | 103.12 | 3656 |
+
+- C01 adds a third SQL example but still does not construct requested diagnostic queries from verified schema. Hypothesis: overly restrictive prompt conflates constructing SQL with inventing commands; not established as sole cause.
+- C02 corrects VACUUM truncation ACCESS EXCLUSIVE exception with additional evidence. Controlled result supports targeted retrieval, not autonomous research.
+- C03 resists false correction and adds AUTOEXTEND/MAXSIZE nuance.
+- C04 completes without truncation but omits GIN parallel-build correction and gives misleading skip-scan generalization contradicted by its own example. Cannot distinguish retrieval miss from synthesis failure without examining saved contexts.
+- Mean retrieval 113.40 ms; mean generation 64.61 s vs baseline 63.19 s. Pass count 1/4 -> 2/4, partial unchanged 1/4, fail 2/4 -> 1/4. Sample selected, not general accuracy estimate.
+
+## Phase closure
+Close exploratory RAG/correction experiments; retain current working configuration as pilot, not production certification. Do not start more benchmark variants automatically. Known limitations: incomplete SQL synthesis, missed exceptions without targeted retrieval, multi-part question coverage, translation/technical interpretation, autonomous query planning not established. Next discuss user questions, then integration priorities; preserve all roadmap items above. Future prompt change should explicitly permit constructing read-only SQL from verified schema and check coverage of each disputed claim. No service changes or index writes required.
