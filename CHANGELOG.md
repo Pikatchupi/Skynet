@@ -198,3 +198,6 @@ SearXNG 0.722s,5/5 páginas, W17 anuncio18.7 del12/11/2026, gate permite revisi�
 
 ## 2026-12-06 — A08-A revisado y A07-G preparado
 Síntesis Gemma80.81s,2384 completion, PASS con reservas (contraste y temporalidad). Perfil GPT-OSS high-temp-low recuperado de profiles.json real; script replay publicado, arranque temporal18080 propuesto, ejecución pendiente. No modificar servicios persistentes ni repetir búsquedas.
+
+## 2026-12-06 — A07-G1 GPT-OSS
+Auditoría truncada8192 tokens/110.04s, razonamiento redundante y errores compartidos GIN/B-tree/BRIN y recencia. Sin informe final. Siguiente síntesis con GPT-OSS ya activo, sin cambiar parámetros ni recuperar documentos; restaurar Gemma después.
