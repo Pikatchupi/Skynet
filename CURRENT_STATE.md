@@ -1,5 +1,9 @@
 # Punto de control — 2026-12-03
 
+## 2026-12-06 — A07-F3 PASS estructural/temporal; siguiente A08-A
+SearXNG 0.722s,28 resultados/8 candidatos/5 lecturas correctas; W17 anuncio oficial 18.7 el 2026-11-12 y 19 RC2, contradice fecha 09/11 de snippet; 52 vulnerabilidades y >140 bugs del conjunto de actualización, no de una rama sin comprobar. W13 reciente pero tema SLES, W14 duplica W1. Gate ALLOW_SEMANTIC_REVIEW,13 IDs admitidos, no prueba relevancia ni última versión. Deduplicación global y cobertura por objetivo pendientes. Próximo paso exacto CT255: git pull --ff-only; python3 -u rag/agent/probes/research-synthesis-v1.py. A08-A síntesis controlada D2/D7/W17 manualmente seleccionadas, sin nueva recuperación, sin herramientas, seed42/max_tokens8192; comprobar factualidad y contraste. No modificar servicios. A07-G comparación de modelos sigue pendiente. No repetir experimentos anteriores.
+
+
 ## 2026-12-06 — A07-F2 PASS estructural; siguiente A07-F3
 2 consultas reales PostgreSQL18.7,123.89ms,7 ventanas; gate admite D1–D7 y W1 y bloquea solo por NO_RECENT_OFFICIAL_WEB_EVIDENCE. D7 contiene notas Release18, fecha2025-09-25; ruido XML y relevancia completa pendiente (extractos parciales). No repetir recuperación. Próximo paso exacto CT255: git pull --ff-only; /opt/skynet-web-venv/bin/python -u rag/agent/probes/research-web-live-v1.py. SearXNG real, consulta manual, hasta cinco páginas oficiales host fijo HTTPS sin redirecciones; reutiliza F2, no LLM ni cambios de servicios. Resultado pendiente, no afirmar web reciente encontrada. Aún no lector generalista seguro ni planificación autónoma.
 
