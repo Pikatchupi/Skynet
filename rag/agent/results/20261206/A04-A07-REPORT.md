@@ -1,0 +1,30 @@
+# Checkpoint de investigación agéntica A04–A07 — 2026-12-06
+
+## Configuración y alcance
+Gemma 4 26B A4B IT Q8_0, llama.cpp b12413-dd099a6bf, perfil S08-3 sin cambios. Semilla 42 en las pruebas de routing y grounding. Haystack CT255, índice skynet-hs-multi-cosine-v1 (51810 fragmentos), TEI CPU .171:6381. SearXNG CT102 .168:8080. Trafilatura 2.4.0 en /opt/skynet-web-venv, pip check correcto.
+
+## Resultados
+| Prueba | Resultado | Observaciones |
+|---|---|---|
+| A04 | 7/8 inicial, 8/8 tras seguimiento | A04-06 seleccionó local y luego web (3.57 s). Tres casos local-only sin llamadas web. Identificadores técnicos conservados. Proxmox CVE query limitaba años a 2024/2025: defecto temporal. |
+| A05 | PASS controlado | ORA-01552: 0.06 s recuperación, 1 ancla protegida, 4 ventanas, 30.63 s generación. Definición y acciones documentadas verificadas en D1. Filtros y ancla manuales; cierre forzado. |
+| A06 | PASS controlado | SearXNG 48 resultados, 28 URLs válidas únicas, 20 inválidas, 12 entregadas, 0.65 s. Selección W1 oficial, 28.08 s. Brave URLs malformadas, Wikidata access denied. Fecha dinámica incorporada. |
+| A07-A | PASS controlado | W1 HTML 23557 bytes, 1449 palabras Markdown; descarga .15482 s, extracción .01231 s. Fecha publicación 2025-09-25, recuperación 2026-12-06, SHA256 preservado localmente. |
+| A07-B | FAIL grounding | 36.12 s, 1338 tokens, stop sin nuevas herramientas. Extractos no verificados tratados como hechos oficiales; evidencia local simulada presentada como real. |
+| A07-C | FAIL grounding | 47.60 s, 1441 tokens, stop. Política E0/E1/E2 explícita no evita citar W8 y TEST-PG-D1 como fuentes verificadas. |
+| A07-D | PARTIAL | 61.22 s, 2346 tokens, stop. Eliminados 12 snippets, 3 razonamientos y 1 evidencia simulada; desaparecen versiones no verificadas y falsa atribución a documento simulado. No se completa investigación, se afirma ausencia de documentación sin búsqueda real y se interpreta erróneamente paralelismo GIN/B-tree/BRIN. Cambios simultáneos impiden atribución causal individual. |
+
+No se ha comprobado si las versiones citadas por el buscador son correctas; el fallo es ausencia de respaldo. A07-D no demuestra ausencia de documentación PostgreSQL. El inventario previo registra PostgreSQL 18.7, por lo que habrá que recuperar documentos reales con filtros adecuados. No se ha contrastado aún documentación real local y web en una misma tarea.
+
+## Decisión
+Separar descubrimiento, evidencias admitidas, planificación, síntesis y verificación. Control externo de permisos, presupuesto y suficiencia. Citas válidas no garantizan entailment. No seguir ampliando prompts indefinidamente. Mantener modelo/servicios sin cambios. Lector generalista requiere protección SSRF/redirecciones/limites e inyección de instrucciones. Extracción estructural de bloques técnicos, deduplicación, Brave, PDF y benchmark multidominio/multisemilla pendientes.
+
+## Trazas locales originales (no publicadas por este checkpoint)
+- /opt/haystack/benchmark/results/gemma-routing-v1-20261206-175840-238552
+- /opt/haystack/benchmark/results/gemma-haystack-live-v1-20261206-180218-187655
+- /opt/haystack/benchmark/results/gemma-searxng-live-v1-20261206-190707-016350
+
+Total du aproximado 259 KiB; conservar localmente y revisar antes de subir. Siete scripts previos sin versionar en Haystack, no reconstruir ni sobrescribir. Dependencias web observadas: trafilatura==2.4.0, requests==2.34.2, lxml==6.2.1; lock completo pendiente de incorporar desde servidor.
+
+## Próxima acción A07-E
+Verificador en petición nueva a Gemma, sin razonamiento anterior ni snippets. Reutiliza respuesta A07-D y W1, registra evaluación de afirmaciones, suficiencia, ausencia local no demostrada y recencia. Sin acceso a herramientas ni nueva recuperación. Evaluación manual posterior; no usar el mismo modelo como garantía independiente de exactitud. Después probar control externo de suficiencia y comparación con otros modelos. Criterio de aceptación final: preguntas naturales, erratas, logs y abreviaturas, sin intervención manual en recuperación.
