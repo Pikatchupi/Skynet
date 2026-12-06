@@ -1,5 +1,13 @@
 # Hoja de ruta Skynet
 
+## 2026-12-06 — A07-F3 completado; síntesis controlada
+- [x] A07-F3 recuperación oficial reciente real y gate ALLOW_SEMANTIC_REVIEW.
+- [ ] ACTIVO A08-A: síntesis controlada con D2/D7/W17 reales; validar contraste y citas.
+- [ ] A07-G comparación semántica Gemma/GPT-OSS/Qwen.
+- [ ] Deduplicación global y cobertura de objetivos; control previo de permisos/presupuesto, planificación automática y seguridad del lector.
+- [ ] A08 integral autónomo y benchmark multidominio; no confundir con síntesis manual.
+
+
 ## 2026-12-06 — A07-F2 completado
 - [x] A07-F2: recuperación local real 7 ventanas,123.89 ms; solo bloqueo recencia.
 - [ ] ACTIVO A07-F3: búsqueda y lectura oficial reciente con registro real y límite de lecturas, reusar F2.
