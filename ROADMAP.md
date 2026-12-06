@@ -118,3 +118,7 @@ Poppler 25.03.0 -layout sin normalizar generó 6710 chunks (medias 75–85 palab
 
 ## 2026-12-06 — integridad final del corpus corregido confirmada
 Usuario aporta CORPUS INTEGRITY OK: 44/44 documentos, 0 errores, 51810 chunks; recuento individual por file_name y sha256 coincide con checkpoint para todos. Solaris reparados 320/476/1018. Auditoría estructural cerrada; no repetir extracción ni recuentos generales salvo cambios. Pendientes: staging y rollback (conservar hasta verificar contenido final y respaldo), clasificación Solaris unknown, reproducibilidad del indexador y benchmark HS01–06. No confundir integridad de recuentos con calidad de recuperación. Siguiente paso: comprobación de equivalencia de staging y reemplazos finales y benchmark inicial, sin modificar corpus.
+
+
+## 2026-12-06 — cierre de staging Solaris
+REPAIR CONTENT VERIFIED: 1814/1814 documentos comparados por _source íntegro incluidos embeddings en índice principal contra staging. DELETE skynet-hs-solaris-repair acknowledged true. Índice principal 51810 docs, 529.4 MB, 380 docs.deleted, UUID T6vEpsbIRee5D3B7Jf_S7A; HS-A 9508 intacto. Staging eliminado, no repetir reparación. Rollback local conservado hasta respaldo válido. Clasificación Solaris unknown y adaptación reproducible del indexador pendientes, no bloquear screening con filtros actuales. Siguiente paso: screening recuperación HS01–06 con controles conocidos, evidencia y latencias; después benchmark amplio y holdout. No force merge ni reindexación.
