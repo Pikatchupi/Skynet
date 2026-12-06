@@ -24,3 +24,9 @@ S11 completo: screen 120/120, holdout 300/300, 420/420 contenido correcto, cero 
 - R18/R19 simulación fragmentación completada: merge4096/6144/8192 reúne términos de V$ROLLSTAT, no desplegado.
 - R20 expansión SQL solo lectura: 9 chunks, 7371 chars, 19.7 ms, texto completo observado; start_index cero y solapamientos. Sin reindexación ni extensión implementada.
 - Usuario decide congelar RAG nativo y evaluar RAGFlow/Haystack en paralelo. Checkpoint y retorno en CURRENT_STATE.md; no validar nativo como definitivo.
+
+## 2026-12-06 — instalación de candidatos RAG
+- VM254 RAGFlow1.0.0 CPU y CT255 Haystack3.5.0/OpenSearch3.10.1 instalados y operativos; ambos usan BGE-M3 TEI CPU compartido.
+- API RF permite crear Oracle19c-Test sin configurar LLM (chunk_method rechazado, parse_type/parser_id correctos). Subida dos manuales, duplicados eliminados, procesamiento iniciado. DeepDOC 20.87% del primero tras624s, segundo en cola; sin OOM observado. Avisos NER/sinónimos y worker único registrados.
+- Haystack conector huggingface_api validado 1024 dims consulta/documento, smoke test BM25/vector top1 ORA-01552. HS-A nohup iniciado: primer PDF 5778 páginas/7139 chunks, embeddings en curso. No afirmar finalización ni fiabilidad real.
+- Usuario decide dejar ambas indexaciones unas horas sin cambios; revisar progreso, luego investigar lentitud RF si persiste. CPU/RAM ampliadas y parsers alternativos solo propuestas. RAG nativo/Gemma preservados. Estado y comandos en CURRENT_STATE.md, prioridades ROADMAP.md.
