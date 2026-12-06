@@ -107,3 +107,6 @@ No repetir R14–R20 ni reindexar biblioteca por defecto. Gemma preservada; vali
 | SKY-17 | Comparar recuperación real y elegir motor | PENDIENTE tras indexación | Exactitud técnica, tablas multipágina, citas, versiones, bilingüe, evidencia ausente |
 | SKY-18 | Integración RAG ganador con Gemma/Hermes | PENDIENTE tras fiabilidad | Validar API y tareas reales read-only |
 Gemma S08-3 benchmark contenido/velocidad completado; no reabrir sin evidencia. Qwen4/Strata y nuevos modelos después de RAG fiable. No aumentar recursos ni cambiar parsers durante indexación actual. CURRENT_STATE.md y ROADMAP.md prevalecen.
+
+## Actualización 2026-12-06 11:16 CET
+SKY-16: instalaciones e indexaciones RF-A/HS-A COMPLETADAS; SKY-17 ACTIVO: benchmark recuperación aislada sin LLM, no reindexar. SKY-18 pendiente tras selección. Ver CURRENT_STATE.md.
