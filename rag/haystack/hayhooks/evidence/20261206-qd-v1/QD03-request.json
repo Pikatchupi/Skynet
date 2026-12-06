@@ -1,0 +1,134 @@
+{
+  "case": "QD03",
+  "question": "En PostgreSQL 18.7, compara VACUUM y VACUUM FULL: recuperación de espacio, bloqueos (incluidas excepciones), y cuándo utilizar cada uno.",
+  "scope": [
+    "postgresql",
+    "18.7"
+  ],
+  "anchors": [],
+  "missing": [],
+  "planning_seconds": 22.009,
+  "generation_seconds": 0,
+  "planner_meta": {
+    "model": "/mnt/modelos/gguf/gemma-4-26B-A4B-it-Q8_0.gguf",
+    "index": 0,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 953,
+      "prompt_tokens": 177,
+      "total_tokens": 1130,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "planner_raw": "{\"needs\":[{\"need\":\"Comparison of space reclamation mechanisms between VACUUM and VACUUM FULL in PostgreSQL 18.7\",\"query\":\"PostgreSQL 18.7 VACUUM vs VACUUM FULL space reclamation\"},{\"need\":\"Analysis of locking modes and concurrency impact for VACUUM and VACUUM FULL in PostgreSQL 18.7\",\"query\":\"PostgreSQL 18.7 VACUUM vs VACUUM FULL locking behavior concurrency\"},{\"need\":\"Best practices and decision criteria for choosing between VACUUM and VACUUM FULL in PostgreSQL 18.7\",\"query\":\"PostgreSQL 18.7 when to use VACUUM vs VACUUM FULL\"}]}",
+  "plan": [
+    {
+      "need": "Comparison of space reclamation mechanisms between VACUUM and VACUUM FULL in PostgreSQL 18.7",
+      "query": "PostgreSQL 18.7 VACUUM vs VACUUM FULL space reclamation"
+    },
+    {
+      "need": "Analysis of locking modes and concurrency impact for VACUUM and VACUUM FULL in PostgreSQL 18.7",
+      "query": "PostgreSQL 18.7 VACUUM vs VACUUM FULL locking behavior concurrency"
+    },
+    {
+      "need": "Best practices and decision criteria for choosing between VACUUM and VACUUM FULL in PostgreSQL 18.7",
+      "query": "PostgreSQL 18.7 when to use VACUUM vs VACUUM FULL"
+    }
+  ],
+  "contexts": [
+    {
+      "label": "D1",
+      "id": "59531dacfe4633765d6e25d85435b6aedcdee27db529634f49769367c34020e8",
+      "file": "postgresql_18.7_documentation.pdf",
+      "page": 2162,
+      "text": "contention is a concern,\n2121\fUPDATE\nthen SKIP LOCKED can be added to the CTE to prevent multiple commands from updating the same\nrow. However, then a final UPDATE without SKIP LOCKED or LIMIT will be needed to ensure that\nno matching rows were overlooked.\nCompatibility\nThis command conforms to the SQL standard, except that the FROM and RETURNING clauses are\nPostgreSQL extensions, as is the ability to use WITH with UPDATE.\nSome other database systems offer a FROM option in which the target table is supposed to be listed\nagain within FROM. That is not how PostgreSQL interprets FROM. Be careful when porting applications\nthat use this extension.\nAccording to the standard, the source value for a parenthesized sub-list of target column names can\nbe any row-valued expression yielding the correct number of columns. PostgreSQL only allows the\nsource value to be a row constructor or a sub-SELECT. An individual column's updated value can be\nspecified as DEFAULT in the row-constructor case, but not inside a sub-SELECT.\n2122\fVACUUM\nVACUUM — garbage-collect and optionally analyze a database\nSynopsis\nVACUUM [ ( option [, ...] ) ] [ table_and_columns [, ...] ]\nwhere option can be one of:\n    FULL [ boolean ]\n    FREEZE [ boolean ]\n    VERBOSE [ boolean ]\n    ANALYZE [ boolean ]\n    DISABLE_PAGE_SKIPPING [ boolean ]\n    SKIP_LOCKED [ boolean ]\n    INDEX_CLEANUP { AUTO | ON | OFF }\n    PROCESS_MAIN [ boolean ]\n    PROCESS_TOAST [ boolean ]\n    TRUNCATE [ boolean ]\n    PARALLEL integer\n    SKIP_DATABASE_STATS [ boolean ]\n    ONLY_DATABASE_STATS [ boolean ]\n    BUFFER_USAGE_LIMIT size\nand table_and_columns is:\n    [ ONLY ] table_name [ * ] [ ( column_name [, ...] ) ]\nDescription\nVACUUM reclaims storage occupied by dead tuples. In normal PostgreSQL operation, tuples that are\ndeleted or obsoleted by an update are not physically removed from their table; they remain present\nuntil a VACUUM is done. Therefore it's necessary to do VACUUM periodically, especially on frequently-\nupdated tables.\nWithout a table_and_columns list, VACUUM processes every table and materialized view in the\ncurrent database that the current user has permission to vacuum. With a list, VACUUM processes only\nthose table(s).\nVACUUM ANALYZE performs a VACUUM and then an ANALYZE for each selected table. This is a\nhandy combination form for routine maintenance scripts. See ANALYZE for more details about its\nprocessing.\nPlain VACUUM (without FULL) simply reclaims space and makes it available for re-use. This form\nof the command can operate in parallel with normal reading and writing of the table, as an exclusive\nlock is not obtained. However, extra space is not returned to the operating system (in most cases);\nit's just kept available for re-use within the same table. It also allows us to leverage multiple CPUs\nin order to process indexes. This feature is known as parallel vacuum. To disable this feature, one\ncan use PARALLEL option and specify parallel workers as zero. VACUUM FULL rewrites the entire\ncontents of the table into a new disk file with no extra space, allowing unused space to be returned\nto the operating system. This form is much slower and requires an ACCESS EXCLUSIVE lock on\neach table while it is being processed.\n2123\fVACUUM\nParameters\nFULL\nSelects “full” vacuum, which can reclaim more space, but takes much longer and exclusively\nlocks the table. This method also requires extra disk space, since it writes a new copy of the table\nand doesn't release the old copy until the operation is complete. Usually this should only be used\nwhen a significant amount of space needs to be reclaimed from within the table.\nFREEZE\nSelects aggressive “freezing” of tuples. Specifying FREEZE is equivalent to performing\nVACUUM with the vacuum_freeze_min_age and vacuum_freeze_table_age parameters set to zero.\nAggressive freezing is always performed when the table is rewritten, so this option is redundant\nwhen FULL is specified.\nVERBOSE\nPrints a detailed vacuum activity report for each table at INFO level.\nANALYZE\nUpdates statistics used by the planner to determine the most efficient way to execute a query.\nDISABLE_PAGE_SKIPPING\nNormally, VACUUM will skip pages based on the visibility map. Pages where all tuples are known\nto be frozen can always be skipped, and those where all tuples are known to be visible to all\ntransactions may be skipped except when performing an aggressive vacuum. Furthermore, except\nwhen performing an aggressive vacuum, some pages may be skipped in order to avoid waiting\nfor other sessions to finish using them. This option disables all page-skipping behavior, and is\nintended to be used only when the contents of the visibility map are suspect, which should happen\nonly if there is a hardware or software issue causing database corruption.\nSKIP_LOCKED\nSpecifies that VACUUM should not wait for any conflicting locks to be released when beginning\nwork on a relation: if a relation cannot be locked immediately without waiting, the relation is\nskipped. Note that even with this option, VACUUM may still block when opening the relation's\nindexes. Additionally, VACUUM ANALYZE may still block when acquiring sample rows ",
+      "needs": [
+        "Comparison of space reclamation mechanisms between VACUUM and VACUUM FULL in PostgreSQL 18.7",
+        "Analysis of locking modes and concurrency impact for VACUUM and VACUUM FULL in PostgreSQL 18.7"
+      ]
+    },
+    {
+      "label": "D2",
+      "id": "731327c893061ddd7de8231d6f6a52ea35fa81e8dc7e4bb7696e9b7479f67f70",
+      "file": "postgresql_18.7_documentation.pdf",
+      "page": 829,
+      "text": "are discussed at length in Chapter 25.\nThe other main category of maintenance task is periodic “vacuuming” of the database. This activity\nis discussed in Section 24.1. Closely related to this is updating the statistics that will be used by the\nquery planner, as discussed in Section 24.1.3.\nAnother task that might need periodic attention is log file management. This is discussed in\nSection 24.3.\ncheck_postgres1 is available for monitoring database health and reporting unusual conditions.\ncheck_postgres integrates with Nagios and MRTG, but can be run standalone too.\nPostgreSQL is low-maintenance compared to some other database management systems. Nonetheless,\nappropriate attention to these tasks will go far towards ensuring a pleasant and productive experience\nwith the system.\n24.1. Routine Vacuuming\nPostgreSQL databases require periodic maintenance known as vacuuming. For many installations,\nit is sufficient to let vacuuming be performed by the autovacuum daemon, which is described in\nSection 24.1.6. You might need to adjust the autovacuuming parameters described there to obtain\nbest results for your situation. Some database administrators will want to supplement or replace\nthe daemon's activities with manually-managed VACUUM commands, which typically are executed\naccording to a schedule by cron or Task Scheduler scripts. To set up manually-managed vacuuming\nproperly, it is essential to understand the issues discussed in the next few subsections. Administrators\nwho rely on autovacuuming may still wish to skim this material to help them understand and adjust\nautovacuuming.\n24.1.1. Vacuuming Basics\nPostgreSQL's VACUUM command has to process each table on a regular basis for several reasons:\n1. To recover or reuse disk space occupied by updated or deleted rows.\n2. To update data statistics used by the PostgreSQL query planner.\n3. To update the visibility map, which speeds up index-only scans.\n4. To protect against loss of very old data due to transaction ID wraparound or multixact ID\nwraparound.\n1 https://bucardo.org/check_postgres/\n790\fRoutine Database\nMaintenance Tasks\nEach of these reasons dictates performing VACUUM operations of varying frequency and scope, as\nexplained in the following subsections.\nThere are two variants of VACUUM: standard VACUUM and VACUUM FULL. VACUUM FULL can\nreclaim more disk space but runs much more slowly. Also, the standard form of VACUUM can run in\nparallel with production database operations. (Commands such as SELECT, INSERT, UPDATE, and\nDELETE will continue to function normally, though you will not be able to modify the definition of a\ntable with commands such as ALTER TABLE while it is being vacuumed.) VACUUM FULL requires\nan ACCESS EXCLUSIVE lock on the table it is working on, and therefore cannot be done in parallel\nwith other use of the table. Generally, therefore, administrators should strive to use standard VACUUM\nand avoid VACUUM FULL.\nVACUUM creates a substantial amount of I/O traffic, which can cause poor performance for other active\nsessions. There are configuration parameters that can be adjusted to reduce the performance impact\nof background vacuuming — see Section 19.10.2.\n24.1.2. Recovering Disk Space\nIn PostgreSQL, an UPDATE or DELETE of a row does not immediately remove the old version of the\nrow. This approach is necessary to gain the benefits of multiversion concurrency control (MVCC, see\nChapter 13): the row version must not be deleted while it is still potentially visible to other transactions.\nBut eventually, an outdated or deleted row version is no longer of interest to any transaction. The\nspace it occupies must then be reclaimed for reuse by new rows, to avoid unbounded growth of disk\nspace requirements. This is done by running VACUUM.\nThe standard form of VACUUM removes dead row versions in tables and indexes and marks the space\navailable for future reuse. However, it will not return the space to the operating system, except in\nthe special case where one or more pages at the end of a table become entirely free and an exclusive\ntable lock can be easily obtained. In contrast, VACUUM FULL actively compacts tables by writing a\ncomplete new version of the table file with no dead space. This minimizes the size of the table, but\ncan take a long time. It also requires extra disk space for the new copy of the table, until the operation\ncompletes.\nThe usual goal of routine vacuuming is to do standard VACUUMs often enough to avoid needing\nVACUUM FULL. The autovacuum daemon attempts to work this way, and in fact will never issue\nVACUUM FULL. In this approach, the idea is not to keep tables at their minimum size, but to maintain\nsteady-state usage of disk space: each table occupies space equivalent to its minimum size plus\nhowever much space gets used up between vacuum runs. Although VACUUM FULL can be used to\nshrink a table back to its minimum size and return the disk space to the operating system, there is not\nmuch point in this if the table will just grow again in the future. Thus, moderately-frequent standard\nVACUUM runs are a better approach than infrequent VACUUM FULL runs for maintaining heavily-\nupdated tables.\nSome administrators prefer to schedule vacuuming themselves, for example doing all the work at night\nwhen load is low. The difficulty with doing vacuuming according to a fixed schedule is that if a table\nhas an unexpected spike in update activity, it may get ",
+      "needs": [
+        "Analysis of locking modes and concurrency impact for VACUUM and VACUUM FULL in PostgreSQL 18.7",
+        "Comparison of space reclamation mechanisms between VACUUM and VACUUM FULL in PostgreSQL 18.7",
+        "Best practices and decision criteria for choosing between VACUUM and VACUUM FULL in PostgreSQL 18.7"
+      ]
+    },
+    {
+      "label": "D3",
+      "id": "0c48e4eb819fb3a608903986cd3978f85ee8cef8c746023a0194e79b521eaa5c",
+      "file": "postgresql_18.7_documentation.pdf",
+      "page": 2166,
+      "text": "memory in kilobytes. Sizes may also be specified as a string containing\nthe numerical size followed by any one of the following memory units: B (bytes), kB (kilobytes),\nMB (megabytes), GB (gigabytes), or TB (terabytes).\ntable_name\nThe name (optionally schema-qualified) of a specific table or materialized view to vacuum. If\nONLY is specified before the table name, only that table is vacuumed. If ONLY is not specified, the\ntable and all its inheritance child tables or partitions (if any) are also vacuumed. Optionally, * can\nbe specified after the table name to explicitly indicate that inheritance child tables (or partitions)\nare to be vacuumed.\ncolumn_name\nThe name of a specific column to analyze. Defaults to all columns. If a column list is specified,\nANALYZE must also be specified.\nOutputs\nWhen VERBOSE is specified, VACUUM emits progress messages to indicate which table is currently\nbeing processed. Various statistics about the tables are printed as well.\nNotes\nTo vacuum a table, one must ordinarily have the MAINTAIN privilege on the table. However, database\nowners are allowed to vacuum all tables in their databases, except shared catalogs. VACUUM will skip\nover any tables that the calling user does not have permission to vacuum.\nWhile VACUUM is running, the search_path is temporarily changed to pg_catalog, pg_temp.\nVACUUM cannot be executed inside a transaction block.\nFor tables with GIN indexes, VACUUM (in any form) also completes any pending index insertions,\nby moving pending index entries to the appropriate places in the main GIN index structure. See\nSection 65.4.4.1 for details.\n2126\fVACUUM\nWe recommend that all databases be vacuumed regularly in order to remove dead rows. PostgreSQL\nincludes an “autovacuum” facility which can automate routine vacuum maintenance. For more\ninformation about automatic and manual vacuuming, see Section 24.1.\nThe FULL option is not recommended for routine use, but might be useful in special cases. An example\nis when you have deleted or updated most of the rows in a table and would like the table to physically\nshrink to occupy less disk space and allow faster table scans. VACUUM FULL will usually shrink the\ntable more than a plain VACUUM would.\nThe PARALLEL option is used only for vacuum purposes. If this option is specified with the ANALYZE\noption, it does not affect ANALYZE.\nVACUUM causes a substantial increase in I/O traffic, which might cause poor performance for other\nactive sessions. Therefore, it is sometimes advisable to use the cost-based vacuum delay feature. For\nparallel vacuum, each worker sleeps in proportion to the work done by that worker. See Section 19.10.2\nfor details.\nEach backend running VACUUM without the FULL option will report its progress in the\npg_stat_progress_vacuum view. Backends running VACUUM FULL will instead report their\nprogress in the pg_stat_progress_cluster view. See Section 27.4.5 and Section 27.4.2 for\ndetails.\nExamples\nTo clean a single table onek, analyze it for the optimizer and print a detailed vacuum activity report:\nVACUUM (VERBOSE, ANALYZE) onek;\nCompatibility\nThere is no VACUUM statement in the SQL standard.\nThe following syntax was used before PostgreSQL version 9.0 and is still supported:\nVACUUM [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ]\n [ table_and_columns [, ...] ]\nNote that in this syntax, the options must be specified in exactly the order shown.\nSee Also\nvacuumdb, Section 19.10.2, Section 24.1.6, Section 27.4.5, Section 27.4.2\n2127\fVALUES\nVALUES — compute a set of rows\nSynopsis\nVALUES ( expression [, ...] ) [, ...]\n    [ ORDER BY sort_expression [ ASC | DESC | USING operator ]\n [, ...] ]\n    [ LIMIT { count | ALL } ]\n    [ OFFSET start [ ROW | ROWS ] ]\n    [ FETCH { FIRST | NEXT } [ count ] { ROW | ROWS } ONLY ]\nDescription\nVALUES computes a row value or set of row values specified by value expressions. It is most\ncommonly used to generate a “constant table” within a larger command, but it can be used on its own.\nWhen more than one row is specified, all the rows must have the same number of elements. The data\ntypes of the resulting table's columns are determined by combining the explicit or inferred types of\nthe expressions appearing in that column, using the same rules as for UNION (see Section 10.5).\nWithin larger commands, VALUES is syntactically allowed anywhere that SELECT is. Because it is\ntreated like a SELECT by the grammar, it is possible to use the ORDER BY, LIMIT (or equivalently\nFETCH FIRST), and OFFSET clauses with a VALUES command.\nParameters\nexpression\nA constant or expression to compute and insert at the indicated place in the resulting table (set\nof rows). In a VALUES list appearing at the top level of an INSERT, an expression can be\nreplaced by DEFAULT to indicate that the destination column's default value should be inserted.\nDEFAULT cannot be used when VALUES appears in other contexts.\nsort_expression\nAn expression or integer constant indicating how to sort the result rows. This expression can refer\nto the columns of the VALUES result as column1, column2, etc. For more details see ORDER\nBY Clause in the SELECT documentation.\noperator\nA sorting operator. For details see ORDER BY Clause in the SELECT documentation.\ncount\nThe maximum ",
+      "needs": [
+        "Best practices and decision criteria for choosing between VACUUM and VACUUM FULL in PostgreSQL 18.7"
+      ]
+    }
+  ],
+  "selections": [
+    [
+      "D1",
+      "D2"
+    ],
+    [
+      "D2",
+      "D1"
+    ],
+    [
+      "D3",
+      "D2"
+    ]
+  ],
+  "words": 2565,
+  "retrieval_seconds": 0.209,
+  "candidate_ids": [
+    [
+      "59531dacfe4633765d6e25d85435b6aedcdee27db529634f49769367c34020e8",
+      "731327c893061ddd7de8231d6f6a52ea35fa81e8dc7e4bb7696e9b7479f67f70",
+      "0c48e4eb819fb3a608903986cd3978f85ee8cef8c746023a0194e79b521eaa5c",
+      "983a8c928ed54b21c4e45b10748334938be6e38870db4176f52bc92ab8dfce9f",
+      "8ee5e49f4f5a0c80c5098d4beeed592a546056088283e931b120f69acae5a0df",
+      "72e0b11c332e3e5b7b5f6fe37060778e5bdc3ecb782ad6c73fd4279c1fc8e641",
+      "033dc981148cdb09855c7c483716deb8df120886353264c4bbfa05235cd7d313",
+      "5f2eb28cd4b18630b7216da18c80e7f96beb9d5404590abc0e7394bb8f9276d3",
+      "67fce3f9e52a59f69b9f9fe390b53ef6f32d683ca18fa357ee22be08631574bc",
+      "b025d33dc80fa850b0ece3539162727201abf89e7344ae422fac0f5758cbf90b"
+    ],
+    [
+      "731327c893061ddd7de8231d6f6a52ea35fa81e8dc7e4bb7696e9b7479f67f70",
+      "59531dacfe4633765d6e25d85435b6aedcdee27db529634f49769367c34020e8",
+      "0c48e4eb819fb3a608903986cd3978f85ee8cef8c746023a0194e79b521eaa5c",
+      "28f3510fb57d84f5edec1055ac9717aedf5abfdad9864d1d014fbefdccc7fa2e",
+      "e1aaacd4e793ab917b8dd8b53cad11403193d3d0487c4c51c627e399a7c74a42",
+      "983a8c928ed54b21c4e45b10748334938be6e38870db4176f52bc92ab8dfce9f",
+      "dad2e2418db99cdb96b5717279f83fb86f117018c6559387dd8b8750feabfa91",
+      "5f2eb28cd4b18630b7216da18c80e7f96beb9d5404590abc0e7394bb8f9276d3",
+      "67fce3f9e52a59f69b9f9fe390b53ef6f32d683ca18fa357ee22be08631574bc",
+      "381982954b0054ccac27f075c834ce6a8d49677da7c1a2688056da507501dd16"
+    ],
+    [
+      "0c48e4eb819fb3a608903986cd3978f85ee8cef8c746023a0194e79b521eaa5c",
+      "731327c893061ddd7de8231d6f6a52ea35fa81e8dc7e4bb7696e9b7479f67f70",
+      "59531dacfe4633765d6e25d85435b6aedcdee27db529634f49769367c34020e8",
+      "033dc981148cdb09855c7c483716deb8df120886353264c4bbfa05235cd7d313",
+      "983a8c928ed54b21c4e45b10748334938be6e38870db4176f52bc92ab8dfce9f",
+      "e1aaacd4e793ab917b8dd8b53cad11403193d3d0487c4c51c627e399a7c74a42",
+      "5f2eb28cd4b18630b7216da18c80e7f96beb9d5404590abc0e7394bb8f9276d3",
+      "4ec11d4d0ba036e463f27b29c4febdd3093441a7a7306af69d1e092c65cd7fd4",
+      "fef54c417eff537a7fc35e3a2bdfa019aec1e7d15b8a93d8fb49ef1beed4939f",
+      "ec2d0e57a97b8460478cb67e189a9aa3265202841d726ea2bb498994b8549da2"
+    ]
+  ]
+}
