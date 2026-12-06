@@ -1,0 +1,33 @@
+# Checkpoint 2026-12-06 — Hayhooks and model diagnosis
+
+## Operational baseline
+CT250 Gemma 26B A4B Q8_0, llama.cpp optimized service, port 8080, context 65536. Restored after GPT-OSS test; user confirmed health ok and exact model via /v1/models. GPT-OSS temporary PID 4324 identified before stop; absence on port 18080 not independently confirmed afterward. No permanent inference unit changes.
+CT255 Hayhooks 2.5.0 native wrapper skynet-tecnico on 192.168.0.170:1416; existing OpenSearch index skynet-hs-multi-cosine-v1 (51810 documents), TEI BGE-M3 on CT256 port 6381. Former custom API disabled, not a fallback. CT257 clean Open WebUI 0.13.5. Access restriction/authentication and backup coverage remain pending. No new experimental pipeline deployed.
+
+## Retrieval experiments
+- Native query expansion v1: 22.303 s planning, 323 ms retrieval, final 5/8 diagnostic markers despite vector candidates containing 8/8. Marker coverage is not semantic accuracy.
+- Fusion/diversity replay: per-query per-retriever top2 reached 7/8 markers at 12087 words; global RRF 5/8 at ~7076 words. V2 expansion worse (4/8).
+- GTE TEI rerank: 32.339 s, no clear benefit; not deployed. Temporary foreground process stop not confirmed.
+- Pyversity MMR/DPP: best 6/8 markers with GTE DPP; no demonstrated synthesis benefit; not deployed.
+- Selection synthesis: diversity, RRF, GTE+DPP all incomplete on ORA-01552 diagnostic SQL.
+- Query decomposition v1 commit d53304c, local results /opt/haystack/benchmark/results/query-decomposition-v1-20261206-225040. Four generated responses mean ~79.54 s, mean retrieval 219 ms. QD01 critical unsupported view; QD02 incomplete retention guarantee; QD03 contradiction; QD04 mostly useful but imprecise; QD05 deterministic abstention before inference. Not deployed.
+- Exact request evidence committed by user 25f27fd under evidence/20261206-qd-v1. QD01 D3 was manual cover/legal matter, no V$ROLLBACK_SEGMENT anywhere in delivered contexts; planner introduced identifier, synthesis falsely claimed verification. QD02 missing explicit guarantee/space-exhaustion behavior, overlapping D1/D3. QD03 correct exception and ANALYZE distinction present but response contradicted/generalized. QD04 -D semantics present, -d absent; summary mislabeled dependents. Both retrieval and generation limitations demonstrated.
+
+## Frozen evidence comparison
+Script probes/frozen-evidence-v1.py commit 6126cbc. Six matching message SHA256 values verified from user logs. Selected existing excerpts, some deliberately incomplete; not a full ideal context or general model certification. Same messages/seed42/max4096, model-specific sampling: Gemma temp1/top_p.95/top_k64/min_p0; GPT-OSS temp.3/top_p1/top_k0/min_p0/repeat1/presence0/frequency0/reasoning high. Different reasoning budget use is a confounder.
+Gemma local results /opt/haystack/benchmark/results/frozen-evidence-v1-gemma-20261206-230407.
+GPT-OSS local results /opt/haystack/benchmark/results/frozen-evidence-v1-gptoss-20261206-232152.
+Manual provisional scores:
+| Case | Gemma | seconds | GPT-OSS | seconds |
+|---|---|---:|---|---:|
+| O01 | correct | 27.261 | truncated, unsupported clone actions | 52.043 |
+| O02 | correct | 36.152 | truncated, unsupported view and manual-only claim | 53.088 |
+| O03 | correct abstention on missing guarantee detail | 40.704 | length, no visible answer | 52.994 |
+| O04 | partial, locking contradiction | 48.881 | length, no visible answer | 53.826 |
+| O05 | partial, restart_on interpreted as status | 47.164 | length, no visible answer | 54.715 |
+| O06 | correct abstention | 26.375 | stop, invented view columns and SQL | 36.248 |
+Gemma 4 correct / 2 partial, 6 stop, mean 37.756 s. GPT-OSS 0 correct, 5 length, 1 stop with critical hallucination, mean 50.486 s. No claim that these scores generalize. Raw responses remain local.
+Decision: retain Gemma and existing stack; no further model benchmark or neural reranker tuning by default. Do not deploy decomposition V1. Do not restart custom API.
+
+## Next steps
+Freeze model configuration and infrastructure. Prioritize usable technical webchat with existing components. Investigate document structure/selection quality (cover pages, overlapping windows, precise reference lookup) and evidence-grounded answers before further changes. Reuse existing frozen evidence and logs, avoid repeating experiments. Keep local-only scope, no new model/service/core patches. Followup retrieval and native reasoning/usage presentation remain unresolved. Before sharing UI with colleagues, restrict Hayhooks access and review backups/authentication. Memory and web research workflows are subsequent phases, not current prerequisites.
