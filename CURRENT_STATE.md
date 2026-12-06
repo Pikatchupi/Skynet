@@ -1,5 +1,9 @@
 # Punto de control — 2026-12-03
 
+## 2026-12-06 — A07-F2 PASS estructural; siguiente A07-F3
+2 consultas reales PostgreSQL18.7,123.89ms,7 ventanas; gate admite D1–D7 y W1 y bloquea solo por NO_RECENT_OFFICIAL_WEB_EVIDENCE. D7 contiene notas Release18, fecha2025-09-25; ruido XML y relevancia completa pendiente (extractos parciales). No repetir recuperación. Próximo paso exacto CT255: git pull --ff-only; /opt/skynet-web-venv/bin/python -u rag/agent/probes/research-web-live-v1.py. SearXNG real, consulta manual, hasta cinco páginas oficiales host fijo HTTPS sin redirecciones; reutiliza F2, no LLM ni cambios de servicios. Resultado pendiente, no afirmar web reciente encontrada. Aún no lector generalista seguro ni planificación autónoma.
+
+
 ## 2026-12-06 — A07-F PASS, siguiente A07-F2
 Usuario confirma 3/3 replay BLOCK,8/8 controles esperados,0.666 ms medidos, sin LLM. No repetir. Siguiente paso exacto CT255: git pull --ff-only; /opt/haystack/venv/bin/python -u rag/agent/probes/research-local-live-v1.py. Recuperación real PostgreSQL18.7 con plan manual y W1 archivada; comprobar ventanas, metadatos y gate que mantiene bloqueo de recencia. Sin Internet ni inferencia ni cambios de índice. Resultado aún no disponible. Control previo de permisos y presupuesto, planificación automática y comparación verificadores pendientes. Siete scripts y trazas anteriores siguen locales; no sobrescribir ni publicar sin revisión.
 
