@@ -189,3 +189,6 @@ E1 4096 tokens,93.89s,length sin salida. E2 5677 tokens,118.97s,stop; auditoría
 
 ## 2026-12-06 — A07-F PASS
 3/3 replays bloqueados,8/8 controles sintéticos correctos,0.666 ms. A07-C W5/W8/TEST-PG-D1 rechazados. Sin verificación semántica. Publicado A07-F2 research-local-live-v1.py para cubrir requisito local real antes de buscar actualidad web; pendiente ejecución.
+
+## 2026-12-06 — A07-F2 PASS estructural
+Recuperadas 7 ventanas PostgreSQL18.7 en123.89ms, W1 reutilizada, único bloqueo recencia. A07-F3 research-web-live-v1.py publicado, búsqueda oficial reciente controlada; ejecución pendiente. No cambios de servicios.
