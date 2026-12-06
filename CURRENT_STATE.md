@@ -1,5 +1,9 @@
 # Punto de control — 2026-12-03
 
+## 2026-12-06 — A07-F PASS, siguiente A07-F2
+Usuario confirma 3/3 replay BLOCK,8/8 controles esperados,0.666 ms medidos, sin LLM. No repetir. Siguiente paso exacto CT255: git pull --ff-only; /opt/haystack/venv/bin/python -u rag/agent/probes/research-local-live-v1.py. Recuperación real PostgreSQL18.7 con plan manual y W1 archivada; comprobar ventanas, metadatos y gate que mantiene bloqueo de recencia. Sin Internet ni inferencia ni cambios de índice. Resultado aún no disponible. Control previo de permisos y presupuesto, planificación automática y comparación verificadores pendientes. Siete scripts y trazas anteriores siguen locales; no sobrescribir ni publicar sin revisión.
+
+
 ## 2026-12-06 — A07-E cerrado; prioridad ACTIVA A07-F
 E1 4096 tokens/93.89s truncado, E2 5677 tokens/118.97s stop con presupuesto8192, mismo seed42 y contexto. Detecta ausencia local no demostrada, omite error GIN/B-tree/BRIN y actualidad, contraste incompleto; PASS operativo/FAIL fiabilidad. No repetir auditoría Gemma en mismas condiciones. Próximo paso exacto en Haystack: git pull --ff-only y python3 -u rag/agent/probes/research-gate-v1.py. A07-F replay offline, 3 respuestas existentes + 8 controles sintéticos; umbral 90 días manual y eventos reconstruidos, no validación semántica ni orquestador productivo. Script publicado, ejecución pendiente. Detalle informe A04–A07. Sin tocar servicios, modelos, índice ni parámetros. Trazas y siete scripts anteriores siguen locales pendientes de revisión/versionado.
 
