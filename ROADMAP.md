@@ -1,4 +1,17 @@
 # Hoja de ruta Skynet
+
+## 2026-12-06 — prioridad vigente: fiabilidad de investigación
+- [x] A04 selección de herramientas (8/8 casos iniciales tras seguimiento).
+- [x] A05 recuperación real Haystack, A06 búsqueda SearXNG y A07-A extracción Trafilatura (casos controlados).
+- [x] A07-B/C/D diagnóstico de grounding: FAIL/FAIL/PARTIAL; investigación completa no validada.
+- [ ] A07-E verificación de afirmaciones en petición aislada, misma evidencia real y respuesta guardada.
+- [ ] A07-F control externo de suficiencia, permisos, presupuestos y registro de evidencias.
+- [ ] A07-G comparación Gemma/GPT-OSS/Qwen con pruebas equivalentes.
+- [ ] A08 contraste real local/web, adaptador RAG generalista y búsqueda temporal.
+- [ ] A09 lector seguro (SSRF, redirecciones, límites, contenido no confiable); PDF y extracción técnica.
+- [ ] A10 benchmark multidominio/multisemilla, preguntas naturales, controles negativos y holdout.
+Aparcar optimización de velocidad y nuevas modificaciones de prompts hasta evaluar arquitectura. Ver [checkpoint](rag/agent/results/20261206/A04-A07-REPORT.md). ChatGPT versiona documentación y scripts nuevos en GitHub; usuario ejecuta localmente.
+
 Actualización: 2026-12-06
 
 ## Metodología permanente
