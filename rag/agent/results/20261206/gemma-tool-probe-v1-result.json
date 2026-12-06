@@ -1,0 +1,49 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "reasoning_content": "*   User wants to know the meaning of the error \"ORA-01552\" in Oracle 19c.\n    *   User explicitly asks to consult the local official documentation.\n    *   Role: Technical Assistant.\n\n    *   Error code: `ORA-01552`.\n    *   Product: Oracle Database 19c.\n\n    *   I need to use the `search_knowledge` tool to find the definition of `ORA-01552`.\n\n    *   Call `search_knowledge(query=\"ORA-01552\")`.\n\n    *   The tool will return information about `ORA-01552`.\n    *   Common meaning of `ORA-01552`: \"error: attempt to write to a read-only tablespace\" or something related to tablespace status.\n\n    *   Present the meaning clearly as found in the documentation.\n\n    *   Execute tool.",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "search_knowledge",
+              "arguments": "{\"query\":\"ORA-01552\"}"
+            },
+            "id": "eQJmvGWRrkFRB1hjqvWxzQLtv1YQNf3C"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1796578546,
+  "model": "/mnt/modelos/gguf/gemma-4-26B-A4B-it-Q8_0.gguf",
+  "system_fingerprint": "b12413-dd099a6bf",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 232,
+    "prompt_tokens": 126,
+    "total_tokens": 358,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-z8jmZTX2BDm3Emu4cGf04Q2yP5n3fILR",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 126,
+    "prompt_ms": 1077.955,
+    "prompt_per_token_ms": 8.555198412698411,
+    "prompt_per_second": 116.88799625216268,
+    "predicted_n": 232,
+    "predicted_ms": 5251.632,
+    "predicted_per_token_ms": 22.734337662337662,
+    "predicted_per_second": 43.986326536208175,
+    "draft_n": 225,
+    "draft_n_accepted": 156
+  }
+}

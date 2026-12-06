@@ -1,0 +1,112 @@
+{
+  "request": {
+    "model": "/mnt/modelos/gguf/gemma-4-26B-A4B-it-Q8_0.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Eres un asistente tecnico. Utiliza las herramientas disponibles cuando necesites consultar documentacion. No inventes informacion ni resultados de herramientas."
+      },
+      {
+        "role": "user",
+        "content": "Consulta la documentacion oficial local y dime que significa el error ORA-01552 en Oracle 19c."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "reasoning_content": "*   User wants to know the meaning of the error \"ORA-01552\" in Oracle 19c.\n    *   User explicitly asks to consult the local official documentation.\n    *   Role: Technical Assistant.\n\n    *   Error code: `ORA-01552`.\n    *   Product: Oracle Database 19c.\n\n    *   I need to use the `search_knowledge` tool to find the definition of `ORA-01552`.\n\n    *   Call `search_knowledge(query=\"ORA-01552\")`.\n\n    *   The tool will return information about `ORA-01552`.\n    *   Common meaning of `ORA-01552`: \"error: attempt to write to a read-only tablespace\" or something related to tablespace status.\n\n    *   Present the meaning clearly as found in the documentation.\n\n    *   Execute tool.",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "search_knowledge",
+              "arguments": "{\"query\":\"ORA-01552\"}"
+            },
+            "id": "eQJmvGWRrkFRB1hjqvWxzQLtv1YQNf3C"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "eQJmvGWRrkFRB1hjqvWxzQLtv1YQNf3C",
+        "name": "search_knowledge",
+        "content": "{\"status\": \"ok\", \"simulated\": true, \"documents\": [{\"id\": \"TEST-D1\", \"product\": \"Oracle Database\", \"version\": \"19c\", \"code\": \"ORA-01552\", \"text\": \"Cannot use system rollback segment for non-system tablespace. An attempt was made to use the SYSTEM rollback segment to access a non-SYSTEM tablespace.\"}]}"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search_knowledge",
+          "description": "Busca informacion tecnica en la documentacion oficial local.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Consulta de busqueda"
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        }
+      }
+    ],
+    "tool_choice": "auto",
+    "max_tokens": 4096,
+    "stream": false
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "De acuerdo con la documentación oficial de Oracle Database 19c, el error **ORA-01552** significa lo siguiente:\n\n**Error:** `ORA-01552: cannot use system rollback segment for non-system tablespace`\n\n**Significado:**\nEste error ocurre cuando se intenta realizar una operación que requiere un segmento de deshacer (*rollback segment*) en un tablespace que no es el tablespace `SYSTEM`, pero el sistema está intentando utilizar el segmento de deshacer del tablespace `SYSTEM`. \n\nEn términos más sencillos, se ha intentado acceder o realizar una transacción en un tablespace de usuario (no-SYSTEM) utilizando el segmento de deshacer reservado para el sistema, lo cual no está permitido por la arquitectura de Oracle."
+        }
+      }
+    ],
+    "created": 1796578605,
+    "model": "/mnt/modelos/gguf/gemma-4-26B-A4B-it-Q8_0.gguf",
+    "system_fingerprint": "b12413-dd099a6bf",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 164,
+      "prompt_tokens": 461,
+      "total_tokens": 625,
+      "prompt_tokens_details": {
+        "cached_tokens": 121
+      }
+    },
+    "id": "chatcmpl-CNKXUfVIKJU3IWkcov48E6XhxssmtofI",
+    "timings": {
+      "cache_n": 121,
+      "prompt_n": 340,
+      "prompt_ms": 865.277,
+      "prompt_per_token_ms": 2.5449323529411765,
+      "prompt_per_second": 392.9377528814472,
+      "predicted_n": 164,
+      "predicted_ms": 3353.742,
+      "predicted_per_token_ms": 20.57510429447853,
+      "predicted_per_second": 48.60242678178584,
+      "draft_n": 177,
+      "draft_n_accepted": 104
+    }
+  },
+  "seconds": 4.222501904994715,
+  "fixture": {
+    "status": "ok",
+    "simulated": true,
+    "documents": [
+      {
+        "id": "TEST-D1",
+        "product": "Oracle Database",
+        "version": "19c",
+        "code": "ORA-01552",
+        "text": "Cannot use system rollback segment for non-system tablespace. An attempt was made to use the SYSTEM rollback segment to access a non-SYSTEM tablespace."
+      }
+    ]
+  }
+}
