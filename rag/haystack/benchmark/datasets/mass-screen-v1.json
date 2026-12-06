@@ -1,0 +1,565 @@
+[
+  {
+    "id": "Q01",
+    "product": "oracle-db",
+    "version": "19c",
+    "original": "ORA-01552",
+    "english": "ORA-01552",
+    "evidence": [
+      "ORA-01552",
+      "system rollback segment",
+      "create an undo tablespace"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q02",
+    "product": "oracle-db",
+    "version": "19c",
+    "original": "V$ROLLSTAT column descriptions",
+    "english": "V$ROLLSTAT column descriptions",
+    "evidence": [
+      "V$ROLLSTAT",
+      "USN",
+      "LATCH",
+      "EXTENTS",
+      "RSSIZE",
+      "WRITES",
+      "XACTS",
+      "GETS",
+      "WAITS",
+      "OPTSIZE",
+      "HWMSIZE",
+      "SHRINKS",
+      "WRAPS",
+      "EXTENDS",
+      "AVESHRINK",
+      "AVEACTIVE",
+      "STATUS",
+      "CUREXT",
+      "CURBLK",
+      "CON_ID"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q03",
+    "product": "oracle-db",
+    "version": "19c",
+    "original": "UNDO_TABLESPACE",
+    "english": "UNDO_TABLESPACE",
+    "evidence": [
+      "UNDO_TABLESPACE",
+      "undo tablespace"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q04",
+    "product": "oracle-db",
+    "version": "19c",
+    "original": "How to restore the control file from autobackup",
+    "english": "How to restore the control file from autobackup",
+    "evidence": [
+      "RESTORE CONTROLFILE",
+      "FROM AUTOBACKUP"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q05",
+    "product": "oracle-db",
+    "version": "19c",
+    "original": "Como comprobar el espacio libre de un diskgroup ASM",
+    "english": "How to check free space in an ASM disk group",
+    "evidence": [
+      "USABLE_FILE_MB",
+      "V$ASM_DISKGROUP"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q06",
+    "product": "postgresql",
+    "version": "18.7",
+    "original": "pg_stat_activity column definitions",
+    "english": "pg_stat_activity column definitions",
+    "evidence": [
+      "pg_stat_activity",
+      "pid",
+      "state",
+      "query_start",
+      "wait_event"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q07",
+    "product": "postgresql",
+    "version": "14.25",
+    "original": "autovacuum_vacuum_scale_factor",
+    "english": "autovacuum_vacuum_scale_factor",
+    "evidence": [
+      "autovacuum_vacuum_scale_factor",
+      "0.2"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q08",
+    "product": "solaris",
+    "version": "11.3",
+    "original": "zpool status",
+    "english": "zpool status",
+    "evidence": [
+      "zpool status",
+      "pool",
+      "state"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q09",
+    "product": "solaris",
+    "version": "11.3",
+    "original": "How to diagnose an SMF service in maintenance state",
+    "english": "How to diagnose an SMF service in maintenance state",
+    "evidence": [
+      "maintenance",
+      "svcs"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q10",
+    "product": "solaris",
+    "version": "unknown",
+    "original": "Changing the Soft Limit Default edquota",
+    "english": "Changing the Soft Limit Default edquota",
+    "evidence": [
+      "edquota -t",
+      "one week"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q11",
+    "product": "oracle-fmw",
+    "version": "12.2.1.3.0",
+    "original": "oracle.osb.debug.message-tracing",
+    "english": "oracle.osb.debug.message-tracing",
+    "evidence": [
+      "oracle.osb.debug.message-tracing"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q12",
+    "product": "oracle-fmw",
+    "version": "12.2.1.3.0",
+    "original": "Service Bus debug loggers",
+    "english": "Service Bus debug loggers",
+    "evidence": [
+      "debug",
+      "logger",
+      "oracle.osb"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q13",
+    "product": "oracle-db",
+    "version": "19c",
+    "original": "ORA-01555",
+    "english": "ORA-01555",
+    "evidence": [
+      "ORA-01555",
+      "snapshot too old",
+      "undo_retention"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q14",
+    "product": "oracle-db",
+    "version": "19c",
+    "original": "V$ASM_DISKGROUP column descriptions",
+    "english": "V$ASM_DISKGROUP column descriptions",
+    "evidence": [
+      "V$ASM_DISKGROUP",
+      "TOTAL_MB",
+      "FREE_MB",
+      "USABLE_FILE_MB",
+      "REQUIRED_MIRROR_FREE_MB"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q15",
+    "product": "oracle-db",
+    "version": "11.2",
+    "original": "V$ROLLSTAT",
+    "english": "V$ROLLSTAT",
+    "evidence": [
+      "V$ROLLSTAT",
+      "RSSIZE",
+      "WRITES",
+      "XACTS"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q16",
+    "product": "oracle-db",
+    "version": "12.2",
+    "original": "V$ROLLSTAT",
+    "english": "V$ROLLSTAT",
+    "evidence": [
+      "V$ROLLSTAT",
+      "RSSIZE",
+      "WRITES",
+      "XACTS",
+      "CON_ID"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q17",
+    "product": "postgresql",
+    "version": "18.7",
+    "original": "Como consultar los bloqueos activos en PostgreSQL",
+    "english": "How to inspect active locks in PostgreSQL",
+    "evidence": [
+      "pg_locks",
+      "locktype",
+      "granted"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q18",
+    "product": "postgresql",
+    "version": "16.16",
+    "original": "pg_stat_replication",
+    "english": "pg_stat_replication",
+    "evidence": [
+      "pg_stat_replication",
+      "sent_lsn",
+      "write_lsn",
+      "flush_lsn",
+      "replay_lsn"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q19",
+    "product": "postgresql",
+    "version": "17.12",
+    "original": "shared_buffers",
+    "english": "shared_buffers",
+    "evidence": [
+      "shared_buffers",
+      "25%"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q20",
+    "product": "solaris",
+    "version": "11.3",
+    "original": "Como consultar los snapshots de ZFS",
+    "english": "How to list ZFS snapshots",
+    "evidence": [
+      "zfs list",
+      "snapshot"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q21",
+    "product": "solaris",
+    "version": "unknown",
+    "original": "User Initialization Files for Bourne C and Korn Shells",
+    "english": "User Initialization Files for Bourne C and Korn Shells",
+    "evidence": [
+      ".profile",
+      ".cshrc",
+      ".login"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q22",
+    "product": "solaris",
+    "version": "unknown",
+    "original": "How to Configure a Host for Local Files Mode",
+    "english": "How to Configure a Host for Local Files Mode",
+    "evidence": [
+      "hostname",
+      "defaultrouter",
+      "netmasks"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q23",
+    "product": "oracle-db",
+    "version": "19c",
+    "original": "How to check Data Guard transport and apply lag",
+    "english": "How to check Data Guard transport and apply lag",
+    "evidence": [
+      "V$DATAGUARD_STATS",
+      "transport lag",
+      "apply lag"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q24",
+    "product": "oracle-db",
+    "version": "19c",
+    "original": "Como consultar el estado de los servicios del cluster Oracle",
+    "english": "How to check the status of Oracle cluster services",
+    "evidence": [
+      "crsctl",
+      "status"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q25",
+    "product": "oracle-db",
+    "version": "19c",
+    "original": "Como consultar las estadisticas de los segmentos de rollback",
+    "english": "How to inspect rollback segment statistics",
+    "evidence": [
+      "V$ROLLSTAT",
+      "RSSIZE",
+      "XACTS"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q26",
+    "product": "solaris",
+    "version": "11.3",
+    "original": "Como identificar servicios en estado de mantenimiento",
+    "english": "How to identify services in maintenance state",
+    "evidence": [
+      "svcs",
+      "maintenance"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q27",
+    "product": "postgresql",
+    "version": "18.7",
+    "original": "Como consultar las conexiones activas y sus consultas",
+    "english": "How to inspect active connections and their queries",
+    "evidence": [
+      "pg_stat_activity",
+      "pid",
+      "query"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "Q28",
+    "product": "oracle-db",
+    "version": "19c",
+    "original": "Como comprobar el retraso de transporte y aplicacion en Data Guard",
+    "english": "How to check transport and apply lag in Data Guard",
+    "evidence": [
+      "V$DATAGUARD_STATS",
+      "transport lag",
+      "apply lag"
+    ],
+    "group": "development"
+  },
+  {
+    "id": "L01",
+    "product": "oracle-db",
+    "version": "19c",
+    "original": "ORA-01552: cannot use system rollback segment for non-system tablespace 'SYSAUDIT'\nExplica la causa y la accion documentada.",
+    "english": "ORA-01552: cannot use system rollback segment for non-system tablespace 'SYSAUDIT'\nExplain the documented cause and action.",
+    "evidence": [
+      "ORA-01552",
+      "system rollback segment",
+      "create an undo tablespace"
+    ],
+    "group": "synthetic-log",
+    "derived_from": "Q01"
+  },
+  {
+    "id": "L02",
+    "product": "oracle-db",
+    "version": "19c",
+    "original": "ORA-01555: snapshot too old\nExplica el error y los parametros relacionados.",
+    "english": "ORA-01555: snapshot too old\nExplain the error and related parameters.",
+    "evidence": [
+      "ORA-01555",
+      "snapshot too old",
+      "undo_retention"
+    ],
+    "group": "synthetic-log",
+    "derived_from": "Q13"
+  },
+  {
+    "id": "L03",
+    "product": "solaris",
+    "version": "11.3",
+    "original": "root@server# zpool status\n  pool: tank\n state: DEGRADED\nExplica como interpretar el estado del pool.",
+    "english": "root@server# zpool status\n  pool: tank\n state: DEGRADED\nExplain how to interpret the pool status.",
+    "evidence": [
+      "zpool status",
+      "pool",
+      "state"
+    ],
+    "group": "synthetic-log",
+    "derived_from": "Q08"
+  },
+  {
+    "id": "L04",
+    "product": "solaris",
+    "version": "11.3",
+    "original": "root@server# svcs\nSTATE\nmaintenance\nComo diagnostico este estado?",
+    "english": "root@server# svcs\nSTATE\nmaintenance\nHow do I diagnose this state?",
+    "evidence": [
+      "maintenance",
+      "svcs"
+    ],
+    "group": "synthetic-log",
+    "derived_from": "Q09"
+  },
+  {
+    "id": "L05",
+    "product": "oracle-fmw",
+    "version": "12.2.1.3.0",
+    "original": "oracle.osb.debug.message-tracing\nBusca este logger en el manual.",
+    "english": "oracle.osb.debug.message-tracing\nFind this logger in the manual.",
+    "evidence": [
+      "oracle.osb.debug.message-tracing"
+    ],
+    "group": "synthetic-log",
+    "derived_from": "Q11"
+  },
+  {
+    "id": "L06",
+    "product": "oracle-db",
+    "version": "19c",
+    "original": "SQL> SHOW PARAMETER undo_tablespace\nQue representa este parametro?",
+    "english": "SQL> SHOW PARAMETER undo_tablespace\nWhat does this parameter represent?",
+    "evidence": [
+      "UNDO_TABLESPACE",
+      "undo tablespace"
+    ],
+    "group": "synthetic-log",
+    "derived_from": "Q03"
+  },
+  {
+    "id": "L07",
+    "product": "oracle-db",
+    "version": "19c",
+    "original": "SQL> DESC V$ROLLSTAT\nExplica las columnas de la vista.",
+    "english": "SQL> DESC V$ROLLSTAT\nExplain the columns of the view.",
+    "evidence": [
+      "V$ROLLSTAT",
+      "USN",
+      "LATCH",
+      "EXTENTS",
+      "RSSIZE",
+      "WRITES",
+      "XACTS",
+      "GETS",
+      "WAITS",
+      "OPTSIZE",
+      "HWMSIZE",
+      "SHRINKS",
+      "WRAPS",
+      "EXTENDS",
+      "AVESHRINK",
+      "AVEACTIVE",
+      "STATUS",
+      "CUREXT",
+      "CURBLK",
+      "CON_ID"
+    ],
+    "group": "synthetic-log",
+    "derived_from": "Q02"
+  },
+  {
+    "id": "L08",
+    "product": "oracle-db",
+    "version": "19c",
+    "original": "SQL> DESC V$ASM_DISKGROUP\nExplica las columnas de capacidad.",
+    "english": "SQL> DESC V$ASM_DISKGROUP\nExplain the capacity-related columns.",
+    "evidence": [
+      "V$ASM_DISKGROUP",
+      "TOTAL_MB",
+      "FREE_MB",
+      "USABLE_FILE_MB",
+      "REQUIRED_MIRROR_FREE_MB"
+    ],
+    "group": "synthetic-log",
+    "derived_from": "Q14"
+  },
+  {
+    "id": "L09",
+    "product": "postgresql",
+    "version": "18.7",
+    "original": "postgres=# \\d pg_stat_activity\nExplica las columnas de monitorizacion.",
+    "english": "postgres=# \\d pg_stat_activity\nExplain the monitoring columns.",
+    "evidence": [
+      "pg_stat_activity",
+      "pid",
+      "state",
+      "query_start",
+      "wait_event"
+    ],
+    "group": "synthetic-log",
+    "derived_from": "Q06"
+  },
+  {
+    "id": "L10",
+    "product": "postgresql",
+    "version": "16.16",
+    "original": "postgres=# \\d pg_stat_replication\nExplica las posiciones de replicacion.",
+    "english": "postgres=# \\d pg_stat_replication\nExplain the replication positions.",
+    "evidence": [
+      "pg_stat_replication",
+      "sent_lsn",
+      "write_lsn",
+      "flush_lsn",
+      "replay_lsn"
+    ],
+    "group": "synthetic-log",
+    "derived_from": "Q18"
+  },
+  {
+    "id": "L11",
+    "product": "postgresql",
+    "version": "14.25",
+    "original": "postgres=# SHOW autovacuum_vacuum_scale_factor;\nExplica el parametro y su valor por defecto.",
+    "english": "postgres=# SHOW autovacuum_vacuum_scale_factor;\nExplain the parameter and its default value.",
+    "evidence": [
+      "autovacuum_vacuum_scale_factor",
+      "0.2"
+    ],
+    "group": "synthetic-log",
+    "derived_from": "Q07"
+  },
+  {
+    "id": "L12",
+    "product": "postgresql",
+    "version": "17.12",
+    "original": "postgres=# SHOW shared_buffers;\nExplica como dimensionar este parametro.",
+    "english": "postgres=# SHOW shared_buffers;\nExplain how to size this parameter.",
+    "evidence": [
+      "shared_buffers",
+      "25%"
+    ],
+    "group": "synthetic-log",
+    "derived_from": "Q19"
+  }
+]
