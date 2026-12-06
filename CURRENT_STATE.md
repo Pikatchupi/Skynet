@@ -1,5 +1,9 @@
 # Punto de control — 2026-12-03
 
+## 2026-12-06 — estado vigente investigación agéntica A04–A07
+A04 routing 8/8 tras seguimiento secuencial; A05 Haystack real ORA-01552 PASS controlado; A06 SearXNG real y selección oficial PASS; A07-A Trafilatura 2.4.0 PASS. A07-B/C FAIL verificación y A07-D PARTIAL: contexto limpio elimina datos de snippets y fixture, pero no verifica actualidad ni completa investigación; afirma ausencia local sin búsqueda real y confunde paralelismo GIN/B-tree/BRIN. No modificar Gemma S08-3, índice ni servicios. Detalles, métricas y rutas originales: [informe A04–A07](rag/agent/results/20261206/A04-A07-REPORT.md). Próximo paso exacto: ejecutar A07-E verificador con respuesta A07-D y W1 guardados, sin nuevas búsquedas, sin herramientas y sin razonamiento previo. Revisar resultados antes de A07-F. Trazas brutas y siete scripts anteriores permanecen en Haystack pendientes de revisión/versionado; no repetir inferencias. ChatGPT gestiona documentación y scripts nuevos directamente en GitHub; usuario ejecuta pruebas locales y sincroniza. No subir logs brutos sin revisar.
+
+
 **ESTADO VIGENTE:** benchmark nocturno terminado, 1020/1020. Gemma CPU MoE ganador del screening; fase actual aceleración controlada: S01 validación reducida completada 90/90, cero críticos, TG real 26.02 t/s; comparación emparejada pendiente. No repetir screening original ni modificar benchmark por Markdown. PBS y restauración del servicio habitual pendientes de verificar; no asumir reactivación.
 
 ## Resultados nocturnos
