@@ -186,3 +186,6 @@ Routing 8/8 tras seguimiento; Haystack ORA-01552 60 ms y respuesta fundamentada 
 
 ## 2026-12-06 — A07-E cerrado y A07-F preparado
 E1 4096 tokens,93.89s,length sin salida. E2 5677 tokens,118.97s,stop; auditoría JSON detecta ausencia local no demostrada pero no detecta interpretación GIN/B-tree/BRIN ni insuficiencia temporal. No repetir misma estrategia. A07-F script offline publicado con 3 replays y 8 controles sintéticos; ejecución aún pendiente. Sin modificaciones de servicios. Informe A04–A07 actualizado, trazas locales preservadas.
+
+## 2026-12-06 — A07-F PASS
+3/3 replays bloqueados,8/8 controles sintéticos correctos,0.666 ms. A07-C W5/W8/TEST-PG-D1 rechazados. Sin verificación semántica. Publicado A07-F2 research-local-live-v1.py para cubrir requisito local real antes de buscar actualidad web; pendiente ejecución.
