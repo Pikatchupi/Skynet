@@ -53,6 +53,7 @@ def score(q, contexts):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--tei-url",default="http://192.168.0.171:6380")
+    p.add_argument("--index",choices=["skynet-hs-multi-v1","skynet-hs-multi-cosine-v1"],default="skynet-hs-multi-v1")
     p.add_argument("--label",choices=["gpu","cpu"],required=True)
     p.add_argument("--preflight",type=Path,default=Path("/opt/haystack/benchmark/validation-v1-preflight.json"))
     args=p.parse_args()
@@ -63,7 +64,7 @@ def main():
     for q,r in zip(cases,pf["cases"],strict=True):
         assert all(q[k]==r[k] for k in q),q["id"]
     assert Counter(r["status"] for r in pf["cases"])=={"CANDIDATE_EVIDENCE":89,"REVIEW_TERMS":1,"ABSENT_IN_SCANNED_TEXT":9,"PRODUCT_VERSION_NOT_IN_LIBRARY":1}
-    store=OpenSearchDocumentStore(hosts="http://127.0.0.1:9200",index="skynet-hs-multi-v1",embedding_dim=1024,use_ssl=False,verify_certs=False)
+    store=OpenSearchDocumentStore(hosts="http://127.0.0.1:9200",index=args.index,embedding_dim=1024,use_ssl=False,verify_certs=False)
     assert store.count_documents()==51810
     bm=OpenSearchBM25Retriever(document_store=store,top_k=10)
     vec=OpenSearchEmbeddingRetriever(document_store=store,top_k=10,efficient_filtering=True)
@@ -71,10 +72,10 @@ def main():
     win=SentenceWindowRetriever(document_store=store,window_size=1)
     join=DocumentJoiner(join_mode="reciprocal_rank_fusion",weights=[.5,.5],top_k=5)
     emb.run(text="Database administration")
-    root=Path("/opt/haystack/benchmark/results")/("validation-v1-"+args.label+"-"+datetime.now().strftime("%Y%m%d-%H%M%S-%f"))
+    root=Path("/opt/haystack/benchmark/results")/("validation-v1-"+("cosine-" if args.index=="skynet-hs-multi-cosine-v1" else "")+args.label+"-"+datetime.now().strftime("%Y%m%d-%H%M%S-%f"))
     root.mkdir(parents=True)
     commit=subprocess.check_output(["git","-C",str(base),"rev-parse","HEAD"],text=True).strip()
-    (root/"config.json").write_text(json.dumps({"commit":commit,"label":args.label,"tei_url":args.tei_url,"profiles":PROFILES,"preflight_sha256":hashlib.sha256(args.preflight.read_bytes()).hexdigest(),"metric":"bounded-evidence-v1","index":"skynet-hs-multi-v1","chunks":51810},indent=2))
+    (root/"config.json").write_text(json.dumps({"commit":commit,"label":args.label,"tei_url":args.tei_url,"profiles":PROFILES,"preflight_sha256":hashlib.sha256(args.preflight.read_bytes()).hexdigest(),"metric":"bounded-evidence-v1","index":args.index,"chunks":51810},indent=2))
     results=defaultdict(list)
     started=time.perf_counter()
     print("===== VALIDATION V1",args.label,"=====",root,flush=True)
