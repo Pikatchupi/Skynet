@@ -1,5 +1,11 @@
 # Hoja de ruta Skynet
 
+## 2026-12-06 — A07-G1 diagnóstico
+- [x] GPT-OSS auditoría8192: truncada; razonamiento comparte errores clave de Gemma. No informe final evaluable.
+- [ ] ACTIVO: GPT-OSS síntesis A08-A replay, luego evaluación y restauración Gemma.
+- [ ] Verificación semántica selectiva, Qwen según valor experimental, orquestador integral. No adoptar auditoría exhaustiva obligatoria sin evidencias.
+
+
 ## 2026-12-06 — A08-A revisado; comparación A07-G
 - [x] A08-A síntesis real controlada y revisión manual: PASS con reservas.
 - [ ] ACTIVO A07-G GPT-OSS high-temp-low: replay auditoría A07-E2, después síntesis A08-A; conservar evidencias y modelo Gemma de referencia.
