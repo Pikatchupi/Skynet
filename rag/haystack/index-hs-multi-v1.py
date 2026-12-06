@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 import time
 from pathlib import Path
 
@@ -71,7 +72,7 @@ def main():
     splitter = DocumentSplitter(split_by="word", split_length=300, split_overlap=50)
     embedder = HuggingFaceAPIDocumentEmbedder(
         api_type="text_embeddings_inference",
-        api_params={"url": "http://192.168.0.169:6380"},
+        api_params={"url": os.environ.get("TEI_URL", "http://192.168.0.169:6380")},
         token=None, batch_size=8,
     )
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
