@@ -1,5 +1,12 @@
 # Hoja de ruta Skynet
 
+## 2026-12-06 — A07-F2 completado
+- [x] A07-F2: recuperación local real 7 ventanas,123.89 ms; solo bloqueo recencia.
+- [ ] ACTIVO A07-F3: búsqueda y lectura oficial reciente con registro real y límite de lecturas, reusar F2.
+- [ ] Validar relevancia y contraste real; síntesis con evidencias admitidas y comparación de verificadores.
+- [ ] Control previo general de herramientas/presupuesto, políticas automáticas, SSRF, benchmark multidominio.
+
+
 ## 2026-12-06 — A07-F replay completado
 - [x] A07-F1: 3 replays + 8 controles, todos correctos; 0.666 ms.
 - [ ] ACTIVO A07-F2: recuperar documentación local real PostgreSQL18.7 y verificar cambio de cobertura estructural usando W1 archivada.
