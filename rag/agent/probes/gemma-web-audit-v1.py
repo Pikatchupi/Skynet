@@ -14,6 +14,8 @@ p = argparse.ArgumentParser()
 p.add_argument("--root", type=Path, default=Path(DEFAULT_ROOT))
 p.add_argument("--llm", default="http://192.168.0.164:8080")
 p.add_argument("--seed", type=int, default=42)
+p.add_argument("--max-tokens", type=int, default=4096)
+p.add_argument("--model", default=None, help="Override model identifier for a separate compatible server")
 args = p.parse_args()
 root = args.root
 previous_request = json.loads((root / "A07-clean-context-request.json").read_text())
@@ -67,13 +69,15 @@ payload = {k: previous_request[k] for k in keys if k in previous_request}
 payload.update({
     "messages": [{"role": "system", "content": system},
                  {"role": "user", "content": json.dumps(record, ensure_ascii=False)}],
-    "seed": args.seed, "max_tokens": 4096, "stream": False
+    "seed": args.seed, "max_tokens": args.max_tokens, "stream": False
 })
+if args.model:
+    payload["model"] = args.model
 out = root / ("A07-E-audit-" + datetime.now(ZoneInfo("Europe/Madrid")).strftime("%Y%m%d-%H%M%S-%f"))
 out.mkdir()
 (out / "request.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False))
 print("TEST: A07-E isolated claim audit", flush=True)
-print("SEED:", args.seed, "TOOLS: disabled", flush=True)
+print("SEED:", args.seed, "MAX_TOKENS:", args.max_tokens, "TOOLS: disabled", flush=True)
 req = urllib.request.Request(args.llm + "/v1/chat/completions",
     data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
 start = time.perf_counter()
