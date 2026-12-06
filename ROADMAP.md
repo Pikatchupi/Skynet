@@ -1,5 +1,5 @@
 # Hoja de ruta Skynet
-Actualización: 2026-12-02
+Actualización: 2026-12-06
 
 ## Metodología permanente
 Partir de configuraciones exitosas reproducibles, contrastar documentación oficial, GitHub, Reddit, rankings y feedback positivo y negativo. Verificar tanto parámetros del motor como del modelo. Adaptar solo lo necesario y medir cambios controlados. Priorizar fiabilidad factual, herramientas, grounding y agentes antes de velocidad. Explorar nuevos candidatos activamente. No repetir pruebas completadas ni modificar resultados históricos.
@@ -59,4 +59,16 @@ R19 completado results/R19-20261205-222514: simulación pypdf y LangChain sobre 
 
 ## R20 — congelación del RAG nativo y evaluación alternativa (2026-12-05)
 R20: 9 chunks de tres páginas, 7371 caracteres, SQL 19.7 ms, definición completa observada; start_index=0 y duplicidades, orden no garantizado. Sin cambios de índice.
-Decisión usuario: aparcar nativo como baseline parcial, evaluar RAGFlow primero, Haystack segundo; no migrar ni desinstalar. Checkpoint detallado y procedimiento de retorno en CURRENT_STATE.md, sección R20. Siguiente paso activo inventario Proxmox y verificación requisitos/versión oficial, VM aislada y benchmark comparativo RF01–RF10. No repetir pruebas nativas ni ampliar parches mientras se evalúa alternativa. Si se retoma, prioridad expansión por API soportada con orden/citas y holdout, Merge4096 experimental como alternativa. 
+Decisión usuario: aparcar nativo como baseline parcial, evaluar RAGFlow primero, Haystack segundo; no migrar ni desinstalar. Checkpoint detallado y procedimiento de retorno en CURRENT_STATE.md, sección R20. Siguiente paso activo inventario Proxmox y verificación requisitos/versión oficial, VM aislada y benchmark comparativo RF01–RF10. No repetir pruebas nativas ni ampliar parches mientras se evalúa alternativa. Si se retoma, prioridad expansión por API soportada con orden/citas y holdout, Merge4096 experimental como alternativa.
+
+## Actualización 2026-12-06 — dos candidatos RAG instalados (prioridad vigente)
+- [x] VM254 RAGFlow v1.0.0 CPU Docker en VM aislada; Elasticsearch operativo.
+- [x] CT255 Haystack 3.5.0 nativo + OpenSearch3.10.1, sin Docker en Proxmox.
+- [x] BGE-M3 TEI compartido (1024 dimensiones) probado desde ambos; dataset RF creado sin LLM mediante API; smoke test HS BM25/vector correcto.
+- [x] Cargar mismo corpus Oracle (dos PDF, 8265 páginas); iniciar RF-A DeepDOC y HS-A PyPDF.
+- [ ] EN CURSO: indexaciones. Usuario decide dejar unas horas sin cambios. Próxima acción verificar estados, logs, recuentos y RAM según CURRENT_STATE.md. RF último 20.87% primer PDF, segundo en cola; HS primer PDF extraído 7139 chunks, embeddings en curso. No dar por terminados.
+- [ ] Validar recuperación aislada sin LLM: exactitud de códigos, tablas multipágina, vecinos, bilingüe, citas/versiones, evidencia ausente; R14/R17 y casos nuevos. Comparar baseline antes de optimización.
+- [ ] Si DeepDOC sigue excesivamente lento, investigar parser de texto nativo (Naive, confirmar configuración versión), workers y reparto CPU/RAM. Propuestas no aplicadas: VM16vCPU/48GB, RF parent-child/table context, HS Docling o ventanas vecinas. Probar extractos; evitar reindexación masiva. RF/HS comparten TEI, tiempos simultáneos no comparables. Fiabilidad antes de velocidad; velocidad de ingestión debe ser viable al ampliar corpus.
+- [ ] Seleccionar motor tras pruebas y comprobar integración real Gemma llama.cpp/Open WebUI/Hermes, sin migrar hasta aceptación. Mantener R20 y S08-3 intactos.
+- [ ] Después Skynet2.0 Qwen4 y Strata (referencia exploratoria vídeo EdVfuf2MjI0, v0.2.27; verificar Linux/headless/API/Ada, no extrapolar RTX5080); después Skynet3.0 Hermes read-only.
+Detalles exactos y comandos de reanudación en CURRENT_STATE.md. Este estado sustituye las acciones de instalación pendientes del 05/12; no repetirlas. Sin cambios de recursos ni producción realizados en este cierre.
