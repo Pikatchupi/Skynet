@@ -72,3 +72,8 @@ Decisión usuario: aparcar nativo como baseline parcial, evaluar RAGFlow primero
 - [ ] Seleccionar motor tras pruebas y comprobar integración real Gemma llama.cpp/Open WebUI/Hermes, sin migrar hasta aceptación. Mantener R20 y S08-3 intactos.
 - [ ] Después Skynet2.0 Qwen4 y Strata (referencia exploratoria vídeo EdVfuf2MjI0, v0.2.27; verificar Linux/headless/API/Ada, no extrapolar RTX5080); después Skynet3.0 Hermes read-only.
 Detalles exactos y comandos de reanudación en CURRENT_STATE.md. Este estado sustituye las acciones de instalación pendientes del 05/12; no repetirlas. Sin cambios de recursos ni producción realizados en este cierre.
+
+## Hito 2026-12-06 11:16 CET — indexación finalizada
+- [x] RF-A y HS-A completados, ambos PDF: RF10248 chunks, HS9508. No repetir instalaciones/indexaciones.
+- [ ] Prioridad ACTIVA: recuperación real aislada sin LLM, ORA-01552 y V$ROLLSTAT multipágina, después R17/holdout; preservar baseline y registrar resultados.
+- [ ] Medir calidad antes de optimizar. VM RF swap2.7GiB, host95GiB disponibles; ampliación RAM propuesta no aplicada. Tiempos concurrentes no comparables. Detalle CURRENT_STATE.md.
