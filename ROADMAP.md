@@ -1,5 +1,13 @@
 # Hoja de ruta Skynet
 
+## 2026-12-06 — actualización A07-E/F (prevalece sobre estado anterior)
+- [x] A07-E auditoría aislada Gemma: E1 truncada, E2 completa pero FAIL de fiabilidad; no repetir.
+- [ ] ACTIVO A07-F: ejecutar research-gate-v1.py offline; validar replay y controles positivos/negativos antes de conectar registro real y control previo de herramientas, objetivos y presupuesto.
+- [ ] A07-G comparación entre modelos y verificación semántica selectiva, sin asumir superioridad.
+- [ ] A08 contraste real local/web, seguridad e integración gradual según resultados.
+No universalizar umbral temporal de 90 días ni confundir elegibilidad documental con corrección factual.
+
+
 ## 2026-12-06 — prioridad vigente: fiabilidad de investigación
 - [x] A04 selección de herramientas (8/8 casos iniciales tras seguimiento).
 - [x] A05 recuperación real Haystack, A06 búsqueda SearXNG y A07-A extracción Trafilatura (casos controlados).
