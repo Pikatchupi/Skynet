@@ -1,5 +1,12 @@
 # Hoja de ruta Skynet
 
+## 2026-12-06 — A08-A revisado; comparación A07-G
+- [x] A08-A síntesis real controlada y revisión manual: PASS con reservas.
+- [ ] ACTIVO A07-G GPT-OSS high-temp-low: replay auditoría A07-E2, después síntesis A08-A; conservar evidencias y modelo Gemma de referencia.
+- [ ] Qwen y pruebas multidominio según resultados; no asumir superioridad de auditor alternativo.
+- [ ] Orquestador integral, permisos previos, suficiencia temática, deduplicación, seguridad, integración UI/agentes.
+
+
 ## 2026-12-06 — A07-F3 completado; síntesis controlada
 - [x] A07-F3 recuperación oficial reciente real y gate ALLOW_SEMANTIC_REVIEW.
 - [ ] ACTIVO A08-A: síntesis controlada con D2/D7/W17 reales; validar contraste y citas.
