@@ -1,0 +1,21 @@
+● hayhooks-mcp.service - Skynet - Hayhooks MCP Server
+     Loaded: loaded (/etc/systemd/system/hayhooks-mcp.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-12-07 22:55:20 UTC; 2min 39s ago
+ Invocation: 05a5324eb5aa49728bddd58fa7a99806
+   Main PID: 4949 (hayhooks)
+      Tasks: 13 (limit: 214790)
+     Memory: 127.7M (peak: 128.3M)
+        CPU: 1.469s
+     CGroup: /system.slice/hayhooks-mcp.service
+             └─4949 /opt/haystack/venv/bin/python /opt/haystack/venv/bin/hayhooks mcp run --host 192.168.0.170 --port 1417 --pipelines-dir /opt/haystack/pipelines-mcp
+
+Dec 07 22:55:21 haystack hayhooks[4949]: 2026-12-07 22:55:21 | INFO     | Uvicorn running on http://192.168.0.170:1417 (Press CTRL+C to quit)
+Dec 07 22:57:21 haystack hayhooks[4949]: 2026-12-07 22:57:21 | INFO     | 192.168.0.170:45976 - "POST /mcp HTTP/1.1" 307
+Dec 07 22:57:21 haystack hayhooks[4949]: 2026-12-07 22:57:21 | INFO     | 192.168.0.170:45976 - "POST /mcp/ HTTP/1.1" 200
+Dec 07 22:57:21 haystack hayhooks[4949]: 2026-12-07 22:57:21 | INFO     | 192.168.0.170:45988 - "POST /mcp HTTP/1.1" 307
+Dec 07 22:57:21 haystack hayhooks[4949]: 2026-12-07 22:57:21 | INFO     | 192.168.0.170:45988 - "POST /mcp/ HTTP/1.1" 202
+Dec 07 22:57:21 haystack hayhooks[4949]: 2026-12-07 22:57:21 | INFO     | 192.168.0.170:45990 - "POST /mcp HTTP/1.1" 307
+Dec 07 22:57:21 haystack hayhooks[4949]: 2026-12-07 22:57:21 | INFO     | 192.168.0.170:45990 - "POST /mcp/ HTTP/1.1" 200
+Dec 07 22:57:21 haystack hayhooks[4949]: 2026-12-07 22:57:21 | INFO     | 192.168.0.170:45992 - "POST /mcp HTTP/1.1" 307
+Dec 07 22:57:21 haystack hayhooks[4949]: 2026-12-07 22:57:21 | INFO     | 192.168.0.170:45992 - "POST /mcp/ HTTP/1.1" 200
+Dec 07 22:57:21 haystack hayhooks[4949]: {"pipeline": "skynet-tecnico-v2.1", "turn": "970ed7bd6ec8477e8fd23ea0c1f50777", "status": "mcp_retrieved", "elapsed_ms": 81.38, "result_status": "retrieved", "missing": [], "protected": ["8db14c5129d36f71a850e7a553d6c941ba1053ed5720b328bb42fdea41e31b6b"], "sources": ["8db14c5129d36f71a850e7a553d6c941ba1053ed5720b328bb42fdea41e31b6b", "85fdc07bb57e24cbe27a25c190eece574090088d4bd6df4931e31ec96e3ba79d", "ce2a26fb020469752fdbd56c33d60b84da9dacc4cd6df047953f87495833e8e1", "35c0c1ed79e07ffaeeeeca0707d6fb9b271c68989d9094ff80e80dc830648110", "6499b9bceefb3e3b243504d524384a634592becf18d02680dbd4966e31daa809", "0b065b61cc77b94b78c44322e356ceb96027deb15dc684e86b11003a4a789365"]}

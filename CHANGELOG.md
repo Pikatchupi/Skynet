@@ -1,3 +1,19 @@
+# 2026-12-07 - Skynet Agent V1.0 functional milestone
+
+- Added native Hayhooks MCP integration.
+- Added search_knowledge evidence retrieval interface.
+- Added independent persistent MCP systemd service.
+- Added Skynet Agent system prompt.
+- Validated autonomous documentation research.
+- Validated combined 20000-line log and documentation research.
+- Verified persistent MCP retrieval and source identity.
+- Preserved original V2.1 pipeline integrity.
+- Recorded reliability limitations and future improvements.
+
+Status: functional candidate, regression pending.
+
+---
+
 ## 2026-12-07 - Open WebUI operational integration
 
 ### Added

@@ -1,3 +1,21 @@
+# Update 2026-12-07 - Skynet Agent V1.0
+
+- DONE: Native MCP integration with Hayhooks.
+- DONE: Autonomous documentation research.
+- DONE: Combined large-log analysis and documentation research.
+- DONE: Persistent MCP systemd service and smoke validation.
+- DONE: Preserve technical RAG V2.1 unchanged.
+- NEXT: Agent reliability regression.
+- NEXT: Native web research integration.
+- FUTURE: Real supervised technical investigations.
+- FUTURE: Speed optimization and Qwen4 evaluation.
+- LOW PRIORITY: Laboratory security hardening and additional backups.
+
+Checkpoint: rag/agent/skynet-agent-v1/CHECKPOINT-20261207.md
+Evidence: rag/agent/evidence/20261207-v1/
+
+---
+
 ## 2026-12-07 - Operational integration completed
 
 - [x] Skynet RAG V2.1 integrated with Open WebUI.

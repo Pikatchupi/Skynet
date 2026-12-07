@@ -1,3 +1,23 @@
+# Current state - 2026-12-07 - Skynet Agent V1.0
+
+Functional candidate operational in Open WebUI.
+
+- Skynet Chat: general chat and large-file tools.
+- Skynet Tecnico: stable supervised RAG V2.1.
+- Skynet Agent: autonomous file and documentation tools.
+- Hayhooks REST: port 1416, unchanged.
+- Hayhooks MCP: port 1417, active and enabled.
+- search_knowledge: validated through native MCP.
+- Persistent MCP smoke test: PASS, 85.59 ms.
+- General agent reliability: regression pending.
+- Web research: not yet integrated.
+
+Next action: regression testing without changing the validated configuration.
+
+Checkpoint: rag/agent/skynet-agent-v1/CHECKPOINT-20261207.md
+
+---
+
 ## 2026-12-07 - Latest operational checkpoint
 
 Status: Skynet RAG V2.1 integrated and validated for supervised use.

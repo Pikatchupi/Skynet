@@ -1,0 +1,3 @@
+af0f3ebd8cc433f82ff4b9ff66f6256e4e5e6c42b4bab1aa0b0974a3a34f3301  rag/agent/skynet-agent-v1/search_knowledge/pipeline_wrapper.py
+ae0b5981dcbb5d549a9449f29396f904e8e387fc2b89793b1afa0c0b0af974a7  rag/agent/skynet-agent-v1/hayhooks-mcp.service
+34472b9dd6939a86a99d6a4409d3eb125577821e5217af521f543365f5bbb14d  rag/agent/skynet-agent-v1/system-prompt.txt

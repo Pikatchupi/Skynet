@@ -1,0 +1,38 @@
+Date: 2026-12-07
+
+A01: Autonomous documentation research
+PASS
+Model: skynet-agent
+Query: ORA-01552 Oracle 19c
+MCP execution: 67.76 ms
+Total response: 42.19 s
+Correct official cause and action.
+
+A02: Combined log and documentation research
+PASS - architecture and tool orchestration
+File: 1380039 bytes / 20000 lines
+view_file: 2.71 ms
+grep_chat_files: 26.46 ms
+Pattern: ERROR|WARN|FAIL|CRIT|FATAL
+Detected: ORA-01552, Oracle 19c, SYSAUDIT
+Line: 13427
+search_knowledge: 84.43 ms
+Correct main error cause.
+Read-only diagnostic suggestions.
+Pending: citation completeness and ASSM/AUM distinction.
+
+A03: Persistent MCP service smoke test
+PASS
+MCP execution: 85.59 ms
+Status: retrieved
+Product: oracle-db
+Version: 19c
+Missing exact anchors: none
+Protected evidence:
+8db14c5129d36f71a850e7a553d6c941ba1053ed5720b328bb42fdea41e31b6b
+Physical pages: 2203, 2204, 2205
+All six source identifiers match the combined log test.
+
+Original V2.1: unchanged
+Python dependencies: pip check PASS
+Both Hayhooks services active.

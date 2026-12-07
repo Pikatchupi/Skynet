@@ -1,0 +1,20 @@
+[Unit]
+Description=Skynet - Hayhooks MCP Server
+After=network-online.target opensearch.service
+Wants=network-online.target
+Requires=opensearch.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/haystack
+Environment=HAYHOOKS_RUNTIME_DEPLOY_ENABLED=false
+Environment=HAYHOOKS_SHOW_TRACEBACKS=false
+Environment=HAYHOOKS_STARTUP_DEPLOY_STRATEGY=sequential
+Environment=LOG=INFO
+ExecStart=/opt/haystack/venv/bin/hayhooks mcp run --host 192.168.0.170 --port 1417 --pipelines-dir /opt/haystack/pipelines-mcp
+Restart=on-failure
+RestartSec=10
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
