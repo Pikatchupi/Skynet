@@ -1,0 +1,22 @@
+test_catalog (test_pipeline.Tests.test_catalog) ... ok
+test_change (test_pipeline.Tests.test_change) ... ok
+test_compare_known (test_pipeline.Tests.test_compare_known) ... ok
+test_compare_unknown (test_pipeline.Tests.test_compare_unknown) ... ok
+test_error_stream (test_pipeline.Tests.test_error_stream) ... {"pipeline": "skynet-tecnico-v2", "turn": "test", "status": "generation_error", "elapsed_ms": 0.02, "error_type": "RuntimeError"}
+ok
+test_follow (test_pipeline.Tests.test_follow) ... ok
+test_general (test_pipeline.Tests.test_general) ... ok
+test_missing_exact (test_pipeline.Tests.test_missing_exact) ... ok
+test_pages (test_pipeline.Tests.test_pages) ... ok
+test_product (test_pipeline.Tests.test_product) ... ok
+test_punctuation (test_pipeline.Tests.test_punctuation) ... ok
+test_query (test_pipeline.Tests.test_query) ... ok
+test_retrieval (test_pipeline.Tests.test_retrieval) ... ok
+test_strict (test_pipeline.Tests.test_strict) ... ok
+test_unknown_version (test_pipeline.Tests.test_unknown_version) ... ok
+test_version (test_pipeline.Tests.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.004s
+
+OK
