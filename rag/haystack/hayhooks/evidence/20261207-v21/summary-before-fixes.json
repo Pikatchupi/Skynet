@@ -1,0 +1,50 @@
+[
+  {
+    "case": "F01",
+    "seconds": 61.39,
+    "finish": "stop",
+    "error": null,
+    "chars": 1834,
+    "transport_ok": true
+  },
+  {
+    "case": "F02",
+    "seconds": 44.57,
+    "finish": "stop",
+    "error": null,
+    "chars": 1304,
+    "transport_ok": true
+  },
+  {
+    "case": "F03",
+    "seconds": 68.68,
+    "finish": "stop",
+    "error": null,
+    "chars": 2916,
+    "transport_ok": true
+  },
+  {
+    "case": "F04",
+    "seconds": 0.08,
+    "finish": "stop",
+    "error": null,
+    "chars": 144,
+    "transport_ok": true
+  },
+  {
+    "case": "F05",
+    "seconds": 0.0,
+    "finish": "stop",
+    "error": null,
+    "chars": 104,
+    "transport_ok": true
+  },
+  {
+    "case": "F06",
+    "seconds": 67.5,
+    "finish": "stop",
+    "error": null,
+    "chars": 1550,
+    "transport_ok": true
+  }
+]

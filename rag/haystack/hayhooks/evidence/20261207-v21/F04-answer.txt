@@ -1,0 +1,1 @@
+No he recuperado evidencia exacta para ORA-99999. No puedo verificar su significado con la documentación local. Esto no demuestra que no exista.

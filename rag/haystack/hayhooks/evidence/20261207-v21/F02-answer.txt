@@ -1,0 +1,13 @@
+Para el error **ORA-01552** en Oracle 19c, la información extraída de la documentación es la siguiente:
+
+**Hechos respaldados por la documentación**
+
+* **Causa:** Se intentó utilizar el segmento de rollback del sistema para realizar operaciones que involucran un tablespace que no es del sistema [D1]. En el caso de una base de datos clonada, esto ocurre al intentar cualquier modificación de datos fuera del tablespace del sistema, ya que en una base de datos clonada solo el segmento de rollback del sistema puede estar en línea [D1].
+* **Acción recomendada:** 
+    * Crear uno o más segmentos privados/públicos, realizar un *shutdown* y posteriormente un *startup* [D1].
+    * Puede ser necesario modificar el parámetro `rollback_segments` en el archivo `INIT.ORA` para adquirir un segmento de rollback privado [D1].
+    * Si se trata de una base de datos clonada que se está utilizando para una recuperación de tablespace en un punto en el tiempo (*tablespace point in time recovery*), esta operación no está permitida [D1].
+    * Si el tablespace que no es del sistema posee gestión automática de espacio de segmentos (*AUTO segment space management*), se debe crear un tablespace de undo [D1].
+
+**Fuentes:**
+[D1] Archivo: `oracle-db_19c_error-messages_E95938-07.pdf`; página física del ancla: 2204.

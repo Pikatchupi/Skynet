@@ -1,5 +1,36 @@
 # Punto de control — 2026-12-03
 
+## 2026-12-07 — Skynet Tecnico V2.1
+
+ESTADO VIGENTE: RAG operativo supervisado mediante API.
+Tests 30/30, despliegue 3/3 y aceptacion funcional
+con limitaciones conocidas.
+
+CT257 Open WebUI activo; CT252 antiguo apagado.
+Conectividad CT257 -> CT255 confirmada.
+
+Modelo: skynet-tecnico-v2.1
+API: http://192.168.0.170:1416/v1
+Indice: skynet-hs-multi-metaembed-v1
+Corpus: 44 PDF / 51810 fragmentos.
+
+Siguiente accion exacta:
+1. Configurar conexion OpenAI compatible en CT257.
+2. Mantener Skynet Chat independiente.
+3. Seleccionar skynet-tecnico-v2.1.
+4. Validar conversacion y persistencia.
+5. Confirmar commit y push.
+6. Retomar investigacion web y agentes.
+
+No repetir benchmarks ni reindexar.
+No modificar Gemma ni eliminar V1/V2.
+Consultar checkpoint y ROADMAP.md.
+
+Detalle:
+rag/haystack/hayhooks/CHECKPOINT-20261207.md
+
+---
+
 ## 2026-12-06 — A07-G1 truncado; siguiente síntesis GPT-OSS
 Usuario confirma GPT-OSS high-temp-low accesible18080. Auditoría 8192 tokens/110.04s,length, contenido vacío,37361 caracteres de razonamiento. Detecta ausencia local sin respaldo pero comparte errores GIN/B-tree/BRIN y recencia con Gemma; redundancia. No repetir auditoría exhaustiva ahora. Próximo paso exacto CT255: git pull --ff-only; python3 -u rag/agent/probes/research-gptoss-replay-v1.py --case synthesis. Misma evidencia y mensajes A08-A, configuración propia validada. Después revisar y restaurar Gemma CT250; no modificar units. No afirmar utilidad de auditor multimodelo ni inferioridad general. Trazas locales preservadas.
 

@@ -1,4 +1,23 @@
 # Historial
+
+## 2026-12-07 — Skynet Tecnico V2.1
+
+- Integrada recuperacion adaptativa por dominio.
+- Incorporada procedencia real de las ventanas.
+- Corregido seguimiento conversacional.
+- Corregido escapado del clasificador.
+- Separadas consultas GENERAL de evidencia tecnica.
+- Configurado arranque secuencial de Hayhooks.
+- Tests unitarios: 30/30.
+- Despliegue: 3/3 pipelines.
+- Aceptacion funcional supervisada con reservas.
+- Verificada conectividad desde CT257.
+- Documentadas limitaciones y mejoras futuras.
+- Integracion final Open WebUI pendiente.
+- V1 y V2 preservados.
+
+---
+
 ## 2026-12-02
 - Confirmado inventario llama.cpp b12413 y disponibilidad de modelos.
 - Completada exploración GPT-OSS y diagnóstico de interacción JSON Schema/tools.

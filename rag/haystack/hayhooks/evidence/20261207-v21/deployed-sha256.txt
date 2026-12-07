@@ -1,0 +1,2 @@
+ae8b72a15b7df6f1e9e322f0ded73dcda1f001bbb8bf6006206b313f711bf0d1  rag/haystack/hayhooks/skynet-tecnico-v2.1/pipeline_wrapper.py
+ae8b72a15b7df6f1e9e322f0ded73dcda1f001bbb8bf6006206b313f711bf0d1  /opt/haystack/pipelines/skynet-tecnico-v2.1/pipeline_wrapper.py

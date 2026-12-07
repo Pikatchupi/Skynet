@@ -1,5 +1,86 @@
 # Hoja de ruta Skynet
 
+## 2026-12-07 — Skynet Tecnico V2.1
+
+ESTADO VIGENTE. Prevalece sobre instrucciones anteriores
+incompatibles. Conservar todo el historico.
+
+### Fase RAG
+
+- [x] Haystack como motor operativo.
+- [x] Corpus 44 PDF / 51810 fragmentos.
+- [x] Recuperacion hibrida y proteccion exacta.
+- [x] Continuidad y procedencia documental.
+- [x] Clasificacion y recuperacion adaptativa.
+- [x] Seguimiento conversacional.
+- [x] Separacion GENERAL/RAG.
+- [x] Tests 30/30.
+- [x] Despliegue Hayhooks 3/3.
+- [x] Aceptacion funcional supervisada.
+- [x] Conectividad desde CT257.
+- [ ] Integracion y conversacion real Open WebUI.
+- [ ] Confirmar commit y push del checkpoint.
+
+Mantener Skynet Chat y Skynet Tecnico separados.
+El enrutamiento automatico es deseable, no obligatorio.
+No reabrir desarrollo RAG sin defecto relevante demostrado.
+
+### Proximas fases
+
+- [ ] Busqueda web y contraste de fuentes oficiales.
+- [ ] Reutilizar experimentos A04-A08 existentes.
+- [ ] Herramientas, permisos y seguridad de agentes.
+- [ ] Diagnostico iterativo de solo lectura.
+- [ ] Evaluar Qwen4 35B MoE como candidato futuro.
+- [ ] Evaluar Strata en entorno aislado.
+- [ ] Evaluar Hermes y alternativas equivalentes.
+- [ ] Codex CLI y entorno de desarrollo dedicado.
+- [ ] Evaluar Git propio Forgejo/Gitea y acceso API.
+- [ ] Agente local de programacion.
+
+### Mejoras RAG para tiempo disponible
+
+Prioridad alta:
+- [ ] Referencias documentales deterministas.
+- [ ] Recuperacion complementaria para SQL diagnostico.
+- [ ] Verificacion de vistas, columnas y afirmaciones.
+- [ ] Autenticacion, permisos y trazabilidad operativa.
+
+Prioridad media:
+- [ ] Traduccion automatica controlada.
+- [ ] Definiciones frente a menciones.
+- [ ] Consultas ambiguas y multidominio.
+- [ ] Deduplicacion y etiquetas unicas.
+- [ ] Eliminar dependencia del conteo fijo del corpus.
+- [ ] Ingestion especializada.
+- [ ] Ampliar documentacion SAP, Red Hat y otros.
+- [ ] Revisar versiones Solaris unknown.
+- [ ] Cancelacion segura del streaming.
+- [ ] Memoria persistente supervisada.
+- [ ] Enrutamiento automatico Chat/Tecnico.
+- [ ] Evaluar interfaces alternativas.
+
+Prioridad baja:
+- [ ] Evitar busqueda inicial en GENERAL.
+- [ ] Optimizacion TEI CPU.
+- [ ] Velocidad, concurrencia y consumo.
+- [ ] Contextos 128K/256K si aportan valor.
+- [ ] MTP/DFlash segun compatibilidad.
+
+### Metodologia permanente
+
+Investigar configuraciones exitosas y reproducibles.
+Contrastar documentacion oficial y experiencias reales.
+Verificar en hardware propio.
+Fiabilidad antes de velocidad.
+No repetir pruebas terminadas sin justificacion.
+Promover candidatos solo con evidencias y rollback.
+
+Checkpoint:
+rag/haystack/hayhooks/CHECKPOINT-20261207.md
+
+---
+
 ## 2026-12-07 — Prioridad operativa y separación de ingestión especializada
 Decisión explícita del usuario: evitar que el desarrollo de ingestión especializada retrase el hito principal de disponer de Skynet operativo. Esta sección prevalece sobre planes anteriores incompatibles.
 - [x] Índice candidato skynet-hs-multi-lexical-v1: 51810 documentos, hashes íntegros, original intacto, reindex 16.262 s y total 78.56 s.

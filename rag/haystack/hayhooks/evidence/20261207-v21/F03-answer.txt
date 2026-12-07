@@ -1,0 +1,28 @@
+Para diagnosticar problemas en una base de datos Oracle 19c, la documentación describe diversos métodos y herramientas, clasificados principalmente en enfoques reactivos, proactivos y de recolección de datos adicionales.
+
+**Hechos respaldados por la documentación**
+
+**1. Identificación reactiva de problemas**
+* **Support Workbench (en Cloud Control):** Permite visualizar problemas y su historial en un periodo de tiempo específico. Desde aquí se pueden ver incidentes, detalles del problema y realizar diagnósticos adicionales [D1, D3].
+* **Adición manual al ADR (Automatic Diagnostic Repository):** Es posible añadir problemas manualmente al ADR para que sigan el flujo de trabajo de investigación [D1, D4].
+* **Creación manual de incidentes:** Se puede utilizar la utilidad **ADRCI** (Automatic Diagnostic Repository Command Interpreter) para crear incidentes de forma manual mediante el comando `adrci> dde create incident type incident_type` [D1, D4].
+
+**2. Identificación proactiva (Health Monitor)**
+* **Health Monitor:** Es un marco de trabajo para ejecutar comprobaciones de diagnóstico. Estas comprobaciones pueden ejecutarse de dos formas:
+    * **Reactiva:** El sistema ejecuta comprobaciones automáticamente en respuesta a un error crítico [D4].
+    * **Manual:** El DBA puede ejecutarlas manualmente utilizando el paquete PL/SQL `DBMS_HM` o a través de la interfaz de Cloud Control [D4].
+* Las comprobaciones de Health Monitor pueden detectar fallos en archivos, corruptions (bloques físicos y lógicos), errores en undo/redo y en el diccionario de datos [D4].
+
+**3. Recolección de datos y herramientas de diagnóstico adicionales**
+* **Logs y archivos de traza:** Se puede recolectar información diagnóstica adicional utilizando el *alert log* y los archivos de traza (*trace files*) [D1].
+* **SQL Test Case Builder:** Herramienta que recopila automáticamente la información necesaria para reproducir un problema en una instancia de base de datos diferente [D1, D3].
+* **Oracle Advisors:**
+    * **Data Recovery Advisor:** Para abordar bloques corruptos, archivos corruptos o faltantes y otros fallos de datos [D1].
+    * **SQL Repair Advisor:** Para fallos en sentencias SQL [D1]. Se puede ejecutar mediante el paquete **`DBMS_SQLDIAG`** utilizando subprogramas como `CREATE_DIAGNOSIS_TASK`, `EXECUTE_DIAGNOSIS_TASK` y, a partir de Oracle 19c, el subprograma único `SQL_DIAGNOSE_AND_REPAIR` [D5].
+
+**Fuentes:**
+* [D1] Archivo: `oracle-db_19c_administrators-guide_E96348-21.pdf`; páginas físicas: 481, 482, 483.
+* [D3] Archivo: `oracle-db_19c_administrators-guide_E96348-21.pdf`; páginas físicas: 476, 477, 478.
+* [D4] Archivo: `oracle-db_19c_administrators-guide_E96348-21.pdf`; páginas físicas: 484, 485, 486.
+* [D5] Archivo: `oracle-db_19c_administrators-guide_E96348-21.pdf`; páginas físicas: 522, 523.
+* [D6] Archivo: `oracle-db_19c_administrators-guide_E96348-21.pdf`; páginas físicas: 478, 479.

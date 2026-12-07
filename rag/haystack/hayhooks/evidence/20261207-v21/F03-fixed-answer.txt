@@ -1,0 +1,15 @@
+La documentación proporcionada no especifica un procedimiento de diagnóstico paso a paso para el error **ORA-01552**. La cobertura de la información para este error específico se limita a su causa y a las acciones recomendadas.
+
+**Hechos respaldados por la documentación**
+
+* **Indicador de diagnóstico para ORA-01552:** El diagnóstico de la causa debe centrarse en determinar si se está intentando realizar una operación en un tablespace que no es del sistema utilizando el segmento de rollback del sistema, especialmente si se trata de una base de datos clonada [D1].
+* **Fuentes generales de diagnóstico en otros errores:** Para otros errores de la base de datos presentes en el documento, la documentación sugiere buscar información diagnóstica adicional en los siguientes lugares:
+    * La pila de errores (*error stack*) [D2].
+    * Los archivos de traza (*trace files*) [D2, D3, D4].
+    * El *alert log* [D3].
+
+**Fuentes:**
+[D1] Archivo: `oracle-db_19c_error-messages_E95938-07.pdf`; página física del ancla: 2204.
+[D2] Archivo: `oracle-db_19c_error-messages_E95938-07.pdf`; página física del ancla: 2150.
+[D3] Archivo: `oracle-db_19c_error-messages_E95938-07.pdf`; página física del ancla: 3355.
+[D4] Archivo: `oracle-db_19c_error-messages_E95938-07.pdf`; página física del ancla: 2111.

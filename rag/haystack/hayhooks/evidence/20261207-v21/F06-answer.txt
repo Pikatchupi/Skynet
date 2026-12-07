@@ -1,0 +1,14 @@
+**Hechos respaldados por la documentación:**
+
+* La documentación técnica proporcionada (fragmentos de los archivos `postgresql_18.7_documentation.pdf` [D1, D4], `postgresql_15.20_documentation.pdf` [D2, D6], `postgresql_17.12_documentation.pdf` [D3] y `postgresql_16.16_documentation.pdf` [D5]) trata exclusivamente sobre el almacenamiento físico de bases de datos PostgreSQL.
+* Los contenidos incluyen detalles sobre la técnica **TOAST** (The Oversized-Attribute Storage Technique), la gestión de **tablespaces**, la estructura de directorios en **PGDATA**, el uso de la función `pg_relation_filepath()` y la creación de archivos temporales [D1, D2, D3, D4, D5, D6].
+* **No existe información en la documentación suministrada sobre cocina, recetas o la preparación de una tortilla.**
+
+**Conocimiento general (no verificado en la documentación):**
+
+Para hacer una tortilla básica (tipo española), generalmente se siguen estos pasos:
+1. **Ingredientes:** Huevos, patatas (papas), aceite de oliva y sal (opcionalmente cebolla).
+2. **Preparación de la patata:** Pelar y cortar las patatas en láminas finas.
+3. **Fritura:** Freír las patatas en abundante aceite de oliva hasta que estén tiernas. Si se desea, se puede freír cebolla junto con la patata.
+4. **Mezcla:** Escurrir el aceite de las patatas y mezclarlas en un bol con los huevos batidos y sal.
+5. **Cuajado:** Verter la mezcla en una sartén con una pequeña cantidad de aceite caliente. Cuando la base esté cuajada, se utiliza un plato para darle la vuelta a la tortilla y cocinar el otro lado.

@@ -1,0 +1,19 @@
+No se ha encontrado ninguna referencia o definición para el término "**zona no global**" en los fragmentos de la documentación proporcionada.
+
+**Hechos respaldados por la documentación:**
+
+La documentación técnica suministrada aborda diversos conceptos bajo el descriptor "global", pero ninguno corresponde a una "zona no global":
+
+*   **Oracle Database (19c, 12.2, 11.2):**
+    *   **Global Temporary Tables:** Tablas cuya definición es visible para todas las sesiones, pero cuyos datos son visibles solo para la sesión que los inserta [D1, pág. 36 (física 889/890)].
+    *   **Global Object Name:** Nombre de un objeto remoto que puede ser completo o parcial [D2, pág. 39 (física 1432)].
+    *   **Global Database Name:** Nombre completo que identifica de forma única a una base de datos (ej. `database_name.database_domain`) [D3, pág. 4 (física 433)].
+    *   **Global Cache Service (GCS) / Global Enqueue Service (GES):** Servicios y procesos en entornos Oracle RAC que coordinan el acceso a bloques de datos y encolados de forma global entre instancias [D3, pág. 4 (física 433)].
+    *   **Global Cache Blocks/Statistics:** Estadísticas relacionadas con el movimiento y manejo de bloques de caché en entornos RAC [D4, pág. 1248-1250].
+
+*   **PostgreSQL (16.16):**
+    *   **Timezone abbreviations / Zone name:** Se discuten las abreviaturas de zonas horarias y los nombres de zonas (referenciando la base de datos de zonas horarias IANA) para la configuración de fechas y horas [D6, pág. 2582-2583].
+
+**Conocimiento general no verificado localmente:**
+
+Fuera del contexto de los documentos entregados, el término "zona" suele asociarse a conceptos de segmentación (como en Solaris Zones o zonas de seguridad de red), pero no hay evidencia en los archivos de que este término se utilice en combinación con el adjetivo "no global".

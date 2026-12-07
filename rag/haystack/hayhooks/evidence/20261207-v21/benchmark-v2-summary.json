@@ -1,0 +1,69 @@
+{
+  "V2-BASE": {
+    "total": 100,
+    "positive": {
+      "EVIDENCE_CANDIDATE": 69,
+      "PARTIAL": 9,
+      "MISS": 12
+    },
+    "negative": {
+      "NEGATIVE_NO_ANCHOR": 10
+    },
+    "avg_ms": 67.84,
+    "pending": [
+      "V023",
+      "V034",
+      "V045",
+      "V046",
+      "V047",
+      "V049",
+      "V056",
+      "V063",
+      "V067",
+      "V069",
+      "V070",
+      "V071",
+      "V074",
+      "V076",
+      "V078",
+      "V080",
+      "V081",
+      "V082",
+      "V083",
+      "V084",
+      "V085"
+    ]
+  },
+  "V2-EXPLICIT": {
+    "total": 100,
+    "positive": {
+      "EVIDENCE_CANDIDATE": 72,
+      "PARTIAL": 15,
+      "MISS": 3
+    },
+    "negative": {
+      "NEGATIVE_NO_ANCHOR": 10
+    },
+    "avg_ms": 73.59,
+    "pending": [
+      "V023",
+      "V043",
+      "V045",
+      "V046",
+      "V056",
+      "V064",
+      "V067",
+      "V074",
+      "V076",
+      "V077",
+      "V080",
+      "V081",
+      "V083",
+      "V084",
+      "V085",
+      "V088",
+      "V089",
+      "V090"
+    ]
+  }
+}

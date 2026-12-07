@@ -1,0 +1,36 @@
+test_catalog (test_pipeline.Tests.test_catalog) ... ok
+test_change (test_pipeline.Tests.test_change) ... ok
+test_compare_known (test_pipeline.Tests.test_compare_known) ... ok
+test_compare_unknown (test_pipeline.Tests.test_compare_unknown) ... ok
+test_error_stream (test_pipeline.Tests.test_error_stream) ... {"pipeline": "skynet-tecnico-v2.1", "turn": "test", "status": "generation_error", "elapsed_ms": 0.01, "error_type": "RuntimeError"}
+ok
+test_follow (test_pipeline.Tests.test_follow) ... ok
+test_general (test_pipeline.Tests.test_general) ... ok
+test_missing_exact (test_pipeline.Tests.test_missing_exact) ... ok
+test_pages (test_pipeline.Tests.test_pages) ... ok
+test_product (test_pipeline.Tests.test_product) ... ok
+test_punctuation (test_pipeline.Tests.test_punctuation) ... ok
+test_query (test_pipeline.Tests.test_query) ... ok
+test_retrieval (test_pipeline.Tests.test_retrieval) ... ok
+test_strict (test_pipeline.Tests.test_strict) ... ok
+test_unknown_version (test_pipeline.Tests.test_unknown_version) ... ok
+test_version (test_pipeline.Tests.test_version) ... ok
+test_ambiguous (test_adaptive.AdaptiveTests.test_ambiguous) ... ok
+test_budget (test_adaptive.AdaptiveTests.test_budget) ... ok
+test_classifier_error (test_adaptive.AdaptiveTests.test_classifier_error) ... ok
+test_comparison (test_adaptive.AdaptiveTests.test_comparison) ... ok
+test_domain_missing (test_adaptive.AdaptiveTests.test_domain_missing) ... ok
+test_domain_present (test_adaptive.AdaptiveTests.test_domain_present) ... ok
+test_exact_identifier (test_adaptive.AdaptiveTests.test_exact_identifier) ... ok
+test_explicit_product (test_adaptive.AdaptiveTests.test_explicit_product) ... ok
+test_general (test_adaptive.AdaptiveTests.test_general) ... ok
+test_other (test_adaptive.AdaptiveTests.test_other) ... ok
+test_retry_error (test_adaptive.AdaptiveTests.test_retry_error) ... ok
+test_unmatched (test_adaptive.AdaptiveTests.test_unmatched) ... ok
+test_wrong_extra_domain (test_adaptive.AdaptiveTests.test_wrong_extra_domain) ... ok
+test_follow_complex_question (test_regression.RegressionTests.test_follow_complex_question) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.002s
+
+OK

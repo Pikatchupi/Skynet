@@ -1,0 +1,1 @@
+La documentación local no cubre la versión solicitada: oracle-db 23c. No la sustituiré por otra versión.
