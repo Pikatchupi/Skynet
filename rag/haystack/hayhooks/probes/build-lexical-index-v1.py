@@ -40,7 +40,11 @@ def main():
     assert props["embedding"]["method"]["space_type"]=="cosinesimil"
     assert props["content"]["type"]=="text" and props["title"]["type"]=="keyword"
     settings=c.indices.get_settings(index=SRC)[SRC]["settings"]["index"]
-    assert str(settings.get("knn.derived_source.enabled",settings.get("knn",{}).get("derived_source",{}).get("enabled",""))).lower()=="false", "Check original vector source settings"
+    # Flat settings avoid ambiguity between scalar knn and nested settings.
+    flat=c.indices.get_settings(index=SRC,flat_settings=True)[SRC]["settings"]
+    derived=flat.get("index.knn.derived_source.enabled")
+    print("SOURCE_DERIVED_SOURCE_SETTING",repr(derived),flush=True)
+    assert str(derived).lower()=="false", "Check original vector source settings; refusing to assume vectors are stored"
     analysis=copy.deepcopy(settings.get("analysis",{}))
     analysis.setdefault("tokenizer",{})["skynet_technical_tokenizer"]={"type":"pattern","pattern":PATTERN,"group":0}
     analysis.setdefault("filter",{})["skynet_stop_es"]={"type":"stop","stopwords":"_spanish_"}
