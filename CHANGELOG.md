@@ -1,3 +1,28 @@
+## 2026-12-07 - Open WebUI operational integration
+
+### Added
+- Operational integration checkpoint.
+- Non-admin validation of both user-facing profiles.
+- Explicit Skynet Chat generation limit of 8192 tokens.
+
+### Changed
+- Disabled global automatic titles, tags and follow-ups.
+- Reduced observed engine occupation from approximately
+  99 seconds to 27 seconds in a single controlled comparison.
+
+### Verified
+- Effective generation limit and normal slot release.
+- Hayhooks V2.1 routing, product/version filters,
+  protected technical anchor and evidence provenance.
+- Successful streaming completion.
+
+### Known issues
+- Runaway generation root cause not established.
+- Cancellation propagation and concurrency require validation.
+- RAG usage accounting remains incomplete.
+
+---
+
 # Historial
 
 ## 2026-12-07 — Skynet Tecnico V2.1

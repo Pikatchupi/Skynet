@@ -1,3 +1,20 @@
+## 2026-12-07 - Operational integration completed
+
+- [x] Skynet RAG V2.1 integrated with Open WebUI.
+- [x] Skynet Chat and Skynet Tecnico validated with non-admin user.
+- [x] Skynet Chat generation limit set to 8192 and verified.
+- [x] Unnecessary auxiliary inference tasks disabled.
+- [x] Technical retrieval and document provenance verified.
+- [ ] Web search, reading, verification and source cross-checking.
+- [ ] Agent and tool integration.
+- [ ] Skynet 3.0: evaluate Qwen4 35B MoE.
+- [ ] Strata and performance optimization.
+
+Technical debt and evidence:
+`rag/haystack/hayhooks/CHECKPOINT-20261207-OPENWEBUI.md`
+
+---
+
 # Hoja de ruta Skynet
 
 ## 2026-12-07 — Skynet Tecnico V2.1

@@ -1,3 +1,26 @@
+## 2026-12-07 - Latest operational checkpoint
+
+Status: Skynet RAG V2.1 integrated and validated for supervised use.
+
+- Active Open WebUI: CT257.
+- Active LLM: Gemma 4 26B A4B IT Q8_0.
+- Active technical pipeline: skynet-tecnico-v2.1.
+- Skynet Chat max_tokens: 8192.
+- Global title, tags and follow-up generation: disabled.
+- Non-admin access to both profiles verified.
+- Chat validation: 1407 generated tokens at 53.10 tokens/s.
+- Technical validation: ORA-01552, Oracle 19c.
+- Retrieval: 78.15 ms; complete stream: 53.175 s.
+- Slot release and absence of auxiliary tasks verified.
+
+Next action: review existing web and agent probes,
+then implement web evidence retrieval and cross-checking.
+
+Detailed checkpoint and unresolved limitations:
+`rag/haystack/hayhooks/CHECKPOINT-20261207-OPENWEBUI.md`
+
+---
+
 # Punto de control — 2026-12-03
 
 ## 2026-12-07 — Skynet Tecnico V2.1
