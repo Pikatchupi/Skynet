@@ -143,7 +143,15 @@ def main():
         exact=bm[DST].run(query=q,filters=f,custom_query=custom(f,anchor))["documents"] if anchor else []
         if anchor:
             pattern=re.compile(r"(?<![\w.$/@-])"+re.escape(anchor)+r"(?![\w.$/@-])",re.I)
-            assert all(pattern.search(d.content or "") for d in exact)
+            # Native tokenizer allows punctuation at token boundaries when not
+            # followed by a word. The independent Python regex is conservative
+            # and can disagree (e.g. ORA-04031. at end of a sentence).
+            # Record disagreements and exclude unverified hits, rather than
+            # aborting the whole diverse screening or silently accepting them.
+            rejected=[d for d in exact if not pattern.search(d.content or "")]
+            if rejected:
+                emit("BOUNDARY_REVIEW",{"id":i,"anchor":anchor,"hits":[{"id":d.id,"file":d.meta.get("file_name"),"page":d.meta.get("page_number"),"samples":[(d.content or "")[max(0,m.start()-45):m.end()+45] for m in re.finditer(re.escape(anchor),d.content or "",re.I)][:5]} for d in rejected]})
+            exact=[d for d in exact if pattern.search(d.content or "")]
         base=join.run(documents=[copy.deepcopy(old),copy.deepcopy(vectors)])["documents"]
         clean=join.run(documents=[copy.deepcopy(stop),copy.deepcopy(vectors)])["documents"]
         # Exact-only is tested only for primary identifier lookups, not multipart diagnosis.
