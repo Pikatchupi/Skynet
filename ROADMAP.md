@@ -1,5 +1,16 @@
 # Hoja de ruta Skynet
 
+## 2026-12-07 — Prioridad operativa y separación de ingestión especializada
+Decisión explícita del usuario: evitar que el desarrollo de ingestión especializada retrase el hito principal de disponer de Skynet operativo. Esta sección prevalece sobre planes anteriores incompatibles.
+- [x] Índice candidato skynet-hs-multi-lexical-v1: 51810 documentos, hashes íntegros, original intacto, reindex 16.262 s y total 78.56 s.
+- [x] STOP elimina falso positivo reproducible; TECH/TITLE indiscriminados no aportan mejora clara. Exact term nativo validado en cuatro casos. Batería amplia ejecutada, evidencias locales broad-retrieval-v1-*.json. Las métricas de términos no certifican calidad semántica. Discrepancias de frontera por puntuación registradas; no confundir con fallo del analizador.
+- [x] Auditoría PDF: 44/44 con marcadores válidos, 42273 páginas, profundidad máxima 8, 27.22 s, cero errores. Muchos destinos en misma página; no asignar sección fina por página sin verificar. API instalada admite meta_fields_to_embed. Extracción actual PyPDF/Poppler, split300/50, reparaciones verificadas de identificadores que deben conservarse.
+- [ ] ACTIVO: prueba acotada de enriquecimiento con metadatos existentes, sin cambiar fragmentos ni extractor; comparar con baseline usando mismo BGE-M3 y corpus. No iniciar desarrollo de perfiles especializados ni instalar nuevos extractores. Si no mejora claramente, seguir con embeddings actuales.
+- [ ] Integrar STOP y protección exacta, filtros de producto/versión opcionales y dinámicos, preguntas generales y seguimientos. No exigir versión salvo necesidad real. Mantener respaldo reversible. Validar conversaciones reales desde Open WebUI, nuevas preguntas, evidencia insuficiente y distinción entre conocimiento general y documental.
+- [ ] Hito principal: asistente técnico utilizable y fiable en pruebas reales; no perseguir perfección de recuperación antes de uso. No afirmar despliegue o aceptación todavía.
+- [ ] PROYECTO POSTERIOR independiente: ingestión documental especializada al incorporar próxima tanda de documentación. Perfiles reutilizables para errores, referencias y administración/procedimientos inicialmente; clasificación, marcadores/coordenadas, tablas, limpieza, trazabilidad y validación. Investigación y feedback externo por cada hallazgo, configuraciones reproducibles y verificación local antes de aplicar. Ampliar perfiles solo según necesidad. No es requisito para el hito operativo actual.
+
+
 ## 2026-12-06 — A07-G1 diagnóstico
 - [x] GPT-OSS auditoría8192: truncada; razonamiento comparte errores clave de Gemma. No informe final evaluable.
 - [ ] ACTIVO: GPT-OSS síntesis A08-A replay, luego evaluación y restauración Gemma.
