@@ -1,3 +1,25 @@
+## 2026-12-08 — AR03 checkpoint vigente (prevalece sobre pendientes antiguos incompatibles)
+
+Detalle reproducible: [CHECKPOINT-20261208-AR03](rag/agent/benchmark/CHECKPOINT-20261208-AR03.md).
+
+- [x] AR01 runner y casos publicados; ejecución 40 escenarios /45 turnos completada.
+- [ ] AR01 evaluación semántica completa por turno, sin repetir baseline.
+- [x] AR02 auditoría HTTP, plantilla, preserve_thinking y sampling; mantener baseline.
+- [x] AR03-A/B/C agente Haystack y MCP oficiales operativos.
+- [x] AR03-D1/D2 descartar Chat Completions y vLLM para transporte íntegro de razonamiento.
+- [x] AR03-D3/D4 Responses recibe y serializa razonamiento.
+- [x] AR03-D5–D8 aislar HTTP400 multiturno y validar normalización experimental assistant type=message; delta171 tokens con histórico habilitado, 0 deshabilitado.
+- [ ] **Siguiente paso exacto:** comprobar upstream llama.cpp PR32150 e issue26394, valorar solución oficial/Anthropic/normalización mínima; no actualizar baseline activo. AR03-E generación multiturno real y captura antes de batería.
+- [ ] AR04 controles nativos after_tool/State/on_exit/after_run, suficiencia documental y SQL verificado; comparar sin/con hooks y preserve_thinking si procede.
+- [ ] Automatización runner con perfil local, sin credenciales en Git; no lanzar pruebas largas hasta cerrar AR03-E.
+- [ ] Web externa y contraste después de fiabilidad.
+- [ ] Hermes: regresión específica de transporte de razonamiento, Responses assistant type, tool IDs y seguimiento, streaming, permisos; reutilizar pruebas AR02/AR03, no asumir defecto ni repetir toda la investigación.
+- [ ] Qwen4 35B MoE fase3.0: laboratorio aislado, puerto8081, GPU exclusiva, preservar/restaurar Gemma; verificar modelos/configuración y benchmark fiabilidad antes de velocidad.
+- [ ] Observabilidad nativa y Panoptes candidato posterior; AgentTool/SearchableToolset/SkillToolset futuros; LAB01 auditoría NAS/homelab y SKYNET-SELF autoauditoría supervisada.
+- [x] Principio 0 acordado: agotar opciones existentes antes de código propio, permitido si ventaja demostrable; ver AGENTS.md.
+
+---
+
 ## 2026-12-08 — Skynet Agent V1.1
 
 - [x] Correct Open WebUI provider to llama.cpp.
