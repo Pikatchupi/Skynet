@@ -225,9 +225,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan-dir",type=Path,help="Reuse saved autonomous plan")
     parser.add_argument("--question",help="Generate plan from a new question")
+    parser.add_argument("--previous-turn",type=Path,help="Use previous turn user context, never its retrieved evidence")
     args = parser.parse_args()
     if bool(args.plan_dir) == bool(args.question):
         parser.error("Choose exactly one of --plan-dir and --question")
+    if args.previous_turn and not args.question:
+        parser.error("--previous-turn requires --question")
     os.umask(0o077)
     out = Path(tempfile.mkdtemp(prefix="skynet-ar06-run-"))
     print("Evidence:",out,flush=True)
@@ -238,6 +241,25 @@ def main():
         plan=json.loads((args.plan_dir/"plan.json").read_text())
     else:
         question=args.question
+        if args.previous_turn:
+            previous=args.previous_turn
+            history_file=previous/"user-history.json"
+            history=json.loads(history_file.read_text()) if history_file.exists() else [
+                json.loads((previous/"original-question.json").read_text())]
+            if not isinstance(history,list) or not all(isinstance(t,str) and t.strip() for t in history):
+                raise ValueError("Invalid user history")
+            if len(history)>8:
+                raise ValueError("Follow-up candidate supports at most eight previous user turns")
+            save("user-history.json",history+[question])
+            save("current-question.json",question)
+            question=("Contexto de los turnos anteriores del usuario (no son nuevas tareas):\n"+
+                      "\n".join(f"Turno {i}: {t}" for i,t in enumerate(history,1))+
+                      "\n\nPetición actual del usuario: "+question+
+                      "\nResponde únicamente a la petición actual. Conserva el contexto técnico y las restricciones "
+                      "aplicables de los turnos anteriores, salvo cambios explícitos del usuario. "
+                      "Recupera documentación nueva para los objetivos actuales; no presupongas que una respuesta anterior es evidencia.")
+        else:
+            save("user-history.json",[question])
         plan=P["make_plan"](question,save)
     save("original-question.json",question)
     save("plan.json",plan)
