@@ -36,3 +36,9 @@ El evaluador nativo `FaithfulnessEvaluator` es un candidato para revisión futur
 | Replay con objetivos separados | `~/skynet-ar04-multi-sqombbim` |
 
 El siguiente hito es verificar un plan obtenido de preguntas naturales y una comprobación explícita de cobertura por requisito. Reutilizar la evidencia común sin duplicarla en el contexto. Incorporar los fallos de versión y los SQL inválidos de AR01 como regresión comparativa. Mantener el servicio estable intacto.
+
+## Ensayo sin inferencia — evidencia común
+
+El piloto agrupa consultas idénticas antes de invocar MCP y serializa una vez cada extracto compartido, con una lista explícita de fuentes autorizadas en cada objetivo. Sobre la recuperación ya archivada del lote mixto, el cuerpo de evidencia bajó de 39.295 a 28.048 caracteres: tres objetivos y cuatro extractos distintos. El replay de composición conservó las fuentes compartidas de PostgreSQL, aisló las de Oracle y mantuvo la bandera `missing_exact`. En el lote de Oracle, los objetivos de rollback y transacciones siguieron teniendo conjuntos de fuentes disjuntos, y se conservaron los estados terminales. Auditoría privada en CT255: `~/skynet-ar04-offline.IeZ46B3w/offline-audit.json`.
+
+No se consultó MCP, no se invocó Gemma y no se repitió AR01. Esta medición es de caracteres del cuerpo y no certifica el ahorro exacto en tokens ni el comportamiento de la síntesis con el nuevo formato. El siguiente ensayo con generación deberá comprobar cobertura, fuga de versión y coherencia de las proyecciones SQL con los casos candidatos del [informe AR01](AR01-SEMANTIC-REVIEW.md).
