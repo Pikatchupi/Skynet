@@ -1,3 +1,9 @@
+## 2026-12-08 — AR04, controles experimentales
+
+- AR03-E completó los casos complementarios de identificador ausente, versión no disponible y pregunta general.
+- Añadidos replays reproducibles para contador previo, procedencia de citas y alcance de la abstención. El caso vivo `missing_exact` pasa con un solo paso de Gemma y respuesta acotada a los resultados locales.
+- La síntesis estructurada acotada resolvió las páginas desde metadatos. Se registraron un agotamiento de salida sin mensaje final y una discrepancia entre explicación y SQL. Sin cambios en producción.
+
 ## 2026-12-08 — AR01–AR03, checkpoint experimental
 
 - AR01 runner/cases publicados, 40 escenarios /45 turnos ejecutados; evaluación semántica pendiente.

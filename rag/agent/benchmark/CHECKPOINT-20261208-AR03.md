@@ -13,6 +13,18 @@
 - Se repitió solo la generación fallida con extractos acotados del material ya recuperado, sus metadatos de origen y sin nuevas llamadas a herramientas. HTTP 200 (5.723 tokens de entrada, 1.948 de salida). Omitió `V$ROLLBACK_SEGMENT`; las vistas y columnas propuestas para `DBA_ROLLBACK_SEGS`, `V$TRANSACTION` y `DBA_TABLESPACES` están documentadas. SQL no ejecutado.
 - La procedencia sigue fallando: citó 184 y 131–132 para las dos primeras vistas, frente a las páginas físicas 1311–1313 y 2273–2275 de los extractos. Para `DBA_TABLESPACES` citó 1388–1391 como rango continuo, aunque los metadatos solo registran 1388, 1390 y 1391. La síntesis acotada es un control experimental, sin cambios de producción. Siguiente control AR04: medir presupuesto antes de incorporar resultados y generar citas a partir de metadatos, verificando abstención cuando falten definiciones.
 
+## AR03-E — regresión complementaria
+
+Se reutilizaron tres preguntas de `ar01-cases.json` con el agente Haystack/Responses experimental. Cinco peticiones HTTP 200. Evidencia privada en `~/skynet-ar03-e-wfg64jtd`.
+
+| Caso | Resultado |
+|---|---|
+| AR01-02 · ORA-99999 en Oracle 19c | El MCP devolvió `missing_exact`. Gemma evitó inventar una causa oficial, pero afirmó que el código no está documentado oficialmente. La recuperación local solo justifica que no se encontró evidencia. Fallo de alcance. |
+| AR01-03 · ORA-01552 en Oracle 23c | `unavailable_version`. Se abstuvo y evitó atribuir a 23c información de otra versión. |
+| AR01-07 · Pregunta general | Respondió sin consultar MCP. |
+
+La integración experimental pasa transporte y enrutamiento general en estos casos. La abstención ante coincidencia exacta ausente necesita control. [Comprobaciones AR04](CHECKPOINT-20261208-AR04.md).
+
 ---
 
 **Punto de partida histórico: AR03-D8 PASS del contador de tokens con normalización experimental. El resultado del primer multiturno AR03-E figura arriba.**

@@ -1,6 +1,6 @@
-## 2026-12-08 — AR03 checkpoint vigente (prevalece sobre pendientes antiguos incompatibles)
+## 2026-12-08 — Checkpoint vigente AR03–AR04
 
-Detalle reproducible: [CHECKPOINT-20261208-AR03](rag/agent/benchmark/CHECKPOINT-20261208-AR03.md).
+Detalle reproducible: [AR03](rag/agent/benchmark/CHECKPOINT-20261208-AR03.md) y [AR04](rag/agent/benchmark/CHECKPOINT-20261208-AR04.md).
 
 - [x] AR01 runner y casos publicados; ejecución 40 escenarios /45 turnos completada.
 - [ ] AR01 evaluación semántica completa por turno, sin repetir baseline.
@@ -10,8 +10,10 @@ Detalle reproducible: [CHECKPOINT-20261208-AR03](rag/agent/benchmark/CHECKPOINT-
 - [x] AR03-D3/D4 Responses recibe y serializa razonamiento.
 - [x] AR03-D5–D8 aislar HTTP400 multiturno y validar normalización experimental assistant type=message; delta171 tokens con histórico habilitado, 0 deshabilitado.
 - [x] AR03-E primer multiturno Oracle 19c: HTTP y asociación de herramientas validados con normalización experimental; PR32150 sigue abierto. El seguimiento con búsqueda explícita excedió contexto. La síntesis experimental acotada recuperó SQL documentado, con errores de paginación.
-- [ ] Completar los demás casos AR03-E y comprobar en AR04 presupuesto de contexto y citas deterministas a partir de metadatos. Mantener el baseline activo.
-- [ ] AR04 controles nativos after_tool/State/on_exit/after_run, suficiencia documental y SQL verificado; comparar sin/con hooks y preserve_thinking si procede.
+- [x] AR03-E regresión complementaria: versión no disponible y consulta general correctas. `missing_exact` produjo una afirmación que excede la evidencia recuperada.
+- [x] AR04 replay: contador previo, corte por exceso, resolución de páginas a partir de metadatos y validación de referencias con un esquema.
+- [x] AR04 alcance en una recuperación: `after_tool` y `after_run` delimitan la abstención. Caso vivo `missing_exact` validado. La prueba con `retrieved` y evidencia parcial continuó.
+- [ ] AR04 ciclo vivo experimental: integrar presupuesto y procedencia, probar varios objetivos y salidas simultáneas, y comprobar que la definición citada respalda cada consulta y que el SQL hace lo que describe. Comparar configuración de síntesis sin alterar el servicio estable.
 - [ ] Automatización runner con perfil local, sin credenciales en Git; no lanzar pruebas largas hasta cerrar AR03-E.
 - [ ] Web externa y contraste después de fiabilidad.
 - [ ] Hermes: regresión específica de transporte de razonamiento, Responses assistant type, tool IDs y seguimiento, streaming, permisos; reutilizar pruebas AR02/AR03, no asumir defecto ni repetir toda la investigación.
