@@ -74,3 +74,6 @@ Pendiente verificar renderizado interno de plantilla llama.cpp.
 
 Ejecutar AR01 completo sin modificar el baseline V1.1.
 Evaluar resultados antes de incorporar busqueda web.
+
+## Actualización 2026-12-08 — ejecución completada
+AR01 completo: 40 escenarios, 45 turnos; run AR01-20261208-094115. Evaluación semántica completa pendiente, no repetir automáticamente. Auditoría de plantilla AR02 y pruebas Haystack AR03 posteriores documentadas en [checkpoint vigente](CHECKPOINT-20261208-AR03.md). Siguiente paso operativo AR03-E tras resolver compatibilidad Responses multiturno; prevalece sobre el siguiente paso histórico anterior.
