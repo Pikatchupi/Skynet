@@ -66,15 +66,35 @@ def interpret(history, catalog):
             v = re.match(r'\s*(?:(?:versi[oó]n|version|v)\s*)?(\d+c|\d+(?:\.\d+)+|\d+)(?![\w.]|\.\d)', tail, re.I)
             if v:
                 versions.setdefault(product, set()).add(v.group(1).lower())
+    revision_sensitive = bool(re.search(r'\b(?:cve|bug\w*|patch\w*|parche\w*|vulnerab\w*|regresi\w*|regressi\w*|security|seguridad|fix\w*|correcci\w*|release notes|notas de versi[oó]n)\b', search, re.I))
+    resolved_versions = {}
     missing = []
     branches = []
     for product in p:
         requested = versions.get(product, set())
-        # Never silently replace an explicit unavailable version.
+        # Resolve release families, not unrelated major releases.
+        resolved = set()
         for v in sorted(requested):
-            if v not in catalog[product]:
-                missing.append(f'{product} {v}')
-        valid = sorted(requested.intersection(catalog[product]))
+            if v in catalog[product]:
+                resolved.add(v)
+                continue
+            if product == 'oracle-db' and v in {'12', '12c'} and '12.2' in catalog[product] and not revision_sensitive:
+                resolved.add('12.2')
+                continue
+            if product == 'postgresql':
+                major = v.split('.')[0]
+                if major.isdigit() and int(major) >= 10:
+                    compatible = {x for x in catalog[product] if x.split('.')[0] == major}
+                    # Explicit minor-release substitutions are disabled for
+                    # patch/security questions and comparisons of releases.
+                    if compatible and not revision_sensitive and (
+                        v.isdigit() or len(requested) == 1
+                    ):
+                        resolved.update(compatible)
+                        continue
+            missing.append(f'{product} {v}')
+        valid = sorted(resolved)
+        resolved_versions[product] = valid
         if requested and not valid:
             continue
         for v in valid or [None]:
@@ -86,7 +106,7 @@ def interpret(history, catalog):
         filt = branches[0] if len(branches)==1 else {'operator':'OR','conditions':branches}
     blocked = bool(p and missing and not branches)
     # Unknown comparison side is retained in the original query and flagged to generator.
-    return {'question':q,'search':search,'filters':filt,'products':p,'versions':{k:sorted(v) for k,v in versions.items()},'unavailable':missing,'blocked':blocked,'comparison':comparison,'anchors':anchors(search),'strict':bool(STRICT.search(q))}
+    return {'question':q,'search':search,'filters':filt,'products':p,'versions':{k:sorted(v) for k,v in versions.items()},'resolved_versions':resolved_versions,'revision_sensitive':revision_sensitive,'unavailable':missing,'blocked':blocked,'comparison':comparison,'anchors':anchors(search),'strict':bool(STRICT.search(q))}
 
 
 def custom_query(filters, anchor=None):
@@ -462,6 +482,8 @@ class PipelineWrapper(BasePipelineWrapper):
             "products": plan["products"],
             "versions": plan["versions"],
             "unavailable": plan["unavailable"],
+            "resolved_versions": plan["resolved_versions"],
+            "revision_sensitive": plan["revision_sensitive"],
             "missing_exact": missing,
             "adaptive": decision,
             "documentation": source if status == "retrieved" else "",
@@ -470,6 +492,8 @@ class PipelineWrapper(BasePipelineWrapper):
                     "label": c["label"],
                     "id": c["id"],
                     "file": c["meta"].get("file_name"),
+                    "product": c["meta"].get("product"),
+                    "version": c["meta"].get("version"),
                     "pages": c["window_pages"],
                     "protected": c["protected"]
                 }
