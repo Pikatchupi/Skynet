@@ -1,3 +1,15 @@
+## 2026-12-08 — Checkpoint vigente AR03-D8
+
+**Reanudar aquí.** Detalle: [checkpoint AR01–AR03](rag/agent/benchmark/CHECKPOINT-20261208-AR03.md).
+
+Baseline operativo intacto: Gemma4 Q8_0 CT250 llama.cpp dd099a6bf :8080, Haystack 3.5.0/Hayhooks 2.5.0 CT255 :1416/:1417, Open WebUI CT257 V1.1. RAG V2.1 44 PDF/51810 fragmentos. Instalados mcp-haystack3.0.0 y vllm-haystack3.2.1 sin cambios de otras dependencias; pip check PASS. No adaptador ni parches de producción.
+AR01 completo 40/45; evaluación semántica final pendiente. AR02 confirma preserve_thinking histórico configurable. AR03-C Chat Completions PASS funcional 40.92s, pierde razonamiento. Responses oficial AR03-D3 PASS integración 43.804s, FAIL técnico (condición ASSM invertida). Razonamiento 544+1928 chars recibido y serializado. Multiturno falla HTTP400 por assistant sin type=message. AR03-D8 añadir solo ese atributo en payload experimental permite conteo: preserve=false 11649/11649; true 11820/11649. Turno herramienta delta171 en ambos modos. No validada generación multiturno ni solución permanente.
+
+**Próxima acción:** verificar upstream PR32150/issue26394, revisar alternativa oficial/Anthropic y decidir solución mantenible. Ejecutar AR03-E multiturno real y comprobar HTTP/plantilla antes de AR04 hooks y batería. No repetir pruebas cerradas ni alterar Gemma/servicios. No hay batería larga que dejar lanzada; no se ha consultado estado local en tiempo real.
+Hermes CT251: anotar regresión obligatoria de protocolo, reasoning, tool-call IDs y seguimiento, no afirmar que sufre defecto sin prueba. Principio 0 actualizado en AGENTS.md.
+
+---
+
 ## 2026-12-08 — Current integration baseline
 
 Skynet Agent V1.1 integration validated.
