@@ -192,7 +192,7 @@ def native_decision(question, evidence, router):
     return None
 
 
-def native_guard(audit, router):
+def native_guard(audit, router, scope_question=None, require_fresh=False):
     @hook
     def protect_delivery(state: State) -> None:
         messages = state.data["messages"]
@@ -213,7 +213,11 @@ def native_guard(audit, router):
                 except (ValueError, KeyError, TypeError, IndexError):
                     e = {}
                 evidence.append(e or {"status": "tool_error"})
-        decision = native_decision(messages[user].text, evidence, router)
+        decision = native_decision(scope_question or messages[user].text, evidence, router)
+        if require_fresh and not evidence:
+            decision = ("no_fresh_evidence",
+                        "No se ha realizado una nueva consulta documental para verificar "
+                        "el diagnóstico solicitado. No puedo presentar SQL como verificado.")
         audit["statuses"] = [e.get("status") for e in evidence]
         audit["guard"] = decision[0] if decision else "unchanged"
         if decision:
@@ -291,8 +295,29 @@ def native_cases(case_ids):
     print("RESULTS:", output, flush=True)
     for case_id in case_ids:
         case = cases[case_id]
-        assert len(case["questions"]) == 1 and not case.get("attachment")
-        question = case["questions"][0]
+        assert not case.get("attachment")
+        followup = case_id == "AR01-08"
+        question = case["questions"][-1]
+        history = []
+        active_prompt = prompt
+        scope_question = None
+        if followup:
+            # Reuse the successful archived first turn, not another inference.
+            prior = Path("/opt/haystack/benchmark/ar03-results/AR03-C-20261208-113407/summary.json")
+            first = json.loads(prior.read_text())
+            assert first["question"] == case["questions"][0]
+            assert first["prompt_raw_sha256"] == hashlib.sha256(prompt.encode()).hexdigest()
+            history = [ChatMessage.from_user(first["question"]),
+                       ChatMessage.from_assistant(first["answer"])]
+            scope_question = first["question"] + "\n" + question
+            active_prompt += (
+                "\n\nPara el diagnóstico de seguimiento, consulta nuevamente "
+                "search_knowledge antes de responder: busca las vistas y columnas "
+                "diagnósticas de la versión y producto de la pregunta anterior. "
+                "La respuesta anterior aporta contexto, no evidencia suficiente para SQL nuevo. "
+                "Si no puedes verificar vistas y columnas, omite ese SQL y explica qué falta."
+            )
+        history.append(ChatMessage.from_user(question))
         audit = {}
         generator = OpenAIChatGenerator(
             api_key=Secret.from_token("local"),
@@ -306,12 +331,14 @@ def native_cases(case_ids):
         print("\\nCASE:", case_id, flush=True)
         started = monotonic()
         try:
-            agent = Agent(chat_generator=generator, tools=tools, system_prompt=prompt,
-                          max_agent_steps=8, hooks={"after_run": [native_guard(audit, router)]})
-            response = agent.run(messages=[ChatMessage.from_user(question)])
+            agent = Agent(chat_generator=generator, tools=tools, system_prompt=active_prompt,
+                          max_agent_steps=8, hooks={"after_run": [
+                              native_guard(audit, router, scope_question, followup)]})
+            response = agent.run(messages=history)
         finally:
             tools.close()
         report = {"case": case_id, "question": question,
+                  "archived_first_turn": str(prior) if followup else None,
                   "seconds": round(monotonic()-started, 3),
                   "exit_reason": response["exit_reason"], "audit": audit,
                   "answer": response["messages"][-1].text,
@@ -328,7 +355,7 @@ def main():
     parser.add_argument("followup_trace", type=Path, nargs="?")
     parser.add_argument("--live-negative", action="store_true", help="Run the same negative against local MCP and Gemma")
     parser.add_argument("--native-case", action="append",
-                        choices=["AR01-01", "AR01-02", "AR01-03", "AR01-07"],
+                        choices=["AR01-01", "AR01-02", "AR01-03", "AR01-07", "AR01-08"],
                         help="Run native ChatGenerator with final scope guard and original AR01 case")
     args = parser.parse_args()
     if args.native_case:
