@@ -266,7 +266,8 @@ def main():
                       "Recupera documentación nueva para los objetivos actuales; no presupongas que una respuesta anterior es evidencia.")
         else:
             save("user-history.json",[question])
-        plan=P["make_plan"](question,save)
+        explicit_user_text="\n".join(history+[args.question]) if args.previous_turn else args.question
+        plan=P["make_plan"](question,save,explicit_user_text=explicit_user_text)
     save("original-question.json",question)
     save("plan.json",plan)
     plan=constrain_plan(plan,question)
