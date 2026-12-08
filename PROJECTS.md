@@ -1,3 +1,9 @@
+## 2026-12-08 — Skynet: estado vigente y próximos hitos
+
+SKY-01/SKY-08: benchmark inicial 1020/1020 terminado, Gemma seleccionada como base; AR01 40 escenarios/45 turnos ejecutados, calificación semántica final pendiente. SKY-13: Gemma servicio habitual restaurado y operativo, no tratar restauración como pendiente activo sin nueva evidencia. SKY-10: Hermes DBA/Sysadmin pendiente tras fiabilidad, con regresión obligatoria de protocolo/razonamiento/herramientas y seguimiento, ver checkpoint AR03. SKY-09: Qwen4 fase3.0 laboratorio aislado posterior, no descargado. SKY-11: rendimiento posterior. LAB01: auditoría NAS/homelab solo lectura futura; SKYNET-SELF: autoauditoría supervisada futura. Principio 0: ver AGENTS.md. Siguiente paso exacto: resolver compatibilidad Responses multiturno y validar AR03-E, luego hooks AR04. Consultar CURRENT_STATE.md, ROADMAP.md y rag/agent/benchmark/CHECKPOINT-20261208-AR03.md. No modificar estado de otros proyectos sin evidencia nueva.
+
+---
+
 # Registro central de proyectos personales
 Actualizado 2026-12-02. Estados basados en confirmaciones del usuario y pruebas disponibles; verificar detalles no registrados antes de actuar.
 
