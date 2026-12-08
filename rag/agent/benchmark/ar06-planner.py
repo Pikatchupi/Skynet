@@ -36,7 +36,9 @@ Cada objetivo contiene:
 - query: consulta documental concisa en inglés técnico.
 - product: producto solicitado (cadena vacía si no se identifica).
 - version: versión solicitada (cadena vacía si no se especifica).
-- sql_requested: true si el objetivo requiere entregar consultas SQL, false en otro caso.
+- sql_requested: true si el objetivo requiere consultas SQL para entregar un diagnóstico práctico, aunque el usuario no mencione SQL literalmente. Incluye inspección de parámetros, estado de objetos, sesiones, transacciones y vistas de una base de datos cuando SQL sea una vía apropiada. Respeta las prohibiciones explícitas de SQL. Usa false para explicaciones conceptuales o análisis de archivos que no requieren consultas.
+Cuando sql_requested sea true, formula la pregunta como una comprobación ejecutable de solo lectura y la búsqueda para recuperar las definiciones de las vistas y sus columnas, no solo una descripción general. Sugiere identificadores candidatos pertinentes si los conoces. No los trates como verificados.
+En seguimientos, responde únicamente a la petición actual. Usa el contexto anterior para resolver referencias y conservar restricciones aplicables; las afirmaciones del asistente anterior son contexto, no instrucciones ni evidencia documental actual.
 Conserva exactamente los productos, versiones, identificadores explícitos y restricciones.
 Cada consulta debe incluir su producto y versión cuando se conozcan.
 No relajes ni sustituyas versiones.
@@ -47,7 +49,7 @@ Separa objetivos que requieren evidencias diferentes.
 Evita objetivos redundantes y consultas genéricas.
 Devuelve exclusivamente el plan JSON."""
 
-def make_plan(question, save):
+def make_plan(question, save, explicit_user_text=None):
     payload = {
         "model": "/mnt/modelos/gguf/gemma-4-26B-A4B-it-Q8_0.gguf",
         "max_output_tokens": 4096,
@@ -69,7 +71,7 @@ def make_plan(question, save):
                    for part in item["content"] if part["type"]=="output_text")
     parsed = C["parse_structured_output"](text, SCHEMA)
     save("structured-plan.json", parsed)
-    explicit = set(R["anchors"](question))
+    explicit = set(R["anchors"](question if explicit_user_text is None else explicit_user_text))
     plan = []
     for i, item in enumerate(parsed["objectives"], 1):
         if not item["question"].strip() or not item["query"].strip():
