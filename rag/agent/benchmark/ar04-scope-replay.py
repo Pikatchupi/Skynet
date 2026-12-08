@@ -154,8 +154,13 @@ def native_decision(question, evidence, router):
             "para verificar la información técnica solicitada."
         )
     # Reuse the deployed parser, rather than invent another version recognizer.
+    # The deployed version matcher rejects a trailing full stop after a
+    # version (e.g. "Oracle 19c."). Normalize sentence-final punctuation
+    # for scope parsing only, preserving the original model input.
+    import re
+    scope_question = re.sub(r"(?<=\w)[.!?]+(?=\s|$)", "", question)
     original = router["interpret"](
-        [{"role": "user", "content": question}],
+        [{"role": "user", "content": scope_question}],
         {p: set() for p in router["ALIASES"]},
     )
     products = original["products"]
@@ -173,7 +178,7 @@ def native_decision(question, evidence, router):
         if requested in e.get("versions", {}).get(product, []):
             resolved = e.get("resolved_versions", {}).get(product, [])
             resolution = router["interpret"](
-                [{"role": "user", "content": question}], {product: set(resolved)}
+                [{"role": "user", "content": scope_question}], {product: set(resolved)}
             )
             accepted.update(resolution["resolved_versions"].get(product, []))
         if any(source.get("product") != product or
