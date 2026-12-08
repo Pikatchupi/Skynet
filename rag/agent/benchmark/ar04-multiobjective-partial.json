@@ -1,0 +1,12 @@
+[
+  {
+    "id": "postgres_locking",
+    "query": "PostgreSQL 18.7 VACUUM VACUUM FULL exclusive lock concurrent reads writes SQL VACUUM documentation",
+    "question": "En PostgreSQL 18.7, explica si VACUUM normal permite lecturas y escrituras concurrentes, y qué bloqueo necesita VACUUM FULL. Susténtalo con los extractos."
+  },
+  {
+    "id": "oracle_exact_view",
+    "query": "Oracle Database 19c Reference V$ROLLBACK_SEGMENT columns definition",
+    "question": "Para Oracle 19c, verifica la definición exacta de V$ROLLBACK_SEGMENT y propone una consulta de solo lectura contra esa vista solo si la definición y sus columnas están verificadas."
+  }
+]

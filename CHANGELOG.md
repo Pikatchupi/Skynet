@@ -1,3 +1,9 @@
+## 2026-12-08 — AR04 multiobjetivo y evaluación semántica AR01
+
+- Validado el piloto con lote paralelo nativo, presupuesto de contexto y citas acotadas por objetivo. Comparadas síntesis con y sin razonamiento sobre los mismos extractos.
+- Detectada cobertura incompleta en una pregunta compuesta. La repetición de la síntesis con objetivos separados cubrió ambas partes sin repetir la recuperación.
+- Recuperados y evaluados los 45 turnos originales de AR01: 18 PASS, 22 PARTIAL y 5 CRITICAL. Sin ejecutar el benchmark ni alterar Open WebUI.
+
 ## 2026-12-08 — AR04, controles experimentales
 
 - AR03-E completó los casos complementarios de identificador ausente, versión no disponible y pregunta general.

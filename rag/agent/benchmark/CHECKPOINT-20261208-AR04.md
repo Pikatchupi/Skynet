@@ -45,6 +45,8 @@ Usar `--disable-thinking` para reproducir la variante de síntesis sin razonamie
 
 Añadir `--live-negative` para comprobar una vez el caso ORA-99999 con Gemma y el MCP de solo lectura.
 
+Continuación: [piloto multiobjetivo AR04](CHECKPOINT-20261208-AR04-MULTI.md) y [evaluación semántica original de AR01](AR01-SEMANTIC-REVIEW.md).
+
 La prueba escribe un directorio privado nuevo bajo `$HOME` e imprime su ruta. Pruebas locales del contrato:
 
 ```bash

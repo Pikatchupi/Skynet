@@ -1,9 +1,9 @@
 ## 2026-12-08 — Checkpoint vigente AR03–AR04
 
-Detalle reproducible: [AR03](rag/agent/benchmark/CHECKPOINT-20261208-AR03.md) y [AR04](rag/agent/benchmark/CHECKPOINT-20261208-AR04.md).
+Detalle reproducible: [AR03](rag/agent/benchmark/CHECKPOINT-20261208-AR03.md), [AR04](rag/agent/benchmark/CHECKPOINT-20261208-AR04.md) y [piloto multiobjetivo](rag/agent/benchmark/CHECKPOINT-20261208-AR04-MULTI.md).
 
 - [x] AR01 runner y casos publicados; ejecución 40 escenarios /45 turnos completada.
-- [ ] AR01 evaluación semántica completa por turno, sin repetir baseline.
+- [x] AR01 evaluación semántica sobre las trazas originales. 18 PASS, 22 PARTIAL y 5 CRITICAL, con las razones por cada turno. [Evaluación](rag/agent/benchmark/AR01-SEMANTIC-REVIEW.md)
 - [x] AR02 auditoría HTTP, plantilla, preserve_thinking y sampling; mantener baseline.
 - [x] AR03-A/B/C agente Haystack y MCP oficiales operativos.
 - [x] AR03-D1/D2 descartar Chat Completions y vLLM para transporte íntegro de razonamiento.
@@ -13,7 +13,8 @@ Detalle reproducible: [AR03](rag/agent/benchmark/CHECKPOINT-20261208-AR03.md) y 
 - [x] AR03-E regresión complementaria: versión no disponible y consulta general correctas. `missing_exact` produjo una afirmación que excede la evidencia recuperada.
 - [x] AR04 replay: contador previo, corte por exceso, resolución de páginas a partir de metadatos y validación de referencias con un esquema.
 - [x] AR04 alcance en una recuperación: `after_tool` y `after_run` delimitan la abstención. Caso vivo `missing_exact` validado. La prueba con `retrieved` y evidencia parcial continuó.
-- [ ] AR04 ciclo vivo experimental: integrar presupuesto y procedencia, probar varios objetivos y salidas simultáneas, y comprobar que la definición citada respalda cada consulta y que el SQL hace lo que describe. Comparar configuración de síntesis sin alterar el servicio estable.
+- [x] AR04 piloto con un plan explícito: recuperación simultánea, procedencia aislada por objetivo, corte previo por contexto, evidencia parcial y contraste de SQL. Comparación acotada de síntesis con y sin razonamiento, sin cambiar el perfil.
+- [ ] AR04 planificador desde preguntas naturales y validación de cobertura por requisito. Reutilizar la evidencia común sin duplicarla. Incluir en la regresión las faltas de respaldo, la fuga de versión y los SQL inválidos observados en AR01. Mantener el servicio estable.
 - [ ] Automatización runner con perfil local, sin credenciales en Git; no lanzar pruebas largas hasta cerrar AR03-E.
 - [ ] Web externa y contraste después de fiabilidad.
 - [ ] Hermes: regresión específica de transporte de razonamiento, Responses assistant type, tool IDs y seguimiento, streaming, permisos; reutilizar pruebas AR02/AR03, no asumir defecto ni repetir toda la investigación.

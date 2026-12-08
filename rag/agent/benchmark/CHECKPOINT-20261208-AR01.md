@@ -76,4 +76,8 @@ Ejecutar AR01 completo sin modificar el baseline V1.1.
 Evaluar resultados antes de incorporar busqueda web.
 
 ## Actualización 2026-12-08 — ejecución completada
-AR01 completo: 40 escenarios, 45 turnos; run AR01-20261208-094115. Evaluación semántica completa pendiente, no repetir automáticamente. Auditoría de plantilla AR02 y pruebas Haystack AR03 posteriores documentadas en [checkpoint vigente](CHECKPOINT-20261208-AR03.md). Siguiente paso operativo AR03-E tras resolver compatibilidad Responses multiturno; prevalece sobre el siguiente paso histórico anterior.
+AR01 completo: 40 escenarios, 45 turnos, ejecución AR01-20261208-094115. La auditoría de plantilla AR02 y las pruebas Haystack AR03 se documentaron en [el checkpoint AR03](CHECKPOINT-20261208-AR03.md). La evaluación semántica se hizo después y figura abajo.
+
+## Revisión semántica completada sobre la ejecución original
+
+Recuperados los 45 turnos de CT257 mediante una clave SSH limitada a exportar el archivo de la ejecución. Resultado manual: 18 PASS, 22 PARTIAL y 5 CRITICAL. Los 40 escenarios completaron el transporte. No se repitió el benchmark. Los cinco seguimientos produjeron SQL sin nueva recuperación, y dos contienen vistas inválidas según el catálogo consultado. [Evaluación y razones por turno](AR01-SEMANTIC-REVIEW.md).

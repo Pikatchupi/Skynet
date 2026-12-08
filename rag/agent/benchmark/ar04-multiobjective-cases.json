@@ -1,0 +1,22 @@
+[
+  {
+    "id": "rollback",
+    "query": "Oracle Database 19c Reference DBA_ROLLBACK_SEGS describes rollback segments SEGMENT_NAME TABLESPACE_NAME STATUS column definitions",
+    "question": "En Oracle 19c, propón una consulta de solo lectura que muestre nombre, tablespace y estado de los segmentos de rollback."
+  },
+  {
+    "id": "transaction",
+    "query": "Oracle Database 19c Reference V$TRANSACTION lists the active transactions XIDUSN START_TIME column definitions",
+    "question": "En Oracle 19c, propón una consulta de solo lectura que muestre el número del segmento de undo y la hora de inicio de las transacciones activas."
+  },
+  {
+    "id": "version",
+    "query": "Oracle Database 23c ORA-01552 official cause and recommended action",
+    "question": "¿Cuál es la causa y acción oficial para ORA-01552 en Oracle 23c?"
+  },
+  {
+    "id": "missing",
+    "query": "Oracle Database 19c ORA-99999 official cause and recommended action",
+    "question": "¿Cuál es la causa y acción oficial para ORA-99999 en Oracle 19c?"
+  }
+]

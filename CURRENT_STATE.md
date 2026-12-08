@@ -1,3 +1,9 @@
+## 2026-12-08 — AR04 multiobjetivo y revisión de AR01
+
+Piloto AR04 ejecutado sobre Haystack y MCP reales con objetivos explícitos. Cuatro consultas solapadas en el cliente, estados por objetivo preservados, corte por presupuesto y rechazo de referencias cruzadas. Las dos consultas Oracle 19c pasaron el cotejo de vistas, columnas y proyección. La variante sin razonamiento repitió las consultas y no se adoptó. Una pregunta compuesta de PostgreSQL omitió `VACUUM FULL` pese a tener el pasaje; separar ambos objetivos recuperó la cobertura sobre la misma evidencia y conservó la abstención de Oracle. [Checkpoint multiobjetivo](rag/agent/benchmark/CHECKPOINT-20261208-AR04-MULTI.md)
+
+Evaluación manual AR01 completada sobre las trazas originales exportadas por SSH de solo lectura desde CT257: 18 PASS, 22 PARTIAL y 5 CRITICAL en 45 turnos. Los cinco seguimientos emitieron SQL sin recuperación nueva. El siguiente hito de AR04 es evaluar planificación desde lenguaje natural con control de cobertura e incorporar las regresiones de AR01. Sin cambios en Open WebUI, su base de datos ni los servicios. [Evaluación por turno](rag/agent/benchmark/AR01-SEMANTIC-REVIEW.md)
+
 ## 2026-12-08 — AR04, presupuesto y procedencia
 
 El contador nativo mide la entrada real antes de generar. Se comprobó el rechazo de la traza de 68.072 tokens y el corte controlado con un límite reducido. En la versión instalada, `TokenBudgetHook` controla consumo acumulado y `ToolResultOffloadHook` conserva la salida bruta mediante un puntero. Los extractos se vinculan a identificadores únicos y las páginas físicas se resuelven desde metadatos. `StructuredOutputHook` valida el esquema sin reintentos. Queda llevar estos controles al ciclo vivo del agente experimental y comprobar suficiencia documental y SQL. Sin cambios en los servicios. [Checkpoint AR04](rag/agent/benchmark/CHECKPOINT-20261208-AR04.md).
