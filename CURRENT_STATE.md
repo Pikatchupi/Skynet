@@ -1,4 +1,8 @@
-## 2026-12-08 — Checkpoint vigente AR03-D8
+## 2026-12-08 — AR03-E, primer caso y seguimiento documental
+
+Multiturno real validado para el caso Oracle 19c con normalización experimental de `assistant.type`. El primer seguimiento dio SQL sin respaldo. Al exigir evidencia, tres búsquedas desbordaron el contexto; la síntesis acotada posterior citó vistas y columnas documentadas, pero devolvió páginas físicas incorrectas. Pendientes los demás casos de AR03-E. En AR04, comprobar presupuesto previo a la síntesis, suficiencia de definiciones y citas derivadas de metadatos. Sin cambios de servicio ni ejecución de SQL. [Detalle y trazas](rag/agent/benchmark/CHECKPOINT-20261208-AR03.md).
+
+## 2026-12-08 — Checkpoint histórico AR03-D8
 
 **Reanudar aquí.** Detalle: [checkpoint AR01–AR03](rag/agent/benchmark/CHECKPOINT-20261208-AR03.md).
 

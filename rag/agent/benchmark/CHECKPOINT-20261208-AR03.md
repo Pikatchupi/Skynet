@@ -1,6 +1,21 @@
 # Checkpoint operativo — 2026-12-08 — AR01 / AR02 / AR03
 
-**Punto exacto de reanudación: AR03-D8 PASS del contador de tokens con normalización experimental. AR03-E multiturno real pendiente. No lanzar batería larga hasta validar el transporte. No hay migración ni adaptador de producción.**
+## AR03-E — primer caso multiturno ejecutado
+
+- Transporte PASS en el caso Oracle 19c. Dos turnos, tres respuestas HTTP 200 y límite solicitado de 8192 tokens de salida. El seguimiento reenvió el razonamiento, la llamada MCP y su resultado con el mismo identificador, un único mensaje de sistema y el mensaje de asistente normalizado como `type=message`.
+- Validación técnica FAIL en el segundo turno. El agente no hizo una búsqueda complementaria de vistas y columnas y presentó como verificada una consulta a `V$ROLLBACK_SEGMENT` sin respaldo en la evidencia recuperada. La prueba no ejecutó SQL contra Oracle.
+- Ejecución desde la cuenta no privilegiada en CT255. Evidencia local privada en `~/skynet-ar03-e-1r7taboq`. La normalización se aplicó únicamente en el proceso experimental. Siguiente paso: verificar vistas y columnas contra la referencia oficial, y probar que el seguimiento busca esa evidencia o se abstiene. Pendientes los demás casos de AR03-E.
+
+## AR03-E — seguimiento con verificación documental explícita
+
+- Se reutilizó el primer turno guardado. El seguimiento solicitó definiciones de `V$ROLLBACK_SEGMENT`, `V$TRANSACTION` y `DBA_TABLESPACES`. El MCP marcó `V$ROLLBACK_SEGMENT` en `missing_exact` pese al estado general `retrieved`. La referencia oficial documenta `DBA_ROLLBACK_SEGS` para nombre, tablespace y estado del segmento.
+- Las tres búsquedas acumularon suficiente contexto para que la cuarta petición a Responses excediera el límite (68.072 frente a 65.536 tokens, HTTP 400). Trazas privadas en `~/skynet-ar03-e-uwlvvcb5`. El límite necesita un control explícito entre recuperación y síntesis, además de distinguir una definición de una simple coincidencia.
+- Se repitió solo la generación fallida con extractos acotados del material ya recuperado, sus metadatos de origen y sin nuevas llamadas a herramientas. HTTP 200 (5.723 tokens de entrada, 1.948 de salida). Omitió `V$ROLLBACK_SEGMENT`; las vistas y columnas propuestas para `DBA_ROLLBACK_SEGS`, `V$TRANSACTION` y `DBA_TABLESPACES` están documentadas. SQL no ejecutado.
+- La procedencia sigue fallando: citó 184 y 131–132 para las dos primeras vistas, frente a las páginas físicas 1311–1313 y 2273–2275 de los extractos. Para `DBA_TABLESPACES` citó 1388–1391 como rango continuo, aunque los metadatos solo registran 1388, 1390 y 1391. La síntesis acotada es un control experimental, sin cambios de producción. Siguiente control AR04: medir presupuesto antes de incorporar resultados y generar citas a partir de metadatos, verificando abstención cuando falten definiciones.
+
+---
+
+**Punto de partida histórico: AR03-D8 PASS del contador de tokens con normalización experimental. El resultado del primer multiturno AR03-E figura arriba.**
 
 ## Baseline preservado
 - CT250 llama.cpp b12413, dd099a6bf, Gemma 4 26B A4B IT Q8_0, MTP, contexto 65536, KV F16, temperature 1, top_p .95, top_k 64, min_p 0, penalizaciones neutras, seed aleatoria. Sin cambios de servicio.

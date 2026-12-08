@@ -9,7 +9,8 @@ Detalle reproducible: [CHECKPOINT-20261208-AR03](rag/agent/benchmark/CHECKPOINT-
 - [x] AR03-D1/D2 descartar Chat Completions y vLLM para transporte íntegro de razonamiento.
 - [x] AR03-D3/D4 Responses recibe y serializa razonamiento.
 - [x] AR03-D5–D8 aislar HTTP400 multiturno y validar normalización experimental assistant type=message; delta171 tokens con histórico habilitado, 0 deshabilitado.
-- [ ] **Siguiente paso exacto:** comprobar upstream llama.cpp PR32150 e issue26394, valorar solución oficial/Anthropic/normalización mínima; no actualizar baseline activo. AR03-E generación multiturno real y captura antes de batería.
+- [x] AR03-E primer multiturno Oracle 19c: HTTP y asociación de herramientas validados con normalización experimental; PR32150 sigue abierto. El seguimiento con búsqueda explícita excedió contexto. La síntesis experimental acotada recuperó SQL documentado, con errores de paginación.
+- [ ] Completar los demás casos AR03-E y comprobar en AR04 presupuesto de contexto y citas deterministas a partir de metadatos. Mantener el baseline activo.
 - [ ] AR04 controles nativos after_tool/State/on_exit/after_run, suficiencia documental y SQL verificado; comparar sin/con hooks y preserve_thinking si procede.
 - [ ] Automatización runner con perfil local, sin credenciales en Git; no lanzar pruebas largas hasta cerrar AR03-E.
 - [ ] Web externa y contraste después de fiabilidad.
