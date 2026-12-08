@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import argparse
 import json
 import time
 import uuid
@@ -23,6 +24,14 @@ QUESTION = (
     "oficial de esa versión? Identifica el documento y las "
     "páginas que respaldan tu respuesta."
 )
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--case", default="all")
+parser.add_argument("--repeats", type=int, default=5)
+parser.add_argument("--resume")
+parser.add_argument("--profile", choices=["user", "admin"],
+                    help="Read local credentials profile; omit for interactive login")
+args = parser.parse_args()
 
 run_id = datetime.now(timezone.utc).strftime(
     "%Y%m%d-%H%M%S"
@@ -77,8 +86,35 @@ save("preflight.json", {
 
 # 2. Authenticate without storing credentials.
 
-email = input("Open WebUI email: ").strip()
-password = getpass.getpass("Open WebUI password: ")
+if args.profile:
+    import stat
+    import os
+
+    credentials = Path.home() / ".config/skynet/credentials.json"
+    # Open once and validate the actual file descriptor before reading.
+    fd = os.open(credentials, os.O_RDONLY | os.O_NOFOLLOW)
+    with os.fdopen(fd, "r", encoding="utf-8") as f:
+        info = os.fstat(f.fileno())
+        if (
+            not stat.S_ISREG(info.st_mode)
+            or info.st_uid != os.geteuid()
+            or stat.S_IMODE(info.st_mode) != 0o600
+        ):
+            raise SystemExit("Credentials must be a regular file owned by the current user, mode 0600")
+        try:
+            profile = json.load(f)[args.profile]
+            email, password = profile["email"], profile["password"]
+            if not all(isinstance(x, str) and x.strip() for x in (email, password)):
+                raise ValueError("Invalid credentials")
+        except (ValueError, KeyError, TypeError):
+            raise SystemExit("Invalid credentials file or profile") from None
+        finally:
+            if "profile" in locals():
+                del profile
+    print("AUTH PROFILE:", args.profile)
+else:
+    email = input("Open WebUI email: ").strip()
+    password = getpass.getpass("Open WebUI password: ")
 
 http = requests.Session()
 
@@ -132,14 +168,7 @@ try:
     print("SOCKET: CONNECTED")
 
 
-    import argparse
     import io
-
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--case", default="all")
-    parser.add_argument("--repeats", type=int, default=5)
-    parser.add_argument("--resume")
-    args = parser.parse_args()
 
     cases = json.loads(
         Path("ar01-cases.json").read_text()
