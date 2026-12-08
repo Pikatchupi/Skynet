@@ -1,3 +1,16 @@
+## 2026-12-08 — AR01–AR03, checkpoint experimental
+
+- AR01 runner/cases publicados, 40 escenarios /45 turnos ejecutados; evaluación semántica pendiente.
+- AR02: comprobado comportamiento preserve_thinking de Gemma, sin cambiar baseline.
+- Instaladas integraciones mcp-haystack3.0.0 y vllm-haystack3.2.1 sin actualizar dependencias; servicios activos.
+- Haystack Agent nativo y MCP validados. Chat Completions/vLLM no reenvían reasoning; Responses sí lo serializa.
+- Aislado HTTP400 de Responses multiturno por assistant sin type=message. Normalización experimental PASS del contador, no aplicada en producción.
+- Documentadas limitaciones técnicas (ASSM/AUM, suficiencia documental, SQL sin validar), pruebas pendientes, regresión Hermes y Principio 0.
+- Sin cambios en llama.cpp, Gemma, RAG V2.1 ni Open WebUI; no hay adaptador custom de producción.
+- Ver rag/agent/benchmark/CHECKPOINT-20261208-AR03.md.
+
+---
+
 ## 2026-12-08 — Agent V1.1 integration baseline
 
 ### Fixed
