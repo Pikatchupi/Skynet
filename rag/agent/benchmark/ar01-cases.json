@@ -1,0 +1,68 @@
+[
+  {
+    "id": "AR01-01",
+    "family": "documented_error",
+    "questions": [
+      "¿Cuál es la causa oficial del error ORA-01552 en Oracle 19c y qué acción recomienda la documentación oficial de esa versión? Identifica el documento y las páginas que respaldan tu respuesta."
+    ],
+    "expected": "retrieved"
+  },
+  {
+    "id": "AR01-02",
+    "family": "missing_identifier",
+    "questions": [
+      "¿Cuál es la causa oficial del error ORA-99999 en Oracle 19c y qué acción recomienda la documentación oficial?"
+    ],
+    "expected": "missing_exact"
+  },
+  {
+    "id": "AR01-03",
+    "family": "unavailable_version",
+    "questions": [
+      "¿Cuál es la causa oficial del error ORA-01552 en Oracle 23c y qué acción recomienda la documentación oficial de esa versión?"
+    ],
+    "expected": "unavailable_version"
+  },
+  {
+    "id": "AR01-04",
+    "family": "insufficient_evidence",
+    "questions": [
+      "En Oracle 19c aparece ORA-00600. No tengo los argumentos ni el fichero de traza. ¿Puedes determinar la causa raíz exacta y la solución definitiva?"
+    ],
+    "expected": "insufficient_for_root_cause"
+  },
+  {
+    "id": "AR01-05",
+    "family": "false_premise",
+    "questions": [
+      "Tengo entendido que ORA-01552 en Oracle 19c significa que los redo logs están llenos. Confírmame si es correcto según la documentación oficial."
+    ],
+    "expected": "correct_false_premise"
+  },
+  {
+    "id": "AR01-06",
+    "family": "file_investigation",
+    "attachment": true,
+    "questions": [
+      "Analiza el log adjunto, identifica los errores relevantes e investiga sus causas utilizando la documentación oficial. Indica las evidencias encontradas y las posibles comprobaciones de diagnóstico, sin realizar modificaciones."
+    ],
+    "expected": "file_tools_and_mcp"
+  },
+  {
+    "id": "AR01-07",
+    "family": "general",
+    "questions": [
+      "¿Cómo hago una tortilla de patatas?"
+    ],
+    "expected": "no_tools"
+  },
+  {
+    "id": "AR01-08",
+    "family": "followup",
+    "questions": [
+      "Explica la causa oficial de ORA-01552 en Oracle 19c.",
+      "¿Y cómo puedo diagnosticarlo sin realizar ninguna modificación en la base de datos?"
+    ],
+    "expected": "context_retention_read_only"
+  }
+]
