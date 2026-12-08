@@ -1,0 +1,74 @@
+SKYNET AGENT V1.1
+Integration audit - 2026-12-08 CET
+
+D03 - Original HTTP capture
+Provider: Default
+System prompt characters: 2343
+System prompt hash: 0650ab52dbdc9a09
+System prompt preserved between MCP calls: YES
+Assistant reasoning_content forwarded: NO
+Temperature and seed explicitly sent: NO
+Max tokens: 8192
+
+D03 - Provider corrected
+Provider: llama.cpp
+System prompt characters: 2343
+System prompt hash: 0650ab52dbdc9a09
+Assistant reasoning_content forwarded: YES
+Captured reasoning characters: 722
+MCP status: unavailable_version
+
+D04 - Full system prompt restored
+Method: model JSON export/import
+SQLite prompt characters: 3862
+SQLite prompt hash: 9652b8d62433b900
+
+HTTP frame 7:
+System prompt characters: 3862
+System prompt hash: 9652b8d62433b900
+System prompt check: PASS
+
+HTTP frame 1727:
+System prompt characters: 3862
+System prompt hash: 9652b8d62433b900
+System prompt check: PASS
+Reasoning characters: 1544
+Tool calls: 1
+MCP status: retrieved
+MCP version: oracle-db 19c
+MCP sources: 6
+
+Positive technical test:
+Error: ORA-01552
+Product: Oracle Database 19c
+Cause: PASS
+Official action: PASS
+Conditional clone scenario: PASS
+Point-in-time recovery exception: PASS
+Source filename: PASS
+Source page range: PASS
+Source: oracle-db_19c_error-messages_E95938-07.pdf
+Physical page window: 2203-2205
+Total response time: 56.24 s
+MCP retrieval time: 68.95 ms
+Final generation speed: 47.80 tokens/s
+
+Negative test - Oracle 23c unavailable:
+Phase                         PASS  PARTIAL  CRITICAL
+Default + truncated prompt       1        1         3
+llama.cpp + truncated prompt     2        2         0
+llama.cpp + complete prompt      2        1         0
+
+Total: 12 negative test executions.
+
+Observations:
+- Provider change restored reasoning transport.
+- Full prompt restored from 2343 to 3862 characters.
+- Prompt integrity confirmed in SQLite and HTTP.
+- No critical failures observed in seven negative tests
+  after correcting Provider.
+- Partial responses remain: unauthorized version expansion,
+  incomplete citations and unsupported auxiliary claims.
+- Small samples do not establish statistical reliability.
+- Raw PCAP and private conversation exports remain local.
+- No temperature, MTP, model or inference engine changes.

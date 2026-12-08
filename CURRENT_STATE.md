@@ -1,3 +1,24 @@
+## 2026-12-08 — Current integration baseline
+
+Skynet Agent V1.1 integration validated.
+
+Provider: llama.cpp.
+System prompt: 3862 characters.
+Canonical JSON SHA256 prefix: 9652b8d62433b900.
+Native function calling and persistent MCP operational.
+Reasoning transport verified over HTTP.
+
+No critical failures in seven negative tests after
+Provider correction, but partial answers remain.
+
+Positive Oracle 19c test passed with complete official
+cause/action and documentary source identification.
+
+Next action: build and validate AR01 automated benchmark.
+No further configuration optimization yet.
+
+---
+
 # Current state - 2026-12-07 - Skynet Agent V1.0
 
 Functional candidate operational in Open WebUI.

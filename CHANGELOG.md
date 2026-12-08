@@ -1,3 +1,24 @@
+## 2026-12-08 — Agent V1.1 integration baseline
+
+### Fixed
+- Open WebUI reasoning_content transport across MCP calls.
+- Truncated system prompt through verified JSON import.
+
+### Added
+- Versioned complete V1.1 system prompt.
+- Integration configuration manifest.
+- Sanitized HTTP evidence and test summaries.
+- Mandatory prompt integrity validation procedure.
+- AR01 reliability benchmark specification.
+
+### Unchanged
+- Gemma model and llama.cpp build.
+- Sampling defaults and MTP.
+- Haystack MCP implementation.
+- Skynet Tecnico V2.1.
+
+---
+
 # 2026-12-07 - Skynet Agent V1.0 functional milestone
 
 - Added native Hayhooks MCP integration.

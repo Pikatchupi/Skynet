@@ -1,3 +1,21 @@
+## 2026-12-08 — Skynet Agent V1.1
+
+- [x] Correct Open WebUI provider to llama.cpp.
+- [x] Verify interleaved reasoning over HTTP.
+- [x] Restore complete V1.1 system prompt.
+- [x] Verify prompt integrity in SQLite and HTTP.
+- [x] Validate positive Oracle 19c investigation.
+- [ ] Implement AR01 API benchmark runner.
+- [ ] Validate automated execution against UI behavior.
+- [ ] Execute 40 initial reliability scenarios.
+- [ ] Evaluate hallucinations, citations and scope compliance.
+- [ ] Optimize generation parameters only if justified.
+- [ ] Integrate external web research after reliability validation.
+
+Checkpoint: `rag/agent/skynet-agent-v1.1/CHECKPOINT-20261208.md`
+
+---
+
 # Update 2026-12-07 - Skynet Agent V1.0
 
 - DONE: Native MCP integration with Hayhooks.

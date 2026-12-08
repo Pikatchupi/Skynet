@@ -1,0 +1,31 @@
+{
+  "profile": "Skynet Agent V1.1",
+  "model_id": "skynet-agent",
+  "open_webui_version": "0.13.5",
+  "open_webui_ct": 257,
+  "llama_cpp_ct": 250,
+  "llama_cpp_build": "b12413",
+  "llama_cpp_commit": "dd099a6bf",
+  "base_model": "/mnt/modelos/gguf/gemma-4-26B-A4B-it-Q8_0.gguf",
+  "provider": "llama.cpp",
+  "function_calling": "native",
+  "system_prompt_characters": 3862,
+  "system_prompt_json_sha256_prefix": "9652b8d62433b900",
+  "max_tokens": 8192,
+  "server_sampling_defaults": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64,
+    "min_p": 0.0,
+    "seed": "random"
+  },
+  "context_size": 65536,
+  "parallel_slots": 1,
+  "thinking": true,
+  "mtp": true,
+  "mcp_url": "http://192.168.0.170:1417/mcp",
+  "mcp_tool": "search_knowledge",
+  "rag_baseline": "skynet-tecnico-v2.1",
+  "web_research_integrated": false,
+  "status": "integration_validated_reliability_pending"
+}
