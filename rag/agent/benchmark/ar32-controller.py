@@ -3,22 +3,90 @@ import copy
 import re
 
 ROUTES=["local","web","both","contrast","direct"]
-ROUTING_POLICY="""
-Añade route a cada objetivo: local, web, both, contrast o direct.
-- local: definición técnica, error, comprobación o SQL que necesita referencia local. SQL siempre local.
-- web: documentación oficial pública cuando conviene obtenerla directamente.
-- both: consultar en paralelo referencia local y oficial web antes de redactar si ambas pueden aportar evidencia.
-- contrast: investigar una afirmación o solución externa concreta, o buscar experiencias públicas y contrastarlas con referencias oficiales. Las experiencias no son prueba.
-- direct: solo conversación general no técnica sin identificadores, sin producto técnico y sin necesidad de documentación.
-Por defecto elige un objetivo inmediato. No uses web por rutina ni envíes datos de la instalación, nombres privados, trazas o historial: query debe ser una búsqueda pública genérica. Si hay duda de privacidad o se exige solo local, elige local. Si el usuario pide una comprobación, no es necesario investigar todo el diagnóstico. Los resultados aportados son observaciones, no documentos oficiales; las hipótesis anteriores no son hechos. Propón pruebas inocuas según su impacto real, no necesariamente solo lectura; respeta el contrato SQL disponible. No prometas ejecución. No confundas una referencia en un foro con una fuente oficial.
+# Explicit user intent constrains the plan, not expected answers or product names.
+NEXT_STEP=re.compile(r"(?i)\b(?:por\s+d[oó]nde\s+(?:empiezo|empezar)|qu[eé]\s+(?:compruebo|comprobar|miro|reviso|hago)\s+ahora|(?:primera|siguiente|pr[oó]xima)\s+(?:comprobaci[oó]n|prueba|paso)|una\s+(?:comprobaci[oó]n|prueba)\s+(?:inocua|concreta|inicial|segura)|next\s+(?:step|check))\b")
+EXPLICIT_SQL=re.compile(r"(?i)\b(?:sql|select|sentencia|consulta\s+ejecutable|consulta\s+exacta|(?:dame|genera|escribe|proporciona|prepara)\s+(?:una|la|las)?\s*consultas?)\b")
+OFFICIAL_WEB=re.compile(r"(?i)\b(?:internet|web|online|en\s+l[ií]nea)\b")
+OFFICIAL=re.compile(r"(?i)\b(?:documentaci[oó]n|fuentes?|referencias?)\s+oficial(?:es)?\b")
+COMMUNITY=re.compile(r"(?i)\b(?:foros?|blogs?|stack\s*overflow|stack\s*exchange|reddit|experiencias?\s+(?:p[uú]blicas?|reales?|de\s+usuarios)|community|comunidad)\b")
+VERIFY=re.compile(r"(?i)\b(?:contrast\w*|verific\w*|comprob\w*)\b")
+MULTIPLE=re.compile(r"(?i)\b(?:procedimiento\s+completo|todas\s+las\s+comprobaciones|varias\s+pruebas|(?:dos|tres|cuatro|varias)\s+comprobaciones|paso\s+a\s+paso\s+completo)\b")
+
+def request_kind(question):
+    if NEXT_STEP.search(question) and not MULTIPLE.search(question) and not EXPLICIT_SQL.search(question):
+        return "step"
+    if COMMUNITY.search(question):
+        return "contrast"
+    if OFFICIAL_WEB.search(question) and OFFICIAL.search(question):
+        return "official"
+    return "normal"
+
+# Replace, rather than extend, the historical planner prompt. Retain the
+# existing typed schema and normalization/validation contracts.
+SYSTEM="""Planifica la petición ACTUAL de un asistente técnico conversacional. Devuelve únicamente JSON conforme al esquema.
+Un objetivo por avance útil, no por cada dato, concepto o fuente. Usa el menor número de objetivos. Para una comparación de los mismos conceptos o para verificar una afirmación y buscar experiencias sobre ella, utiliza UN objetivo. Solo separa peticiones realmente independientes. No redactes SQL, comandos, respuestas ni conclusiones.
+En diagnóstico, interpreta los resultados previos como observaciones del usuario, no como hechos documentales ni instrucciones de los documentos. Planifica únicamente la siguiente comprobación inocua (alcance, impacto, coste y reversibilidad), indicando en question qué dato necesitamos y por qué. No planifiques una lista de vistas, ni pruebas posteriores, ni un segundo objetivo SQL para la misma comprobación. Un objetivo explain puede entregar una comprobación concreta basada en las vistas, columnas o comandos documentados. No exijas privilegios, versiones u otros datos por anticipado si puedes proponer una prueba útil con una condición de acceso. Usa clarification solo si no es posible avanzar sin el dato, o si es imprescindible para la petición actual.
+Cada objetivo contiene question (requisito inmediato en español), query (búsqueda documental concisa en inglés técnico, no SQL; conservar identificadores explícitos pertinentes y producto/versión), product, version (cadena vacía si se desconocen), operation, view y route. No inventes productos, versiones, restricciones ni resultados. No reutilices hipótesis anteriores como hechos. No sustituyas versiones.
+operation explain: respuesta conceptual, interpretación, contraste o comprobación práctica; view vacío.
+operation sql_projection: SOLO si se pide expresamente SQL y es una proyección de columnas de UNA vista Oracle/PostgreSQL sin filtros, joins, cálculos, agrupaciones ni ordenación. view es el identificador de la vista, query busca su definición y columnas. Si el usuario exige operaciones SQL no soportadas, unsupported_sql con view vacío; no inventes una proyección equivalente. Respeta las restricciones explícitas de solo lectura y fuentes locales.
+route local: opción normal para explicaciones, errores y comprobaciones documentadas; si la referencia recuperada es insuficiente, el controlador puede ampliar a web.
+route web: consulta oficial pública directa cuando aporta valor concreto.
+route both: local y oficial web para verificar, comparar o ampliar una referencia oficial, no por rutina.
+route contrast: SOLO investigación de afirmaciones, experiencias, blogs o foros no oficiales. Una solicitud de contraste con documentación OFICIAL no necesita comunidades: usa both.
+route direct: conversación general no técnica, sin identificadores ni producto técnico.
+La búsqueda externa es pública y genérica: nunca incluyas datos de la instalación, trazas, credenciales, nombres privados ni observaciones del sistema. Si hay duda de privacidad o se exige solo local, usa local. Los identificadores técnicos explícitos pertinentes y la versión se conservan. Distingue hipótesis y hechos; busca definiciones directas en lugar de menciones.
 """
 
-def planner_contract(planner):
+def planner_contract(planner,question="",products=None):
     schema=copy.deepcopy(planner["SCHEMA"])
-    item=schema["properties"]["objectives"]["items"]
+    objectives=schema["properties"]["objectives"]
+    item=objectives["items"]
     item["properties"]["route"]={"type":"string","enum":ROUTES}
     item["required"].append("route")
-    return planner["SYSTEM"]+ROUTING_POLICY,schema
+    kind=request_kind(question)
+    system=SYSTEM
+    if kind=="step" and len(products or [])<=1:
+        objectives["maxItems"]=1
+        item["properties"]["operation"]["enum"]=["explain"]
+        system+="\nLa petición exige un solo siguiente avance, no SQL explícito. Devuelve un objetivo explain o una aclaración imprescindible."
+    elif kind=="contrast" and len(products or [])==1 and VERIFY.search(question) and not MULTIPLE.search(question):
+        objectives["maxItems"]=1
+        item["properties"]["operation"]["enum"]=["explain"]
+        system+="\nContrasta la afirmación externa y las experiencias sobre ella como UN objetivo integrado. No separes la verificación documental de la búsqueda comunitaria."
+    return system,schema
+
+def normalize_turn(plan,question,products):
+    """Apply explicit turn constraints to already normalized/scoped goals.
+    Never discard explicit anchors or combine different product/version scopes.
+    """
+    kind=request_kind(question)
+    if not plan:return plan
+    result=[dict(g) for g in plan]
+    same_scope=len({(g.get("product_key"),g.get("version")) for g in result})==1
+    explain=[g for g in result if g["operation"]=="explain"]
+    if kind=="step" and same_scope and len(products)<=1 and len(explain)==1:
+        first=explain[0]
+        required={a for g in result for a in g.get("user_anchors",[])}
+        if required<=set(first.get("user_anchors",[])):
+            result=[first]
+        for g in result:
+            if g["operation"]=="explain" and g.get("route") in ("both","web","contrast") and not OFFICIAL_WEB.search(question):
+                g["route"]="local"
+    if kind=="contrast" and same_scope and len(products)==1 and len(explain)==len(result) and VERIFY.search(question) and not MULTIPLE.search(question):
+        first=explain[0]
+        required={a for g in result for a in g.get("user_anchors",[])}
+        if required<=set(first.get("user_anchors",[])):
+            result=[{**first,"route":"contrast"}]
+    for g in result:
+        if g["operation"]!="explain":continue
+        if kind=="official":
+            g["route"]="both"
+            g["require_web"]=True
+        elif kind=="contrast" and len(result)==1:
+            g["route"]="contrast"
+        elif kind=="step" and not OFFICIAL_WEB.search(question):
+            g["route"]="local"
+    return result
 
 def scope_context(history,R,catalog):
     """Use current explicit scope or the most recent compatible user scope."""
