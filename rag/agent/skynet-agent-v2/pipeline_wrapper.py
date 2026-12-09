@@ -16,6 +16,51 @@ from haystack.document_stores.in_memory import InMemoryDocumentStore
 
 BENCH=Path("/opt/skynet-repo/rag/agent/benchmark")
 
+def sql_views(goal):
+    dialect={"oracle-db":"oracle","postgresql":"postgres"}.get(goal.get("product_key"))
+    if not dialect:return []
+    pattern=r"(?i)(?<![\w$])(?:[G]?V\$[A-Z0-9_]+|(?:DBA|ALL|USER)_[A-Z0-9_]+)(?![\w$])" if dialect=="oracle" else r"(?i)\bpg_[a-z0-9_]+\b"
+    return list(dict.fromkeys(v.upper() if dialect=="oracle" else v.lower() for v in re.findall(pattern,goal["query"])))
+
+def repair_sql_plan(plan, contextual, user_context, planner, constrain, save):
+    # Replan only incompatible SQL objectives, once. Keep successful goals.
+    bad=[g for g in plan if g["sql_requested"] and g.get("product_key") in ("oracle-db","postgresql") and len(sql_views(g))!=1]
+    if not bad:return plan
+    scopes={(g.get("product_key"),g["version"]) for g in bad}
+    anchors=" ".join(dict.fromkeys(a for g in bad for a in g["user_anchors"]))
+    instruction=(
+        "Reformula exclusivamente los objetivos SQL pendientes siguientes. "
+        "Cada objetivo SQL debe recuperar la definición de UNA sola vista candidata, "
+        "con una sola vista en query. El generador admite únicamente SELECT de columnas "
+        "documentadas de una vista, sin filtros, joins ni agregaciones. "
+        "Separa comprobaciones independientes y explicaciones en objetivos distintos. "
+        "No presentes una proyección parcial como equivalente a un join o cálculo solicitado. "
+        "Conserva las restricciones, producto y versión; no añadas objetivos ajenos. "
+        "Si una operación no es representable, conserva esa limitación explícitamente.\n"
+        "Petición original (contexto):\n"+contextual+
+        "\nObjetivos pendientes:\n"+json.dumps(bad,ensure_ascii=False)
+    )
+    try:
+        retry=planner(instruction,save,explicit_user_text=anchors,fast=True)
+        retry=constrain(retry,user_context)
+        if not retry or any((g.get("product_key"),g["version"]) not in scopes for g in retry):
+            return plan
+        if {(g.get("product_key"),g["version"]) for g in retry if g["sql_requested"]}!=scopes:
+            return plan
+        if any(g["sql_requested"] and len(sql_views(g))!=1 for g in retry):
+            return plan
+        if not set(a for g in bad for a in g["user_anchors"])<=set(a for g in retry for a in g["user_anchors"]):
+            return plan
+        bad_ids={g["id"] for g in bad}
+        merged=[]
+        for g in plan:
+            if g["id"]==bad[0]["id"]:merged.extend(retry)
+            if g["id"] not in bad_ids:merged.append(g)
+        if len(merged)>8:return plan
+        return [{**g,"id":f"O{i:02d}"} for i,g in enumerate(merged,1)]
+    except Exception:
+        return plan
+
 def select_passages(docs, query, anchors, protected, literal):
     # AR17/20: preserve the existing splitter, BM25 and adjacent context.
     splitter=DocumentSplitter(split_by="line",split_length=24,split_overlap=12)
@@ -104,6 +149,9 @@ class PipelineWrapper(BasePipelineWrapper):
         tick=time.monotonic()
         plan=self.a["P"]["make_plan"](contextual,save,explicit_user_text=user_context,fast=True)
         plan=self.a["constrain_plan"](plan,user_context)
+        before=plan
+        plan=repair_sql_plan(plan,contextual,user_context,self.a["P"]["make_plan"],self.a["constrain_plan"],lambda name,value:metrics.update({"sql_replanning":value}) if name=="metrics.json" else None)
+        if plan is not before:metrics["sql_replanned"]=True
         metrics["planning_seconds"]=round(time.monotonic()-tick,3)
         # Fail closed if a planner loses explicit product scope.
         r=self.a["R"]
@@ -150,8 +198,7 @@ class PipelineWrapper(BasePipelineWrapper):
                     if not dialect:raise ValueError("unsupported_sql_dialect")
                     # Extract candidate view identifiers from the planner query,
                     # not a list of expected answers.
-                    pattern=r"(?i)(?<![\w$])(?:[G]?V\$[A-Z0-9_]+|(?:DBA|ALL|USER)_[A-Z0-9_]+)(?![\w$])" if dialect=="oracle" else r"(?i)\bpg_[a-z0-9_]+\b"
-                    views=list(dict.fromkeys(v.upper() if dialect=="oracle" else v.lower() for v in re.findall(pattern,g["query"])))
+                    views=sql_views(g)
                     if len(views)!=1:raise ValueError("single_view_not_resolved")
                     view=views[0]
                     section=self.b["extract"](view,dialect,docs)
