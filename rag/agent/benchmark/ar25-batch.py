@@ -82,6 +82,7 @@ print(sql)
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--reuse",type=Path,help="Reuse AR25 retrieval.json")
+    p.add_argument("--targeted",action="store_true",help="Directed schema recovery controls for four unresolved cases")
     p.add_argument("--inspect",action="store_true",help="Inspect archived schemas without inference")
     p.add_argument("--case",action="append",help="Run or inspect only selected cases")
     args=p.parse_args()
@@ -91,6 +92,17 @@ def main():
         (out/name).write_text(json.dumps(data,ensure_ascii=False,indent=2))
     plan=[{"id":cid,"query":f"{'Oracle' if product=='oracle-db' else 'PostgreSQL'} {version} {view} {'view column definitions' if dialect=='oracle' else 'view columns statistics'}"}
           for cid,product,version,dialect,view,question,required,negative in CASES]
+    # Explicit directed recovery control, not an autonomous planner.
+    targeted={
+        "O02":"Oracle 19c V$TRANSACTION column XID STATUS START_TIME",
+        "P01":"PostgreSQL 18.7 pg_stat_activity pid state query",
+        "P02":"PostgreSQL 18.7 pg_locks pid locktype mode granted",
+        "P03":"PostgreSQL 18.7 pg_stat_all_tables pg_stat_user_tables relname n_dead_tup last_autovacuum",
+    }
+    selected=set(args.case or (targeted if args.targeted else [c[0] for c in CASES]))
+    if args.targeted:
+        plan=[{**g,"query":targeted.get(g["id"],g["query"])} for g in plan]
+    plan=[g for g in plan if g["id"] in selected]
     # N03 tests missing column inside an available view, rather than nonexistent view.
     if args.reuse:
         archive=json.loads(args.reuse.read_text())
@@ -98,7 +110,6 @@ def main():
     else:
         raw,timings=M["retrieve"](plan)
     save("retrieval.json",{"plan":plan,"raw":raw,"timings":timings})
-    selected=set(args.case or [c[0] for c in CASES])
     if args.inspect:
         for cid,product,version,dialect,view,question,required,negative in CASES:
             if cid not in selected: continue
@@ -151,6 +162,18 @@ def main():
                     if s["product"]==product and s["version"]==version:
                         docs.append((h[1],b[h.end():]))
                 section=extract(view,dialect,docs)
+                # PostgreSQL documents this specific inheritance explicitly.
+                # Require the relationship in retrieved text, never just a name match.
+                if args.targeted and cid=="P03":
+                    relation=next(((sid,b) for sid,b in docs if re.search(
+                        r"pg_stat_user_tables\s+and\s+pg_stat_sys_tables\s+views\s+contain\s+the\s+same\s+information",
+                        b,re.I)),None)
+                    if relation:
+                        inherited=extract("pg_stat_all_tables",dialect,docs)
+                        if inherited:
+                            sid,evidence,cols=inherited
+                            section=(sid,evidence+"\n"+relation[1],cols)
+                            row["inheritance_source"]=metadata[relation[0]]
             if not section:
                 row["status"]="ABSTAIN_NO_SCHEMA"
                 row["grade"]="PASS" if negative and cid!="N03" and (e["status"] in ("missing_exact","unavailable_version") or view.casefold() in {x.casefold() for x in row["missing_exact"]}) else "FAIL"
@@ -158,6 +181,12 @@ def main():
                 sid,evidence,cols=section
                 row["source"]=metadata[sid]
                 row["schema"]=cols
+                if args.targeted and not negative and not set(required)<=set(cols):
+                    row.update(status="ABSTAIN_INCOMPLETE_SCHEMA",grade="FAIL",missing_schema_columns=sorted(set(required)-set(cols)),seconds=round(monotonic()-t,3))
+                    results.append(row)
+                    save("results.json",results)
+                    print(json.dumps(row,ensure_ascii=False),flush=True)
+                    continue
                 schema={"type":"object","properties":{
                     "decision":{"type":"string","enum":["select","abstain"]},
                     "view":{"type":"string","enum":[view]},
