@@ -13,8 +13,10 @@ from pathlib import Path
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--archive",type=Path,help="Inspect frozen V3 failure and run only unresolved turns")
 parser.add_argument("--blockers",type=Path,help="Inspect latest D1/D2/C1 archive and replay only C1 with its original plan")
+parser.add_argument("--contrast-replay",type=Path,help="Replay exact archived C1 generation without inference or external I/O")
 args=parser.parse_args()
-if args.archive and args.blockers:parser.error("--archive and --blockers are mutually exclusive")
+if sum(x is not None for x in (args.archive,args.blockers,args.contrast_replay))>1:
+    parser.error("Select only one archive/replay option")
 
 ROOT=Path(__file__).resolve().parents[1]
 BENCH=ROOT/"benchmark"
@@ -81,8 +83,74 @@ bad_source=replay({**valid,"source_ids":["C1"]})
 assert not bad_source[0] and any(e.get("detail")=="contrast_without_authoritative_evidence" for e in bad_source[2].get("web_errors",[])),bad_source
 unresolved=replay({**valid,"contrast_status":"unresolved","reference_id":"","reference_quote":""})
 assert unresolved[0] and unresolved[2]["web"][-1]["decision"]=="partial",unresolved
+inconsistent=replay({**valid,"decision":"insufficient"})
+assert inconsistent[0] and inconsistent[2]["web"][-1]["decision"]=="partial",inconsistent
+assert inconsistent[2]["web"][-1]["decision_reconciliation"]=="usable_literal_contrast_partial",inconsistent
+invalid_inconsistent=replay({**valid,"decision":"insufficient","reference_quote":"An invented quote that is absent from the source."})
+assert not invalid_inconsistent[0] and any(e.get("detail")=="contrast_without_literal_reference" for e in invalid_inconsistent[2].get("web_errors",[])),invalid_inconsistent
+empty_insufficient=replay({**valid,"decision":"insufficient","answer":"","source_ids":[],"contrast_status":"unresolved","reference_id":"","reference_quote":""})
+assert not empty_insufficient[0] and empty_insufficient[2]["web"][-1]["decision"]=="insufficient",empty_insufficient
 agent.web_passages=original_passages
 print("CONTRAST STRUCTURAL GATE PASS (synthetic; not semantic validation)",flush=True)
+try:
+    w["retrieve"]("postgresql","18",goal["query"],"community")
+except ValueError as exc:
+    assert str(exc)=="community_provider_not_authorized",exc
+else:
+    raise AssertionError("Unauthorized community provider not blocked")
+print("COMMUNITY PROVIDER POLICY PASS",flush=True)
+
+if args.contrast_replay:
+    root=args.contrast_replay
+    def saved(kind):
+        return json.loads((root/f"C1-{kind}-01.json").read_text())
+    archived=saved("generation")
+    payload=json.loads(archived["request"]["messages"][-1]["content"])
+    result=json.loads(archived["response"]["choices"][0]["message"]["content"])
+    old,old_clarification=saved("plan")
+    hist=saved("turn")["history"]
+    q=hist[-1]["content"]
+    scope=c["scope_context"](hist,r,catalog)
+    products=r["products"](scope,catalog)
+    plan=c["normalize_turn"](agent.a["constrain_plan"](old,scope),q,products)
+    assert len(plan)==1 and plan[0]["route"]=="contrast" and plan[0]["require_community"],plan
+    assert c["clarification_state"](old_clarification,plan,q)[0]==""
+    assert payload["question"]==q
+    assert result["decision"]=="insufficient" and result["contrast_status"]=="contradicted",result
+    groups=payload["local_evidence"]
+    official=payload["official_web_evidence"]
+    data=saved("external-official")
+    discovery=saved("external-community")
+    assert not discovery["pages"],"Expected original blocked community response"
+    status,windows,source_catalog=saved("prepared")
+    def forbid(*a,**kw):
+        raise AssertionError("Replay must not call network or inference")
+    agent.fetch_web=forbid
+    agent.c["call"]=forbid
+    agent.web_passages=lambda pages,query:official
+    ns["protect_document_sections"]=lambda pages,query,selected:selected
+    def replay_actual(value):
+        metrics={}
+        output="".join(agent.answer_web(plan,"",q,lambda *a,**kw:value,metrics,time.monotonic(),
+            show_heading=False,log=False,combined=True,local_groups=groups,local_catalog=source_catalog,
+            prefetched=data,discovery=discovery,contrast=True,version_context=scope,
+            allow_local_only=True,require_community=True))
+        return output,metrics
+    output,metrics=replay_actual(result)
+    print("========== EXACT ARCHIVED CONTRAST ==========")
+    print(output)
+    print(json.dumps(metrics,ensure_ascii=False,indent=2))
+    entry=metrics["web"][-1]
+    assert entry["decision"]=="partial" and entry["contrast_status"]=="contradicted",metrics
+    assert entry["decision_reconciliation"]=="usable_literal_contrast_partial",metrics
+    assert entry["community_unfulfilled"] and entry["community_pages"]==0,metrics
+    assert result["answer"] in output and result["reference_quote"] in output,output
+    rejected,negative=replay_actual({**result,"reference_quote":"This fabricated sentence is absent from the archived documentation."})
+    assert result["answer"] not in rejected
+    assert any(e.get("detail")=="contrast_without_literal_reference" for e in negative.get("web_errors",[])),negative
+    print("ARCHIVED CONTRAST PARTIAL PASS; invented citation rejected; no inference or network")
+    print("Community research remains unfulfilled; no live or semantic acceptance claimed.")
+    raise SystemExit(0)
 
 # Reuse the failed execution, not invented successful answers. The test
 # oracle remains entirely outside the production prompt.
