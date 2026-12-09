@@ -59,7 +59,7 @@ class PipelineWrapper(BasePipelineWrapper):
         def save(name,value):
             if name=="metrics.json":metrics["planning"]=value
         tick=time.monotonic()
-        plan=self.a["P"]["make_plan"](contextual,save,explicit_user_text=user_context)
+        plan=self.a["P"]["make_plan"](contextual,save,explicit_user_text=user_context,fast=True)
         plan=self.a["constrain_plan"](plan,user_context)
         metrics["planning_seconds"]=round(time.monotonic()-tick,3)
         # Fail closed if a planner loses explicit product scope.
@@ -112,6 +112,26 @@ class PipelineWrapper(BasePipelineWrapper):
                     if len(views)!=1:raise ValueError("single_view_not_resolved")
                     view=views[0]
                     section=self.b["extract"](view,dialect,docs)
+                    extra_sources=[]
+                    if not section and dialect=="postgres" and view in ("pg_stat_user_tables","pg_stat_sys_tables"):
+                        # AR25-C: documented inheritance, not guessed columns.
+                        # Complementary search uses exactly the resolved product/version.
+                        extra={**g,"query":"PostgreSQL "+g["version"]+" pg_stat_all_tables pg_stat_user_tables pg_stat_sys_tables view columns"}
+                        extra_raw,_=self.m["retrieve"]([extra])
+                        extra_status,extra_windows,extra_catalog=self.a["prepare"]([extra],extra_raw)
+                        related=[]
+                        for key,block in extra_windows.get(oid,[]):
+                            sid2="R"+key
+                            catalog[sid2]=extra_catalog[key]
+                            related.append((sid2,block.split("\n",3)[3]))
+                        combined=docs+related
+                        relation=next(((key,txt) for key,txt in combined if re.search(r"pg_stat_user_tables\s+and\s+pg_stat_sys_tables\s+views\s+contain\s+the\s+same\s+information",txt,re.I)),None)
+                        inherited=self.b["extract"]("pg_stat_all_tables",dialect,combined)
+                        if relation and inherited:
+                            key,definition,columns=inherited
+                            if catalog[key]["product"]==catalog[relation[0]]["product"] and catalog[key]["version"]==catalog[relation[0]]["version"]:
+                                section=(key,definition+"\n"+relation[1],columns)
+                                extra_sources=[relation[0]]
                     if not section:raise ValueError("no_schema")
                     sid,evidence,cols=section
                     schema={"type":"object","properties":{"decision":{"type":"string","enum":["select","abstain"]},"view":{"type":"string","enum":[view]},"columns":{"type":"array","minItems":0,"maxItems":12,"items":{"type":"string","enum":list(cols)}}},"required":["decision","view","columns"],"additionalProperties":False}
@@ -120,7 +140,7 @@ class PipelineWrapper(BasePipelineWrapper):
                     if intent["decision"]!="select":raise ValueError("model_abstention")
                     sql=subprocess.run([self.b["SQLPY"],"-c",self.b["RENDER"]],input=json.dumps({"view":view,"columns":intent["columns"],"schema":{view:cols},"dialect":dialect}),text=True,capture_output=True,check=True,timeout=30).stdout
                     lines.extend(["","Proyección de solo lectura (sin filtros ni joins; comprueba si cubre el objetivo):","~~~sql",sql.rstrip(),"~~~"])
-                    used=[sid]
+                    used=[sid]+extra_sources
                 else:
                     # AR17 / AR26 passage ranking with adjacent context.
                     splitter=DocumentSplitter(split_by="line",split_length=24,split_overlap=12)
