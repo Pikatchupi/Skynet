@@ -30,7 +30,7 @@ assert answer and summary["finish_reason"] == "stop"
 kwargs = {
     "max_tokens": 8192,
     "response_format": {"type": "json_object"},
-    "chat_template_kwargs": {"enable_thinking": True},
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": True}},
 }
 generator = OpenAIChatGenerator(
     api_key=Secret.from_token("local"),
@@ -43,7 +43,8 @@ evaluator = FaithfulnessEvaluator(chat_generator=generator, progress_bar=False, 
 evaluator.warm_up()
 inputs = {"questions": question, "contexts": [evidence], "predicted_answers": answer}
 rendered = evaluator.builder.run(**inputs)["prompt"]
-payload = {"model": request["model"], "messages": [{"role": "user", "content": rendered}], **kwargs}
+payload = {"model": request["model"], "messages": [{"role": "user", "content": rendered}],
+           **{k: v for k, v in kwargs.items() if k != "extra_body"}, **kwargs["extra_body"]}
 save("request", payload)
 with urlopen(C["MODEL_SERVER"] + "/props", timeout=15) as response:
     props = json.load(response)
