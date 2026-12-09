@@ -85,7 +85,7 @@ def abstention(status):
 
 CITATION = re.compile(r"\[(S\d+(?:\s*,\s*S\d+)*)\]")
 
-def prepare(plan, raw):
+def prepare(plan, raw, preserve_protected=False):
     status, windows, catalog, seen = {}, {}, {}, {}
     for goal in plan:
         oid = goal["id"]
@@ -117,6 +117,7 @@ def prepare(plan, raw):
             continue
         meta = {s["label"]:s for s in e["sources"]}
         blocks = []
+        protected = []
         for block in BOUNDARY.split(e["documentation"]):
             match = HEADER.match(block)
             if not match or match[1] not in meta:
@@ -132,8 +133,12 @@ def prepare(plan, raw):
                 seen[key] = sid
                 catalog[sid] = {k:s[k] for k in ("id","file","product","version","pages")}
             sid = seen[key]
+            if preserve_protected and s.get("protected") and sid not in protected:
+                protected.append(sid)
             if sid not in {x[0] for x in blocks}:
                 blocks.append((sid,f"[{sid}]\nProduct: {s['product']}\nVersion: {s['version']}\n"+body))
+        if preserve_protected:
+            status[oid]["protected_sources"] = protected
         if blocks:
             windows[oid] = blocks
         else:
