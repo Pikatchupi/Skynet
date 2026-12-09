@@ -5,17 +5,18 @@ import re
 ROUTES=["local","web","both","contrast","direct"]
 # Explicit user intent constrains the plan, not expected answers or product names.
 NEXT_STEP=re.compile(r"(?i)\b(?:por\s+d[oó]nde\s+(?:empiezo|empezar)|qu[eé]\s+(?:compruebo|comprobar|miro|reviso|hago)\s+ahora|(?:primera|siguiente|pr[oó]xima)\s+(?:comprobaci[oó]n|prueba|paso)|una\s+(?:comprobaci[oó]n|prueba)\s+(?:inocua|concreta|inicial|segura)|next\s+(?:step|check))\b")
-EXPLICIT_SQL=re.compile(r"(?i)\b(?:sql|select|sentencia|consulta\s+ejecutable|consulta\s+exacta|(?:dame|genera|escribe|proporciona|prepara)\s+(?:una|la|las)?\s*consultas?)\b")
+EXPLICIT_SQL=re.compile(r"(?i)\b(?:consulta\s+(?:ejecutable|exacta)|(?:dame|genera|escribe|proporciona|prepara|muestra|necesito|quiero)\s+(?:(?:una|un|la|el|las|los)\s+)?(?:sql|select|sentencias?\s+sql|consultas?))\b")
 OFFICIAL_WEB=re.compile(r"(?i)\b(?:internet|web|online|en\s+l[ií]nea)\b")
 OFFICIAL=re.compile(r"(?i)\b(?:documentaci[oó]n|fuentes?|referencias?)\s+oficial(?:es)?\b")
 COMMUNITY=re.compile(r"(?i)\b(?:foros?|blogs?|stack\s*overflow|stack\s*exchange|reddit|experiencias?\s+(?:p[uú]blicas?|reales?|de\s+usuarios)|community|comunidad)\b")
+DISCOVERY=re.compile(r"(?i)\b(?:busc\w*|investig\w*|encuentr\w*|localiz\w*|recopil\w*)\b")
 VERIFY=re.compile(r"(?i)\b(?:contrast\w*|verific\w*|comprob\w*)\b")
 MULTIPLE=re.compile(r"(?i)\b(?:procedimiento\s+completo|todas\s+las\s+comprobaciones|varias\s+pruebas|(?:dos|tres|cuatro|varias)\s+comprobaciones|paso\s+a\s+paso\s+completo)\b")
 
 def request_kind(question):
     if NEXT_STEP.search(question) and not MULTIPLE.search(question) and not EXPLICIT_SQL.search(question):
         return "step"
-    if COMMUNITY.search(question):
+    if COMMUNITY.search(question) and (VERIFY.search(question) or DISCOVERY.search(question)) and not re.search(r"(?i)\b(?:no|sin)\s+(?:buscar\s+|busques\s+|consultar\s+|consultes\s+|usar\s+|uses\s+)?(?:foros?|blogs?|comunidades)\b",question):
         return "contrast"
     if OFFICIAL_WEB.search(question) and OFFICIAL.search(question):
         return "official"
@@ -84,6 +85,7 @@ def normalize_turn(plan,question,products):
             g["require_web"]=True
         elif kind=="contrast" and len(result)==1:
             g["route"]="contrast"
+            g["require_community"]=bool(DISCOVERY.search(question))
         elif kind=="step" and not OFFICIAL_WEB.search(question):
             g["route"]="local"
     return result
