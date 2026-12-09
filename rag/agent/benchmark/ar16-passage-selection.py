@@ -37,6 +37,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, default=BASE)
     parser.add_argument("--preflight-only", action="store_true")
+    parser.add_argument("--group", choices=["O00","O01","O02","A01","A02"], help="Select within one archived retrieval objective")
     parser.add_argument("--replay-response", type=Path, help="Validate an archived response without inference")
     args = parser.parse_args()
     c = runpy.run_path(str(ROOT / "ar04-controls-replay.py"))
@@ -68,6 +69,18 @@ def main():
     assert set(windows) == set(catalog)
     prior_questions = [m["content"] for m in frozen["messages"][:-1] if m["role"] == "user"]
     user_text = "\n".join(prior_questions + [question])
+    if args.group:
+        goals = {
+            "O00": "ORA-01552 Oracle 19c official cause",
+            "O01": "Oracle 19c UNDO_MANAGEMENT UNDO_TABLESPACE rollback segments configuration",
+            "O02": "Oracle 19c DBA_ROLLBACK_SEGS V$ROLLSTAT V$ROLLNAME rollback segment status",
+        }
+        if args.group.startswith("A"):
+            expansion = json.loads((args.archive / "expansion.json").read_text())
+            goals.update({g["id"]: g["query"] for g in expansion["plan"]})
+        user_text += "\n\nObjetivo de recuperación de este grupo: " + goals[args.group]
+        windows = {sid: body for sid, body in windows.items() if sid.startswith(args.group + "-")}
+        assert windows
     prompt = {
         "model": frozen["model"],
         "seed": 42,
