@@ -54,21 +54,26 @@ premise="A synthetic authoritative passage explicitly supports this test asserti
 data={"scope":{"label":"fixture","reference_only":False},"pages":[],"seconds":0,"candidate_count":0}
 groups=[{"source_ids":["S1"],"text":premise,"scope":[{"id":"S1","product":"postgresql","version":"18.7"}]}]
 local={"S1":{"file":"synthetic-fixture.pdf","pages":[1],"product":"postgresql","version":"18.7"}}
-g={**goal,"user_anchors":[]}
+g={**goal,"user_anchors":[],"question":"Contrasta la afirmación sintética con la referencia oficial."}
 def replay(result):
-    iterator=agent.answer_web([g],"","PostgreSQL 18",lambda *args,**kw:result,{},time.monotonic(),
+    metrics={}
+    iterator=agent.answer_web([g],"","PostgreSQL 18",lambda *args,**kw:result,metrics,time.monotonic(),
         show_heading=False,log=False,combined=True,local_groups=groups,local_catalog=local,
         prefetched=data,contrast=True,version_context="PostgreSQL 18")
     chunks=[]
     while True:
         try:chunks.append(next(iterator))
-        except StopIteration as stop:return bool(stop.value),"".join(chunks)
+        except StopIteration as stop:return bool(stop.value),"".join(chunks),metrics
 valid={"decision":"complete","answer":"Synthetic acceptance fixture.","source_ids":["S1"],
        "contrast_status":"corroborated","reference_id":"S1","reference_quote":premise}
-assert replay(valid)[0]
-assert not replay({**valid,"reference_quote":"An invented quote that is absent from the source."})[0]
-assert not replay({**valid,"source_ids":["C1"]})[0]
-assert replay({**valid,"contrast_status":"unresolved","reference_id":"","reference_quote":""})[0]
+accepted=replay(valid)
+assert accepted[0],accepted
+bad_quote=replay({**valid,"reference_quote":"An invented quote that is absent from the source."})
+assert not bad_quote[0] and any(e.get("detail")=="contrast_without_literal_reference" for e in bad_quote[2].get("web_errors",[])),bad_quote
+bad_source=replay({**valid,"source_ids":["C1"]})
+assert not bad_source[0] and any(e.get("detail")=="contrast_without_authoritative_evidence" for e in bad_source[2].get("web_errors",[])),bad_source
+unresolved=replay({**valid,"contrast_status":"unresolved","reference_id":"","reference_quote":""})
+assert unresolved[0] and unresolved[2]["web"][-1]["decision"]=="partial",unresolved
 agent.web_passages=original_passages
 print("CONTRAST STRUCTURAL GATE PASS (synthetic; not semantic validation)",flush=True)
 
