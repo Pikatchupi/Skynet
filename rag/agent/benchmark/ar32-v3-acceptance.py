@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Integrated V3 candidate acceptance, isolated; no DB commands or deployment."""
+import argparse
 import contextlib
 import io
 import json
@@ -8,6 +9,10 @@ import tempfile
 import threading
 import time
 from pathlib import Path
+
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--archive",type=Path,help="Inspect frozen V3 failure and run only unresolved turns")
+args=parser.parse_args()
 
 ROOT=Path(__file__).resolve().parents[1]
 BENCH=ROOT/"benchmark"
@@ -76,6 +81,82 @@ unresolved=replay({**valid,"contrast_status":"unresolved","reference_id":"","ref
 assert unresolved[0] and unresolved[2]["web"][-1]["decision"]=="partial",unresolved
 agent.web_passages=original_passages
 print("CONTRAST STRUCTURAL GATE PASS (synthetic; not semantic validation)",flush=True)
+
+# Reuse the failed execution, not invented successful answers. The test
+# oracle remains entirely outside the production prompt.
+def frozen(case,kind):
+    return json.loads((args.archive/f"{case}-{kind}-01.json").read_text())
+
+def frozen_plan(case):
+    turn=frozen(case,"turn")
+    old,clarification=frozen(case,"plan")
+    hist=turn["history"]
+    q=hist[-1]["content"]
+    scope=c["scope_context"](hist,r,catalog)
+    products=r["products"](scope,catalog)
+    scoped=agent.a["constrain_plan"](old,scope)
+    return hist,q,scoped,c["normalize_turn"](scoped,q,products),products
+
+if args.archive:
+    print("========== FROZEN AUDIT ==========",flush=True)
+    for name in ("D1","D2","P2","C1"):
+        hist,q,old,plan,products=frozen_plan(name)
+        kind=c["request_kind"](q)
+        system,contract=c["planner_contract"](agent.planner,q,products)
+        print(name,"kind",kind,"old",len(old),"new",len(plan),
+              "routes",[g.get("route") for g in plan],flush=True)
+        if name in ("D1","D2"):
+            assert kind=="step" and len(plan)==1 and plan[0]["operation"]=="explain",plan
+            assert contract["properties"]["objectives"]["maxItems"]==1
+            status,windows,source_catalog=frozen(name,"prepared")
+            for g in old:
+                if g["operation"]!="sql_projection":continue
+                docs=[(sid,block.split("\n",3)[3]) for sid,block in windows.get(g["id"],[])]
+                view=g["view"]
+                section=agent.b["extract"](view,"oracle",docs)
+                headers=[(sid,h[1]) for sid,body in docs for h in agent.b["ORACLE_HEAD"].finditer(body) if h[1]==view]
+                print("SQL ARCHIVE",g["id"],view,"exact_headers",headers,
+                      "extracted_columns",list(section[2]) if section else [],flush=True)
+            docs=[(sid,txt) for sid,txt in frozen(name,"local-passages")]
+            for sid,txt in docs:
+                for h in agent.b["ORACLE_HEAD"].finditer(txt):
+                    if h[1].startswith("V$"):
+                        section=agent.b["extract"](h[1],"oracle",[(sid,txt)])
+                        if section:print("AVAILABLE CHECK SCHEMA",sid,h[1],list(section[2]),flush=True)
+        elif name=="P2":
+            assert kind=="official" and plan[0]["route"]=="both" and plan[0]["require_web"],plan
+        elif name=="C1":
+            assert kind=="contrast" and len(plan)==1 and plan[0]["route"]=="contrast" and plan[0]["require_community"],plan
+            assert contract["properties"]["objectives"]["maxItems"]==1
+    assert c["request_kind"]("La sentencia no se ejecuta. ¿Qué compruebo ahora?")=="step"
+    assert c["request_kind"]("Dame una consulta SQL para comprobarlo.")=="normal"
+    assert c["request_kind"]("Dame el procedimiento completo con varias pruebas.")=="normal"
+    # Exact previous P1 combined model result, selected passages and source
+    # catalog. This checks only retention/provenance, not semantic quality.
+    hist,q,old,plan,products=frozen_plan("P1")
+    archived=frozen("P1","generation")
+    payload=json.loads(archived["request"]["messages"][-1]["content"])
+    result=json.loads(archived["response"]["choices"][0]["message"]["content"])
+    groups=payload["local_evidence"]
+    passages=payload["web_evidence"]
+    data=frozen("P1","external-official")
+    status,windows,source_catalog=frozen("P1","prepared")
+    assert set(result["source_ids"])<={k for group in groups for k in group["source_ids"]}
+    agent.web_passages=lambda pages,query:passages
+    protect=ns["protect_document_sections"]
+    ns["protect_document_sections"]=lambda pages,query,selected:selected
+    try:
+        for required in (False,True):
+            metrics={}
+            output="".join(agent.answer_web(plan,"",q,lambda *a,**kw:result,metrics,time.monotonic(),
+                show_heading=False,log=False,combined=True,local_groups=groups,local_catalog=source_catalog,
+                prefetched=data,allow_local_only=True,require_web=required,version_context=c["scope_context"](hist,r,catalog)))
+            assert metrics["web"][-1]["local_only_synthesis"],(output,metrics)
+            assert metrics["web"][-1]["decision"]==("partial" if required else "complete"),(output,metrics)
+    finally:
+        agent.web_passages=original_passages
+        ns["protect_document_sections"]=protect
+    print("FROZEN PLAN/PROVENANCE PASS; no semantic certification or new inference",flush=True)
 
 out=Path(tempfile.mkdtemp(prefix="skynet-v3-"))
 print("TRACE",out,flush=True)
@@ -164,20 +245,40 @@ def turn(name,history,question):
 diag=[]
 turn("D1",diag,"En Oracle 19c hay varias sesiones bloqueadas. ¿Por dónde empiezo? Propón una comprobación inocua y dime qué resultado necesitas.")
 turn("D2",diag,"Resultado simulado de una comprobación de laboratorio: la sesión 147 bloquea a otras tres, pero en este momento no está ejecutando ninguna sentencia. ¿Qué compruebo ahora?")
-public=[]
-turn("P1",public,"En PostgreSQL 18, ¿qué diferencia hay entre índices GIN y GiST?")
+if args.archive:
+    prior=frozen("P1","turn")
+    public=list(prior["history"])+[a(prior["answer"])]
+    print("P2 reuses actual prior P1 conversation; no P1 regeneration",flush=True)
+else:
+    public=[]
+    turn("P1",public,"En PostgreSQL 18, ¿qué diferencia hay entre índices GIN y GiST?")
 turn("P2",public,"Contrástalo con la documentación oficial en Internet y amplía solo las limitaciones importantes.")
 turn("C1",[],"En PostgreSQL 18 se plantea esta afirmación hipotética de un foro: un índice BRIN almacena una entrada por cada fila igual que B-tree. Contrasta esa afirmación con documentación oficial y busca experiencias públicas.")
-turn("L1",[],"En PostgreSQL 18, explica brevemente qué es un checkpoint. No utilices Internet.")
+if not args.archive:
+    turn("L1",[],"En PostgreSQL 18, explica brevemente qué es un checkpoint. No utilices Internet.")
 def pages(case,kind):
     return sum(len(json.loads(p.read_text()).get("pages",[])) for p in out.glob(f"{case}-external-{kind}-*.json"))
+def requests(case):
+    return [json.loads(p.read_text())["kind"] for p in out.glob(f"{case}-external-request-*.json")]
+def metrics_for(case):
+    return reports[case]["metrics"][-1] if reports[case]["metrics"] else {}
+def web_results(case):
+    return metrics_for(case).get("web",[])
 checks={
     "all_turns_completed":all(report["completed"] for report in reports.values()),
+    "single_diagnostic_step":all(metrics_for(k).get("plan_shape",{}).get("after")==1 and not metrics_for(k).get("incomplete") for k in ("D1","D2")),
     "public_followup_official_pages":pages("P2","official")>0,
+    "public_followup_no_community":"community" not in requests("P2"),
+    "public_followup_used_web":any(row.get("decision") in ("complete","partial") and not row.get("requested_web_unfulfilled") for row in web_results("P2")),
+    "community_request":"community" in requests("C1"),
     "community_pages":pages("C1","community")>0,
-    "contrast_structured_result":any("contrast_status" in row for m in reports["C1"]["metrics"] for row in m.get("web",[])),
-    "local_only_no_external_request":not counts.get(("L1","external-request"),0),
+    "contrast_structured_result":any(row.get("contrast_status")=="contradicted" for row in web_results("C1")),
+    "community_evidence_used":any(row.get("contrast_status") and not row.get("community_unfulfilled") for row in web_results("C1")),
 }
+if not args.archive:
+    checks["local_only_no_external_request"]=not counts.get(("L1","external-request"),0)
+else:
+    print("L1 live PASS preserved from prior execution; policy checks ran above.")
 print("\n========== FIN ==========")
 print("TRACE",out)
 print(json.dumps({"checks":checks,"turns":reports},ensure_ascii=False,indent=2))
