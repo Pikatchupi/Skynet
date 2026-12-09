@@ -77,6 +77,7 @@ print("TRACE",out,flush=True)
 lock=threading.Lock()
 case="init"
 counts={}
+reports={}
 def save(kind,obj):
     with lock:
         key=(case,kind)
@@ -143,6 +144,14 @@ def turn(name,history,question):
     print(answer,flush=True)
     print(log.getvalue(),end="",flush=True)
     print("ELAPSED",elapsed,flush=True)
+    rows=[]
+    for line in log.getvalue().splitlines():
+        try:row=json.loads(line)
+        except ValueError:continue
+        if isinstance(row,dict) and row.get("pipeline")=="skynet-agent-v2":rows.append(row)
+    reports[name]={"completed":any("metrics" in row for row in rows) and not any("error" in row for row in rows),
+                   "metrics":[row["metrics"] for row in rows if "metrics" in row],
+                   "seconds":elapsed}
     save("turn",{"history":history,"answer":answer,"log":log.getvalue(),"seconds":elapsed})
     history.append(a(answer))
     return answer
@@ -155,7 +164,18 @@ turn("P1",public,"En PostgreSQL 18, ¿qué diferencia hay entre índices GIN y G
 turn("P2",public,"Contrástalo con la documentación oficial en Internet y amplía solo las limitaciones importantes.")
 turn("C1",[],"En PostgreSQL 18 se plantea esta afirmación hipotética de un foro: un índice BRIN almacena una entrada por cada fila igual que B-tree. Contrasta esa afirmación con documentación oficial y busca experiencias públicas.")
 turn("L1",[],"En PostgreSQL 18, explica brevemente qué es un checkpoint. No utilices Internet.")
-assert not counts.get(("L1","external-request"),0),"Local-only policy violated"
+def pages(case,kind):
+    return sum(len(json.loads(p.read_text()).get("pages",[])) for p in out.glob(f"{case}-external-{kind}-*.json"))
+checks={
+    "all_turns_completed":all(report["completed"] for report in reports.values()),
+    "public_followup_official_pages":pages("P2","official")>0,
+    "community_pages":pages("C1","community")>0,
+    "contrast_structured_result":any("contrast_status" in row for m in reports["C1"]["metrics"] for row in m.get("web",[])),
+    "local_only_no_external_request":not counts.get(("L1","external-request"),0),
+}
 print("\n========== FIN ==========")
 print("TRACE",out)
-print("Transport and static gates completed; manual semantic/route/latency acceptance still required.")
+print(json.dumps({"checks":checks,"turns":reports},ensure_ascii=False,indent=2))
+(out/"acceptance-summary.json").write_text(json.dumps({"checks":checks,"turns":reports},ensure_ascii=False,indent=2))
+print("Semantic acceptance remains manual; route success is not factual verification.")
+if not all(checks.values()):raise SystemExit(2)
