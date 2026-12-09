@@ -691,13 +691,15 @@ class PipelineWrapper(BasePipelineWrapper):
                     yield "La evidencia oficial recuperada no permite verificar una respuesta a este objetivo.\n"
                     metrics["web"][-1]["decision"]=decision
                     continue
-                if not set(refs)<=set(ids):
+                if not contrast and not set(refs)<=set(ids):
                     raise ValueError("unrecognized_source_id")
                 if not refs or not result["answer"].strip() or re.search(r"(?i)https?://",result["answer"]):
                     raise ValueError("invalid_web_answer")
                 if contrast:
                     if not set(refs)&set(web_ids+local_ids):
                         raise ValueError("contrast_without_authoritative_evidence")
+                    if not set(refs)<=set(ids):
+                        raise ValueError("unrecognized_source_id")
                     if result["contrast_status"]=="unresolved":
                         decision="partial"
                     else:
