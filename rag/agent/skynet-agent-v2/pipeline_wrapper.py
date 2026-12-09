@@ -19,6 +19,23 @@ class PipelineWrapper(BasePipelineWrapper):
     def setup(self):
         self.b=runpy.run_path(str(BENCH/"ar25-batch.py"))
         self.a=runpy.run_path(str(BENCH/"ar06-run.py"))
+        # runpy creates a private planner namespace; leave benchmark defaults intact.
+        planner=self.a["P"]["make_plan"]
+        planner.__globals__["SYSTEM"] += """
+
+Prioriza el diagnostico practico y la relevancia.
+
+Cuando el usuario pregunta por un codigo de error:
+- Prioriza recuperar su definicion oficial, causa y accion.
+- Utiliza terminologia documental como cause y action.
+- No inventes la version del producto.
+- No investigues subsistemas concretos sin indicios.
+- Si faltan argumentos o datos esenciales, limita la
+  investigacion inicial a identificar el error y los
+  datos necesarios para continuar.
+- Evita dividir una pregunta sencilla en multiples
+  objetivos innecesarios.
+"""
         self.m=self.b["M"]
         self.c=self.m["CONTROLS"]
         self.lock=threading.Lock()
@@ -46,6 +63,8 @@ class PipelineWrapper(BasePipelineWrapper):
 
     def answer(self,history):
         start=time.monotonic()
+        # Canonicalize only abbreviated ORA identifiers in user messages.
+        history=[{**m,"content":re.sub(r"(?i)(?<![\w$./-])ORA-(\d{1,4})(?![\w$/-]|\.[\w])",lambda match: "ORA-"+match.group(1).zfill(5),m["content"])} if m["role"]=="user" else m for m in history]
         question=history[-1]["content"]
         user_context="\n".join(m["content"] for m in history if m["role"]=="user")
         contextual=question if len(history)==1 else "Historial de conversación (no evidencia):\n"+json.dumps(history[:-1],ensure_ascii=False)+"\nPetición actual:\n"+question
@@ -74,7 +93,7 @@ class PipelineWrapper(BasePipelineWrapper):
         metrics["retrieval_seconds"]=round(time.monotonic()-tick,3)
         yield f"Investigación organizada en {len(plan)} objetivos.\n\n"
         def generate(system,user,schema=None):
-            p={"model":self.m["MODEL"],"seed":42,"temperature":1.0,"max_tokens":512 if schema else 1024,"dry_multiplier":0.0,"chat_template_kwargs":{"enable_thinking":False},"messages":[{"role":"system","content":system},{"role":"user","content":user}]}
+            p={"model":self.m["MODEL"],"seed":42,"temperature":1.0,"max_tokens":512 if schema else 2048,"dry_multiplier":0.0,"chat_template_kwargs":{"enable_thinking":False},"messages":[{"role":"system","content":system},{"role":"user","content":user}]}
             if schema:p["response_format"]={"type":"json_schema","json_schema":{"name":"sql_intent","strict":True,"schema":schema}}
             n=self.c["call"]("/v1/chat/completions/input_tokens",p)["input_tokens"]
             if n+p["max_tokens"]>context:raise ValueError("context_budget")
@@ -82,6 +101,7 @@ class PipelineWrapper(BasePipelineWrapper):
             result=self.c["call"]("/v1/chat/completions",p)
             metrics.setdefault("generation",[]).append({"seconds":round(time.monotonic()-t,3),"usage":result.get("usage")})
             c=result["choices"][0]
+            metrics["generation"][-1]["finish_reason"]=c.get("finish_reason")
             if c["finish_reason"]!="stop":raise ValueError("incomplete")
             text=c["message"]["content"]
             if not text or not text.strip():raise ValueError("empty")
@@ -89,11 +109,13 @@ class PipelineWrapper(BasePipelineWrapper):
                 text=json.loads(text)
                 validate(text,schema)
             return text
+        blocks=[]
         for g in plan:
             oid=g["id"]
             lines=["","### "+g["question"]]
             if not windows.get(oid):
                 lines.append(self.a["abstention"](status[oid]))
+                blocks.append("\n".join(lines))
                 yield "\n".join(lines)+"\n\n"
                 continue
             docs=[(sid,block.split("\n",3)[3]) for sid,block in windows[oid]]
@@ -169,5 +191,29 @@ class PipelineWrapper(BasePipelineWrapper):
             except Exception as exc:
                 lines.append("No se ha podido completar este objetivo con el contrato experimental y la evidencia recuperada.")
                 metrics.setdefault("incomplete",[]).append({"id":oid,"reason":type(exc).__name__,"detail":str(exc)[:100] if isinstance(exc,ValueError) else ""})
+            blocks.append("\n".join(lines))
             yield "\n".join(lines)+"\n\n"
+        if blocks:
+            try:
+                summary=generate(
+                    "Eres un consultor tecnico de diagnostico. "
+                    "Sintetiza los resultados de la investigacion. "
+                    "Responde directamente a la pregunta original. "
+                    "Relaciona las evidencias de los distintos objetivos. "
+                    "No inventes hechos, versiones, causas ni fuentes. "
+                    "No generes SQL nuevo ni propongas modificaciones. "
+                    "Si faltan datos para determinar la causa, "
+                    "solicita al usuario los datos concretos necesarios. "
+                    "Distingue lo comprobado de lo pendiente. "
+                    "No repitas los informes completos. "
+                    "Conserva las limitaciones de las fuentes. "
+                    "Maximo 300 palabras.",
+                    "Pregunta original:\n"+question+
+                    "\nResultados de investigacion:\n"+
+                    "\n\n".join(blocks)
+                )
+                yield "\n### Sintesis experimental\n\n"+summary+"\n"
+            except Exception as exc:
+                metrics["synthesis_error"]=type(exc).__name__
+                print("SINTESIS INCOMPLETA:",repr(exc),flush=True)
         print(json.dumps({"pipeline":"skynet-agent-v2","seconds":round(time.monotonic()-start,3),"objectives":len(plan),"metrics":metrics},ensure_ascii=False),flush=True)
