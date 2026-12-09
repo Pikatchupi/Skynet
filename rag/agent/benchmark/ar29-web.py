@@ -32,6 +32,37 @@ def explicit_request(history):
         return "blocked","Para buscar en Internet, proporciona únicamente una consulta pública breve, sin credenciales, direcciones internas, logs ni datos privados."
     return "web",query
 
+# Automatic external research is intentionally narrower than explicit mode.
+# This is a conservative heuristic, not a guarantee of data-loss prevention.
+AUTO_PRIVATE=re.compile(r"(?i)\b(?:mi[s]?|nuestro[s]?|nuestra[s]?|cliente|producci[oó]n|hostname|host\s*[:=]|sid\s*[:=]|schema\s*[:=]|esquema\s*[:=]|usuario\s*[:=]|user\s*[:=]|servidor|server\s*[:=]|log[s]?|traza[s]?|trace|stacktrace|incident[e]?|ticket|chg\d+)\b")
+AUTO_LOCAL=re.compile(r"(?i)\b(?:solo|s[oó]lo|[uú]nicamente|exclusivamente)\s+(?:en\s+)?local\b|\b(?:no\s+(?:internet|web)|sin\s+acceso\s+a\s+internet|no\s+busques\s+fuera)\b")
+AUTO_IDENTIFIER=re.compile(r"(?<![\w$])(?:[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+|[A-Za-z0-9-]+(?:\.[A-Za-z][A-Za-z0-9-]*){1,})(?![\w$])",re.I)
+
+def automatic_allowed(history,goal,products):
+    # No conversation history, attachments or free-form incident diagnostics
+    # are eligible for automatic transmission. Explicit mode remains available
+    # for a separately stated public topic. Never infer consent from sources.
+    if len(history)!=1 or history[0].get("role")!="user":return False,"history"
+    q=history[0]["content"]
+    if LOCAL_ONLY.search(q) or AUTO_LOCAL.search(q):return False,"local_only"
+    if goal.get("operation")!="explain":return False,"sql_contract"
+    product=goal.get("product_key")
+    if len(products)!=1 or product not in products:return False,"product_scope"
+    search=goal.get("query","")
+    for value in (q,search):
+        if not public_query(value) or AUTO_PRIVATE.search(value):return False,"private_or_ambiguous"
+        # Block schema-like identifiers and hostnames unless they use a
+        # recognized public PostgreSQL/catalog naming convention. This is
+        # deliberately restrictive; it does not identify all sensitive data.
+        for m in AUTO_IDENTIFIER.finditer(value):
+            if not re.fullmatch(r"(?i)(?:pg_[a-z0-9_]+|(?:DBA|ALL|USER)_[A-Z0-9_]+)",m.group()):
+                return False,"unclassified_identifier"
+    v=goal.get("version","")
+    if v and not re.search(r"(?i)(?<![\w.])"+re.escape(v)+r"(?![\w.])",q):return False,"version_not_explicit"
+    try:scope_for(product,v,search)
+    except ValueError:return False,"unsupported_scope"
+    return True,"eligible"
+
 def public_query(query):
     return isinstance(query,str) and 2<=len(query.strip())<=500 and not any(ch in query for ch in "\r\n\t") and not SENSITIVE.search(query) and not re.search(r"(?i)\b(?:site|inurl|filetype):",query)
 
