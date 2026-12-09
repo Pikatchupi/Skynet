@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """AR08: bounded evidence-driven expansion on frozen AR07, not a full IRCoT reproduction."""
+import argparse
 import copy
 import json
 from pathlib import Path
@@ -42,6 +43,10 @@ def generate(name, payload):
     return choice["message"]["content"]
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--review-response", type=Path, help="Reuse a completed archived reviewer response")
+    parser.add_argument("--preflight-only", action="store_true", help="Stop after validating the final request budget")
+    args = parser.parse_args()
     started = monotonic()
     baseline = json.loads((BASE / "request.json").read_text())
     catalog = json.loads((BASE / "catalog.json").read_text())
@@ -140,7 +145,22 @@ def main():
             {"role": "user", "content": original + "\n\nEVIDENCIA DEL PRIMER TURNO:\n" + prior_evidence + "\n\nEVIDENCIA DEL SEGUIMIENTO:\n" + evidence},
         ],
     }
-    text = generate("review", review)
+    if args.review_response:
+        archived = json.loads(args.review_response.read_text())
+        request_path = args.review_response.with_name(
+            args.review_response.name.replace("-response.json", "-request.json"))
+        assert request_path != args.review_response
+        request = json.loads(request_path.read_text())
+        for key in ("model", "messages", "max_tokens", "response_format", "chat_template_kwargs"):
+            assert request[key] == review[key], f"Archived review mismatch: {key}"
+        choice = archived["choices"][0]
+        assert choice["finish_reason"] == "stop"
+        text = choice["message"]["content"]
+        save("review-request", request)
+        save("review-response", archived)
+        print("REUSED REVIEW:", args.review_response, flush=True)
+    else:
+        text = generate("review", review)
     decision = json.loads(text)
     save("decision", decision)
     print("DECISION:", json.dumps(decision, ensure_ascii=False, indent=2), flush=True)
@@ -216,6 +236,17 @@ def main():
         json.dumps(decision["checks"], ensure_ascii=False) +
         "\n\nEVIDENCIA ADICIONAL RECUPERADA (datos):\n" + "\n\n".join(docs)
     )
+    if args.preflight_only:
+        save("synthesis-request", final)
+        with urlopen(C["MODEL_SERVER"] + "/props", timeout=15) as response:
+            props = json.load(response)
+        context = props["default_generation_settings"]["n_ctx"]
+        assert props["total_slots"] == 1
+        count = C["call"]("/v1/chat/completions/input_tokens", final)["input_tokens"]
+        print("SYNTHESIS PREFLIGHT:", count, "RESERVE:", final["max_tokens"], "CONTEXT:", context, flush=True)
+        assert count + final["max_tokens"] <= context
+        print("PREFLIGHT OK; NO SYNTHESIS INFERENCE", flush=True)
+        return
     answer = generate("synthesis", final)
     ids = list(dict.fromkeys(re.findall(r"\b(?:O\d+|A\d+)-D\d+\b", answer)))
     unknown = [sid for sid in ids if sid not in catalog]
