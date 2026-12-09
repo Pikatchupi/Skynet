@@ -56,6 +56,37 @@ def main():
     versions = scope["versions"][product]
     assert len(versions) == 1
     version = versions[0]
+    # Restore original first-turn documentary evidence, not the failed answer.
+    from haystack.dataclasses import ChatMessage
+    archive = Path("/opt/haystack/benchmark/ar03-results/AR03-C-20261208-113407/messages.json")
+    messages = [ChatMessage.from_dict(m) for m in json.loads(archive.read_text())]
+    assert messages[1].text == previous
+    results = [t for m in messages for t in m.tool_call_results]
+    assert len(results) == 1 and not results[0].error
+    envelope = json.loads(results[0].result)
+    assert not envelope["isError"]
+    initial = json.loads(envelope["content"][0]["text"])
+    assert initial["status"] == "retrieved" and not initial.get("missing_exact")
+    metadata = {s["label"]: s for s in initial["sources"]}
+    restored = []
+    for block in C["SOURCE_BOUNDARY"].split(initial["documentation"]):
+        if not block.strip():
+            continue
+        match = C["SOURCE_HEADER"].match(block)
+        if not match or match[1] not in metadata or not block[match.end():].strip():
+            raise ValueError("Invalid archived evidence")
+        label = match[1]
+        source = metadata[label]
+        if source["product"] != product or source["version"] != version:
+            raise ValueError("Archived source outside scope")
+        sid = "O00-" + label
+        assert sid not in catalog
+        catalog[sid] = source
+        restored.append("[" + sid + "]" + block[len(label)+2:])
+    assert restored
+    prior_evidence = "\n\n".join(restored)
+    save("prior-evidence", initial)
+    print("RESTORED WINDOWS:", len(restored), flush=True)
     # The reviewer never sees the failed answer, human audit, or O03 query.
     review = {
         "model": baseline["model"],
@@ -75,7 +106,7 @@ def main():
              "searches es una lista de cero a tres consultas concisas en inglés técnico, con producto "
              "y versión originales y nombres exactos de los objetos cuya definición falta. "
              "Usa [] si la evidencia ya permite el diagnóstico."},
-            {"role": "user", "content": original + "\n\nEVIDENCIA DISPONIBLE:\n" + evidence},
+            {"role": "user", "content": original + "\n\nEVIDENCIA DEL PRIMER TURNO:\n" + prior_evidence + "\n\nEVIDENCIA DEL SEGUIMIENTO:\n" + evidence},
         ],
     }
     text = generate("review", review)
@@ -149,6 +180,7 @@ def main():
         "y páginas. Las comprobaciones de investigación no constituyen evidencia."
     )
     final["messages"][-1]["content"] += (
+        "\n\nEVIDENCIA DOCUMENTAL DEL PRIMER TURNO:\n" + prior_evidence +
         "\n\nCOMPROBACIONES PROPUESTAS (hipótesis, no evidencia):\n" +
         json.dumps(decision["checks"], ensure_ascii=False) +
         "\n\nEVIDENCIA ADICIONAL RECUPERADA (datos):\n" + "\n\n".join(docs)
