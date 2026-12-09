@@ -37,6 +37,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, default=BASE)
     parser.add_argument("--preflight-only", action="store_true")
+    parser.add_argument("--replay-response", type=Path, help="Validate an archived response without inference")
     args = parser.parse_args()
     c = runpy.run_path(str(ROOT / "ar04-controls-replay.py"))
     call = c["call"]
@@ -108,9 +109,16 @@ def main():
     if args.preflight_only:
         print("PREFLIGHT OK; NO INFERENCE")
         return
-    start = monotonic()
-    response = call("/v1/chat/completions", prompt)
-    seconds = round(monotonic()-start, 3)
+    if args.replay_response:
+        archived_request = args.replay_response.with_name("request.json")
+        assert json.loads(archived_request.read_text()) == prompt, "Archived request mismatch"
+        response = json.loads(args.replay_response.read_text())
+        seconds = 0.0
+        print("REPLAY: no generation", flush=True)
+    else:
+        start = monotonic()
+        response = call("/v1/chat/completions", prompt)
+        seconds = round(monotonic()-start, 3)
     save("response", response)
     choice = response["choices"][0]
     print("SECONDS:", seconds, "FINISH:", choice["finish_reason"], "USAGE:", response.get("usage"), flush=True)
@@ -125,6 +133,8 @@ def main():
             rejected.append({"index": i, "reason": "shape", "item": item})
             continue
         sid, quote = item["source"], item["quote"]
+        if isinstance(sid, str) and re.fullmatch(r"\[(?:O\d+|A\d+)-D\d+\]", sid):
+            sid = sid[1:-1]
         if not isinstance(sid, str) or sid not in windows or not isinstance(quote, str) or not 1 <= len(quote) <= 2200:
             rejected.append({"index": i, "reason": "source_or_quote", "item": item})
             continue
