@@ -29,13 +29,18 @@ class PipelineWrapper(BasePipelineWrapper):
             return "Se requiere una pregunta de texto."
         if sum(len(m["content"]) for m in history)>40000:
             return "El historial supera el límite experimental de 40.000 caracteres."
+        return self.stream_answer(history)
+
+    def stream_answer(self,history):
         if not self.lock.acquire(blocking=False):
-            return "Skynet V2 está atendiendo otra consulta. Inténtalo nuevamente."
+            yield "Skynet V2 está atendiendo otra consulta. Inténtalo nuevamente."
+            return
         try:
-            return self.answer(history)
+            yield "**Skynet Agent V2 — experimental**\n\nInvestigación documental local. Interpretación técnica pendiente de verificación humana; no se ejecutan consultas ni comandos.\n\n"
+            yield from self.answer(history)
         except Exception as exc:
             print(json.dumps({"pipeline":"skynet-agent-v2","error":type(exc).__name__}),flush=True)
-            return "No he podido completar la investigación local. La respuesta no está verificada."
+            yield "\n\nNo he podido completar la investigación local. La respuesta no está verificada."
         finally:
             self.lock.release()
 
@@ -47,21 +52,27 @@ class PipelineWrapper(BasePipelineWrapper):
         with urlopen(self.c["MODEL_SERVER"]+"/props",timeout=15) as f:
             context=json.load(f)["default_generation_settings"]["n_ctx"]
         if context<65536:
-            return "Contexto del servidor inferior al requerido por el planificador experimental."
+            yield "Contexto del servidor inferior al requerido por el planificador experimental."
+            return
         # AR06 planner and scope guard, no fixed diagnostic objectives.
         metrics={}
         def save(name,value):
             if name=="metrics.json":metrics["planning"]=value
+        tick=time.monotonic()
         plan=self.a["P"]["make_plan"](contextual,save,explicit_user_text=user_context)
         plan=self.a["constrain_plan"](plan,user_context)
+        metrics["planning_seconds"]=round(time.monotonic()-tick,3)
         # Fail closed if a planner loses explicit product scope.
         r=self.a["R"]
         requested=r["products"](user_context,self.a["PRODUCT_CATALOG"])
         if requested and any(g.get("product_key") not in requested for g in plan):
-            return "El plan no conserva el alcance de producto solicitado. No se realizará una sustitución."
+            yield "El plan no conserva el alcance de producto solicitado. No se realizará una sustitución."
+            return
+        tick=time.monotonic()
         raw,timings=self.m["retrieve"](plan)
         status,windows,catalog=self.a["prepare"](plan,raw)
-        lines=["**Skynet Agent V2 — experimental**","Investigación documental local. Interpretación técnica pendiente de verificación humana; no se ejecutan consultas ni comandos."]
+        metrics["retrieval_seconds"]=round(time.monotonic()-tick,3)
+        yield f"Investigación organizada en {len(plan)} objetivos.\n\n"
         def generate(system,user,schema=None):
             p={"model":self.m["MODEL"],"seed":42,"temperature":1.0,"max_tokens":512 if schema else 1024,"dry_multiplier":0.0,"chat_template_kwargs":{"enable_thinking":False},"messages":[{"role":"system","content":system},{"role":"user","content":user}]}
             if schema:p["response_format"]={"type":"json_schema","json_schema":{"name":"sql_intent","strict":True,"schema":schema}}
@@ -80,9 +91,10 @@ class PipelineWrapper(BasePipelineWrapper):
             return text
         for g in plan:
             oid=g["id"]
-            lines.extend(["","### "+g["question"]])
+            lines=["","### "+g["question"]]
             if not windows.get(oid):
                 lines.append(self.a["abstention"](status[oid]))
+                yield "\n".join(lines)+"\n\n"
                 continue
             docs=[(sid,block.split("\n",3)[3]) for sid,block in windows[oid]]
             used=[]
@@ -137,5 +149,5 @@ class PipelineWrapper(BasePipelineWrapper):
             except Exception as exc:
                 lines.append("No se ha podido completar este objetivo con el contrato experimental y la evidencia recuperada.")
                 metrics.setdefault("incomplete",[]).append({"id":oid,"reason":type(exc).__name__,"detail":str(exc)[:100] if isinstance(exc,ValueError) else ""})
+            yield "\n".join(lines)+"\n\n"
         print(json.dumps({"pipeline":"skynet-agent-v2","seconds":round(time.monotonic()-start,3),"objectives":len(plan),"metrics":metrics},ensure_ascii=False),flush=True)
-        return "\n".join(lines)
