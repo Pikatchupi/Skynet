@@ -12,7 +12,9 @@ from pathlib import Path
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--archive",type=Path,help="Inspect frozen V3 failure and run only unresolved turns")
+parser.add_argument("--blockers",type=Path,help="Inspect latest D1/D2/C1 archive and replay only C1 with its original plan")
 args=parser.parse_args()
+if args.archive and args.blockers:parser.error("--archive and --blockers are mutually exclusive")
 
 ROOT=Path(__file__).resolve().parents[1]
 BENCH=ROOT/"benchmark"
@@ -247,6 +249,73 @@ def turn(name,history,question):
     save("turn",{"history":history,"answer":answer,"log":log.getvalue(),"seconds":elapsed})
     history.append(a(answer))
     return answer
+
+if args.blockers:
+    def prior(name,kind):
+        return json.loads((args.blockers/f"{name}-{kind}-01.json").read_text())
+    print("========== CLARIFICATION AUDIT ==========",flush=True)
+    records={}
+    for name in ("D1","D2","C1"):
+        old_turn=prior(name,"turn")
+        old_plan,old_clarification=prior(name,"plan")
+        history=old_turn["history"]
+        q=history[-1]["content"]
+        scope=c["scope_context"](history,r,catalog)
+        products=r["products"](scope,catalog)
+        scoped=agent.a["constrain_plan"](old_plan,scope)
+        goals=c["normalize_turn"](scoped,q,products)
+        clarification,kind=c["clarification_state"](old_clarification,goals,q)
+        print(name,json.dumps({"old_clarification":old_clarification,"effective":clarification,
+             "mode":kind,"goals":goals,
+             "external_policy":[c["external_allowed"](history,g,products,w,True,clarification) for g in goals]},ensure_ascii=False),flush=True)
+        assert not clarification,(name,old_clarification,kind)
+        records[name]=(old_turn,old_plan,old_clarification,goals,products)
+        if name in ("D2","C1"):
+            for sid,body in prior(name,"local-passages"):
+                print("ARCHIVED PASSAGE",name,sid,body[:1800],flush=True)
+    assert c["clarification_state"]("No es necesaria.",[goal],"")[0]==""
+    assert c["clarification_state"]("No es necesaria. ¿Qué versión utilizas?",[goal],"")[0]
+    assert c["clarification_state"]("No es necesaria.",[],"")[0]
+    assert c["clarification_state"]("¿Qué versión utilizas?",[goal],"")[0]
+    assert not c["external_allowed"]([u("No utilices Internet.")]+history,goal,["postgresql"],w,True,"")[0]
+    assert not c["external_allowed"](history,{**goal,"query":"PostgreSQL 18 session 147 locks"},["postgresql"],w,True,"")[0]
+    print("CLARIFICATION POLICY PASS; no new model call",flush=True)
+    # D2 is inspected only; do not blindly repeat its insufficient synthesis.
+    # C1 reuses its exact planner output and archived local retrieval. Only
+    # external I/O and, if evidence is usable, the answer inference are live.
+    old_turn,old_plan,old_clarification,goals,products=records["C1"]
+    history=old_turn["history"]
+    q=history[-1]["content"]
+    assert len(goals)==1 and goals[0]["route"]=="contrast",goals
+    assert c["external_allowed"](history,goals[0],products,w,True,"")[0],c["external_allowed"](history,goals[0],products,w,True,"")
+    def replay_plan(question,callback,*a,**kw):
+        callback("metrics.json",{"status":"replayed","seconds":0})
+        save("plan",[old_plan,old_clarification])
+        return old_plan,old_clarification
+    agent.planner["make_plan"]=replay_plan
+    old_retrieval=prior("C1","retrieval")
+    def replay_retrieval(goals):
+        def signature(items):
+            return [(g["id"],g["query"],g.get("product_key"),g["version"]) for g in items]
+        assert signature(goals)==signature(old_retrieval["goals"]),"frozen retrieval does not match normalized goal"
+        result=old_retrieval["result"]
+        save("retrieval",{"goals":goals,"result":result,"replayed":True})
+        return result
+    agent.m["retrieve"]=replay_retrieval
+    print("C1 REPLAY: frozen plan/local retrieval, live public web and answer only",flush=True)
+    turn("C1",list(history[:-1]),q)
+    for path in sorted(out.glob("C1-external-*.json")):
+        data=json.loads(path.read_text())
+        if "-request-" in path.name:
+            print("EXTERNAL REQUEST",data,flush=True)
+        else:
+            print("EXTERNAL RESULT",path.name,json.dumps({"pages":[(p["id"],p["url"]) for p in data["pages"]],
+                  "candidate_count":data["candidate_count"],"errors":data["errors"]},ensure_ascii=False),flush=True)
+    print("========== FIN BLOCKERS ==========")
+    print("TRACE",out)
+    print(json.dumps(reports,ensure_ascii=False,indent=2))
+    (out/"blockers-summary.json").write_text(json.dumps(reports,ensure_ascii=False,indent=2))
+    raise SystemExit(0)
 
 diag=[]
 turn("D1",diag,"En Oracle 19c hay varias sesiones bloqueadas. ¿Por dónde empiezo? Propón una comprobación inocua y dime qué resultado necesitas.")
