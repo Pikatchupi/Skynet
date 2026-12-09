@@ -21,28 +21,31 @@ def planner_contract(planner):
     return planner["SYSTEM"]+ROUTING_POLICY,schema
 
 def scope_context(history,R,catalog):
-    """Use current explicit scope or the most recent compatible user scope.
-    Keep all user history for policy and local observations, not for anchor requirements.
-    """
+    """Use current explicit scope or the most recent compatible user scope."""
     users=[m["content"] for m in history if m["role"]=="user"]
     question=users[-1]
     current=R["products"](question,catalog)
-    if current:
-        info=R["interpret"]([{"role":"user","content":question}],catalog)
-        if len(current)!=1 or info["versions"].get(current[0]):
-            return question
-        for previous in reversed(users[:-1]):
-            products=R["products"](previous,catalog)
-            if not products:continue
-            if products!=current:break
-            old=R["interpret"]([{"role":"user","content":previous}],catalog)
-            if old["versions"].get(current[0]):
-                return previous+"\n"+question
-    else:
-        for previous in reversed(users[:-1]):
-            if R["products"](previous,catalog):
-                return previous+"\n"+question
-    return question
+    selected=current
+    base=question
+    remaining=list(reversed(users[:-1]))
+    if not current:
+        for i,previous in enumerate(remaining):
+            selected=R["products"](previous,catalog)
+            if selected:
+                base=previous+"\n"+question
+                remaining=remaining[i+1:]
+                break
+    if len(selected)!=1:return base
+    info=R["interpret"]([{"role":"user","content":base}],catalog)
+    if info["versions"].get(selected[0]):return base
+    for previous in remaining:
+        products=R["products"](previous,catalog)
+        if not products:continue
+        if products!=selected:break
+        old=R["interpret"]([{"role":"user","content":previous}],catalog)
+        if old["versions"].get(selected[0]):
+            return previous+"\n"+base
+    return base
 
 def local_only(history,web):
     return any(web["LOCAL_ONLY"].search(m["content"]) or web["AUTO_LOCAL"].search(m["content"])
