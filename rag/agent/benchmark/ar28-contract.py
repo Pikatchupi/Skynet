@@ -26,7 +26,7 @@ SYSTEM="""Eres el planificador de un asistente técnico que consulta documentaci
 Planifica únicamente la petición ACTUAL. El historial sirve para resolver referencias y restricciones vigentes, no para volver a responder preguntas previas.
 No redactes respuestas, SQL, comandos ni conclusiones. No afirmes que has inspeccionado un sistema real.
 Usa el menor número de objetivos independientes necesario para cubrir la petición. No dividas un tema en subtemas redundantes.
-Distingue una consulta informativa de una investigación de un problema real. En una consulta informativa, resuelve lo que se pide directamente; agrupa definición, comparación y relación de los mismos conceptos en un solo objetivo coherente si es posible. En diagnóstico interactivo, delimita solo el siguiente avance útil según los resultados ya aportados: normalmente un objetivo documental o una comprobación de solo lectura, más la explicación imprescindible cuando proceda. No planifiques comprobaciones posteriores que dependan del resultado todavía desconocido. No repitas comprobaciones ya realizadas salvo motivo concreto. Si un dato del entorno es imprescindible, pide solo ese dato; no presupongas su valor. Si el usuario pide expresamente un procedimiento completo o varios objetivos independientes, respeta ese alcance. No suprimas identificadores explícitos ni requisitos de seguridad para reducir el número de objetivos. Mantén las restricciones de los contratos SQL.
+Distingue una consulta informativa de una investigación de un problema real. En una consulta informativa, resuelve lo que se pide directamente; agrupa definición, comparación y relación de los mismos conceptos en un solo objetivo coherente si es posible. En diagnóstico interactivo, delimita solo el siguiente avance útil según los resultados ya aportados: normalmente un objetivo documental o una comprobación inocua y proporcionada al entorno, más la explicación imprescindible cuando proceda. No planifiques comprobaciones posteriores que dependan del resultado todavía desconocido. No repitas comprobaciones ya realizadas salvo motivo concreto. Si un dato del entorno es imprescindible, pide solo ese dato; no presupongas su valor. Si el usuario pide expresamente un procedimiento completo o varios objetivos independientes, respeta ese alcance. No suprimas identificadores explícitos ni requisitos de seguridad para reducir el número de objetivos. Mantén las restricciones de los contratos SQL.
 Cada objetivo incluye question (requisito técnico concreto en español), query (búsqueda documental concisa en inglés, nunca una sentencia SQL), product y version (exactos si se conocen; cadena vacía si se desconocen), operation y view.
 Operaciones disponibles:
 - explain: recuperar documentación para explicar, comparar o interpretar resultados. view="".
@@ -89,13 +89,13 @@ def normalize(parsed, explicit, anchors):
             raise ValueError("Planner omitted explicit identifiers: "+", ".join(sorted(missing)))
     return objectives,clarification
 
-def make_plan(question,save,explicit_user_text,legacy):
+def make_plan(question,save,explicit_user_text,legacy,system=SYSTEM,schema=SCHEMA):
     C,R=legacy["C"],legacy["R"]
     payload={"model":"/mnt/modelos/gguf/gemma-4-26B-A4B-it-Q8_0.gguf",
         "max_output_tokens":1024,
         "extra_params":{"seed":42,"chat_template_kwargs":{"enable_thinking":False}},
-        "input":[{"role":"system","content":SYSTEM},{"role":"user","content":question}],
-        "text":{"format":{"type":"json_schema","name":"technical_plan","strict":True,"schema":SCHEMA}}}
+        "input":[{"role":"system","content":system},{"role":"user","content":question}],
+        "text":{"format":{"type":"json_schema","name":"technical_plan","strict":True,"schema":schema}}}
     save("request.json",payload)
     budget=C["preflight"](payload,65536)
     save("budget.json",budget)
@@ -107,7 +107,7 @@ def make_plan(question,save,explicit_user_text,legacy):
     if response["status"]!="completed":raise ValueError("Incomplete planning response")
     text="".join(part["text"] for item in response["output"] if item["type"]=="message"
                  for part in item["content"] if part["type"]=="output_text")
-    parsed=C["parse_structured_output"](text,SCHEMA)
+    parsed=C["parse_structured_output"](text,schema)
     save("structured-plan.json",parsed)
     plan,clarification=normalize(parsed,set(R["anchors"](explicit_user_text)),R["anchors"])
     save("plan.json",{"objectives":plan,"clarification":clarification})
