@@ -16,6 +16,22 @@ from haystack.document_stores.in_memory import InMemoryDocumentStore
 
 BENCH=Path("/opt/skynet-repo/rag/agent/benchmark")
 
+# AR32-A: shared response policy, not a new inference or a token cap.
+INTERACTIVE_POLICY = (
+    " Adapta el alcance a la petición actual. En preguntas informativas, responde primero a lo esencial, "
+    "sin duplicar definiciones ni añadir un manual no solicitado. Si el usuario pide más detalle, amplía lo pedido. "
+    "En un diagnóstico real, distingue hechos observados de hipótesis; explica brevemente qué sabemos y qué falta. "
+    "Propón solo la siguiente comprobación segura y documentada, o un pequeño grupo de comprobaciones independientes "
+    "si realmente son necesarias, y qué resultado debe devolver el usuario. No anticipes decisiones que dependan "
+    "de resultados aún desconocidos. Si falta un dato imprescindible, pregunta por él en vez de inventarlo. "
+    "No recomiendes cambios antes de confirmar la causa y las condiciones de seguridad. "
+    "Si se pide un procedimiento completo, respeta ese alcance. Conserva advertencias y excepciones esenciales, "
+    "restricciones del usuario, evidencia y versiones. La brevedad no permite marcar complete si falta evidencia "
+    "esencial para el objetivo actual. Un siguiente paso bien respaldado no significa que el diagnóstico global esté resuelto. "
+    "Respeta el contrato SQL: no generes SQL fuera de la ruta de proyección validada."
+)
+
+
 def toc_only(text):
     # Reject index-like text, not ordinary numbered technical paragraphs.
     lines=[line for line in text.splitlines() if line.strip()]
@@ -223,6 +239,8 @@ class PipelineWrapper(BasePipelineWrapper):
             yield "El plan no conserva el alcance de producto solicitado. No se realizará una sustitución."
             return
         def generate(system,user,schema=None,max_output=None,schema_name="sql_intent"):
+            if schema_name in ("local_answer","web_answer","combined_answer"):
+                system+=INTERACTIVE_POLICY
             p={"model":self.m["MODEL"],"seed":42,"temperature":1.0,"max_tokens":max_output or (512 if schema else 1024),"dry_multiplier":0.0,"chat_template_kwargs":{"enable_thinking":False},"messages":[{"role":"system","content":system},{"role":"user","content":user}]}
             if schema:p["response_format"]={"type":"json_schema","json_schema":{"name":schema_name,"strict":True,"schema":schema}}
             n=self.c["call"]("/v1/chat/completions/input_tokens",p)["input_tokens"]
