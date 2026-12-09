@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """AR29-C: isolated targeted automatic fallback acceptance; no deployment."""
+import argparse
 import hashlib
 import json
 import runpy
@@ -17,6 +18,9 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case",choices=["AUTO-DATAPUMP","LOCAL-PG-SUFFICIENT","LOCAL-ONLY-NEGATIVE"])
+    args=parser.parse_args()
     before=(digest(REPO/REL),digest(DEPLOY),digest(REPO/"rag/agent/benchmark/ar28-contract.py"),digest(REPO/"rag/agent/benchmark/ar29-web.py"))
     assert before[0]==before[1]==EXPECTED,"Unexpected deployed AR29-A/B baseline"
     out=Path(tempfile.mkdtemp(prefix="skynet-ar29-auto-"))
@@ -60,6 +64,16 @@ def main():
         ns={"__name__":"ar29_auto_probe","__file__":str(wrapper)}
         exec(compile(wrapper.read_text(encoding="utf-8"),str(wrapper),"exec"),ns)
         ns["BENCH"]=BENCH
+        scope_decision=ns["local_scope_decision"]
+        sample={"S1":{"product":"oracle-db","version":"19c"},
+                "S2":{"product":"oracle-db","version":"12.2"},
+                "S3":{"product":"oracle-db","version":"19c"}}
+        assert scope_decision(goal,"complete",["S1","S2"],sample)==("partial","mixed_local_versions")
+        assert scope_decision(goal,"complete",["S1","S3"],sample)==("complete",None)
+        assert scope_decision({**goal,"version":"19c"},"complete",["S1"],sample)==("complete",None)
+        assert scope_decision(goal,"insufficient",[],sample)==("insufficient",None)
+        assert scope_decision(goal,"partial",["S1","S2"],sample)==("partial",None)
+        print("PASS: mixed-release scope gate; homogeneous and prior abstention decisions preserved",flush=True)
         agent=object.__new__(ns["PipelineWrapper"])
         agent.setup()
         planning=agent.planner["make_plan"]
@@ -127,9 +141,14 @@ def main():
             dump("answer.json",{"question":q,"answer":answer,"metrics":row})
             results.append(row)
             print("\nCASE:",json.dumps(row,ensure_ascii=False),flush=True)
-        turn("AUTO-DATAPUMP",question,"fallback")
-        turn("LOCAL-PG-SUFFICIENT","En PostgreSQL 18.7, ¿qué diferencia hay entre VACUUM y VACUUM FULL en almacenamiento y bloqueos?","local")
-        turn("LOCAL-ONLY-NEGATIVE","En Oracle 19c, ¿cuál es la causa y acción oficial de ORA-99999? Consulta únicamente documentación oficial local.","blocked")
+        cases=[
+            ("AUTO-DATAPUMP",question,"fallback"),
+            ("LOCAL-PG-SUFFICIENT","En PostgreSQL 18.7, ¿qué diferencia hay entre VACUUM y VACUUM FULL en almacenamiento y bloqueos?","local"),
+            ("LOCAL-ONLY-NEGATIVE","En Oracle 19c, ¿cuál es la causa y acción oficial de ORA-99999? Consulta únicamente documentación oficial local.","blocked"),
+        ]
+        for case,q,expected in cases:
+            if args.case is None or args.case==case:
+                turn(case,q,expected)
         (out/"summary.json").write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding="utf-8")
         print("\nRESULTS:",out,flush=True)
         print(json.dumps(results,ensure_ascii=False,indent=2),flush=True)
