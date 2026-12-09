@@ -9,6 +9,8 @@ import json
 import subprocess
 import sys
 import hashlib
+import tempfile
+import traceback
 from pathlib import Path
 
 ROOT=Path("/opt/skynet-repo")
@@ -44,59 +46,60 @@ def main():
         select=wrapper["select_passages"]
         literal=baseline["R"]["literal"]
 
-        print("========== 1. PROTECTION SCOPE ==========",flush=True)
-        gs=[goal("T1","Oracle 19c ORA-00600","oracle-db","19c",["ORA-00600"]),
-            goal("T2","Oracle 19c ORA-00600","oracle-db","19c",["ORA-00600"])]
-        body="ORA-00600: synthetic fixture\nCause: fixture.\nAction: fixture."
-        def fake(protected):
-            e={"status":"retrieved","resolved_versions":{"oracle-db":["19c"]},
-                "sources":[{"label":"D1","id":"fixture","file":"fixture.pdf","product":"oracle-db",
-                            "version":"19c","pages":[1],"protected":protected}],
-                "documentation":"[D1] Archivo: fixture.pdf; producto: oracle-db; versión: 19c\nPáginas físicas registradas de los fragmentos: 1\n"+body}
-            return {"error":False,"result":{"isError":False,"content":[{"text":json.dumps(e)}]}}
-        raw={"T1":fake(True),"T2":fake(False)}
-        assert baseline["prepare"](gs,raw)==candidate["prepare"](gs,raw)
-        st,ws,cat=candidate["prepare"](gs,raw,preserve_protected=True)
-        assert ws["T1"]==ws["T2"]
-        assert st["T1"]["protected_sources"]==["S1"]
-        assert st["T2"]["protected_sources"]==[]
-        print("PASS: default contract unchanged; protection isolated by goal")
+        if "--sql-only" not in sys.argv[2:]:
+            print("========== 1. PROTECTION SCOPE ==========",flush=True)
+            gs=[goal("T1","Oracle 19c ORA-00600","oracle-db","19c",["ORA-00600"]),
+                goal("T2","Oracle 19c ORA-00600","oracle-db","19c",["ORA-00600"])]
+            body="ORA-00600: synthetic fixture\nCause: fixture.\nAction: fixture."
+            def fake(protected):
+                e={"status":"retrieved","resolved_versions":{"oracle-db":["19c"]},
+                    "sources":[{"label":"D1","id":"fixture","file":"fixture.pdf","product":"oracle-db",
+                                "version":"19c","pages":[1],"protected":protected}],
+                    "documentation":"[D1] Archivo: fixture.pdf; producto: oracle-db; versión: 19c\nPáginas físicas registradas de los fragmentos: 1\n"+body}
+                return {"error":False,"result":{"isError":False,"content":[{"text":json.dumps(e)}]}}
+            raw={"T1":fake(True),"T2":fake(False)}
+            assert baseline["prepare"](gs,raw)==candidate["prepare"](gs,raw)
+            st,ws,cat=candidate["prepare"](gs,raw,preserve_protected=True)
+            assert ws["T1"]==ws["T2"]
+            assert st["T1"]["protected_sources"]==["S1"]
+            assert st["T2"]["protected_sources"]==[]
+            print("PASS: default contract unchanged; protection isolated by goal")
 
-        print("\n========== 2. SAME RETRIEVAL, DIFFERENT SELECTION ==========",flush=True)
-        plan=[
-            goal("A1","Oracle Database ORA-00600 error definition cause and action","oracle-db","",["ORA-00600"]),
-            goal("A2","Oracle Database 19c ORA-00600 internal error cause action My Oracle Support","oracle-db","19c",["ORA-00600"]),
-            goal("A3","Oracle 19c ORA-01552 official cause action clone database","oracle-db","19c",["ORA-01552"]),
-            goal("A4","Oracle Database 19c ORA-99999","oracle-db","19c",["ORA-99999"]),
-            goal("A5","difference between VACUUM and VACUUM FULL storage implications locks availability PostgreSQL 18.7","postgresql","18.7"),
-            goal("A6","differences between VACUUM and VACUUM FULL storage management locking behavior service availability PostgreSQL 18.7 documentation","postgresql","18.7")
-        ]
-        raw,_=baseline["M"]["retrieve"](plan)
-        bs,bw,bc=baseline["prepare"](plan,raw)
-        cs,cw,cc=candidate["prepare"](plan,raw,preserve_protected=True)
-        assert bw==cw and bc==cc,"Evidence changed before selection"
-        for g in plan:
-            oid=g["id"]
-            print("\n",oid,g["query"],"\nSTATUS:",bs[oid],flush=True)
-            print("PROTECTED:",cs[oid].get("protected_sources",[]))
-            docs=[(sid,block.split("\n",3)[3]) for sid,block in bw.get(oid,[])]
-            if not docs:
-                assert not cw.get(oid)
-                print("No evidence forwarded by either variant.")
-                continue
-            old=select(docs,g["query"],[],[],literal)
-            new=select(docs,g["query"],g["user_anchors"],cs[oid].get("protected_sources",[]),literal)
-            if not g["user_anchors"]:
-                assert old==new
-                print("PASS: non-anchored selection unchanged on identical evidence")
-            for label,rows in [("BASE",old),("AR27",new)]:
-                print(label)
-                for sid,passage in rows:
-                    print("  SOURCE",sid,bc[sid]["pages"],"VERSION",bc[sid]["version"])
-                    if g["user_anchors"]:
-                        print(passage)
-                    else:
-                        print(passage[:400].replace("\n"," "))
+            print("\n========== 2. SAME RETRIEVAL, DIFFERENT SELECTION ==========",flush=True)
+            plan=[
+                goal("A1","Oracle Database ORA-00600 error definition cause and action","oracle-db","",["ORA-00600"]),
+                goal("A2","Oracle Database 19c ORA-00600 internal error cause action My Oracle Support","oracle-db","19c",["ORA-00600"]),
+                goal("A3","Oracle 19c ORA-01552 official cause action clone database","oracle-db","19c",["ORA-01552"]),
+                goal("A4","Oracle Database 19c ORA-99999","oracle-db","19c",["ORA-99999"]),
+                goal("A5","difference between VACUUM and VACUUM FULL storage implications locks availability PostgreSQL 18.7","postgresql","18.7"),
+                goal("A6","differences between VACUUM and VACUUM FULL storage management locking behavior service availability PostgreSQL 18.7 documentation","postgresql","18.7")
+            ]
+            raw,_=baseline["M"]["retrieve"](plan)
+            bs,bw,bc=baseline["prepare"](plan,raw)
+            cs,cw,cc=candidate["prepare"](plan,raw,preserve_protected=True)
+            assert bw==cw and bc==cc,"Evidence changed before selection"
+            for g in plan:
+                oid=g["id"]
+                print("\n",oid,g["query"],"\nSTATUS:",bs[oid],flush=True)
+                print("PROTECTED:",cs[oid].get("protected_sources",[]))
+                docs=[(sid,block.split("\n",3)[3]) for sid,block in bw.get(oid,[])]
+                if not docs:
+                    assert not cw.get(oid)
+                    print("No evidence forwarded by either variant.")
+                    continue
+                old=select(docs,g["query"],[],[],literal)
+                new=select(docs,g["query"],g["user_anchors"],cs[oid].get("protected_sources",[]),literal)
+                if not g["user_anchors"]:
+                    assert old==new
+                    print("PASS: non-anchored selection unchanged on identical evidence")
+                for label,rows in [("BASE",old),("AR27",new)]:
+                    print(label)
+                    for sid,passage in rows:
+                        print("  SOURCE",sid,bc[sid]["pages"],"VERSION",bc[sid]["version"])
+                        if g["user_anchors"]:
+                            print(passage)
+                        else:
+                            print(passage[:400].replace("\n"," "))
 
         print("\n========== 3. SQL CONTRACT CONTROLS ==========",flush=True)
         repair=wrapper["repair_sql_plan"]
@@ -115,10 +118,34 @@ def main():
         assert repair([original,good],"","",lambda *a,**k:[],identity,noop)==[original,good]
         print("PASS: no retry for compatible plan, preserve valid goal, reject failed retry")
         user="En PostgreSQL 18.7, ¿qué diferencia hay entre VACUUM y VACUUM FULL?\n¿Y cómo puedo comprobar si mis tablas necesitan VACUUM? Dame consultas SQL de solo lectura y explica cómo interpretar sus resultados."
+        archive=Path(tempfile.mkdtemp(prefix="skynet-ar27-sql-"))
+        print("TRACE:",archive,flush=True)
         def save(name,value):
-            if name=="metrics.json":
-                print("RETRY METRICS:",json.dumps(value),flush=True)
-        effective=repair([original],user,user,baseline["P"]["make_plan"],baseline["constrain_plan"],save)
+            (archive/name).write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding="utf-8")
+            print("RETRY STAGE:",name,flush=True)
+            if name=="response.json":
+                print("RESPONSE STATUS:",value.get("status"),value.get("incomplete_details"),"USAGE:",value.get("usage"),flush=True)
+            if name in ("metrics.json","structured-plan.json","budget.json"):
+                print(json.dumps(value,ensure_ascii=False),flush=True)
+        def traced_planner(*args,**kwargs):
+            try:
+                return baseline["P"]["make_plan"](*args,**kwargs)
+            except Exception:
+                failure=traceback.format_exc()
+                (archive/"planner-error.txt").write_text(failure,encoding="utf-8")
+                print(failure,flush=True)
+                raise
+        def traced_constrain(*args,**kwargs):
+            try:
+                result=baseline["constrain_plan"](*args,**kwargs)
+                save("constrained-retry.json",result)
+                return result
+            except Exception:
+                failure=traceback.format_exc()
+                (archive/"scope-error.txt").write_text(failure,encoding="utf-8")
+                print(failure,flush=True)
+                raise
+        effective=repair([original],user,user,traced_planner,traced_constrain,save)
         print("ORIGINAL:",json.dumps([original],ensure_ascii=False,indent=2))
         print("EFFECTIVE:",json.dumps(effective,ensure_ascii=False,indent=2))
         print("SQL VIEW COUNTS:",[len(wrapper["sql_views"](g)) for g in effective if g["sql_requested"]])
