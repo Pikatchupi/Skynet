@@ -17,7 +17,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 SEARX="http://192.168.0.168:8080/search"
 WEB_PREFIX=re.compile(r"(?i)^\s*(?:web\s*:|(?:busca|buscar|consulta|consultar|investiga|investigar)\s+(?:en\s+)?(?:la\s+)?(?:web|internet)\b\s*[:,]?)\s*")
-LOCAL_ONLY=re.compile(r"(?is)\b(?:no\s+(?:uses|utilices|busques|consultes|accedas)\b.{0,60}\b(?:internet|web)|sin\s+(?:usar\s+|consultar\s+|acceder\s+a\s+)?(?:internet|web)|(?:solo|s[oó]lo|[uú]nicamente|exclusivamente)\s+(?:la\s+)?(?:documentaci[oó]n|evidencia|fuentes|corpus)\s+local(?:es)?)\b")
+LOCAL_ONLY=re.compile(r"(?is)\b(?:no\s+(?:uses|utilices|busques|consultes|accedas)\b.{0,60}\b(?:internet|web)|sin\s+(?:usar\s+|consultar\s+|acceder\s+a\s+)?(?:internet|web)|(?:solo|s[oó]lo|[uú]nicamente|exclusivamente)\s+(?:la\s+)?(?:documentaci[oó]n|evidencia|fuentes|corpus)\s+(?:oficial(?:es)?\s+)?local(?:es)?)\b")
 SENSITIVE=re.compile(r"(?i)(?:https?://|ssh://|[A-Z0-9._%+-]+@[A-Z0-9.-]+|\b(?:\d{1,3}\.){3}\d{1,3}\b|(?:password|passwd|contrase(?:ñ|n)a|token|secret|api[_ -]?key)\s*[:=]|-----BEGIN |(?:[A-Za-z0-9_-]+\.)+(?:local|lan|internal|intranet)\b|(?:^|\s)/(?:home|etc|opt|usr|var)/|[A-Za-z]:\\)")
 RECENT=re.compile(r"(?i)\b(?:[uú]ltim[oa]s?|latest|current version|actualidad|hoy|today|news|release notes|patch|parche|cve|bug|vulnerab\w*|security update|actualizaci[oó]n de seguridad)\b")
 
