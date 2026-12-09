@@ -132,6 +132,10 @@ def read_limited(response,limit,seconds):
     return bytes(data)
 
 def retrieve(product,version,query,kind='official'):
+    if kind=="community":
+        # Provider authorization is not established for chatbot development.
+        # Do not search, fetch HTML or call its API from this reader.
+        raise ValueError("community_provider_not_authorized")
     import requests
     import trafilatura
     if not public_query(query):raise ValueError("private_or_invalid_query")
