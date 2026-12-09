@@ -46,7 +46,6 @@ class PipelineWrapper(BasePipelineWrapper):
 
     def answer(self,history):
         start=time.monotonic()
-        # Normalize the Oracle error-code spelling at the chat boundary only.
         history=[{**m,"content":re.sub(r"(?i)(?<![\w$./-])ORA-(\d{1,4})(?![\w$/-]|\.[\w])",lambda match: "ORA-"+match.group(1).zfill(5),m["content"])} if m["role"]=="user" else m for m in history]
         question=history[-1]["content"]
         user_context="\n".join(m["content"] for m in history if m["role"]=="user")
@@ -61,30 +60,7 @@ class PipelineWrapper(BasePipelineWrapper):
         def save(name,value):
             if name=="metrics.json":metrics["planning"]=value
         tick=time.monotonic()
-        planner=self.a["P"]["make_plan"]
-        # Scope the tested prompt change to explicit Oracle error-code questions.
-        # Leave all other planning prompts and benchmark defaults unchanged.
-        original_system=planner.__globals__["SYSTEM"]
-        try:
-            if re.search(r"(?i)(?<![\w$./-])ORA-\d{5}(?![\w$/-]|\.[\w])",question):
-                planner.__globals__["SYSTEM"]=original_system+"""
-
-Prioriza el diagnostico practico y la relevancia.
-
-Cuando el usuario pregunta por un codigo de error:
-- Prioriza recuperar su definicion oficial, causa y accion.
-- Utiliza terminologia documental como cause y action.
-- No inventes la version del producto.
-- No investigues subsistemas concretos sin indicios.
-- Si faltan argumentos o datos esenciales, limita la
-  investigacion inicial a identificar el error y los
-  datos necesarios para continuar.
-- Evita dividir una pregunta sencilla en multiples
-  objetivos innecesarios.
-"""
-            plan=planner(contextual,save,explicit_user_text=user_context,fast=True)
-        finally:
-            planner.__globals__["SYSTEM"]=original_system
+        plan=self.a["P"]["make_plan"](contextual,save,explicit_user_text=user_context,fast=True)
         plan=self.a["constrain_plan"](plan,user_context)
         metrics["planning_seconds"]=round(time.monotonic()-tick,3)
         # Fail closed if a planner loses explicit product scope.
@@ -99,7 +75,7 @@ Cuando el usuario pregunta por un codigo de error:
         metrics["retrieval_seconds"]=round(time.monotonic()-tick,3)
         yield f"Investigación organizada en {len(plan)} objetivos.\n\n"
         def generate(system,user,schema=None):
-            p={"model":self.m["MODEL"],"seed":42,"temperature":1.0,"max_tokens":512 if schema else 2048,"dry_multiplier":0.0,"chat_template_kwargs":{"enable_thinking":False},"messages":[{"role":"system","content":system},{"role":"user","content":user}]}
+            p={"model":self.m["MODEL"],"seed":42,"temperature":1.0,"max_tokens":512 if schema else 1024,"dry_multiplier":0.0,"chat_template_kwargs":{"enable_thinking":False},"messages":[{"role":"system","content":system},{"role":"user","content":user}]}
             if schema:p["response_format"]={"type":"json_schema","json_schema":{"name":"sql_intent","strict":True,"schema":schema}}
             n=self.c["call"]("/v1/chat/completions/input_tokens",p)["input_tokens"]
             if n+p["max_tokens"]>context:raise ValueError("context_budget")
@@ -107,7 +83,6 @@ Cuando el usuario pregunta por un codigo de error:
             result=self.c["call"]("/v1/chat/completions",p)
             metrics.setdefault("generation",[]).append({"seconds":round(time.monotonic()-t,3),"usage":result.get("usage")})
             c=result["choices"][0]
-            metrics["generation"][-1]["finish_reason"]=c.get("finish_reason")
             if c["finish_reason"]!="stop":raise ValueError("incomplete")
             text=c["message"]["content"]
             if not text or not text.strip():raise ValueError("empty")
