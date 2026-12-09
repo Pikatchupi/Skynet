@@ -53,7 +53,7 @@ def main():
                 "sources":[{"label":"D1","id":"fixture","file":"fixture.pdf","product":"oracle-db",
                             "version":"19c","pages":[1],"protected":protected}],
                 "documentation":"[D1] Archivo: fixture.pdf; producto: oracle-db; versión: 19c\nPáginas físicas registradas de los fragmentos: 1\n"+body}
-            return {"error":False,"result":{"content":[{"text":json.dumps(e)}]}}
+            return {"error":False,"result":{"isError":False,"content":[{"text":json.dumps(e)}]}}
         raw={"T1":fake(True),"T2":fake(False)}
         assert baseline["prepare"](gs,raw)==candidate["prepare"](gs,raw)
         st,ws,cat=candidate["prepare"](gs,raw,preserve_protected=True)
