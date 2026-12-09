@@ -99,6 +99,12 @@ def frozen_plan(case):
 
 if args.archive:
     print("========== FROZEN AUDIT ==========",flush=True)
+    for name in ("D2","P1","P2","C1"):
+        for path in sorted(args.archive.glob(f"{name}-external-*.json")):
+            if "-request-" in path.name:continue
+            data=json.loads(path.read_text())
+            print("ARCHIVED WEB",path.name,"pages",[(p["id"],p["url"]) for p in data.get("pages",[])],
+                  "candidates",data.get("candidate_count"),"errors",data.get("errors",[]),flush=True)
     for name in ("D1","D2","P2","C1"):
         hist,q,old,plan,products=frozen_plan(name)
         kind=c["request_kind"](q)
@@ -266,7 +272,9 @@ def web_results(case):
     return metrics_for(case).get("web",[])
 checks={
     "all_turns_completed":all(report["completed"] for report in reports.values()),
-    "single_diagnostic_step":all(metrics_for(k).get("plan_shape",{}).get("after")==1 and not metrics_for(k).get("incomplete") for k in ("D1","D2")),
+    "single_diagnostic_step":all(metrics_for(k).get("plan_shape",{}).get("after")==1 and not metrics_for(k).get("incomplete") and
+        (any(row.get("decision") in ("complete","partial") for row in metrics_for(k).get("local_decisions",[])) or
+         any(row.get("decision") in ("complete","partial") for row in web_results(k))) for k in ("D1","D2")),
     "public_followup_official_pages":pages("P2","official")>0,
     "public_followup_no_community":"community" not in requests("P2"),
     "public_followup_used_web":any(row.get("decision") in ("complete","partial") and not row.get("requested_web_unfulfilled") for row in web_results("P2")),
