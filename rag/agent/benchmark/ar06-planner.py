@@ -49,11 +49,11 @@ Separa objetivos que requieren evidencias diferentes.
 Evita objetivos redundantes y consultas genéricas.
 Devuelve exclusivamente el plan JSON."""
 
-def make_plan(question, save, explicit_user_text=None):
+def make_plan(question, save, explicit_user_text=None, fast=False):
     payload = {
         "model": "/mnt/modelos/gguf/gemma-4-26B-A4B-it-Q8_0.gguf",
-        "max_output_tokens": 4096,
-        "extra_params": {"seed": 42, "chat_template_kwargs": {"enable_thinking": True}},
+        "max_output_tokens": 1024 if fast else 4096,
+        "extra_params": {"seed": 42, "chat_template_kwargs": {"enable_thinking": not fast}},
         "input": [{"role":"system","content":SYSTEM},{"role":"user","content":question}],
         "text": {"format":{"type":"json_schema","name":"research_plan","strict":True,"schema":SCHEMA}}
     }
