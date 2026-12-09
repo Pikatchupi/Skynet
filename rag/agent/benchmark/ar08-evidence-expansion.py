@@ -76,9 +76,40 @@ def main():
         if not match or match[1] not in metadata or not block[match.end():].strip():
             raise ValueError("Invalid archived evidence")
         label = match[1]
-        source = metadata[label]
-        if source["product"] != product or source["version"] != version:
+        source = dict(metadata[label])
+        header = re.fullmatch(
+            r"\[D\d+\] Archivo: (.+?); página física del ancla: (\d+); producto: ([^;]+); versión: ([^;]+)",
+            block.splitlines()[0],
+        )
+        if not header:
+            raise ValueError("Invalid archived scope header")
+
+        filename, anchor, header_product, header_version = header.groups()
+
+        if filename != source["file"]:
+            raise ValueError("Archived filename mismatch")
+
+        if header_product != product or header_version != version:
             raise ValueError("Archived source outside scope")
+
+        pages = source["pages"]
+
+        if (
+            not isinstance(pages, list)
+            or not pages
+            or any(type(page) is not int or page < 1 for page in pages)
+            or int(anchor) not in pages
+        ):
+            raise ValueError("Invalid archived page metadata")
+
+        for key, value in (
+            ("product", header_product),
+            ("version", header_version),
+        ):
+            if key in source and source[key] != value:
+                raise ValueError("Archived metadata contradicts header")
+            source[key] = value
+
         sid = "O00-" + label
         assert sid not in catalog
         catalog[sid] = source
