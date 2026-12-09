@@ -306,7 +306,35 @@ class PipelineWrapper(BasePipelineWrapper):
             if not any(d.content==x["text"] for x in selected):
                 selected.append({"id":d.meta["web_id"],"text":d.content})
             if len(selected)==4:break
-        return selected
+
+        # AR29-B: a bag-of-words rank can drop a technical compound entirely.
+        # Protect literal uppercase multiword terms in the actual search
+        # (not expected answers). Preserve the old ranking if none are lost.
+        phrases=list(dict.fromkeys(re.findall(
+            r"(?<![\w$])[A-Z][A-Z0-9_$-]+(?:[ \t]+[A-Z][A-Z0-9_$-]+)+(?![\w$])",query)))
+        patterns=[re.compile(r"(?<![\w$])"+r"\s+".join(map(re.escape,p.split()))+r"(?![\w$])",re.I)
+                  for p in phrases[:3]]
+        missing=[p for p in patterns if not any(p.search(x["text"]) for x in selected)]
+        if not missing:
+            return selected
+        # Search the already available chunks, not the web or the model.
+        full=InMemoryBM25Retriever(document_store=store).run(query=query,top_k=len(valid))["documents"]
+        protected=[]
+        def add(d):
+            if len(protected)<3 and not any(d.content==x["text"] for x in protected):
+                protected.append({"id":d.meta["web_id"],"text":d.content})
+        # Give each missing phrase a slot before adding other literal hits.
+        for pattern in missing:
+            match=next((d for d in full if pattern.search(d.content)),None)
+            if match is not None:add(match)
+        for d in full:
+            if len(protected)>=3:break
+            if any(p.search(d.content) for p in missing):add(d)
+        if not protected:return selected
+        for item in selected:
+            if len(protected)>=4:break
+            if not any(item["text"]==x["text"] for x in protected):protected.append(item)
+        return protected
 
     def answer_web(self,plan,clarification,question,generate,metrics,start):
         if len(plan)>2:
