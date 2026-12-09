@@ -188,7 +188,10 @@ class PipelineWrapper(BasePipelineWrapper):
                     sid,evidence,cols=section
                     schema={"type":"object","properties":{"decision":{"type":"string","enum":["select","abstain"]},"view":{"type":"string","enum":[view]},"columns":{"type":"array","minItems":0,"maxItems":12,"items":{"type":"string","enum":list(cols)}}},"required":["decision","view","columns"],"additionalProperties":False}
                     system="Selecciona una intención SQL de solo lectura para el objetivo. Utiliza exclusivamente las columnas documentadas. Si falta una columna necesaria o la evidencia es insuficiente, devuelve decision abstain y columns []. Para select, elige las columnas necesarias. No generes SQL, filtros ni explicaciones. Si el objetivo requiere filtros, joins, agregaciones u operaciones no representables, abstente."
-                    intent=generate(system,g["question"]+"\nProducto y versión: "+product+" "+g["version"]+"\nDocumentación:\n"+evidence+"\nColumnas permitidas: "+json.dumps(list(cols)),schema)
+                    sql_question=g["question"]
+                    if g.get("search_repaired"):
+                        sql_question+="\nPetición actual (conservar restricciones y no sustituir operaciones solicitadas):\n"+question
+                    intent=generate(system,sql_question+"\nProducto y versión: "+product+" "+g["version"]+"\nDocumentación:\n"+evidence+"\nColumnas permitidas: "+json.dumps(list(cols)),schema)
                     if intent["decision"]!="select":raise ValueError("model_abstention")
                     sql=subprocess.run([self.b["SQLPY"],"-c",self.b["RENDER"]],input=json.dumps({"view":view,"columns":intent["columns"],"schema":{view:cols},"dialect":dialect}),text=True,capture_output=True,check=True,timeout=30).stdout
                     lines.extend(["","Proyección de solo lectura (sin filtros ni joins; comprueba si cubre el objetivo):","~~~sql",sql.rstrip(),"~~~"])
