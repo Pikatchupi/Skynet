@@ -53,16 +53,27 @@ def normalize(parsed, explicit, anchors):
         g["view"]=g["view"].strip()
         if not g["question"] or not g["query"]:
             raise ValueError("empty_objective")
+        # A retrieval query is data, never SQL to execute. The structured
+        # view is authoritative for schema discovery; do not copy SQL clauses.
+        sql_like=";" in g["query"] or bool(re.search(r"(?is)\bSELECT\s+.+?\s+FROM\s+",g["query"]))
         if op=="sql_projection":
             g["view"]=view_name(g["view"])
-            # Ensure the explicit candidate is searchable even if omitted by
-            # the model in query. This does not verify its existence.
-            if g["view"].upper() not in set(anchors(g["query"])):
+            if sql_like:
+                retained=sorted(set(anchors(g["query"])) & explicit)
+                g["query"]=" ".join(x for x in [g["product"],g["version"],g["view"],"view columns definition",*retained] if x)
+                g["search_repaired"]=True
+            elif g["view"].upper() not in set(anchors(g["query"])):
                 g["query"]+=" "+g["view"]
         elif g["view"]:
             raise ValueError("unexpected_view")
-        # No executable statements are sent to the retriever as a plan.
-        if ";" in g["query"] or re.search(r"(?i)\bSELECT\s+.+?\s+FROM\s+",g["query"]):
+        elif op=="unsupported_sql" and sql_like:
+            # This route will not perform a retrieval. Keep explicit
+            # identifiers for scope accounting and retain the original goal.
+            retained=sorted(set(anchors(g["query"])) & explicit)
+            g["query"]=" ".join(x for x in [g["product"],g["version"],"SQL operation documentation",*retained] if x)
+            g["search_repaired"]=True
+        # A malformed explanation search is still rejected, not executed.
+        if ";" in g["query"] or re.search(r"(?is)\bSELECT\s+.+?\s+FROM\s+",g["query"]):
             raise ValueError("search_query_is_sql")
         found=set(anchors(g["query"]))
         g.update(id=f"O{i:02d}",sql_requested=op=="sql_projection",
