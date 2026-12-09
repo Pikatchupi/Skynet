@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """AR29-A: isolated static + live explicit-web acceptance, no service changes."""
+import argparse
 import hashlib
+import re
 import json
 import runpy
 import tempfile
@@ -18,6 +20,9 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--replay',type=Path,help='Reuse archived Oracle and PG plans/pages; generate only the previously failed PG answer')
+    args=parser.parse_args()
     before=(digest(REPO/REL),digest(DEPLOY),digest(REPO/"rag/agent/benchmark/ar28-contract.py"))
     assert before[0]==before[1]==EXPECTED,"Unexpected deployed AR28-C baseline"
     out=Path(tempfile.mkdtemp(prefix="skynet-ar29-web-"))
@@ -137,6 +142,83 @@ def main():
             dump("answer.json",{"history":history,"answer":answer,"metrics":row})
             results.append(row)
             print("\nCASE:",json.dumps(row,ensure_ascii=False),flush=True)
+        if args.replay:
+            # Do not repeat external searches, planning inference or the
+            # already successful Oracle generation. Exact archived page text.
+            def load(case,suffix):
+                return json.loads((args.replay/(case+"-"+suffix+".json")).read_text(encoding="utf-8"))
+            contract=runpy.run_path(str(BENCH/"ar28-contract.py"))
+            anchors=agent.a["R"]["anchors"]
+            def frozen(case):
+                history=load(case,"answer")["history"]
+                mode,question=request(history)
+                assert mode=="web"
+                parsed=load(case,"plan-structured-plan")
+                plan,clarification=contract["normalize"](parsed,set(anchors(question)),anchors)
+                plan=agent.a["constrain_plan"](plan,question)
+                assert len(plan)==1 and plan[0]["operation"]=="explain"
+                goal=plan[0]
+                data=load(case,"web-01")
+                expected=web["scope_for"](goal.get("product_key"),goal["version"],goal["query"])
+                assert data["scope"]==expected
+                assert data["query"]=="site:"+expected["host"]+expected["prefix"]+" "+goal["query"]
+                assert all(web["admitted_url"](p["url"],expected)==p["url"] and p["scope"]==expected["label"] for p in data["pages"])
+                return history,plan,clarification,parsed,data
+            print("\n========== FROZEN ORACLE RANKING REGRESSION ==========",flush=True)
+            _,op,_,_,oracle=frozen("WEB-ORACLE")
+            old=load("WEB-ORACLE","passages-01")
+            new=rank(oracle["pages"],op[0]["query"])
+            assert old==new,"Changed the already successful Oracle selection"
+            print("PASS: identical Oracle passages, no inference or search",flush=True)
+
+            history,plan,clarification,parsed,data=frozen("WEB-PG")
+            old=load("WEB-PG","passages-01")
+            new=rank(data["pages"],plan[0]["query"])
+            checks={
+                "full":r"VACUUM\s+FULL",
+                "exclusive_lock":r"ACCESS\s+EXCLUSIVE",
+                "concurrent_operations":r"production database operations|continue to function normally",
+                "reuse":r"future reuse|re-use|reusable",
+                "rewrite":r"writing a complete new version|new version of the table file",
+                "extra_space":r"extra disk space",
+            }
+            def markers(passages):
+                body="\n".join(p["text"] for p in passages)
+                return [k for k,pattern in checks.items() if re.search(pattern,body,re.I)]
+            print("\n========== FROZEN PG RANKING ==========",flush=True)
+            print("QUERY:",plan[0]["query"],flush=True)
+            print("BASE:",[p["id"] for p in old],markers(old),flush=True)
+            print("CANDIDATE:",[p["id"] for p in new],markers(new),flush=True)
+            for p in new:
+                print("PASSAGE",p["id"],markers([p]),flush=True)
+                print(p["text"],flush=True)
+            assert len(new)<=4
+            assert set(markers(new))==set(checks),"Required comparison evidence still missing; stop before generation"
+            print("PASS: frozen evidence coverage (directed markers, not semantic acceptance)",flush=True)
+
+            # The replay retains the same current user question and strict
+            # output schema. Instrument only the local generation, not I/O.
+            def replay_plan(question,save,**kwargs):
+                save("structured-plan.json",parsed)
+                save("metrics.json",{"replayed":True,"model_calls":0,"seconds":0})
+                return contract["normalize"](parsed,set(anchors(kwargs["explicit_user_text"])),anchors)
+            def replay_fetch(goal):
+                assert goal["id"]==plan[0]["id"] and goal["query"]==plan[0]["query"]
+                return {**data,"seconds":0.0}
+            def forbidden_local(goals):
+                raise AssertionError("Unexpected local retrieval during frozen web replay")
+            planning=replay_plan
+            fetch=replay_fetch
+            retrieve=forbidden_local
+            turn("WEB-PG-REPLAY",history,"web",data["scope"]["label"])
+            results[-1].update(planning_model_calls=0,live_web_calls=0)
+            (out/"summary.json").write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding="utf-8")
+            print("RESULTS:",out,flush=True)
+            print(json.dumps(results,ensure_ascii=False,indent=2),flush=True)
+            assert results[-1]["route_contract_pass"],"PG response still not accepted"
+            print("Review semantic answer; do not treat marker coverage as factual certification.",flush=True)
+            return
+
         # Tests use public synthetic topics only. No expected answer is passed
         # to Gemma; review actual content and selected page bodies after run.
         turn("LOCAL-POLICY",[user("Utiliza exclusivamente documentación oficial local."),user("web: Oracle 19c Data Pump")],"blocked")
