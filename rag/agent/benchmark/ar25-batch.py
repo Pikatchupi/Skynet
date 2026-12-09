@@ -35,11 +35,11 @@ CASES = [
 # No fabricated schema; fail closed if an exact declaration is not recovered.
 ORACLE_HEAD = re.compile(r"(?m)^\s*\d+(?:\.\d+)+[ \t]+([A-Z][A-Z0-9_$#]*)[ \t]*$")
 ORACLE_COL = re.compile(r"(?m)^([A-Z][A-Z0-9_$#]*)[ \t]+(VARCHAR2|NUMBER|RAW|DATE|TIMESTAMP|CHAR|CLOB|BLOB|FLOAT|INTEGER)\b")
-PG_COL = re.compile(r"(?m)^[ \t]*([a-z][a-z0-9_]*)[ \t]+(oid|name|text|integer|bigint|smallint|boolean|double precision|real|numeric|interval|timestamp(?: with(?:out)? time zone)?|timestamptz|xid|pg_lsn|regclass|inet)\b")
+PG_COL = re.compile(r"(?m)^[ \t]*([a-z][a-z0-9_]*)[ \t]+(oid|name|text|integer|bigint|smallint|boolean|int2|int4|int8|bool|double precision|real|numeric|interval|timestamp(?: with(?:out)? time zone)?|timestamptz|xid|pg_lsn|regclass|inet)\b")
 # PostgreSQL PDFs describe view columns in numbered tables, sometimes with
 # types on their own lines. Restrict extraction to the exact table caption.
 PG_CAPTION = re.compile(r"(?mi)^[ \t]*Table[ \t]+\d+(?:\.\d+)*\.[ \t]+([a-z][a-z0-9_]*)[ \t]+(?:View|Columns)\b[^\n]*")
-PG_END = re.compile(r"(?m)^[ \t]*(?:Table[ \t]+\d+(?:\.\d+)*\.|\d+(?:\.\d+)+[ \t]+[A-Z])")
+PG_END = re.compile(r"(?m)^[ \t]*(?:Table[ \t]+\d+(?:\.\d+)*\.[ \t]+\S[^\n]*\n[ \t]*Column[ \t]+Type\b|\d+(?:\.\d+)+\.?[ \t]+[A-Za-z_][^\n]*)")
 def extract(view, dialect, docs):
     candidates = []
     for sid, body in docs:
