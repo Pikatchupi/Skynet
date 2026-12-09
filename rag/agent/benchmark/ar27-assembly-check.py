@@ -35,6 +35,49 @@ def goal(oid,query,product,version,anchors=(),sql=False,question=None):
             "product_key":product,"version":version,"sql_requested":sql,
             "user_anchors":list(anchors),"hypothesis_anchors":[]}
 
+def functional(candidate,wrapper):
+    # Exercise the actual candidate in memory, using the existing baseline
+    # dependencies and the candidate prepare function. No service changes.
+    agent=object.__new__(wrapper["PipelineWrapper"])
+    agent.setup()
+    agent.a=candidate
+    archive=Path(tempfile.mkdtemp(prefix="skynet-ar27-functional-"))
+    print("TRACE:",archive,flush=True)
+    prepare=candidate["prepare"]
+    sequence=0
+    def traced_prepare(plan,raw,**kwargs):
+        nonlocal sequence
+        sequence+=1
+        result=prepare(plan,raw,**kwargs)
+        status,windows,catalog=result
+        (archive/f"retrieval-{sequence:02d}.json").write_text(json.dumps(
+            {"plan":plan,"raw":raw,"status":status,"windows":windows,"catalog":catalog},
+            ensure_ascii=False,indent=2),encoding="utf-8")
+        print("EFFECTIVE PLAN:",json.dumps(plan,ensure_ascii=False),flush=True)
+        print("RETRIEVAL STATUS:",json.dumps(status,ensure_ascii=False),flush=True)
+        return result
+    agent.a["prepare"]=traced_prepare
+
+    def turn(label,history,question):
+        print("\n========== "+label+" ==========",flush=True)
+        history=history+[{"role":"user","content":question}]
+        answer=[]
+        for part in agent.stream_answer(history):
+            answer.append(part)
+            print(part,end="",flush=True)
+        text="".join(answer)
+        history=history+[{"role":"assistant","content":text}]
+        (archive/(label+".json")).write_text(json.dumps(history,ensure_ascii=False,indent=2),encoding="utf-8")
+        print("\n",flush=True)
+        return history
+
+    turn("ORA-600",[],"¿Cómo resuelvo un ORA-600?")
+    pg=turn("PG-VACUUM",[],"En PostgreSQL 18.7, ¿qué diferencia hay entre VACUUM y VACUUM FULL? Explica sus implicaciones sobre el almacenamiento, los bloqueos y la disponibilidad del servicio. Consulta la documentación oficial local.")
+    turn("PG-FOLLOWUP",pg,"¿Y cómo puedo comprobar si mis tablas necesitan VACUUM? Dame consultas SQL de solo lectura y explica cómo interpretar sus resultados.")
+    turn("NEGATIVE",[],"En Oracle 19c, ¿cuál es la causa y acción oficial de ORA-99999? Consulta la documentación oficial local.")
+    print("RESULTS:",archive,flush=True)
+    print("Manual semantic review required. No SQL executed.",flush=True)
+
 def main():
     before=[digest(ROOT/WRAPPER),digest(DEPLOY),digest(ROOT/HELPER)]
     assert before[0]==before[1],"Checkout/deployment mismatch"
@@ -43,6 +86,9 @@ def main():
         baseline=load(BASE,HELPER)
         candidate=load(CAND,HELPER)
         wrapper=load(CAND,WRAPPER)
+        if "--functional" in sys.argv[2:]:
+            functional(candidate,wrapper)
+            return
         select=wrapper["select_passages"]
         literal=baseline["R"]["literal"]
 
