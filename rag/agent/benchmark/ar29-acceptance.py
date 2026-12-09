@@ -61,9 +61,9 @@ def main():
             "https://docs.oracle.com/en/database/oracle/oracle-database/19/sutil/manual.pdf",
         ):
             assert admitted(bad,scope) is None,bad
-        for args in (("oracle-db","23c","Data Pump"),("solaris","11.3","ZFS"),("postgresql","18","latest patch CVE")):
+        for scope_args in (("oracle-db","23c","Data Pump"),("solaris","11.3","ZFS"),("postgresql","18","latest patch CVE")):
             try:
-                web["scope_for"](*args)
+                web["scope_for"](*scope_args)
             except ValueError:
                 continue
             raise AssertionError("Unsupported scope accepted")
