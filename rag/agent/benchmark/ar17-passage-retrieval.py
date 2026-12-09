@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """AR17: native Haystack offline passage retrieval on frozen AR10; no LLM."""
+import argparse
 import json
 import re
 import runpy
@@ -11,6 +12,9 @@ from haystack.components.preprocessors import DocumentSplitter
 from haystack.components.retrievers.in_memory import InMemoryBM25Retriever
 from haystack.document_stores.in_memory import InMemoryDocumentStore
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--research-plan", action="store_true", help="Screen archived AR09 research checks with L24 only")
+args = parser.parse_args()
 ROOT = Path(__file__).resolve().parent
 S = runpy.run_path(str(ROOT / "ar16-passage-selection.py"))
 BASE = Path("/tmp/skynet-ar08-nw5ow5wk")
@@ -41,6 +45,13 @@ queries = [
     ("R01", "ROLLBACK_SEGMENTS default value", "O02"),
     ("S01", "UNDO_TABLESPACE startup behavior when specified", "O01"),
 ]
+if args.research_plan:
+    decision = json.loads(json.loads(Path("/tmp/skynet-ar09-8rgos0nv/D-response.json").read_text())["choices"][0]["message"]["content"])
+    assert len(decision["checks"]) == 6 and len(decision["searches"]) == 2
+    # Keep autonomous check wording, remove suggested source IDs (not proof).
+    queries = [(f"C{i:02d}", re.sub(r"\s*\[[^\]]+\]", "", check), None)
+               for i, check in enumerate(decision["checks"], 1)]
+    queries += [(f"A{i:02d}", query, None) for i, query in enumerate(decision["searches"], 1)]
 # Reference passages are used only for evaluation, never for retrieval.
 targets = {c["id"]: c for c in cases}
 out = Path(tempfile.mkdtemp(prefix="skynet-ar17-"))
@@ -52,6 +63,8 @@ profiles = [
     ("W100", "word", 100, 50),
     ("W180", "word", 180, 90),
 ]
+if args.research_plan:
+    profiles = [p for p in profiles if p[0] == "L24"]
 # Preserve technical identifiers as one token (case normalization native to store).
 # This is an in-memory approximation, not the OpenSearch analyzer itself.
 token_pattern = r"(?u)\b[\w]+(?:[$./+#-][\w]+)*\b"
@@ -78,10 +91,14 @@ for name, unit, length, overlap in profiles:
     print("\nPROFILE", name, "CHUNKS:", len(chunks), "LITERAL:", len(valid), flush=True)
     for cid, query, group in queries:
         started = monotonic()
-        hits = retriever.run(query=query, filters={"field":"meta.group","operator":"==","value":group}, top_k=10)["documents"]
+        kwargs = {"query":query,"top_k":10}
+        if group is not None:
+            kwargs["filters"] = {"field":"meta.group","operator":"==","value":group}
+        hits = retriever.run(**kwargs)["documents"]
         elapsed = round((monotonic()-started)*1000,3)
-        target = targets[cid]
-        exact_ranks = [i for i,d in enumerate(hits,1) if norm(target["premise"]) in norm(d.content)]
+        target = targets.get(cid)
+        exact_ranks = ([i for i,d in enumerate(hits,1) if norm(target["premise"]) in norm(d.content)]
+                       if target else None)
         rows.append({"profile":name,"case":cid,"query":query,"ms":elapsed,
                      "exact_ranks":exact_ranks,
                      "hits":[{"source":d.meta["window"],"file":catalog[d.meta["window"]]["file"],
@@ -95,6 +112,9 @@ for name, unit, length, overlap in profiles:
 print("\n===== SUMMARY =====")
 for name,*_ in profiles:
     rr=[r for r in rows if r["profile"]==name]
+    if args.research_plan:
+        print(name, "GOALS:", len(rr), "SEMANTIC COVERAGE: PENDING REVIEW")
+        continue
     print(name, "TOP1:",sum(1 in r["exact_ranks"] for r in rr),
           "TOP3:",sum(any(k<=3 for k in r["exact_ranks"]) for r in rr),
           "TOP10:",sum(bool(r["exact_ranks"]) for r in rr),"/",len(rr))
