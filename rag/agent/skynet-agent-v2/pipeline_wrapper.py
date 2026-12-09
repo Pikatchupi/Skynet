@@ -66,6 +66,18 @@ def select_passages(docs, query, anchors, protected, literal):
                 selected.append(item)
     return selected
 
+def local_scope_decision(goal, decision, used, catalog):
+    # A model's "complete" flag does not establish version applicability.
+    # An unversioned request with heterogeneous cited releases remains
+    # provisional; this is a conservative scope policy, not semantic proof.
+    if decision!="complete" or goal.get("version") or not goal.get("product_key"):
+        return decision,None
+    versions={str(catalog[key].get("version","")).strip().casefold()
+              for key in used if catalog[key].get("product")==goal["product_key"]}
+    if len(versions)>1:
+        return "partial","mixed_local_versions"
+    return decision,None
+
 def shared_schema_for(goal, verified, catalog, literal):
     # Reuse only fresh, successful SQL evidence explicitly relevant to an
     # explanation in the same turn and the same requested product/version.
@@ -305,7 +317,12 @@ class PipelineWrapper(BasePipelineWrapper):
                         else:
                             if not refs or not result["answer"].strip():raise ValueError("invalid_local_answer")
                             used=list(dict.fromkeys(key for group in groups if any(k in refs for k in group["source_ids"]) for key in group["source_ids"]))
+                            decision,scope_reason=local_scope_decision(g,decision,used,catalog)
+                            if scope_reason:
+                                metrics.setdefault("scope_decisions",[]).append({"id":oid,"reason":scope_reason,"model_decision":result["decision"],"effective_decision":decision})
                             if decision=="partial":lines.append("**Respuesta local parcial.**")
+                            if scope_reason:
+                                lines.append("Las referencias corresponden a versiones distintas. Sin una versión concreta no puedo confirmar la aplicabilidad conjunta de esta información.")
                             lines.append(result["answer"])
                     metrics.setdefault("local_decisions",[]).append({"id":oid,"decision":decision})
                     if decision=="insufficient":
