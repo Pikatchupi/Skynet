@@ -35,7 +35,7 @@ def explicit_request(history):
 # Automatic external research is intentionally narrower than explicit mode.
 # This is a conservative heuristic, not a guarantee of data-loss prevention.
 AUTO_PRIVATE=re.compile(r"(?i)\b(?:mi[s]?|my|our|nuestro[s]?|nuestra[s]?|cliente|producci[oó]n|hostname|host\s*[:=]|sid\s*[:=]|schema\s*[:=]|esquema\s*[:=]|usuario\s*[:=]|user\s*[:=]|servidor|server\s*[:=]|log[s]?|traza[s]?|trace|stacktrace|incident[e]?|ticket|chg\d+)\b")
-AUTO_LOCAL=re.compile(r"(?i)\b(?:solo|s[oó]lo|[uú]nicamente|exclusivamente)\s+(?:en\s+)?local\b|\b(?:no\s+(?:internet|web)|sin\s+acceso\s+a\s+internet|no\s+busques\s+fuera)\b")
+AUTO_LOCAL=re.compile(r"(?i)\b(?:solo|s[oó]lo|[uú]nicamente|exclusivamente)\s+(?:en\s+)?local\b|\b(?:no\s+(?:internet|web)|sin\s+acceso\s+a\s+internet|no\s+busques\s+fuera|no\s+consultes\s+fuentes\s+externas|sin\s+(?:buscar|navegar)(?:\s+(?:en|por))?\s+(?:internet|web)|local\s+only|offline|do\s+not\s+(?:browse|search\s+the\s+web|use\s+the\s+internet)|don.t\s+browse)\b")
 AUTO_IDENTIFIER=re.compile(r"(?<![\w$])(?:[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+|[A-Za-z0-9-]+(?:\.[A-Za-z][A-Za-z0-9-]*){1,})(?![\w$])",re.I)
 
 def automatic_allowed(history,goal,products):
