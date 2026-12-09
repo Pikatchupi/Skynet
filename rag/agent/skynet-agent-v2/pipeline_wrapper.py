@@ -248,6 +248,8 @@ class PipelineWrapper(BasePipelineWrapper):
         plan=self.a["constrain_plan"](plan,scope_text)
         before_count=len(plan)
         plan=self.controller["normalize_turn"](plan,question,scope_products)
+        clarification,clarification_mode=self.controller["clarification_state"](clarification,plan,question)
+        metrics["clarification_mode"]=clarification_mode
         metrics["plan_shape"]={"before":before_count,"after":len(plan),"kind":self.controller["request_kind"](question)}
         metrics["planning_seconds"]=round(time.monotonic()-tick,3)
         # Fail closed if a planner loses explicit product scope.
@@ -259,7 +261,7 @@ class PipelineWrapper(BasePipelineWrapper):
             if schema_name in ("local_answer","web_answer","combined_answer","contrast_answer","direct_answer"):
                 system+=INTERACTIVE_POLICY
                 if self.controller["request_kind"](question)=="step":
-                    system+=" Esta petición pide UN avance. En pocas frases indica qué significa lo observado, una única comprobación concreta (vista/comando documentado, campos y condición si procede) y el dato que debe devolver el usuario. No enumeres otras vistas ni pasos posteriores. No presupongas estados no observados ni una causa confirmada. Si no consta el privilegio, indica la condición de acceso sin bloquear una propuesta útil."
+                    system+=" Esta petición pide UN avance. En pocas frases indica qué significa lo observado, una única comprobación concreta (vista/comando documentado, campos y condición si procede) y el dato que debe devolver el usuario. No enumeres otras vistas ni pasos posteriores. No presupongas estados no observados ni una causa confirmada. Si no consta el privilegio, indica la condición de acceso autorizado sin bloquear una propuesta útil. Pide un dato únicamente cuando sea necesario para decidir el siguiente avance; no preguntes anticipadamente si puede consultar la vista."
                 if len(history)>1:
                     system+=" El historial contiene observaciones del usuario y respuestas anteriores; no es evidencia documental. Distingue resultados observados de hipótesis previas, y no repitas pruebas ya resueltas."
                     try:request=json.loads(user)
