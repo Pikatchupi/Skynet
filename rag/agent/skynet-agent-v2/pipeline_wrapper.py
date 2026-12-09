@@ -61,6 +61,7 @@ class PipelineWrapper(BasePipelineWrapper):
     def setup(self):
         self.b=runpy.run_path(str(BENCH/"ar25-batch.py"))
         self.a=runpy.run_path(str(BENCH/"ar06-run.py"))
+        self.planner=runpy.run_path(str(BENCH/"ar28-contract.py"))
         self.m=self.b["M"]
         self.c=self.m["CONTROLS"]
         self.lock=threading.Lock()
@@ -102,7 +103,7 @@ class PipelineWrapper(BasePipelineWrapper):
         def save(name,value):
             if name=="metrics.json":metrics["planning"]=value
         tick=time.monotonic()
-        plan=self.a["P"]["make_plan"](contextual,save,explicit_user_text=user_context,fast=True)
+        plan,clarification=self.planner["make_plan"](contextual,save,explicit_user_text=user_context,legacy=self.a["P"])
         plan=self.a["constrain_plan"](plan,user_context)
         metrics["planning_seconds"]=round(time.monotonic()-tick,3)
         # Fail closed if a planner loses explicit product scope.
@@ -112,10 +113,15 @@ class PipelineWrapper(BasePipelineWrapper):
             yield "El plan no conserva el alcance de producto solicitado. No se realizará una sustitución."
             return
         tick=time.monotonic()
-        raw,timings=self.m["retrieve"](plan)
-        status,windows,catalog=self.a["prepare"](plan,raw,preserve_protected=True)
+        research=[g for g in plan if g["operation"]!="unsupported_sql"]
+        if research:
+            raw,timings=self.m["retrieve"](research)
+            status,windows,catalog=self.a["prepare"](research,raw,preserve_protected=True)
+        else:
+            status,windows,catalog={},{},{}
         metrics["retrieval_seconds"]=round(time.monotonic()-tick,3)
-        yield f"Investigación organizada en {len(plan)} objetivos.\n\n"
+        if plan:
+            yield f"Investigación organizada en {len(plan)} objetivos.\n\n"
         def generate(system,user,schema=None):
             p={"model":self.m["MODEL"],"seed":42,"temperature":1.0,"max_tokens":512 if schema else 1024,"dry_multiplier":0.0,"chat_template_kwargs":{"enable_thinking":False},"messages":[{"role":"system","content":system},{"role":"user","content":user}]}
             if schema:p["response_format"]={"type":"json_schema","json_schema":{"name":"sql_intent","strict":True,"schema":schema}}
@@ -135,6 +141,11 @@ class PipelineWrapper(BasePipelineWrapper):
         for g in plan:
             oid=g["id"]
             lines=["","### "+g["question"]]
+            if g["operation"]=="unsupported_sql":
+                lines.append("Esta consulta necesita operaciones que el generador SQL actual no puede verificar. No voy a sustituirla por una consulta distinta ni ejecutarla.")
+                metrics.setdefault("incomplete",[]).append({"id":oid,"reason":"unsupported_sql_operation"})
+                yield "\n".join(lines)+"\n\n"
+                continue
             if not windows.get(oid):
                 lines.append(self.a["abstention"](status[oid]))
                 yield "\n".join(lines)+"\n\n"
@@ -148,12 +159,10 @@ class PipelineWrapper(BasePipelineWrapper):
                     product=g.get("product_key")
                     dialect={"oracle-db":"oracle","postgresql":"postgres"}.get(product)
                     if not dialect:raise ValueError("unsupported_sql_dialect")
-                    # Extract candidate view identifiers from the planner query,
-                    # not a list of expected answers.
-                    pattern=r"(?i)(?<![\w$])(?:[G]?V\$[A-Z0-9_]+|(?:DBA|ALL|USER)_[A-Z0-9_]+)(?![\w$])" if dialect=="oracle" else r"(?i)\bpg_[a-z0-9_]+\b"
-                    views=list(dict.fromkeys(v.upper() if dialect=="oracle" else v.lower() for v in re.findall(pattern,g["query"])))
-                    if len(views)!=1:raise ValueError("single_view_not_resolved")
-                    view=views[0]
+                    # Explicit candidate from the structured plan; search text is not SQL.
+                    view=g["view"]
+                    pattern=r"(?i)(?:G?V\$[A-Z0-9_]+|(?:DBA|ALL|USER)_[A-Z0-9_]+)" if dialect=="oracle" else r"pg_[a-z0-9_]+"
+                    if not re.fullmatch(pattern,view):raise ValueError("invalid_projection_view")
                     section=self.b["extract"](view,dialect,docs)
                     extra_sources=[]
                     if not section and dialect=="postgres" and view in ("pg_stat_user_tables","pg_stat_sys_tables"):
@@ -199,4 +208,6 @@ class PipelineWrapper(BasePipelineWrapper):
                 lines.append("No se ha podido completar este objetivo con el contrato experimental y la evidencia recuperada.")
                 metrics.setdefault("incomplete",[]).append({"id":oid,"reason":type(exc).__name__,"detail":str(exc)[:100] if isinstance(exc,ValueError) else ""})
             yield "\n".join(lines)+"\n\n"
+        if clarification:
+            yield "\n**Datos necesarios para continuar:** "+clarification+"\n\n"
         print(json.dumps({"pipeline":"skynet-agent-v2","seconds":round(time.monotonic()-start,3),"objectives":len(plan),"metrics":metrics},ensure_ascii=False),flush=True)
