@@ -25,7 +25,7 @@ def explicit_request(history):
     current=history[-1]["content"]
     prefix=WEB_PREFIX.match(current)
     if not prefix:return "local",current
-    if any(LOCAL_ONLY.search(m["content"]) for m in history if m["role"]=="user"):
+    if any(LOCAL_ONLY.search(m["content"]) or AUTO_LOCAL.search(m["content"]) for m in history if m["role"]=="user"):
         return "blocked","La conversación exige fuentes locales. Para autorizar una consulta web pública, inicia una conversación nueva sin esa restricción."
     query=current[prefix.end():].strip()
     if not public_query(query):
@@ -34,7 +34,7 @@ def explicit_request(history):
 
 # Automatic external research is intentionally narrower than explicit mode.
 # This is a conservative heuristic, not a guarantee of data-loss prevention.
-AUTO_PRIVATE=re.compile(r"(?i)\b(?:mi[s]?|nuestro[s]?|nuestra[s]?|cliente|producci[oó]n|hostname|host\s*[:=]|sid\s*[:=]|schema\s*[:=]|esquema\s*[:=]|usuario\s*[:=]|user\s*[:=]|servidor|server\s*[:=]|log[s]?|traza[s]?|trace|stacktrace|incident[e]?|ticket|chg\d+)\b")
+AUTO_PRIVATE=re.compile(r"(?i)\b(?:mi[s]?|my|our|nuestro[s]?|nuestra[s]?|cliente|producci[oó]n|hostname|host\s*[:=]|sid\s*[:=]|schema\s*[:=]|esquema\s*[:=]|usuario\s*[:=]|user\s*[:=]|servidor|server\s*[:=]|log[s]?|traza[s]?|trace|stacktrace|incident[e]?|ticket|chg\d+)\b")
 AUTO_LOCAL=re.compile(r"(?i)\b(?:solo|s[oó]lo|[uú]nicamente|exclusivamente)\s+(?:en\s+)?local\b|\b(?:no\s+(?:internet|web)|sin\s+acceso\s+a\s+internet|no\s+busques\s+fuera)\b")
 AUTO_IDENTIFIER=re.compile(r"(?<![\w$])(?:[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+|[A-Za-z0-9-]+(?:\.[A-Za-z][A-Za-z0-9-]*){1,})(?![\w$])",re.I)
 
@@ -44,7 +44,9 @@ def automatic_allowed(history,goal,products):
     # for a separately stated public topic. Never infer consent from sources.
     if len(history)!=1 or history[0].get("role")!="user":return False,"history"
     q=history[0]["content"]
-    if LOCAL_ONLY.search(q) or AUTO_LOCAL.search(q):return False,"local_only"
+    if LOCAL_ONLY.search(q) or AUTO_LOCAL.search(q) or re.search(r"(?i)\b(?:documentaci[oó]n|evidencia|fuentes|corpus)\s+(?:oficial(?:es)?\s+)?local(?:es)?\b",q):return False,"local_only"
+    if history[0].get("files") or history[0].get("attachments"):return False,"attachments"
+    if RECENT.search(q):return False,"time_sensitive_not_supported"
     if goal.get("operation")!="explain":return False,"sql_contract"
     product=goal.get("product_key")
     if len(products)!=1 or product not in products:return False,"product_scope"
