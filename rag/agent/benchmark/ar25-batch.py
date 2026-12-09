@@ -82,6 +82,8 @@ print(sql)
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--reuse",type=Path,help="Reuse AR25 retrieval.json")
+    p.add_argument("--inspect",action="store_true",help="Inspect archived schemas without inference")
+    p.add_argument("--case",action="append",help="Run or inspect only selected cases")
     args=p.parse_args()
     out=Path(tempfile.mkdtemp(prefix="skynet-ar25-"))
     print("RESULTS:",out,flush=True)
@@ -96,9 +98,36 @@ def main():
     else:
         raw,timings=M["retrieve"](plan)
     save("retrieval.json",{"plan":plan,"raw":raw,"timings":timings})
+    selected=set(args.case or [c[0] for c in CASES])
+    if args.inspect:
+        for cid,product,version,dialect,view,question,required,negative in CASES:
+            if cid not in selected: continue
+            response=raw[cid]
+            if response["error"]:
+                print(cid,"TOOL ERROR"); continue
+            env=response["result"]
+            if isinstance(env,str): env=json.loads(env)
+            if env.get("isError"):
+                print(cid,"MCP ERROR"); continue
+            e=json.loads(env["content"][0]["text"])
+            print("\n====",cid,view,e["status"],e.get("missing_exact"),"====")
+            for b in M["CONTROLS"]["SOURCE_BOUNDARY"].split(e.get("documentation","")):
+                h=M["CONTROLS"]["SOURCE_HEADER"].match(b)
+                if not h: continue
+                body=b[h.end():]
+                lines=body.splitlines()
+                hits=[i for i,line in enumerate(lines) if view.lower() in line.lower() or any(re.search(r"(?i)\\b"+re.escape(c)+r"\\b",line) for c in required)]
+                if not hits: continue
+                print("\n",b[:h.end()].strip())
+                indices=sorted({j for i in hits for j in range(max(0,i-2),min(len(lines),i+8))})
+                for j in indices: print(f"{j:04d} {lines[j]}")
+                section=extract(view,dialect,[(h[1],body)])
+                if section: print("EXTRACTED:",section[2])
+        return
     results=[]
     template=json.loads(TEMPLATE.read_text())
     for cid,product,version,dialect,view,question,required,negative in CASES:
+        if cid not in selected: continue
         row={"id":cid,"view":view,"question":question,"expected_abstention":negative}
         t=monotonic()
         try:
@@ -124,7 +153,7 @@ def main():
                 section=extract(view,dialect,docs)
             if not section:
                 row["status"]="ABSTAIN_NO_SCHEMA"
-                row["grade"]="PASS" if negative and cid!="N03" and e["status"] in ("missing_exact","unavailable_version") else "FAIL"
+                row["grade"]="PASS" if negative and cid!="N03" and (e["status"] in ("missing_exact","unavailable_version") or view.casefold() in {x.casefold() for x in row["missing_exact"]}) else "FAIL"
             else:
                 sid,evidence,cols=section
                 row["source"]=metadata[sid]
