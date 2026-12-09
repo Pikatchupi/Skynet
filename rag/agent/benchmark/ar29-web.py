@@ -155,22 +155,31 @@ def retrieve(product,version,query,kind='official'):
         public_dns(scope["host"])
         for url in candidates[:4]:
             if len(pages)>=3 or time.monotonic()-started>35:break
+            stage="http"
             try:
                 with session.get(url,timeout=(4,8),allow_redirects=False,stream=True) as resp:
                     if resp.status_code!=200 or "text/html" not in resp.headers.get("Content-Type","").lower():
                         raise ValueError("non_html_or_http_"+str(resp.status_code))
+                    stage="body"
                     html=read_limited(resp,5*1024*1024,10)
+                stage="extract"
                 text=trafilatura.extract(html,url=url,output_format="markdown",
                     include_comments=False,include_tables=True,include_links=False,
                     include_images=False,with_metadata=False)
                 if not text or len(text.strip())<150 or len(text)>800000:
                     raise ValueError("empty_or_oversized_extraction")
+                stage="deduplicate"
                 digest=hashlib.sha256(html).hexdigest()
                 if any(p["sha256"]==digest for p in pages):continue
                 pages.append({"id":("C" if kind=="community" else "W")+str(len(pages)+1),"url":url,"scope":scope["label"],
                     "sha256":digest,"retrieved_at":datetime.now(timezone.utc).isoformat(),"text":text})
             except Exception as exc:
-                errors.append({"url":url,"error":type(exc).__name__})
+                detail=str(exc) if isinstance(exc,ValueError) else ""
+                # Emit only controlled error codes, never an exception's raw
+                # text, response body, headers, credentials or other data.
+                if not re.fullmatch(r"non_html_or_http_[0-9]{3}|body_budget|empty_or_oversized_extraction",detail):
+                    detail=""
+                errors.append({"url":url,"error":type(exc).__name__,"stage":stage,"detail":detail})
         return {"scope":scope,"query":search,"pages":pages,"candidate_count":len(candidates),
                 "errors":errors,"seconds":round(time.monotonic()-started,3)}
 
