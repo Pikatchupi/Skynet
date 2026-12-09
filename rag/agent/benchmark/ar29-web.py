@@ -92,6 +92,14 @@ def scope_for(product,version,query):
                 "requested":version,"reference_only":not version or "." in version}
     raise ValueError("web_product_not_supported")
 
+def discovery_scope(product,version,query):
+    # Reuse the official product/version guard. Community material does not
+    # inherit the version or authority of the official reference.
+    scope_for(product,version,query)
+    return {"host":"dba.stackexchange.com","prefix":"/questions/",
+            "label":"DBA Stack Exchange — experiencia no oficial; versión no verificada",
+            "requested":version,"reference_only":True,"community":True}
+
 def admitted_url(raw,scope):
     if not isinstance(raw,str) or len(raw)>2048:return None
     try:
@@ -99,7 +107,9 @@ def admitted_url(raw,scope):
         if (u.scheme!="https" or u.hostname!=scope["host"] or u.port not in (None,443)
             or u.username or u.password or not u.path.startswith(scope["prefix"])):
             return None
-        if not re.fullmatch(r"/[A-Za-z0-9_./-]+\.(?:html|htm)",u.path) or ".." in u.path.split("/"):
+        if scope.get("community"):
+            if not re.fullmatch(r"/questions/[0-9]+(?:/[A-Za-z0-9_-]+)?/?",u.path):return None
+        elif not re.fullmatch(r"/[A-Za-z0-9_./-]+\.(?:html|htm)",u.path) or ".." in u.path.split("/"):
             return None
         return urlunsplit(("https",scope["host"],u.path,"",""))
     except (ValueError,TypeError):
@@ -121,11 +131,12 @@ def read_limited(response,limit,seconds):
             raise ValueError("body_budget")
     return bytes(data)
 
-def retrieve(product,version,query):
+def retrieve(product,version,query,kind='official'):
     import requests
     import trafilatura
     if not public_query(query):raise ValueError("private_or_invalid_query")
-    scope=scope_for(product,version,query)
+    if kind not in ("official","community"):raise ValueError("invalid_source_kind")
+    scope=discovery_scope(product,version,query) if kind=="community" else scope_for(product,version,query)
     site="site:"+scope["host"]+scope["prefix"]
     search=site+" "+query
     started=time.monotonic()
@@ -156,7 +167,7 @@ def retrieve(product,version,query):
                     raise ValueError("empty_or_oversized_extraction")
                 digest=hashlib.sha256(html).hexdigest()
                 if any(p["sha256"]==digest for p in pages):continue
-                pages.append({"id":"W"+str(len(pages)+1),"url":url,"scope":scope["label"],
+                pages.append({"id":("C" if kind=="community" else "W")+str(len(pages)+1),"url":url,"scope":scope["label"],
                     "sha256":digest,"retrieved_at":datetime.now(timezone.utc).isoformat(),"text":text})
             except Exception as exc:
                 errors.append({"url":url,"error":type(exc).__name__})
@@ -168,7 +179,7 @@ def main():
     # credentials or command execution. Raw HTML never leaves this process.
     try:
         d=json.loads(sys.stdin.read(10000))
-        result=retrieve(d["product"],d["version"],d["query"])
+        result=retrieve(d["product"],d["version"],d["query"],d.get("kind","official"))
         print(json.dumps(result,ensure_ascii=False))
     except Exception as exc:
         print(json.dumps({"error":type(exc).__name__,"detail":str(exc) if isinstance(exc,ValueError) else ""}))
