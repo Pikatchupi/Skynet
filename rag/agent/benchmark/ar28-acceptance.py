@@ -24,7 +24,9 @@ def digest(path):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay",type=Path,help="Reuse the saved AR28 PostgreSQL traces; do not rerun successful cases")
+    parser.add_argument("--frozen-followup",type=Path,help="Replay both PostgreSQL cases with archived retrieval and no new planning/search")
     args=parser.parse_args()
+    if args.frozen_followup and not args.replay:parser.error("--frozen-followup requires --replay")
     before=(digest(LIVE_REPO/REL),digest(DEPLOY),digest(LIVE_REPO/"rag/agent/benchmark/ar06-run.py"))
     assert before[0]==before[1]==EXPECTED,"Unexpected deployed baseline"
     archive=Path(tempfile.mkdtemp(prefix="skynet-ar28-functional-"))
@@ -122,7 +124,92 @@ def main():
             print("\nCASE:",json.dumps(row),flush=True)
             return history+[{"role":"assistant","content":answer}]
 
-        if args.replay:
+        if args.frozen_followup:
+            # One combined check, no extra planning calls or live searches.
+            # Keep the exact old requests/plans and raw tool responses.
+            def read(folder,name):
+                return json.loads((folder/name).read_text(encoding="utf-8"))
+            literal=agent.a["R"]["literal"]
+            select=ns["select_passages"]
+            old=runpy.run_path(str(LIVE_REPO/REL))["select_passages"]
+            toc=ns["toc_only"]
+            assert toc("Table one ........ 1\nTable two ........ 2\nTable three ........ 3")
+            assert not toc("A technical paragraph.\n"*15+"Table one ........ 1\nTable two ........ 2\nTable three ........ 3")
+            shared=ns["shared_schema_for"]
+            fixture={"scope":("postgresql","18.7"),"view":"pg_stat_user_tables","sources":["S1"]}
+            cat={"S1":{"product":"postgresql","version":"18.7"}}
+            goal={"product_key":"postgresql","version":"18.7","query":"pg_stat_user_tables columns","question":"Interpret the statistics"}
+            assert shared(goal,[fixture],cat,literal)==fixture
+            assert shared({**goal,"version":"17.12"},[fixture],cat,literal) is None
+            assert shared({**goal,"version":""},[fixture],cat,literal) is None
+            assert shared({**goal,"product_key":"oracle-db"},[fixture],cat,literal) is None
+            assert shared({**goal,"query":"pg_stat_activity columns"},[fixture],cat,literal) is None
+            assert shared(goal,[fixture],{"S1":{"product":"oracle-db","version":"19c"}},literal) is None
+            print("PASS: TOC discrimination and schema reuse scope guards",flush=True)
+
+            frozen=read(args.replay,"PG-VACUUM-retrieval-01.json")
+            goal=frozen["plan"][0]
+            docs=[(sid,block.split("\n",3)[3]) for sid,block in frozen["windows"][goal["id"]]]
+            checks={
+                "storage":r"reclaims?\s+storage\s+occupied\s+by\s+dead\s+tuples",
+                "rewrite":r"rewrites?\s+the\s+entire\s+contents",
+                "exclusive_lock":r"ACCESS\s+EXCLUSIVE",
+                "normal_read_write":r"normal\s+reading\s+and\s+writing",
+            }
+            def markers(rows):
+                body="\n".join(text for _,text in rows)
+                return [name for name,pattern in checks.items() if re.search(pattern,body,re.I)]
+            print("\n========== FROZEN PG RANKING ==========",flush=True)
+            before_rank=old(docs,goal["query"],[],[],literal)
+            after_rank=select(docs,goal["query"],[],[],literal)
+            for label,rank in (("BASE",before_rank),("AR28-C",after_rank)):
+                print(label,"MARKERS:",markers(rank),flush=True)
+                for sid,body in rank:
+                    print(" ",sid,frozen["catalog"][sid]["pages"],"TOC:",toc(body),markers([(sid,body)]),flush=True)
+            assert set(markers(after_rank))==set(checks),"PG comparison evidence coverage still incomplete"
+            assert all(not toc(body) for _,body in after_rank),"TOC still selected"
+            print("PASS: previously lost evidence retained in selected passages (directed markers, not semantic acceptance)",flush=True)
+
+            # Existing anchored result must preserve the exact definition.
+            ora=read(args.replay,"ORA-600-retrieval-01.json")
+            for g in ora["plan"]:
+                oid=g["id"]
+                if oid not in ora["windows"]:continue
+                docs=[(sid,block.split("\n",3)[3]) for sid,block in ora["windows"][oid]]
+                ranked=select(docs,g["query"],g["user_anchors"],ora["status"][oid].get("protected_sources",[]),literal)
+                if "ORA-00600" in g["user_anchors"]:
+                    assert ranked and re.search(r"(?im)^\s*ORA-00600\s*:",ranked[0][1]),"Lost ORA definition priority"
+                    print("PASS: ORA official entry still first",ora["catalog"][ranked[0][0]]["pages"],flush=True)
+
+            def replay_case(label,folder,case,expected):
+                nonlocal planning
+                original=read(folder,case+"-history.json")
+                raw_plan=read(folder,case+"-structured-plan.json") if (folder/(case+"-structured-plan.json")).is_file() else read(args.replay,"PG-FOLLOWUP-structured-plan.json")
+                assert original[-2]["role"]=="user" and original[-1]["role"]=="assistant"
+                pending=list(expected)
+                def replay_plan(question,save,explicit_user_text,legacy):
+                    save("structured-plan.json",raw_plan)
+                    plan,clarification=normalize(raw_plan,set(anchors(explicit_user_text)),anchors)
+                    save("plan.json",{"objectives":plan,"clarification":clarification})
+                    save("metrics.json",{"replayed":True,"model_calls":0,"seconds":0})
+                    return plan,clarification
+                def frozen_retrieve(plan):
+                    if not pending:raise AssertionError("Unexpected retrieval batch")
+                    trace=pending.pop(0)
+                    def fingerprint(goals):
+                        return [(g["id"],g["query"],g.get("product_key"),g.get("version")) for g in goals]
+                    assert fingerprint(plan)==fingerprint(trace["plan"]),("Replay retrieval mismatch",fingerprint(plan),fingerprint(trace["plan"]))
+                    return trace["raw"],[]
+                planning=replay_plan
+                agent.m["retrieve"]=frozen_retrieve
+                turn(label,original[:-2],original[-2]["content"])
+                assert not pending,"Expected retrieval batch not consumed"
+
+            replay_case("PG-VACUUM-FROZEN",args.replay,"PG-VACUUM",[frozen])
+            follow=args.frozen_followup
+            replay_case("PG-FOLLOWUP-FROZEN",follow,"PG-FOLLOWUP-REPLAY",
+                        [read(follow,"PG-FOLLOWUP-REPLAY-retrieval-01.json"),read(follow,"PG-FOLLOWUP-REPLAY-retrieval-02.json")])
+        elif args.replay:
             # Inspect the exact first-turn retrieval, not a new random plan.
             frozen=json.loads((args.replay/"PG-VACUUM-retrieval-01.json").read_text(encoding="utf-8"))
             goal=frozen["plan"][0]
