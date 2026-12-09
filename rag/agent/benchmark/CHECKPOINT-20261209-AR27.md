@@ -40,3 +40,6 @@ User execution 77728a9 --functional, /tmp/skynet-ar27-functional-t8kqeuza, check
 
 ## Evidence-only promotion candidate
 This branch starts exactly at 7b4396f, before SQL retry. Preserve A without rewriting its implementation. Audit branch 6a850d3 contains complete combined experimental history. Only two production code files differ from b90c034. Controlled ranking improvement and negative/no-anchor controls passed; semantic reliability is still partial. Promotion is a limited experimental improvement with rollback, not full acceptance of V2. User must confirm local deployment; no runtime access from this chat.
+
+## Production deployment confirmed — 2026-12-09
+User terminal output confirms fast-forward integration and push of 7fe4e66 to main, Hayhooks active, repository and deployed wrapper SHA-256 both 80b86dd994a16524bd67e6046280ccd9356a4ffb39c12276e7939dddcdfed10a. AR27-A only; AR27-B remains archived. This confirms deployment, not semantic correctness. Next: one fresh UI ORA-600 smoke test and inspect sources/answer; no repeat of AR27 retrieval or planning controls. SQL single_view_not_resolved, relevance in non-anchored queries and mixed-version diagnostics remain open. No new code changes. Keep baseline b90c034 available for rollback of both production code files.
