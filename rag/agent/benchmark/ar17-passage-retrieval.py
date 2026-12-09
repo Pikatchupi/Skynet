@@ -14,9 +14,12 @@ from haystack.document_stores.in_memory import InMemoryDocumentStore
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--research-plan", action="store_true", help="Screen archived AR09 research checks with L24 only")
+parser.add_argument("--protect-anchors", action="store_true", help="Reuse MCP exact-anchor protection")
 args = parser.parse_args()
 ROOT = Path(__file__).resolve().parent
 S = runpy.run_path(str(ROOT / "ar16-passage-selection.py"))
+if args.protect_anchors:
+    R = runpy.run_path(str(ROOT.parent / "skynet-agent-v1/search_knowledge/pipeline_wrapper.py"))
 BASE = Path("/tmp/skynet-ar08-nw5ow5wk")
 request = json.loads((BASE / "synthesis-request.json").read_text())
 catalog = json.loads((BASE / "catalog.json").read_text())
@@ -95,12 +98,30 @@ for name, unit, length, overlap in profiles:
         if group is not None:
             kwargs["filters"] = {"field":"meta.group","operator":"==","value":group}
         hits = retriever.run(**kwargs)["documents"]
+        anchor_report = {}
+        if args.protect_anchors:
+            pool = {}
+            for anchor in R["anchors"](query):
+                candidates = [d for d in valid if (group is None or d.meta["group"] == group)
+                              and R["literal"](d.content, anchor)]
+                if candidates:
+                    scoped = retriever.run(query=query, filters={"field":"id","operator":"in","value":[d.id for d in candidates]}, top_k=10)["documents"]
+                    scoped = [d for d in scoped if R["literal"](d.content, anchor)]
+                    for d in scoped[:2]:
+                        pool[d.id] = d
+                    anchor_report[anchor] = {"literal_candidates":len(candidates),"protected":[d.meta["window"] for d in scoped[:2]]}
+                else:
+                    anchor_report[anchor] = {"literal_candidates":0,"protected":[]}
+            for d in hits:
+                pool.setdefault(d.id,d)
+            hits = list(pool.values())
+            print("ANCHORS:", json.dumps(anchor_report,ensure_ascii=False),flush=True)
         elapsed = round((monotonic()-started)*1000,3)
         target = targets.get(cid)
         exact_ranks = ([i for i,d in enumerate(hits,1) if norm(target["premise"]) in norm(d.content)]
                        if target else None)
         rows.append({"profile":name,"case":cid,"query":query,"ms":elapsed,
-                     "exact_ranks":exact_ranks,
+                     "exact_ranks":exact_ranks,"anchors":anchor_report,
                      "hits":[{"source":d.meta["window"],"file":catalog[d.meta["window"]]["file"],
                               "pages":catalog[d.meta["window"]]["pages"],"score":d.score,
                               "start":d.meta["start"],"end":d.meta["end"],"text":d.content} for d in hits]})
