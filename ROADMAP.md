@@ -1,3 +1,21 @@
+## 2026-12-11 — Radar tecnológico: backlog posterior a Gemma
+
+Decisión del usuario: continuar con Gemma; registrar novedades como tareas futuras, sin descargar modelos, instalar motores, cambiar prioridades ni iniciar nuevos desarrollos ahora. Prioridad inmediata: completar T04–T08 de optimización controlada y configurar/validar Hermes y Open WebUI con herramientas nativas, conservando RAG Haystack y rollback. AR32 congelado.
+
+- [ ] Qwen4-35B-A3B: candidato ya previsto; incorporar revisión de los pesos MTP actualizados y su compatibilidad GGUF/llama.cpp. Verificar tamaño total real, hashes y requisitos antes del laboratorio. https://huggingface.co/Qwen/Qwen4-35B-A3B
+- [ ] Strata: ampliar tarea existente para evaluar soporte Qwen4, offload RAM/VRAM, precisión, MTP y rendimiento reproducible en RTX 4060 Ti 16 GB / Ryzen 7900 / 192 GB RAM. Versión 0.2.26 como referencia de investigación, no instalación aprobada. https://www.stratat.com/en/releases/v0.2.26
+- [ ] MiniCPM5-15B-A2.5B: candidato MoE ligero, explorar GGUF/DSpark, precarga de expertos, calidad técnica, español, herramientas y tareas auxiliares. https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B
+- [ ] Nanbeige4.3-3B: candidato auxiliar para clasificación, compresión y routing; comprobar compatibilidad de arquitectura recurrente, calidad y rendimiento efectivo. https://huggingface.co/Nanbeige/Nanbeige4.3-3B
+- [ ] Microsoft FreeHand: estudiar diseño de agentes y resultados publicados; solo investigación, no desarrollar otro orquestador. https://github.com/microsoft/FreeHand
+- [ ] SPECTER3: investigación de embeddings especializados; comparar con BGE-M3 únicamente si hay valor medible en corpus técnico, códigos exactos y procedencia. No reindexar producción. https://allenai.org/blog/specter3
+- [ ] llama.cpp MoE Graph PR #33963: revisar soporte futuro de escalas por experto; commit ade3100 compilado y probado, sin beneficio observado en Gemma actual; GGUF contiene ffn_down_exps.scale en capas 0–29. No alterar pesos ni forzar ruta incompatible. https://github.com/ggml-org/llama.cpp/pull/33963
+
+Las novedades del informativo son pistas de investigación; confirmar fichas, versiones y benchmarks originales antes de cualquier ensayo. No adoptar cifras promocionales como resultados locales. Mantener metodología de fiabilidad antes de velocidad y laboratorio aislado tras hito operativo.
+
+Checkpoint local de esta sesión: Hermes 1.0.0 actualizado; CT257 Open WebUI 0.14.0 responde API, nueve migraciones SQLite sin errores visibles, snapshot pre-webui-0140 incluye ambos volúmenes; validación funcional MCP/modelos y revisión CORS pendientes. CT250 llama.cpp v1.1.1 activo, pesos Gemma Q8_0 verificados, T01–T03 completadas, T04 pendiente de resultados. T01 memoria fijada +8.2%; T02 F16/Q8 Value candidato, Key Q8 descartado provisionalmente por fallos; T03 C01 9728 MiB / CPU share 0, 48.20 t/s y 803 MiB VRAM libre tras 32K, REF 10240 MiB 51.07 t/s y 291 MiB libres. No confundir candidatos con configuración de producción; falta validación larga y funcional final. Resultados locales en /root/llama-checkpoint-20261210/bench-T01-20261210-222902, bench-T02-20261210-224322 y bench-T03-20261210-230027.
+
+---
+
 ## 2026-12-08 — Checkpoint vigente AR03–AR04
 
 Detalle reproducible: [AR03](rag/agent/benchmark/CHECKPOINT-20261208-AR03.md), [AR04](rag/agent/benchmark/CHECKPOINT-20261208-AR04.md) y [piloto multiobjetivo](rag/agent/benchmark/CHECKPOINT-20261208-AR04-MULTI.md).
