@@ -1,3 +1,9 @@
+# 2026-12-11 07:18 CET — B07 instalado, arranque confirmado
+
+CT250 servicio llama-server-gemma-optimized.service activo/habilitado desde 06:17:17 UTC, PID21649, /health {"status":"ok"}, carga 13.483s, 24.8GiB memoria de servicio al consultar. Usuario aplicó perfil B07 desde bench-T08-20261211-005635/B07/profile.json mediante generador de unidad con validaciones previas, endpoint 0.0.0.0:8080. Logs confirman slot único 65536, MTP n_max2 p_min0, contexto especulativo inicializado, prompt cache8192MiB, 32 context checkpoints separación8192, thinking activo. preserve_reasoning no soportado por template; no modificar por ello. Copia previa prevista /root/llama-checkpoint-20261210/llama-server-gemma-optimized.service.pre-B07 y unidad generada candidate-B07/llama-server-gemma-optimized.service. Pendiente capturar unidad efectiva exacta y comprobar tool roundtrip sobre puerto8080; no afirmar aún que todas las opciones de benchmark estén verificadas en proceso activo ni que unidad literal esté versionada. Después pasar a Hermes CT251: inventario no destructivo de configuración vigente y documentación de versión instalada, conservar skills, cambiar proveedor/modelo al endpoint Gemma, validar herramientas reales/RAG. No más optimizaciones sintéticas.
+
+---
+
 # 2026-12-11 — Gemma T06–T08 finalizadas, B07 seleccionado; pendiente aplicar perfil
 
 Batería nocturna completada (13 perfiles, ERROR None, marcador BATERIA NOCTURNA FINALIZADA). Lanzador systemd transitorio skynet-gemma-night desapareció al terminar; servicio habitual confirmado active por usuario. Generador versionado en benchmark/gemma/prepare-night-20261211.py commit 01785894f00775cc16d17fc92e396277981e9bd8. Logs locales /root/llama-checkpoint-20261210/night-20261211.log; no se han subido los logs brutos.
