@@ -1,3 +1,24 @@
+# 2026-12-11 — Gemma T06–T08 finalizadas, B07 seleccionado; pendiente aplicar perfil
+
+Batería nocturna completada (13 perfiles, ERROR None, marcador BATERIA NOCTURNA FINALIZADA). Lanzador systemd transitorio skynet-gemma-night desapareció al terminar; servicio habitual confirmado active por usuario. Generador versionado en benchmark/gemma/prepare-night-20261211.py commit 01785894f00775cc16d17fc92e396277981e9bd8. Logs locales /root/llama-checkpoint-20261210/night-20261211.log; no se han subido los logs brutos.
+
+T06 bench-T06-20261211-003118: RAM08/16/32 idénticos en calidad de extracción y retención; retorno A después de B,C recupera 27003 tokens, procesa 2; 10.032/9.863/9.908s respectivamente. Primera A ~28.7s. Elegir cache-ram 8192 MiB, suficiente para esta prueba, no garantía para muchos usuarios.
+
+T07 bench-T07-20261211-004122: R512, R1024, R2048, R4096, R-1 ejecutados sin errores de transporte. Revisión manual MATH: 512 parcial (cálculos correctos pero final parece razonamiento sin presentación completa); >=1024 PASS, 240 tokens, 5.4s empate, A a100 y B a1000. DOCS todos PARTIAL: 40 enviadas, 8 retenidas correctos, atribuye exclusión expediente481 a discrepancia inventario en vez de que no corresponde. DIAG todos CRITICAL: sin RAG, atribuye ORA-01552 a redo logs falsamente como hecho; documentación oficial 19c https://docs.oracle.com/en/database/oracle/oracle-database/19/errmg/ORA-01500.html y https://docs.oracle.com/en/error-help/db/ora-01552/ confirman SYSTEM rollback en tablespace no SYSTEM. No imponer límite global de reasoning, -1 (sujeto a max_tokens y contexto). Estos fallos son de contenido, no de transporte; marcadores automáticos insuficientes. Priorizar evidencia documental y abstención en diagnóstico; no certificar fiabilidad global.
+
+T08 bench-T08-20261211-005635: cinco perfiles todos PASS manual en seis probes sintéticos cada uno: extracción 3 incidencias 31497 y 59994 tokens, follow correcto en ambos (31504/60001 tokens reutilizados), tool call get_service_status(pveproxy) finish tool_calls, respuesta simulada active PID12345 correcta finish stop. No prueba herramientas reales ni corpus multiusuario. Tiempo total CTX32 / CTX60 / generación corta / PP10K / VRAM final medida:
+REF 59.502s /117.512s /49.95 /579.18 /789MiB
+B01 41.562s /82.367s /49.93 /911.55 /477MiB
+B04 42.874s /84.747s /47.03 /885.11 /989MiB
+B07 34.638s /67.547s /43.91 /1234.89 /855MiB
+B06 33.665s /66.25s /47.05 /1265.25 /343MiB
+
+Selección B07: -42.5% tiempo CTX60 vs REF, B06 solo 1.297s más rápido a costa de 512MiB. Optimización motor cerrada, no más sweep. Configuración a aplicar, no aplicada aún: v1.1.1 Gemma Q8_0 pesos intactos, load-mode none, K f16 V q8_0, moe-cache-mib 8704, cpu-share 0, batch/ubatch 2048/2048, spec draft-mtp MTP Q8_0 max2 pmin0 greedy, cache-ram8192, reasoning-budget -1, contexto65536 parallel1, hilos por defecto, demás parámetros originales. Verificar perfil y unidad efectivos, guardar backup, aplicar y comprobar /health; no asumir picos de VRAM a partir de snapshots. B01/B04 y REF guardados alternativas. Producción sigue con unidad original actualizada solo binario.
+
+Siguiente: instalar perfil B07 en servicio CT250, verificar arranque y native tool roundtrip. Luego Hermes1.0 y OWUI0.14 con Gemma, Haystack MCP y SearXNG, probar tareas reales (ORA-01552 recuperando documentación, continuidad, comandos solo Hermes). Qwen4 laboratorio posterior adelantado. No reconstruir agente. Usuario indicó no exigir disponibilidad 24/7 por ahora.
+
+---
+
 # 2026-12-11 — REANUDAR AQUÍ: Gemma, optimización nocturna T06–T08
 
 Prioridad explícita: terminar Gemma y validar Hermes/Open WebUI nativos; adelantar después Qwen4 (modelo y motor) sin reconstruir Skynet. AR32 congelado, conservar Haystack y V2. Usuario solicita checkpoint Git antes de dormir y ejecución nocturna independiente de SSH/Windows. **T06–T08 aún no confirmadas ejecutadas**. No asumir resultados ni promoción automática. 
