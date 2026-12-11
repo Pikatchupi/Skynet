@@ -90,6 +90,7 @@ for name,model,moe in profiles:
     # MoE: CPU experts to prevent GPU OOM, dense: fit when supported.
     args=[bin,"-m",model,"--host","127.0.0.1","--port","8080","-c","32768","-np","1","-ngl","99"]
     if "--fit" in helptext and "--fit-target" in helptext:
+        args=args[:-2]  # Do not set -ngl explicitly when using automatic fit.
         args+=["--fit","on","--fit-target","1024"]
     elif moe and "--cpu-moe" in helptext:
         args+=["--cpu-moe"]
