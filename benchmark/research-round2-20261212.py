@@ -111,7 +111,7 @@ def stop(profile):
 
 def server(profile, cmd, d, cwd="/root"):
     put(d/"command.json",cmd)
-    unit = UNIT+"-"+profile.lower()
+    unit = UNIT+"-"+str(PORT)+"-"+profile.lower()
     run(ct(250,"systemd-run","--unit="+unit,"--collect",
            "--property=KillMode=control-group","--property=LimitMEMLOCK=34359738368",
            "--working-directory="+cwd,"--setenv=PATH="+ENVPATH,
@@ -139,19 +139,21 @@ def ready(profile, d, expected):
                 if profile=="B15-D":
                     health=run(ct(251,"curl","-fsS","--max-time","5",BASE.removesuffix("/v1")+"/health"),check=False)
                     if health.returncode: continue
-                    put(d/"health.json",json.loads(health.stdout))
+                    hh=json.loads(health.stdout)
+                    put(d/"health.json",hh)
+                    if hh.get("loaded") is not True: continue
                 n=context(m)
-                if n < 64000:
+                if n != 65536:
                     pr=run(ct(251,"curl","-fsS","--max-time","5",BASE.removesuffix("/v1")+"/props"),
                            timeout=10,check=False)
                     if pr.returncode==0:
                         props=json.loads(pr.stdout)
                         put(d/"props.json",props)
                         n=max(n,props.get("default_generation_settings",{}).get("n_ctx",0) or 0)
-                if n >= 64000:
+                if n == 65536:
                     log(f"{profile} READY id={mid} context={n}")
                     return mid
-                raise RuntimeError(f"Model {mid} context not confirmed >=64000: {n}")
+                raise RuntimeError(f"Model {mid} context not confirmed exactly65536: {n}")
         except (ValueError, KeyError, sp.TimeoutExpired):
             pass
         except RuntimeError as e:
