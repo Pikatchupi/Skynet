@@ -210,7 +210,7 @@ def case(profile,mid,caseid,prompt,d):
     remote=REMOTE+"/"+profile+"/"+caseid
     run(ct(251,"mkdir","-p",remote))
     lim=3600 if profile=="N12-E" else 600
-    args=ct(251,"timeout","--kill-after=10s",str(lim),"hermes","-p","research",
+    args=ct(251,"timeout","--kill-after=10s",str(lim),"/root/.local/bin/hermes","-p","research",
             "--provider","custom","-m",mid,"--reasoning","low","--ignore-rules",
             "-t","web","--usage-file",remote+"/usage.json","-z",prompt)
     t=time.monotonic()
@@ -222,7 +222,7 @@ def case(profile,mid,caseid,prompt,d):
                     "output_tokens","reasoning_tokens","cache_read_tokens","turn_exit_reason")})
         sid=u.get("session_id")
         if sid:
-            x=run(ct(251,"hermes","-p","research","sessions","export","--session-id",sid,
+            x=run(ct(251,"/root/.local/bin/hermes","-p","research","sessions","export","--session-id",sid,
                      "--format","jsonl","--redact",remote+"/session.jsonl"),timeout=90,check=False)
             (p/"export.log").write_text(x.stdout+x.stderr)
             if x.returncode==0 and pull(remote+"/session.jsonl",p/"session.jsonl"):
@@ -272,7 +272,7 @@ def main():
         fatal=False
         try:
             mid=start(profile,d)
-            run(ct(251,"hermes","-p","research","config","set","model.default",mid),timeout=30)
+            run(ct(251,"/root/.local/bin/hermes","-p","research","config","set","model.default",mid),timeout=30)
             for k in ("G01","G02","G03"):
                 case(profile,mid,k,prompts[k],d)
         except Exception as e:
@@ -299,6 +299,6 @@ finally:
         try: stop(CURRENT)
         except Exception as e: log("Cleanup: "+repr(e))
     try:
-        run(ct(251,"hermes","-p","research","config","set","model.default",
+        run(ct(251,"/root/.local/bin/hermes","-p","research","config","set","model.default",
                "qwen4-35b-a3b-gsq-rco-iq3_xxs"),timeout=30)
     except Exception as e: log("Profile restore: "+repr(e))
