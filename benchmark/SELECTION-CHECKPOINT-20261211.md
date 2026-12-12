@@ -114,3 +114,6 @@ Runner /root/skynet-lab/gptoss-partial-v1.py, results /root/skynet-lab/results/g
 
 ## 12/12 — Dense Qwen38 startup blocked by build selection
 Smoke /root/skynet-lab/results/basalt-dense-20261212T170826Z rc1 before READY: architecture qwen35 excluded from installed BASALT_MODELS=qwen4exp build. Engine explicitly recommends BASALT_MODELS="qwen4exp;qwen35". GPU remained free. No evidence yet about Ada kernel compatibility, VRAM fit or throughput. Preserve existing validated binaries; inspect CMake cache/build flags and build separate directory with qwen35 enabled before retrying same smoke.
+
+## 12/12 — Basalt multi-architecture build
+build-multi configured Release/Ninja/CUDA13.5/SM89/BASALT_MODELS=qwen4exp;qwen35/BASALT_BUILD_BENCH=OFF/BASALT_NVTX=ON, parallel8, BUILD_RC0. CMake hardcoded shared output bin/ and overwrote existing binaries despite separate build directory; original build/ remains. New bin/basalt137M timestamp17:14:09 UTC, version0.7.2. Preserve multi binaries separately before any rebuild; restore original from build/ by forcing relink if necessary, not assume incremental build restores it. Revalidate B15-D before adopting multi for Qwen4. Next repeat dense smoke with new bin, no spec int8 16K, one repetition; no evidence yet of Ada fit or compatibility.
