@@ -112,7 +112,7 @@ def stop(profile):
 def server(profile, cmd, d, cwd="/root"):
     put(d/"command.json",cmd)
     unit = UNIT+"-"+str(PORT)+"-"+profile.lower()
-    run(ct(250,"systemd-run","--unit="+unit,"--collect",
+    run(ct(250,"systemd-run","--unit="+unit,
            "--property=KillMode=control-group","--property=LimitMEMLOCK=34359738368",
            "--working-directory="+cwd,"--setenv=PATH="+ENVPATH,
            "--setenv=LD_LIBRARY_PATH=/usr/local/cuda-13.5/lib64",
@@ -276,7 +276,7 @@ def logs(profile,d,since):
     if profile in ("N11-T","S11"):
         r=run(ct(250,"cat","/root/.local/state/strata/launch/"+("n11" if profile=="N11-T" else "s11")+".engine.log"),check=False)
     else:
-        unit=UNIT+"-"+profile.lower()+".service"
+        unit=UNIT+"-"+str(PORT)+"-"+profile.lower()+".service"
         r=run(ct(250,"journalctl","-u",unit,"--since",since,"--no-pager"),timeout=60,check=False)
     (d/"engine.log").write_text(r.stdout+r.stderr)
 
