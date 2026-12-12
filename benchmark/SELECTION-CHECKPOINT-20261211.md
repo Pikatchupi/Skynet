@@ -147,3 +147,6 @@ CT251 plugins/web includes ddgs and brave_free alongside searxng/firecrawl/exa/p
 
 ## 12/12 — DDGS implementation inspected
 Installed DDGSWebSearchProvider search(query,limit=5), search-only, optional ddgs package, worker hard timeout30s, native post_setup=ddgs. BraveFree requires BRAVE_SEARCH_API_KEY and is search-only; no account assumed. Profile create supports --no-credentials --no-skills without clone; help warns default logins may remain readable, so not a security sandbox. Next create research profile, verify no MCP exposure and use only web tools/local inference with no fallback. Install optional DDGS via native post-setup if required, compare search results directly; extraction still unresolved. Do not expose read_file/terminal to solve truncation without isolation.
+
+## 12/12 — Research profile created
+CT251 /root/.hermes/profiles/research created --no-credentials --no-skills, native DDGS post-setup successful, web.backend=ddgs. Tools list shows no infrastructure MCPs; default built-in execution tools still enabled, shared logins explicitly reported, so restrict invocation to web and verify local-only inference/no fallback before model runs. DDGS installation not yet live-tested. Next direct provider worker smoke using actual Hermes interpreter, inspect native browser/extraction options; no Firecrawl deployment yet.
