@@ -168,3 +168,6 @@ Research profile model.provider=custom, model.base_url=http://192.168.0.164:8080
 
 ## 12/12 — Hermes minimum context root cause confirmed
 Installed agent/agent_init.py _enforce_minimum_context raises ValueError: actual server32768 below required64000. Gateway log confirms provider=custom base_url=http://192.168.0.164:8080/v1 exact Qwen4 ID. Failure during agent initialization, not inference. Generic conversation-too-long message misleading. Next restart S11 at64k using previous verified flags, verify advertised context and memory, then retry G02 with pipefail. No fake context override or Hermes patch. 64K startup not proof of effective full-context capacity. Hermes tool exposure still needs verification.
+
+## 12/12 — S11 64K startup successful
+Same launch flags as prior endpoint except --context 64k; ready after16s, MTP reported, CT251 models API exact ID and65536 context. At18:45:23 CT time RAM37GiB used58GiB available, swap12KiB, GPU15400/16380MiB, engine PID23273. Minimum Hermes context requirement now met at server; full occupancy not tested. Retry unchanged G02 with pipefail and usage output, verify actual tool calls and local route in logs. No further tuning.
