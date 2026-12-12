@@ -141,3 +141,6 @@ Use existing Hermes web tools if installed version supports them; verify actual 
 
 ## 12/12 — Hermes installed capability gate
 CT251 Hermes Agent v1.0.0 (2026.9.24) stable commit2e0157dd9307, /root/.hermes/hermes-agent, Python3.14.9 OpenAI SDK2.54.0. CLI supports -z, -m, --provider, --reasoning, -t toolsets, --ignore-rules, isolated profiles, usage-file; oneshot bypasses approvals, so never expose execution tools during research. SearXNG CT102 responds but 2/5 returned URLs malformed http:///go/v1/...; PG19 result for PG18 query also present. Search quality gate not passed. Inspect installed web provider/extraction source and supported profile config before changes; no update or subscription assumed. No model tests launched.
+
+## 12/12 — Installed web plugins confirmed
+CT251 plugins/web includes ddgs and brave_free alongside searxng/firecrawl/exa/parallel/tavily/etc. Presence does not establish readiness or extraction capability. Current web.backend=searxng; installed docs explicitly search-only. Existing default profile has infrastructure MCPs and execution tools enabled, so isolate research profile before inference; no cloning credentials or MCP config blindly. Next read installed ddgs/brave_free provider code/docs and profile create help; test keyless provider search/extraction directly before model runs. No new search service or update needed yet.
