@@ -38,7 +38,8 @@ def main():
     base=yaml.safe_load((K09/"config/qmd/index.yml").read_text())
     models=base["models"]
     # Do not silently fall back to QMD's default local embedding model.
-    assert "192.168.0.171:6381" in str(models.get("embed","")), "Unexpected embedding configuration"
+    assert models.get("embed")=="http://192.168.0.171:6381/v1#/opt/tei/models/bge-m3", "Unexpected embedding URI"
+    assert models.get("embedOptions",{}).get("revision")=="tei-bge-m3-1.8.2", "Unexpected embedding revision"
     with urllib.request.urlopen("http://192.168.0.171:6381/info",timeout=10) as r:
         info=json.load(r)
     assert info["model_dtype"]=="float32" and info["model_id"]=="/opt/tei/models/bge-m3",info
@@ -124,11 +125,13 @@ def main():
             assert re.search(r"Embedding:\s+configured remote",status), "Remote embedding not confirmed; stop before embed"
             effective=yaml.safe_load((cfg/"index.yml").read_text())["models"]
             assert effective==models and "192.168.0.171:6381" in str(effective.get("embed","")), "Embedding configuration drift"
-            text,seconds=qmd(mode,"embed",timeout=900)
+            # Remote HTTP deadline is fixed at 30s; use native bounded document batches on CPU.
+            print("EMBED BATCH: max-docs-per-batch=1 (both arms, CPU)",flush=True)
+            text,seconds=qmd(mode,"embed","--max-docs-per-batch","1",timeout=900)
             print(text,"EMBED_SECONDS",seconds,flush=True)
             status=qmd(mode,"status")[0]
             print(status,flush=True)
-            assert "Pending:" not in status and re.search(r"Vectors:\s+[\d,]+ embedded",status)
+            assert "Pending:" not in status and re.search(r"Vectors:\s+[1-9][\d,]* embedded",status), "Incomplete embeddings; stop before search"
             with sqlite3.connect(db.as_uri()+"?mode=ro",uri=True) as conn:
                 count=conn.execute("SELECT count(*) FROM documents WHERE active=1").fetchone()[0]
             assert count==(5 if mode=="flat" else 77)
