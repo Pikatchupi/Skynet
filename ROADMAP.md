@@ -1,3 +1,13 @@
+## 2026-12-13 — W08-A/B/C/D: integración local Forage validada
+
+- W08 original no acreditó uso de Forage: journal CT259 sin peticiones durante 10:15–10:19 UTC; relojes coincidentes. Hermes registró proveedor firecrawl, pero origen efectivo de esos resultados sigue sin determinar. No contabilizar W08 original como prueba de ruta local.
+- W08-A/B: configuración explícita firecrawl, URL local, clave presente, keyless desactivado; HTTP directo /v2/search desde CT251 a CT259: 200. Invocación nativa falló por SDK ausente e instalación diferida no permitida.
+- W08-C: `hermes pm install --extra firecrawl` completado sin warnings, gestor oficial, versión firecrawl-py 4.53.2. Nuevo Python /root/.hermes/installs/8a4017c4cabfe15f/environments/eb6de8d117064886b83d4e0383aee102/venv/bin/python3.14. No parche ni habilitar lazy installs.
+- W08-D: PASS integración directa de herramientas sin modelo: configuración temporal, keyless_fallback/rescue false, cache_enabled false, URL http://192.168.0.173:3672. Oracle 19c Data Guard V$DATAGUARD_STATS DATUM_TIME: 5 resultados devueltos, primeros 2 Oracle Help Center 19c, HTTP POST /v2/search desde CT251 a las 10:28:53 UTC. Google CAPTCHA registrado, búsqueda global exitosa; motor efectivo de los resultados no identificado. Extracción nativa zpool-status v2.2: 4353 caracteres whole, HTTP POST /v2/scrape 200 a las 10:28:54 UTC. Algunos parámetros opcionales Firecrawl ignorados por Forage, no impidieron estas pruebas. API local y SDK confirmados en ambos extremos. Siguiente: G02 B15-D con runner W08 adaptado, caché desactivada y journal CT259 para verificar extremo a extremo. No repetir G03/G01 sin razón.
+- SearXNG nativo de Hermes no ofrece cabecera de autenticación en su proveedor; no desactivar autenticación de Forage para probar esa alternativa.
+
+---
+
 ## 2026-12-13 — W07-B/W08: búsqueda y navegación combinadas
 
 - W07-B G03 browser exclusivo: 252.924 s, 12/12 iteraciones, INCOMPLETE. Bloqueos de buscadores, sin evidencia versionada suficiente; no aumentar presupuesto a ciegas.
