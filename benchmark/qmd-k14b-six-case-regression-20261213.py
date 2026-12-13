@@ -58,9 +58,10 @@ def main():
     k = k[:qstart] + questions_block + k[qend:]
     # Compare literal user question in the original L04 to the reused K10 text.
     import ast
-    old_assign = ast.parse(original_prompt_block.strip()).body[0]
+    from textwrap import dedent
+    old_assign = ast.parse(dedent(original_prompt_block)).body[0]
     old_question = old_assign.value.values[0].left.value
-    new_assign = ast.parse(questions_block.strip()).body[0]
+    new_assign = ast.parse(dedent(questions_block)).body[0]
     new_questions = ast.literal_eval(new_assign.value)
     assert len(new_questions) == 6 and new_questions["L04-DIAG"] == old_question
     compile(k,"K14B-six-case-regression","exec")
