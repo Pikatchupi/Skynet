@@ -1,3 +1,9 @@
+## 2026-12-13 — W09-E contenido confirmado; selección web cerrada
+
+Cinco resultados reales en answer.log, dos primeros Oracle 19c oficial; una llamada, ruta local verificada por journal CT259. PASS de búsqueda extremo a extremo. Consolidar ajustes persistentes de research (backup, sin secretos en Git) y pasar a inventario/integración Haystack. No más benchmarks web ni cambios de modelo en esta fase. [Runbook](research/WEB-RESEARCH-ARCHITECTURE-20261213.md).
+
+---
+
 ## 2026-12-13 — W09-E: ruta de búsqueda local confirmada
 
 Gateway antiguo (PID 37277 desde 11/12) no adoptó SDK Firecrawl instalado el 13/12. W09-C falló antes de HTTP. Reinicio dirigido CT251 (PID 113567), mismo smoke: COMPLETE 23.023 s, 1 tool call, CT259 POST /v2/search 200 a 10:51:29 UTC. Ruta end-to-end PASS; comprobar answer.log y consolidar ajustes web del perfil research (runner los restaura). No repetir G02 completo ni cambiar modelo/buscador. [Runbook](research/WEB-RESEARCH-ARCHITECTURE-20261213.md). Siguiente Haystack y búsqueda combinada; después validación objetiva en laboratorios versionados Oracle/PostgreSQL/Linux/ZFS, sin producción ni segundo modelo salvo valor probado.
