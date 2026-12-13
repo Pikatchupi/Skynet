@@ -15,13 +15,20 @@ fi
 if pct exec 256 -- test -e "$DROP"; then
     echo "Existing override: $DROP"; exit 1
 fi
-# Check existing QMD config and preserve CPU reference vectors for parity.
+# QMD rewrites its config as YAML; use the installed QMD YAML dependency.
+pct exec 251 -- "$LAB/runtime/node-v24.24.0-linux-x64/bin/node" -e '
+const fs = require("node:fs");
+const yaml = require(process.argv[1] + "/app/node_modules/yaml");
+const cfg = yaml.parse(fs.readFileSync(process.argv[2] + "/config/qmd/index.yml", "utf8"));
+if (cfg?.models?.embed !== "http://192.168.0.171:6381/v1#/opt/tei/models/bge-m3") throw new Error("Unexpected QMD embed endpoint");
+if (cfg?.models?.embedOptions?.revision !== "tei-bge-m3-1.8.2") throw new Error("Unexpected embedding revision");
+console.log("QMD YAML endpoint and revision verified");
+' "$LAB" "$PILOT"
+# Preserve CPU reference vectors for parity.
 pct exec 251 -- python3 - "$PILOT" <<'PY'
 import json,sys,urllib.request
 from pathlib import Path
 p=Path(sys.argv[1])
-c=json.loads((p/"config/qmd/index.yml").read_text())
-assert c["models"]["embed"]=="http://192.168.0.171:6381/v1#/opt/tei/models/bge-m3",c
 texts=["PostgreSQL MVCC snapshots and concurrent readers and writers","Las versiones antiguas de las filas y su limpieza","ORA-01552 system rollback segment"]
 def call(path,body=None):
     req=urllib.request.Request("http://192.168.0.171:6381"+path,data=json.dumps(body).encode() if body else None,headers={"Content-Type":"application/json"})
@@ -126,7 +133,11 @@ cd "$PILOT"
 time "$QMD" embed --timeout 5
 "$QMD" status | tee "$PILOT/results/status-gpu.txt"
 # QMD can return zero even when all chunks failed. Require complete documents.
-grep -Eq 'Vectors:[[:space:]]+8 embedded' "$PILOT/results/status-gpu.txt"
+grep -Eq 'Total:[[:space:]]+8 files indexed' "$PILOT/results/status-gpu.txt"
+grep -Eq 'Vectors:[[:space:]]+[1-9][0-9,]* embedded' "$PILOT/results/status-gpu.txt"
+if grep -q 'Pending:' "$PILOT/results/status-gpu.txt"; then
+    echo "Incomplete embeddings; stopping before queries"; exit 1
+fi
 INNER
 # Return CPU before retrieval; keep EXIT trap active until CPU is confirmed.
 pct exec 256 -- systemctl stop tei-gpu.service
