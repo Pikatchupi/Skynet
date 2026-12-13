@@ -1,3 +1,9 @@
+## 2026-12-13 — W09 completo, ruta local aún sin acreditar
+
+G02 COMPLETE 272.121 s, 7 web_search + 9 browser_exec, recuperación Oracle 19c y respuesta PARTIAL (filtros RFS/thread/encarnación, DEST_ID fijo, estados demasiado categóricos). Journal Forage vacío: no aprobar end-to-end. W08-D aislado PASS. Hipótesis concreta: carga .env de perfil elimina o sobrescribe variables FIRECRAWL heredadas; verificar antes/después del cargador real, corregir por perfil si procede y hacer smoke pequeño con journal, no repetir batería. Detalles en [guía operativa](research/WEB-RESEARCH-ARCHITECTURE-20261213.md#7-w09--resultado-y-discrepancia-de-ruta-13122026). Mantener modelo congelado.
+
+---
+
 ## 2026-12-13 — Decisión: congelar modelo hasta entorno operativo
 
 Acuerdo con el usuario: mantener B15-D como referencia de trabajo suficientemente sólida, sin certificar producción ni reabrir selección ahora. Las mejoras de búsqueda/RAG pueden modificar resultados y clasificación de benchmarks de investigación; los resultados históricos siguen siendo válidos bajo sus condiciones originales. Primero afianzar Internet (W09), integrar Haystack, validar investigación combinada, interfaces/permisos/seguridad y uso real. Una vez operativo el entorno, plantear batería acotada de reevaluación con herramientas y fuentes consolidadas, mismos casos comparables y nuevos fallos reales; B15-D, SW02, SW03 y S11 como candidatos de referencia, sin obligación de repetir todos ni incorporar nuevos modelos. Medir exactitud, evidencia, abstención, código válido, latencia end-to-end, iteraciones y recursos; separar rendimiento puro de inferencia de rendimiento del sistema. Sustituir modelo solo por mejora material demostrada. Consolidación/limpieza o reconstrucción final después. No lanzar benchmarks adicionales ahora.
