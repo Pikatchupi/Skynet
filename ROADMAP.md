@@ -1,3 +1,9 @@
+## 2026-12-13 — Reinicio de diseño de conocimiento local (K00)
+
+Usuario pide arqueo y empezar de cero con herramientas básicas Hermes. Preservar corpus/índices, no reconstruir agente ni seleccionar por inercia. [Arqueo y escalera de pruebas](research/LOCAL-KNOWLEDGE-RESET-20261213.md): historial y fallos, Hermes file tools nativos, MCP Hayhooks existente, Haystack estándar y QMD candidato condicional. K00 inventario real, K01 lectura/búsqueda nativa, K02 MCP existente con Qwen4, K03 alternativas solo ante fallo demostrado, K04 investigación combinada, K05 laboratorios objetivos. Sin reinstalaciones, reindexación ni nuevas inferencias aún; modelo y web congelados.
+
+---
+
 ## 2026-12-13 — W09-E contenido confirmado; selección web cerrada
 
 Cinco resultados reales en answer.log, dos primeros Oracle 19c oficial; una llamada, ruta local verificada por journal CT259. PASS de búsqueda extremo a extremo. Consolidar ajustes persistentes de research (backup, sin secretos en Git) y pasar a inventario/integración Haystack. No más benchmarks web ni cambios de modelo en esta fase. [Runbook](research/WEB-RESEARCH-ARCHITECTURE-20261213.md).
