@@ -236,7 +236,7 @@ def case(profile,mid,caseid,prompt,p,res):
         run(ct(251,H,"-p","research","config","set",k,v))
     args=ct(251,"timeout","--kill-after=10s","1200",H,"-p","research",
             "--provider","custom","-m",mid,"--reasoning","low","--ignore-rules",
-            "-t","file,mcp-qmdpilot","--usage-file",remote+"/usage.json","-z",prompt)
+            "-t","file,qmdpilot","--usage-file",remote+"/usage.json","-z",prompt)
     t=time.monotonic()
     try:
         res["rc"]=watched(args,p,"answer.log",1240)
@@ -379,6 +379,22 @@ p.write_text(yaml.safe_dump(d,sort_keys=False,allow_unicode=True))
     (ROOT/"hermes-mcp-test.log").write_text(t.stdout+t.stderr)
     print(t.stdout+t.stderr,flush=True)
     if t.returncode: raise RuntimeError("Hermes MCP connection test failed")
+    # CLI startup passes raw -t names to discover_mcp_tools (literal server
+    # name filter). Verify that exact path before spending GPU time.
+    discover=r"""import json
+from hermes_cli.mcp_startup import set_mcp_server_filter
+from tools.mcp.manager import discover_mcp_tools, get_registered_mcp_server_names
+names=set_mcp_server_filter("file,qmdpilot")
+assert names==["file","qmdpilot"],names
+tools=discover_mcp_tools(allowed_mcp_names=names)
+print("REGISTERED MCP TOOLS",json.dumps(tools),flush=True)
+assert "qmdpilot" in get_registered_mcp_server_names(),get_registered_mcp_server_names()
+assert any(t.endswith("_query") for t in tools) and any(t.endswith("_get") for t in tools),tools
+"""
+    pre=run(ct(251,"env","HERMES_HOME=/root/.hermes/profiles/research",PY,"-c",discover),timeout=90,check=False)
+    (ROOT/"hermes-mcp-discovery.log").write_text(pre.stdout+pre.stderr)
+    print(pre.stdout+pre.stderr,flush=True)
+    if pre.returncode: raise RuntimeError("Hermes filtered discovery failed; no model loaded")
     for k,v in (("tools.tool_search.enabled","off"),("agent.max_turns","12"),("agent.budget_warning_ratio","0.75"),("agent.run_budget_seconds","900"),("agent.api_max_retries","1"),("agent.auto_recovery_cycles","0")):
         run(ct(251,H,"-p","research","config","set",k,v))
     idle()
