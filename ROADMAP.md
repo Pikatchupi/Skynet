@@ -1,3 +1,9 @@
+## 2026-12-13 — W09-E: ruta de búsqueda local confirmada
+
+Gateway antiguo (PID 37277 desde 11/12) no adoptó SDK Firecrawl instalado el 13/12. W09-C falló antes de HTTP. Reinicio dirigido CT251 (PID 113567), mismo smoke: COMPLETE 23.023 s, 1 tool call, CT259 POST /v2/search 200 a 10:51:29 UTC. Ruta end-to-end PASS; comprobar answer.log y consolidar ajustes web del perfil research (runner los restaura). No repetir G02 completo ni cambiar modelo/buscador. [Runbook](research/WEB-RESEARCH-ARCHITECTURE-20261213.md). Siguiente Haystack y búsqueda combinada; después validación objetiva en laboratorios versionados Oracle/PostgreSQL/Linux/ZFS, sin producción ni segundo modelo salvo valor probado.
+
+---
+
 ## 2026-12-13 — W09 completo, ruta local aún sin acreditar
 
 G02 COMPLETE 272.121 s, 7 web_search + 9 browser_exec, recuperación Oracle 19c y respuesta PARTIAL (filtros RFS/thread/encarnación, DEST_ID fijo, estados demasiado categóricos). Journal Forage vacío: no aprobar end-to-end. W08-D aislado PASS. Hipótesis concreta: carga .env de perfil elimina o sobrescribe variables FIRECRAWL heredadas; verificar antes/después del cargador real, corregir por perfil si procede y hacer smoke pequeño con journal, no repetir batería. Detalles en [guía operativa](research/WEB-RESEARCH-ARCHITECTURE-20261213.md#7-w09--resultado-y-discrepancia-de-ruta-13122026). Mantener modelo congelado.
