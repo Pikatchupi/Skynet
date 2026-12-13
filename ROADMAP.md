@@ -1,3 +1,9 @@
+## 2026-12-13 — K04 confirma fallo de acceso; cambio de prioridad K05
+
+K03 FILE 27.288s vs MCP 148.392s; ambos respuesta principal correcta, MCP evidencia 19c no acreditada en contexto visible y deriva versiones. K04 archivo completo 45935 chars en una línea, read_file solo2017 y 0/4 definiciones, preflight FAIL sin inferencia. No invertir más en salvar wrapper actual. Preservar Haystack como baseline; priorizar biblioteca completa de texto con Hermes nativo y después QMD si aporta búsqueda semántica. Sin borrar, reindexar, parchear ni cambiar modelo. [Arqueo y resultados](research/LOCAL-KNOWLEDGE-RESET-20261213.md).
+
+---
+
 ## 2026-12-13 — Reinicio de diseño de conocimiento local (K00)
 
 Usuario pide arqueo y empezar de cero con herramientas básicas Hermes. Preservar corpus/índices, no reconstruir agente ni seleccionar por inercia. [Arqueo y escalera de pruebas](research/LOCAL-KNOWLEDGE-RESET-20261213.md): historial y fallos, Hermes file tools nativos, MCP Hayhooks existente, Haystack estándar y QMD candidato condicional. K00 inventario real, K01 lectura/búsqueda nativa, K02 MCP existente con Qwen4, K03 alternativas solo ante fallo demostrado, K04 investigación combinada, K05 laboratorios objetivos. Sin reinstalaciones, reindexación ni nuevas inferencias aún; modelo y web congelados.
