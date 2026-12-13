@@ -44,3 +44,8 @@ B15-D pack /mnt/modelos/basalt/dflash2-experiments/basalt-final-20261212T104324Z
 5. Radar separado: probar novedades solo si solucionan una limitación actual, evidencia primaria, compatibilidad Ada y esfuerzo acotado, ventaja material; no bloquear Skynet operativo.
 
 Este checkpoint recoge los resultados de conversación y exports locales; no contiene los archivos brutos ni el runner Swift local completo. No se ha modificado infraestructura ni ejecutado nuevas pruebas en este cierre.
+
+
+## Backlog — 13/12/2026, después de la validación RAG
+
+Usuario autoriza registrar (no ejecutar ahora) una prueba acotada de Swift-Qwen4-35B-A3B con Strata y cuantización GSQ-RCO, a raíz del vídeo https://www.youtube.com/watch?v=WUuyd9B8v7s (transcripción aportada: Swift, DFlash frente a MTP, KV INT8, contexto anunciado de 1M, 80.7 t/s tras ~153K tokens en RTX3060 12GB/64GB DDR4). Variante exacta, motor, disponibilidad del pack y configuración deben verificarse en fuentes primarias antes de probar; no consta incompatibilidad previa de Swift con Strata, fue aplazado. Comparar contra B15-D y SW02/SW03 ya medidos, con mismas preguntas, herramientas, contexto inicial 65536 y criterios de exactitud, evidencia, latencia, razonamiento y memoria. Contexto 1M queda como evaluación separada y condicional, no requisito. No repetir optimizaciones anteriores ni descargar/convertir modelos ahora. Prioridad absoluta: completar K17 de 44 manuales, indexación y aceptación QMD/Hermes/B15-D; aplazar reparaciones de PDF y nuevas pruebas de modelos. K17 en ejecución, último registro aportado 27/44 convertidos, 0 fallos, PostgreSQL 14.25 en curso. No cambios en infraestructura.
