@@ -325,12 +325,22 @@ async def main():
             print("MCP TOOLS",names,flush=True)
             assert names==["get","metadata","multi_get","query","status"],names
             q=await s.call_tool("query",{"searches":[{"type":"lex","query":"VACUUM FULL"}],"collections":["pg18-pilot"],"rerank":False,"limit":2})
-            assert not q.isError,q
-            print("QUERY",q.model_dump_json(),flush=True)
-            d=q.structuredContent["results"][0]
+            # MCP SDK versions differ in Python attribute naming; inspect the
+            # serialized protocol payload, not a particular SDK's attributes.
+            def payload(result):
+                obj=result.model_dump(mode="json",by_alias=True)
+                err=obj.get("isError",obj.get("is_error"))
+                assert err is False, obj
+                return obj
+            qdata=payload(q)
+            print("QUERY",json.dumps(qdata,ensure_ascii=False),flush=True)
+            structured=qdata.get("structuredContent") or qdata.get("structured_content")
+            assert isinstance(structured,dict) and structured.get("results"),qdata
+            d=structured["results"][0]
             g=await s.call_tool("get",{"file":d["docid"],"fromLine":max(1,d["line"]-5),"maxLines":25,"lineNumbers":True})
-            assert not g.isError and g.content,g
-            print("GET",g.model_dump_json(),flush=True)
+            gdata=payload(g)
+            assert gdata.get("content"),gdata
+            print("GET",json.dumps(gdata,ensure_ascii=False),flush=True)
 asyncio.run(main())
 """
     server={"command":NODE,"args":[QMD,"mcp"],"env":MCP_ENV,"timeout":45,"connect_timeout":45}
