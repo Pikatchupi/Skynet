@@ -2,8 +2,8 @@
 """K16-A: paired Hermes pilot using K15-F indexes, K14-A policy and K13-H QMD.
 
 Run on prxsky1. CT255 supplies pinned sources; CT251 hosts an isolated
-temporary QMD package; K11 retains its original model, question, context,
-toolset, turn budget, index, config restoration and resource guards. Run once per arm; identical four questions and model settings; index and questions differ from K14-B. No full-corpus claim.
+temporary QMD package; K11 retains its model, context, toolset, turn budget,
+config restoration and resource guards. Run once per arm; identical four questions and model settings; index and questions differ from K14-B. No full-corpus claim.
 No permanent change to the installed QMD package or corpus.
 """
 import json
@@ -67,7 +67,7 @@ def main():
     k=k.replace(old_policy,"en la colección pertinente (en este piloto se llama pilot)",1)
     start=k.index("def pilot():")
     end=k.index("def main():",start)
-    k=k[:start]+"def pilot():\n    cmd=ct(251,\"env\",*[k+\"=\"+v for k,v in MCP_ENV.items()],NODE,QMD,\"status\")\n    status=run(cmd,timeout=30).stdout\n    (ROOT/\"qmd-status.txt\").write_text(status)\n    expected_docs,expected_vectors= (5,21) if ARM==\"flat\" else (77,79)\n    if f\"{expected_vectors} embedded\" not in status.replace(\",\",\"\") or f\"{expected_docs} files indexed\" not in status or \"Pending:\" in status:\n        raise RuntimeError(\"Unexpected K15-F coverage: \"+status)\n    log(\"K16-A \"+ARM+\": \"+str(expected_docs)+\" docs, \"+str(expected_vectors)+\" vectors\")\n    info=json.loads(run(ct(251,\"curl\",\"-fsS\",\"--max-time\",\"5\",\"http://192.168.0.171:6381/info\")).stdout)\n    assert info[\"model_dtype\"]==\"float32\" and info[\"model_id\"]==\"/opt/tei/models/bge-m3\",info\n    cfg=json.loads(cat(251,PILOT+\"/config/index.yml\"))\n    assert cfg[\"models\"][\"embed\"]==\"http://192.168.0.171:6381/v1#/opt/tei/models/bge-m3\"\n    assert cfg[\"models\"][\"embedOptions\"][\"revision\"]==\"tei-bge-m3-1.8.2\"\n    assert set(cfg[\"collections\"])=={\"pilot\"}\n    put(ROOT/\"comparison-arm.json\",{\"arm\":ARM,\"index\":PILOT,\"documents\":expected_docs,\"vectors\":expected_vectors})\n    return {\"command\":NODE,\"args\":[QMD,\"mcp\"],\"env\":MCP_ENV,\"timeout\":45,\"connect_timeout\":45}\n\n"+k[end:]
+    k=k[:start]+"def pilot():\n    cmd=ct(251,\"env\",*[k+\"=\"+v for k,v in MCP_ENV.items()],NODE,QMD,\"status\")\n    status=run(cmd,timeout=30).stdout\n    (ROOT/\"qmd-status.txt\").write_text(status)\n    expected_docs,expected_vectors= (5,21) if ARM==\"flat\" else (77,79)\n    if f\"{expected_vectors} embedded\" not in status.replace(\",\",\"\") or f\"{expected_docs} files indexed\" not in status or \"Pending:\" in status:\n        raise RuntimeError(\"Unexpected K15-F coverage: \"+status)\n    log(\"K16-A \"+ARM+\": \"+str(expected_docs)+\" docs, \"+str(expected_vectors)+\" vectors\")\n    info=json.loads(run(ct(251,\"curl\",\"-fsS\",\"--max-time\",\"5\",\"http://192.168.0.171:6381/info\")).stdout)\n    assert info[\"model_dtype\"]==\"float32\" and info[\"model_id\"]==\"/opt/tei/models/bge-m3\",info\n    cfg=json.loads(run(ct(251,PY,\"-c\",\"import sys,json,yaml; print(json.dumps(yaml.safe_load(open(sys.argv[1]))))\",PILOT+\"/config/index.yml\")).stdout)\n    assert cfg[\"models\"][\"embed\"]==\"http://192.168.0.171:6381/v1#/opt/tei/models/bge-m3\"\n    assert cfg[\"models\"][\"embedOptions\"][\"revision\"]==\"tei-bge-m3-1.8.2\"\n    assert set(cfg[\"collections\"])=={\"pilot\"}\n    put(ROOT/\"comparison-arm.json\",{\"arm\":ARM,\"index\":PILOT,\"documents\":expected_docs,\"vectors\":expected_vectors})\n    return {\"command\":NODE,\"args\":[QMD,\"mcp\"],\"env\":MCP_ENV,\"timeout\":45,\"connect_timeout\":45}\n\n"+k[end:]
     compile(k,"K16A-"+arm,"exec")
     # Use a unique directory in the same npm scope for dependency resolution.
     dst=run(ct("mktemp","-d",PARENT+"/.qmd-k16a-XXXXXXXX"),timeout=15).strip()
