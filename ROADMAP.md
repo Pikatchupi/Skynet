@@ -1,3 +1,9 @@
+## 2026-12-13 — Referencia operativa de investigación web
+
+**Combinación elegida provisionalmente:** Hermes Agent + Qwen4 B15-D/Basalt DFlash2 + Forage local mediante proveedor Firecrawl nativo y SDK oficial + Chromium nativo para extracción selectiva. [Documento técnico y guía de diagnóstico](research/WEB-RESEARCH-ARCHITECTURE-20261213.md): decisión, arquitectura, instalación, configuración, dependencias, pruebas y fallos W01–W08-D, alternativas descartadas, inventario de evidencias, diagnóstico por capas y criterios W09. Validada integración local sin modelo; W09 end-to-end pendiente. No confundir ruta de inferencia con proveedor web. No asumir que el perfil permanente ya esté configurado; los runners restauran configuración. Preservar scripts y resultados del laboratorio antes de reconstrucción, sin secretos en Git. Siguiente paso: evaluar W09; si cumple, avanzar a Haystack sin volver a seleccionar buscadores por defecto.
+
+---
+
 ## 2026-12-13 — W08-A/B/C/D: integración local Forage validada
 
 - W08 original no acreditó uso de Forage: journal CT259 sin peticiones durante 10:15–10:19 UTC; relojes coincidentes. Hermes registró proveedor firecrawl, pero origen efectivo de esos resultados sigue sin determinar. No contabilizar W08 original como prueba de ruta local.
