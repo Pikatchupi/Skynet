@@ -164,7 +164,9 @@ export INDEX_PATH="$PILOT/index.sqlite"
 export QMD_FORCE_CPU=1
 QMD="$LAB/app/node_modules/.bin/qmd"
 cd "$PILOT"
-time "$QMD" embed --timeout 30
+# QMD session timeout is in minutes; completed hashes are reused on resume.
+# Retain actual embed output for diagnostics, even from noninteractive pct exec.
+time "$QMD" embed --timeout 120 2>&1 | tee "$PILOT/results/k19-embed-$(date -u +%Y%m%dT%H%M%SZ).log"
 "$QMD" status | tee "$PILOT/results/k19-status-gpu.txt"
 # QMD can return zero even when all chunks failed. Require complete documents.
 grep -Eq 'Total:[[:space:]]+118,?805 files indexed' "$PILOT/results/k19-status-gpu.txt"
