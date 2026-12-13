@@ -1,3 +1,9 @@
+## 2026-12-13 — Consolidación final: inventario y posible reconstrucción limpia (aplazado)
+
+El usuario plantea, una vez seleccionados y validados modelo, motores, herramientas, plugins e interfaces, respaldar los componentes útiles y valorar una reinstalación desde cero frente a una limpieza selectiva. Decisión pendiente; no borrar ni reinstalar nada ahora. Antes de decidir: inventario y clasificación producción/reserva/laboratorio/descartado; conservar resultados, commits, configuraciones reproducibles, corpus e índices útiles, datos persistentes y secretos en copia segura (no en Git); probar restauración y plan de rollback; estimar espacio recuperable. Si se elige reconstrucción limpia, validar el nuevo entorno antes de retirar el anterior. Incluir securización, backups y aceptación operativa en esta fase. Mantener el foco inmediato en W07/W06 y la investigación con fuentes fiables.
+
+---
+
 ## 2026-12-13 — Investigación web: checkpoint W06/W07 y decisión de alcance
 
 **Decisión del usuario:** evaluar primero la capacidad funcional y el rendimiento de navegación nativa de Hermes y Forage. El diseño de aislamiento, permisos y seguridad de producción se aplaza hasta elegir la solución; no abrir una fase de securización ahora. Mantener las protecciones existentes, laboratorio separado, fuentes públicas, sin credenciales ni datos internos; no habilitar ejecución general como root en el chatbot de producción. Antes del despliegue definitivo, validar aislamiento del navegador/terminal, acceso LAN, secretos, permisos y separación agente/chatbot.
