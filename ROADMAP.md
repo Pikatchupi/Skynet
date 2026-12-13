@@ -1,3 +1,18 @@
+## 2026-12-13 — Checkpoint vigente: selección cerrada; fuentes de información
+
+**Decisión vigente, sustituye prioridades históricas de selección de modelos:** [checkpoint consolidado 13/12](benchmark/SELECTION-CHECKPOINT-20261213.md). B15-D (Qwen4 35B A3B, Basalt-Ada 0.7.2, UD-Q4_K_XL v3, DFlash2, 64K) referencia principal provisional; Swift SW02 LOW alternativa rápida, SW03 XHIGH investigación compleja, S11 Strata MTP reserva. Ronda 2 20/21 completadas tras recuperación C10; Swift 6/6, LOW 225.126s y XHIGH 467.695s frente a B15-D 347.327s y S11 211.032s. Swift LOW -51% razonamiento reportado frente a B15-D, no equivalencia de calidad; XHIGH 2/3 casos correctos en evaluación documental, ningún perfil certificado. Configuraciones y packs conservados, Swift Strata aplazado. No reabrir selección/optimización salvo evidencia material nueva; laboratorio separado de operación. Radar diario contrastado con Git, sin instalaciones automáticas.
+
+**Próxima sesión (acordada con usuario): aportar material fiable a los modelos.**
+- [ ] Primero Internet: revisar trazas existentes y configuración/capacidades nativas de Hermes instalado; aislar truncado de Exa keyless, extracción extensa, paginación y reintentos; comparar alternativas relevantes gratuitas/locales sin repetir SearXNG/OpenSERP por defecto.
+- [ ] Después documentación local: conservar corpus Haystack/OpenSearch, índices y recuperación existentes; conectar como herramienta de investigación nativa/MCP, validar evidencias relevantes, versiones y páginas contiguas. No reindexar ni construir otro agente por defecto.
+- [ ] Investigación combinada: web-only/local-only/ambos, contraste, seguimiento, exactitud y abstención; pruebas mínimas discriminantes y uso de resultados archivados.
+- [ ] Integrar chatbot y agente con permisos mínimos, diagnóstico read-only inicial, seguridad y aceptación real. No enviar secretos o evidencia interna a buscadores.
+- [ ] Mantener radar tecnológico separado; utilidad, evidencia, compatibilidad Ada, esfuerzo acotado y beneficio material antes de autorizar pruebas.
+
+No se ha cambiado infraestructura ni iniciado otra ejecución. El checkpoint contiene rutas, configuración, métricas y limitaciones; archivos brutos y runner Swift permanecen en el laboratorio.
+
+---
+
 ## 2026-12-11 — Radar tecnológico: backlog posterior a Gemma
 
 Decisión del usuario: continuar con Gemma; registrar novedades como tareas futuras, sin descargar modelos, instalar motores, cambiar prioridades ni iniciar nuevos desarrollos ahora. Prioridad inmediata: completar T04–T08 de optimización controlada y configurar/validar Hermes y Open WebUI con herramientas nativas, conservando RAG Haystack y rollback. AR32 congelado.
