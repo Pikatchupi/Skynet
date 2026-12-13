@@ -1,3 +1,11 @@
+## 2026-12-13 — W07-B/W08: búsqueda y navegación combinadas
+
+- W07-B G03 browser exclusivo: 252.924 s, 12/12 iteraciones, INCOMPLETE. Bloqueos de buscadores, sin evidencia versionada suficiente; no aumentar presupuesto a ciegas.
+- W08 B15-D G03 COMPLETE 159.620 s, 11 API, 12 herramientas, 212.421 input acumulados, 14.143 output, 9.819 reasoning, 189.559 cache read; ruta modelo correcta sin fallback. Tres web_search en paralelo (8+8+0 resultados), nueve browser_exec exitosos, sin terminal directo ni web_extract. Localizó documentación oficial y abrió los manuales v2.2 zpool-status, zpoolconcepts, zpool-events y zdb, más mensaje ZFS-8000-8A y guía Troubleshooting actual; distinguió versiones. Diagnóstico central correcto, comandos de lectura válidos documentalmente. Matices pendientes: eventos limitados en RAM (evidencia recuperada pero omitida), persistencia de errores con head_errlog, afirmación de reparación desde redundancia no respaldada para errores ya permanentes, generalización de objetos hex/metadata y snapshots solo si copia íntegra. Calificación: PASS recuperación e investigación, respuesta técnica PARTIAL menor; no ejecución de comandos contra pool. Archivo forage-journal.log contiene '-- No entries --'; falta corroborar proveedor real de web_search con registros CT259, route_ok valida modelo/herramientas, no proveedor web. No asumir independencia demostrada hasta comprobar. Host /root/skynet-research-batch/20261213T101520Z, /root/skynet-browser-w08-results.tar.gz, runner /root/skynet-browser-w08.py. Próximo: verificar journal/servicio y backend local sin repetir inferencia, luego caso G02 Oracle para completar cobertura. No nuevos desarrollos.
+- Futuro: valorar navegación autenticada y Agent Screen para portales autorizados, respetando contratos, permisos y seguridad; no activarlo ahora.
+
+---
+
 ## 2026-12-13 — W06/W07: extracción selectiva nativa confirmada
 
 - W06 Forage 1.4.2: 3/3 búsquedas success, 15/15 URLs absolutas, Yahoo, relevancia Oracle/ZFS mejorable; PostgreSQL 18 extracción static 99.863 caracteres, read_bytes posición 65.278, write_bytes 65.631, extend_bytes 66.417. Health CT251 OK. No validación end-to-end con modelo aún.
