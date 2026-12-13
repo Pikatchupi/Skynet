@@ -38,7 +38,7 @@ def main():
     base=yaml.safe_load((K09/"config/qmd/index.yml").read_text())
     models=base["models"]
     # Do not silently fall back to QMD's default local embedding model.
-    assert "192.168.0.171:6381" in json.dumps(models), "Unexpected embedding configuration"
+    assert "192.168.0.171:6381" in str(models.get("embed","")), "Unexpected embedding configuration"
     with urllib.request.urlopen("http://192.168.0.171:6381/info",timeout=10) as r:
         info=json.load(r)
     assert info["model_dtype"]=="float32" and info["model_id"]=="/opt/tei/models/bge-m3",info
@@ -121,7 +121,9 @@ def main():
                 print(qmd(mode,"update")[0],flush=True)
             status=qmd(mode,"status")[0]
             print(status,flush=True)
-            assert "192.168.0.171:6381" in status, "Remote model not confirmed by status; stop before embed"
+            assert re.search(r"Embedding:\s+configured remote",status), "Remote embedding not confirmed; stop before embed"
+            effective=yaml.safe_load((cfg/"index.yml").read_text())["models"]
+            assert effective==models and "192.168.0.171:6381" in str(effective.get("embed","")), "Embedding configuration drift"
             text,seconds=qmd(mode,"embed",timeout=900)
             print(text,"EMBED_SECONDS",seconds,flush=True)
             status=qmd(mode,"status")[0]
