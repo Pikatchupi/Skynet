@@ -1,0 +1,27 @@
+# Skynet — visión, Agent Screen y documentación de procedimientos
+Fecha: 2026-12-13. Rama experimental de alta prioridad acordada con el usuario. No sustituye K22 ni autoriza cambios de producción.
+
+## Objetivo
+Hermes debe crear una BBDD Oracle mediante DBCA gráfico por SSH/X11, observar y controlar las pantallas, consultar documentación local/web, resolver problemas y entregar una guía Word reproducible con capturas reales de cada paso y verificación SQL. No sustituir el objetivo por dbca -silent. Primero pruebas inocuas y reversibles, exclusivamente laboratorio. No construir otro agente, driver ni protocolo de automatización.
+
+## Estado comprobado
+- CT251 Hermes 1.0, commit 2e0157dd9307; `hermes computer-use status` confirma cua-driver 0.52.0 en /root/.hermes/tools/cua-driver-0.52.0-linux-x64/cua-driver, contrato runtime listo.
+- `hermes computer-use screen status`: faltan Xvnc, xfwm4, xfce4-panel, xfdesktop, xfsettingsd, xauth, xdpyinfo, setxkbmap, xprop. No se instaló nada.
+- Agent Screen nativo ofrece Xvnc/Xfce, streaming a Desktop y takeover/hand back. Puede usar un escritorio propio Linux sin VM Windows ni Xming; validar SSH X11 desde el DISPLAY efectivo del agente y requisitos del destino (sshd, xauth, autorización). No asumir compatibilidad de Java/Swing DBCA, AT-SPI ni que la ventana reenviada sea accionable hasta probar. Probar xclock/xeyes primero. Preferir entorno/perfil aislado con usuario sin privilegios y acceso limitado a laboratorio; no compartir secretos/producción ni tratar el escritorio por sí mismo como frontera de seguridad.
+- CT253 vision-lfm, 192.168.0.167:8080, servicio activo desde 02/12 17:09:57 (journal), LFM2.5-VL-3B-Q4_K_M.gguf + mmproj-LFM2.5-VL-3B-Q8_0.gguf en /opt/modelos/lfm, llama.cpp CPU 6 threads, -ngl 0, contexto anunciado 8192 por slot, 4 slots en journal. Salud OK, modelo multimodal, modalidades anunciadas text/image/video (vídeo NO probado). API sin clave y CORS abierto: proteger antes de uso sensible. 32 GiB límite CT, 12 vCPU, pico histórico servicio 4.4G. Sin consumo GPU.
+- Host 187 GiB visibles, 84 GiB disponibles en medición, swap 5.6/8 GiB; vmstat so=0, si puntual 4–16 KiB/s, PSI avg10/60/300=0.00; ZFS ARC 15.95/16 GiB, swappiness 60. CT253 llama-server VmSwap 1715884 KiB, OpenSearch CT255 1700456 KiB. No ajuste ni vaciado swap. GPU 14854/16380 MiB usados, Basalt 14774 MiB; 1526 MiB libres. No cargar otro modelo GPU simultáneamente sin medir.
+- Prueba visual directa Stream Deck: descripción libre reconoció aplicación y textos Klipper pero inventó casillas marcadas y omitió gran parte izquierda. Preguntas dirigidas: 7/10 correctas, 2 abstenciones (modelo y casillas), 1 error (Keys vs Klipper), 2.4097853 s, 1426/1430 tokens de entrada cacheados, 56 salida. Tiempo de imagen nueva no medido. No guardar captura privada ni datos de usuario en Git. No demuestra precisión suficiente para clics ni DBCA.
+
+## Secuencia propuesta (sin ejecución aún)
+1. Mantener K22-A (paquete QMD reproducible, inventario/backup y consolidación paralela) como siguiente paso principal. No cambiar B15-D ni repetir selección de modelos.
+2. Verificar configuración auxiliar de visión y ruta de capturas nativa en Hermes exacto: distinguir imágenes adjuntas al modelo principal (text-only en Basalt) de descripción auxiliar, comprobar que el resultado de computer_use llega utilizable a Qwen4. Recuperar LFM antes de descargar alternativas; medir imagen nueva, lectura campos, estados y localización. Validar abstención.
+3. Elegir ubicación/perfil aislado y comprobar RAM/disco, permisos, red y backup antes de instalar Agent Screen. Comando nativo `hermes computer-use screen install` instala dependencias; no ejecutado. Revisar doctor/status y control gráfico en laboratorio. Alternativa VM Windows existente con Desktop, permisos individuales y cua-driver si útil, no requisito.
+4. Redirigir una aplicación X11 inocua por SSH a pantalla del agente; comprobar captura, clic, teclado, actualización tras acción y recuperación; después formulario inocuo. No utilizar producción, no desactivar X11 security de forma global.
+5. Documento Word con capturas reales, conservar copias de cada paso en directorio de trabajo (cache nativa solo 20 capturas recientes), ocultar secretos y comprobar correspondencia pantalla/explicación.
+6. DBCA gráfico en Linux laboratorio con Oracle home ya instalado y snapshot/plan de reversión. Definir parámetros y permisos antes de crear BBDD, revisar resumen antes de confirmar; verificar BBDD/PDB/listener según objetivo con SQL*Plus y logs. No aprobar por mera afirmación del agente. Registrar latencia, errores, llamadas, intervención humana, fidelidad documental.
+7. Futuro multimedia/capibara: CPU visión cotidiana, GPU bajo demanda para vídeo/imágenes; detener inferencias activas y liberar Basalt de forma controlada, cargar modelo multimedia, restaurar B15-D/health/modelo. No automatizar ni descargar modelos todavía; conservar historial Hermes, pérdida KV al descargar. Modelo CPU de respaldo opcional, no requisito.
+
+## Referencias verificadas
+- https://github.com/NousResearch/hermes-agent/blob/2e0157dd9307/website/docs/user-guide/features/computer-use.md
+- https://github.com/NousResearch/hermes-agent/blob/2e0157dd9307/website/docs/user-guide/features/bot-screen.md
+- https://github.com/NousResearch/hermes-agent/blob/2e0157dd9307/website/docs/user-guide/features/execution-on-this-computer.md
