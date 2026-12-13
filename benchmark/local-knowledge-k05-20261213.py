@@ -300,6 +300,9 @@ for r in m:
     with f.open('rb') as fd:
         assert hashlib.file_digest(fd,'sha256').hexdigest()==r['text_sha256'],f
     assert f.stat().st_size==r['bytes'],f
+    with f.open(encoding='utf-8') as fd:
+        marks=sum(line.startswith('===== PDF PAGE INDEX ') for line in fd)
+    assert marks==r['pages'],(f,marks,r['pages'])
 print(json.dumps({'documents':len(m),'pages':sum(r['pages'] for r in m),'empty_pages':sum(r['empty_pages'] for r in m),'bytes':sum(r['bytes'] for r in m)},ensure_ascii=False))
 """
 BUILD=r"""import hashlib,json,sys,time
@@ -323,7 +326,7 @@ for n,p in enumerate(files,1):
         for i,page in enumerate(pdf.pages):
             text=page.extract_text() or ''
             empty+=not text.strip()
-            f.write(f'\\n===== PDF PAGE INDEX {i} =====\\n'+text+'\\n')
+            f.write(f'\n===== PDF PAGE INDEX {i} =====\n'+text+'\n')
     m.append(dict(pdf=p.name,pdf_sha256=sha(p),text=out.name,text_sha256=sha(out),pages=len(pdf.pages),empty_pages=empty,bytes=out.stat().st_size))
     print(f'{n}/44 {p.name} pages={len(pdf.pages)} empty={empty} seconds={time.monotonic()-t:.2f}',flush=True)
 (dst/'manifest.json').write_text(json.dumps(m,ensure_ascii=False,indent=2),encoding='utf-8')
@@ -420,11 +423,12 @@ p.write_text(yaml.safe_dump(d,sort_keys=False,allow_unicode=True))
         if fatal: raise RuntimeError("Safety/route guard stopped batch")
     stop(profile)
     CURRENT=None
+    run(ct(251,"python3","-c",VERIFY,LAB),timeout=120)
     logs(profile,engine,since)
-    (ROOT/"COMPLETE").write_text(dt.datetime.now(dt.timezone.utc).isoformat()+"\\n")
+    (ROOT/"COMPLETE").write_text(dt.datetime.now(dt.timezone.utc).isoformat()+"\n")
     for k in prompts:
         p=ROOT/profile/k
-        print("\\n========== "+k+" ==========",flush=True)
+        print("\n========== "+k+" ==========",flush=True)
         print((p/"answer.log").read_text() if (p/"answer.log").exists() else "NO ANSWER",flush=True)
         if (p/"session.jsonl").exists():
             sess=json.loads((p/"session.jsonl").read_text())
