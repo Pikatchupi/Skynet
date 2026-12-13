@@ -267,17 +267,19 @@ def case(profile,mid,caseid,prompt,p,res):
         res.update(tool_calls=s.get("tool_call_count"),route=route,tools=names)
         res["route_ok"]=(route.get("base_url","").rstrip("/")==BASE and
             route.get("model")==mid and route.get("fallback_active") is False and
-            set(["patch","read_file","search_files","write_file"]).issubset(names) and
-            len(names)==9 and all(n in ("patch","read_file","search_files","write_file") or n.startswith("mcp_qmdpilot_") for n in names) and
-            any(n.endswith("_query") for n in names) and any(n.endswith("_get") for n in names))
+            set(names)=={"patch","read_file","search_files","write_file",
+                         "mcp__qmdpilot__query","mcp__qmdpilot__get",
+                         "mcp__qmdpilot__multi_get","mcp__qmdpilot__status",
+                         "mcp__qmdpilot__metadata","mcp__qmdpilot__list_resources",
+                         "mcp__qmdpilot__read_resource"})
         if not res["route_ok"]: raise RuntimeError("route/tool verification failed")
         calls=[c for m in s.get("messages",[]) for c in (m.get("tool_calls") or [])]
         res["actual_calls"]=[c.get("function",{}).get("name") for c in calls]
-        if any(n not in ("search_files","read_file") and not (isinstance(n,str) and n.startswith("mcp_qmdpilot_")) for n in res["actual_calls"]):
+        if any(n not in ("search_files","read_file") and not (isinstance(n,str) and n.startswith("mcp__qmdpilot__")) for n in res["actual_calls"]):
             raise RuntimeError("Unexpected write or non-documentary tool call")
         if res["rc"]==0 and u.get("completed") is True and not u.get("failed") and not u.get("interrupted") and (p/"answer.log").stat().st_size:
             res["status"]="COMPLETE"
-            res["qmd_used"]=any(n.endswith("_query") and n.startswith("mcp_qmdpilot_") for n in res["actual_calls"] if isinstance(n,str))
+            res["qmd_used"]=any(n.endswith("_query") and n.startswith("mcp__qmdpilot__") for n in res["actual_calls"] if isinstance(n,str))
     except (ValueError,KeyError,TypeError) as e:
         res["artifact_error"]=repr(e)
 
