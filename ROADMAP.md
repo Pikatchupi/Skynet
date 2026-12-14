@@ -1,3 +1,9 @@
+## 2026-12-14 — Open WebUI integración nativa
+
+Ver `research/OPENWEBUI-INTEGRATION-20261214.md` (commit a2287dc42d1d3cc1518ecc62006f32e751cb8593). OWUI 0.14.0 CT257 existente, alias skynet sobre B15-D, herramientas 6929→1175 sin web, 1352 con web. Forage búsqueda 2/2 y extracción 4/4 HTTP 200 desde CT257 confirmadas, sin adaptadores. Pendiente autonomía web, ACL multiusuario y QMD. QMD preflight 118805 docs/126507 vectores, original intacto, TEI CPU OK, 8181 libre, firewall PVE desactivado: no publicar MCP sin restricción. K22-A empaquetar parche reproducible y preservar índice; no reindexar. Registrar configuración efectiva saneada antes de clean install.
+
+---
+
 ## 2026-12-13 — Recuperación histórica de benchmarks: recopilación inicial completada
 
 Usuario solicita preservar todos los benchmarks (incluidos fallidos), importarlos ordenadamente a Git y reutilizarlos en Research Lab. Inventario host/LXC/VM identifica CT252 apagado con /opt/skynet-rag-benchmark, CT900 apagado, dataset residual CT255 SATA03, VM254 RAGFlow y otras VM pendientes de revisión. CT255 working tree anterior a origin/main por 183 commits según status local, con scripts/resultados untracked: NO reset/clean ni sobrescribir. GitHub get_repo comunicado 12646 KiB; conservar GitHub como colaboración, sin migrar ahora. PBS apagado a esta hora por ciclo nocturno según usuario; verificar inclusión de nuevos CT y archivos host/archivo central; NAS prxovi1 alternativa de copia independiente, ruta no verificada.
