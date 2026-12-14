@@ -1,0 +1,3 @@
+# K28-E/F — test environment
+
+K28-E: TypeScript pass, oxlint zero warnings/errors. Full Node unit run reported five failures in llm.test.ts under root with QMD_FORCE_CPU=1; Bun full run not reached. K28-F created unprivileged qmd-test user and independent /opt/qmd-validation copy of /opt/qmd-dev, unset QMD_FORCE_CPU and QMD_LLAMA_GPU, CI=true, Node24.24.0 Bun1.4.5. Targeted llm.test.ts Node53 pass31 skip0 fail275ms; Bun53 pass32 skip0 fail127 assertions72ms (extra unnamed skipped entry). All previous failures resolved without changing source/tests. Full suite in corrected environment pending K28-G; then build and real corpus validation. Original lab QMD installations untouched. For future upstream testing use nonroot and no forced GPU variables. No PR yet.
