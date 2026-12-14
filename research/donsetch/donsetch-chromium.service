@@ -1,0 +1,22 @@
+[Unit]
+Description=Chromium CDP browser for DonSeTch
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=donsetch-browser
+Group=donsetch-browser
+Environment=HOME=/var/lib/donsetch-browser
+Environment=XDG_RUNTIME_DIR=/run/donsetch-browser
+RuntimeDirectory=donsetch-browser
+RuntimeDirectoryMode=0700
+StateDirectory=donsetch-browser
+WorkingDirectory=/var/lib/donsetch-browser
+ExecStart=/usr/bin/chromium --headless --disable-dev-shm-usage --no-first-run --no-default-browser-check --remote-debugging-address=127.0.0.1 --remote-debugging-port=9222 --user-data-dir=/var/lib/donsetch-browser/cdp-profile about:blank
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
