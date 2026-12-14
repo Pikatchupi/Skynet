@@ -14,13 +14,20 @@ RESULT=/root/skynet-k30d-$(date +%Y%m%d-%H%M%S)
 mkdir -m 700 "$RESULT"
 
 qmd() {
-    pct exec 259 -- runuser -u qmd-test -- env \
+    as_test env \
         "PATH=/opt/qmd-runtime/node-v24.24.0-linux-x64/bin:/usr/bin:/bin" \
         "QMD_CONFIG_DIR=$PILOT/config" "XDG_CONFIG_HOME=$PILOT/config" \
         "XDG_CACHE_HOME=$PILOT/cache" "INDEX_PATH=$PILOT/index.sqlite" \
         QMD_FORCE_CPU=1 "$NODE" "$QMD" "$@"
 }
-as_test() { pct exec 259 -- runuser -u qmd-test -- "$@"; }
+# runuser preserves cwd; explicitly enter the accessible pilot before Node.
+as_test() {
+    pct exec 259 -- runuser -u qmd-test -- bash -c '
+        cd "$1" || exit 1
+        shift
+        exec "$@"
+    ' bash "$PILOT" "$@"
+}
 
 echo "===== K30-D PREFLIGHT ====="
 echo "HOST RESULTS=$RESULT"
