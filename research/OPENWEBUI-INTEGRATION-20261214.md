@@ -55,3 +55,35 @@ Journal MCP confirma server/discover 1127 ms, tools/list 152 ms, primera query 4
 
 ### K22-C segunda consulta y política K21-D
 Export chat-export-1797236987908.json: ORA-01653, wall 94.515 s. Primera qmd_query inválida query+searches 0.148 s, reintento lex quoted+vec con rerank por defecto 74.304 s, primer hit #678190, get 1.149 s, PDF Error Messages 19c índices 2215–2216, causa/acción correctas. Final 104.9 t/s. PARTIAL contenido (ALTER SYSTEM ENABLE RESUMABLE no válido ni sustentado; recomendaciones extra sin verificar). No web. Repetición de ORA-01552 cacheada no representa latencia de query nueva. Recuperar política K21-D exacta de benchmark/qmd-k21d-native-mixed-routing-20261213.py commit 74692aefe690b4055a5c7f604947f48b76eb1784, líneas 74–88: typed searches, rerank=false, sin expansión, get hasta 100 líneas, lex identificadores, lex/vec conceptos, colecciones/versiones, privacidad, fuentes originales. Adaptar al system prompt del modelo skynet, explícitamente prohibir query+searches simultáneos y SQL/afirmaciones atribuidas sin respaldo. Pendiente aplicar y probar en chat nuevo; no cambio de servidor ni reindexación.
+
+### K22-D — política de recuperación aplicada, primera prueba satisfactoria
+Export chat-export-1797237429035.json, pregunta nueva ORA-04031 Oracle 19c, exclusivamente local. Wall 13.227 s, qmd_query 0.781 s, qmd_get 0.200 s, 113 t/s generación final, 877 output acumulado, 605 completion último, reasoning 132 según usage. Llamada válida searches lex "ORA-04031 shared pool" + vec "causa y acción recomendada del error ORA-04031 unable to allocate shared memory", collections oracle-19c, intent acotado, rerank=false, limit=10. Primer resultado referencia V$SHARED_POOL_RESERVED #b63a1e; el modelo eligió correctamente tercer resultado #e2aa89, recuperó líneas 29–33, PDF Error Messages E95938-07 índices 2369–2370. Causa y tres acciones fieles al texto, no ejecutó comandos ni inventó SQL, no llamó a web. Pequeña imprecisión sobre códigos adyacentes hasta ORA-04037 (no aparece en el fragmento recuperado), no material para causa/acción. PASS funcional de esta consulta, PARTIAL cumplimiento política lex-first (sigue híbrida). Respecto ORA-01653 wall -86.0%, query 74.304→0.781 s; consultas distintas, comparación observacional no benchmark controlado. No afirmar causalidad exclusiva ni extrapolar a todos los casos. No modificar QMD/TEI ni reindexar.
+System prompt propuesto y aplicado según usuario/contexto; confirmar export efectivo (contextBreakdown.system=389 también antes, no prueba del texto persistido):
+Responde en español, salvo que el usuario solicite otro idioma.
+
+Selecciona autónomamente las fuentes necesarias. No utilices herramientas si no aportan valor.
+
+Para documentación técnica de una versión concreta, prioriza los manuales locales de esa versión cuando existan. Para información actualizada, consulta fuentes públicas originales. Combina ambas fuentes cuando sea necesario y distingue sus alcances.
+
+No transmitas documentación local, conversaciones, logs ni datos privados a Internet. Utiliza únicamente términos públicos de búsqueda.
+
+Cuando utilices QMD:
+
+- Emplea búsquedas tipadas mediante searches, sin expansión automática.
+- No combines query y searches en una misma llamada.
+- Utiliza rerank=false.
+- Para identificadores técnicos exactos, comienza con una búsqueda léxica en la colección correspondiente.
+- Para consultas conceptuales, utiliza búsquedas léxicas y vectoriales con un intent acotado.
+- Recupera la definición original mediante get, utilizando intervalos de hasta 100 líneas cuando sea necesario.
+- Amplía la búsqueda únicamente cuando la evidencia recuperada sea insuficiente.
+- Respeta las versiones de los productos. No sustituyas una versión por otra sin advertirlo.
+
+Identifica el documento, versión y página o intervalo de páginas según los metadatos recuperados.
+
+Verifica las afirmaciones técnicas, comandos, sentencias SQL, parámetros, vistas y columnas antes de presentarlos como válidos. No atribuyas a la documentación información que no aparezca en ella.
+
+Distingue los hechos documentados de las hipótesis y del conocimiento general. Si no encuentras evidencia suficiente, indícalo expresamente.
+
+No ejecutes comandos ni modifiques sistemas sin autorización.
+
+Siguiente: breve aceptación conversacional sin forzar herramientas: local por versión (vistas/columnas), web por actualidad, mixta, conversación simple y ausencia de evidencia; comprobar journals y latencias. Mantener el prompt y parámetros mientras no haya fallo material. Pendiente persistencia MCP/ACL y clean install.
