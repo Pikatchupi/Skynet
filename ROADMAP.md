@@ -1,3 +1,18 @@
+## 2026-12-15 — SKY-NET01: DNS, endpoints y acceso remoto (pendiente)
+
+**Siguiente fase, antes de CLEAN DEPLOYMENT.** Usuario aprueba la fase y pide aplazar su ejecución para descansar. No se han ejecutado inventarios ni cambios de red. Referencias actuales: [cierre Herminio OPO01](research/CLOSURE-20261215-HERMINIO-OPO01.md) y [cierre concurrencia SK-CON](research/CLOSURE-20261215-SK-CON.md) (ocho slots operativos, contextos largos simultáneos pendientes).
+
+- NET01-A: inventario de Proxmox, IP/puertos, DNS, MikroTik, reverse proxy, rutas entre Oviedo y Gijón; solo lectura.
+- NET01-B: diseñar DNS estable interno/externo (split DNS si procede), nombres bajo skynet.pika.com.es; propuestas inference, knowledge, vision, search, chat y agent, sin dar por configurado ninguno.
+- NET01-C: reutilizar reverse proxy existente, HTTPS, certificados, autenticación y ACL por servicio. Comprobar streaming SSE y MCP HTTP. Basalt y QMD no tienen autenticación propia actualmente; no publicarlos directamente en Internet. No asumir que HTTPS por sí solo autentica.
+- NET01-D: decidir acceso remoto autorizado (preferencia inicial VPN MikroTik frente a exposición directa), comprobar ambas LAN y una red externa, sin abrir puertos indiscriminadamente.
+- NET01-E: migrar clientes a nombres estables de forma gradual, conservando rutas API y rollback; Herminio, Open WebUI y Hermes. Mantener servicios existentes mientras se valida.
+- NET01-F: validar extremo a extremo desde cada ubicación, controles negativos de acceso, documentar configuración saneada y checkpoint Git. Sin secretos en repositorio.
+
+Orden posterior: instalación limpia reproducible en paralelo, Skynet Research y Skynet Central/DBA. No reinstalar, borrar ni cambiar configuraciones ahora. Reanudar en NET01-A cuando el usuario lo solicite.
+
+---
+
 ## 2026-12-14 — Open WebUI integración nativa
 
 Ver `research/OPENWEBUI-INTEGRATION-20261214.md` (commit a2287dc42d1d3cc1518ecc62006f32e751cb8593). OWUI 0.14.0 CT257 existente, alias skynet sobre B15-D, herramientas 6929→1175 sin web, 1352 con web. Forage búsqueda 2/2 y extracción 4/4 HTTP 200 desde CT257 confirmadas, sin adaptadores. Pendiente autonomía web, ACL multiusuario y QMD. QMD preflight 118805 docs/126507 vectores, original intacto, TEI CPU OK, 8181 libre, firewall PVE desactivado: no publicar MCP sin restricción. K22-A empaquetar parche reproducible y preservar índice; no reindexar. Registrar configuración efectiva saneada antes de clean install.
