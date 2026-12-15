@@ -1,3 +1,15 @@
+## 2026-12-15 — Skynet Central: autoauditoría y autodiagnóstico (pendiente)
+
+Hallazgo en uso real de Skynet Chat: al preguntar por actividad de Lorena en Open WebUI, el modelo ejecutó tres comandos get_info y declaró que su entorno skynet-office no dispone de acceso a usuarios, sesiones, base de datos ni API de Open WebUI. Captura aportada por el usuario; no se han verificado independientemente los permisos efectivos. Comportamiento deseable de abstención; mantener aislamiento.
+
+- Requisito CENTRAL-AUDIT01: autoconocimiento de componentes, versiones, estado/health, errores, recursos CPU/RAM/GPU/VRAM, inferencia, colas, QMD, Hound, Vision y Open WebUI, con datos reales y fecha de observación; distinguir desconocido de fallo.
+- Actividad de usuarios y sesiones: exclusivamente administradores autorizados, minimización de datos y sin acceso a conversaciones ajenas. Verificar semántica de última actividad frente a sesión activa; no inferir presencia en tiempo real de un timestamp.
+- Priorizar API/metrics y herramientas nativas de observabilidad, con permisos mínimos de solo lectura y autorización efectiva por identidad fuera del modelo. No entregar credenciales administrativas al modelo compartido, ni acceso directo a SQLite, shell del host o secretos; no confiar en prompt como frontera de seguridad. Si no existen permisos nativos granulares, evaluar alternativa segregada antes de implementar.
+- POC aislada: comprobar respuestas con fuentes y timestamps, fallos parciales, datos obsoletos y denegación de consultas administrativas desde usuarios normales, incluyendo intentos mediante prompt injection. Autodiagnóstico no implica permiso de modificación o autorreparación.
+- Incorporar a Skynet Central después de NET01, clean deployment y Research según orden vigente; no modificar ahora servicios ni credenciales. Pendiente investigación y diseño, no implementación aprobada por esta entrada.
+
+---
+
 ## 2026-12-15 — SKY-NET01: DNS, endpoints y acceso remoto (pendiente)
 
 **Siguiente fase, antes de CLEAN DEPLOYMENT.** Usuario aprueba la fase y pide aplazar su ejecución para descansar. No se han ejecutado inventarios ni cambios de red. Referencias actuales: [cierre Herminio OPO01](research/CLOSURE-20261215-HERMINIO-OPO01.md) y [cierre concurrencia SK-CON](research/CLOSURE-20261215-SK-CON.md) (ocho slots operativos, contextos largos simultáneos pendientes).
