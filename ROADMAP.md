@@ -1,3 +1,14 @@
+## SKY-HERMES-PROFILE01 — Perfil oficial de Hermes para Skynet (2026-12-16)
+
+**Estado:** pendiente, diferido por decisión del usuario; no implementar ahora.
+
+- Evaluar exportación/importación nativa de perfiles en Hermes Agent y Desktop, incluida la versión instalada 1.0.4.
+- Validar distribución y actualización nativas mediante Git; preparar un perfil común con proveedores, modelos, MCP, skills y preferencias base.
+- No incluir tokens, credenciales, memorias personales ni conversaciones en Git; inspeccionar y sanear cualquier exportación antes de publicarla.
+- Evaluar backup completo privado, protegido, y restauración en una instalación limpia.
+- Dependencia propuesta: SKY-NET01 (URLs estables HTTPS y autenticación individual). Confirmar sintaxis y capacidades con documentación oficial y POC antes de adoptar.
+- Sin cambios en producción ni desarrollo propio en esta fase.
+
 ## 2026-12-15 — Skynet Central: autoauditoría y autodiagnóstico (pendiente)
 
 Hallazgo en uso real de Skynet Chat: al preguntar por actividad de Lorena en Open WebUI, el modelo ejecutó tres comandos get_info y declaró que su entorno skynet-office no dispone de acceso a usuarios, sesiones, base de datos ni API de Open WebUI. Captura aportada por el usuario; no se han verificado independientemente los permisos efectivos. Comportamiento deseable de abstención; mantener aislamiento.
