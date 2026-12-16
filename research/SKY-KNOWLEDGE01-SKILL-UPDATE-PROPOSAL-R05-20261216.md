@@ -92,6 +92,13 @@ Runbook maestro del repo: research/SKY-KNOWLEDGE01-INGESTION-PROCEDURE-R05-20261
 - Aplicación: skill_manage (mecanismo nativo Hermes) sobre `skynet-ingestion`, 4 operaciones patch
   atómicas (C1 rutas, C2 sección nueva, C3 pitfalls con hash corregido, C4 referencia runbook).
 - Estado 2026-12-16 23:20 UTC: staging confirmado con pending_id 84fba9ee; `skills.write_approval`
-  activo → los cambios se guardarán tras la confirmación del operador (`/skills pending`).
-- Resultado registrado en GitHub (commit de corrección + STATE final del repo). Commit del SKILL.md
-  actualizado queda pendiente hasta que el staging se apruebe y aplique.
+  activo → los cambios se guardarían tras la confirmación del operador (`/skills pending`).
+- 2026-12-16 23:43:45 UTC: staging CONFIRMADO por el operador; cambios APLICADOS en disco y
+  verificados por marcadores en SKILL.md (9023 bytes, sha256
+  7dfed85da708534cef021b3619cc3a08fc45a415fa238ae311803348794b0dc0):
+  C1 "Corpus HTML oficial espejado" + rutas de evidencia; C2 sección "Corpus HTML oficial admitido";
+  C3 pitfalls con parche 65321bd0... y wget -x; C4 referencia INGESTION-PROCEDURE-R05.
+  Recursos auxiliares: ninguno (el directorio contiene solo SKILL.md).
+- Versionado en GitHub: skills/research/skynet-ingestion/SKILL.md del repo Pikatchupi/Skynet
+  (commit de versionado y documento de recuperación: ver STATE final R05).
+- Resultado registrado en GitHub (commit de corrección + STATE final del repo).
