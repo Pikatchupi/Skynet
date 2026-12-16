@@ -110,6 +110,7 @@ Sin herramientas de reparación genéricas. Los defectos no bloquean documentos 
 - Reprocedurable: launcher, config, interfaces, gates, validaciones, receta HTML.
 - No determinista: decisiones LLM individuales.
 - Versiones fijadas por lock (115 paquetes); interfaces C05 version-pinned sin soporte a largo plazo.
-- El parche title_leveling.py (SHA256 09ba367f...) NO debe llevarse a instalaciones limpias.
+- El parche title_leveling.py (SHA256 65321bd0...) NO debe llevarse a instalaciones limpias;
+  el archivo restaurado original es 09ba367f... (checkpoint R04).
 - Prohibido: convertidores propios, GPU sin autorización, tocar QMD operativo/servicios/Basalt,
   inventar referencias de página, indexar QMD en esta fase.

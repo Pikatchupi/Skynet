@@ -58,15 +58,19 @@ Lock completo: $BASE/mineru-requirements.lock (copiar el archivo íntegro; es la
 - Serialización: to_dict(skip_defaults=True) + roundtrip MiddleJson.from_dict.
 
 ## 6. title_leveling.py — estado del parche (crítico para instalación limpia)
-- Parche aplicado en C05 para niveles de encabezado fuera de rango; R04 restauró el archivo
-  instalado. SHA256 verificado R05 in situ:
+Referencia verificada contra checkpoint R04 (research/SKY-KNOWLEDGE01-HERMES-R04-CLOSURE-20261216.md):
+- ARCHIVO RESTAURADO (original; estado correcto del venv): SHA256
   09ba367f6f8e1ae230e7c4c88ab739809845744d9e6b9b21b5adf95a7c351607
-  (site-packages/mineru/backend/postprocess/title_leveling.py) — coincide con checkpoint R04.
+  (site-packages/mineru/backend/postprocess/title_leveling.py). Checkpoint: "operator verified".
+- PARCHE C05 (causa de niveles 7/8 fuera de rango): SHA256
+  65321bd03859803b80583a013f298995ae31a694c0ca43a5db8a72ef19a5982b
+  (quedó en la copia cacheada UV; checkpoint: "UV cached copy matched patch evidence").
 - R04: `uv cache clean mineru` nativo eliminó 735 archivos; no queda title_leveling.py en la
-  caché UV; import mineru OK; sin reinstalación.
-- REGLA: una instalación limpia (lock 4.4.6) trae title_leveling.py NATIVO del paquete.
-  NO llevar el parche a instalaciones limpias; el hash anterior NO es válido tras reinstalar.
-  Los defectos de niveles 7/8 que motivaron el parche (oracle-db_19c_performance-tuning 2/16,
+  caché UV; hash del instalado sin cambios (= 09ba367f...); import mineru OK; sin reinstalación.
+- REGLA (checkpoint: "Never carry patch into clean install"): una instalación limpia NO debe
+  contener el parche 65321bd0.... El nativo del paquete es el original restaurado (09ba367f...
+  en el venv verificado). Si un entorno "limpio" presenta 65321bd0..., NO es limpio.
+- Los defectos de niveles 7/8 que motivaron el parche (oracle-db_19c_performance-tuning 2/16,
   postgresql 6/150) son conocidos y se documentan, no se tapan con parches.
 
 ## 7. Checklist de verificación post-instalación limpia
@@ -74,8 +78,8 @@ Lock completo: $BASE/mineru-requirements.lock (copiar el archivo íntegro; es la
 2. `$BASE/mineru/bin/python --version` → 3.12.x (objetivo 3.12.16).
 3. `$BASE/mineru/bin/python -m pip list` ⊇ versiones §3 (mineru 4.4.6, docvortex 0.8.9,
    mineru-vl-utils 2.1.0, onnxruntime 1.32.0).
-4. `sha256sum .../mineru/backend/postprocess/title_leveling.py` → DIFFERENTE de 09ba367f...
-   (esperado: nativo; si coincide con el parche, el entorno NO es limpio).
+4. `sha256sum .../mineru/backend/postprocess/title_leveling.py` → NUNCA 65321bd0... (ese es el
+   parche). Referencia del original restaurado verificado: 09ba367f... (checkpoint R04).
 5. `$BASE/mineru/bin/python -c "import mineru, docvortex"` OK.
 6. Health Basalt: `curl -s http://192.168.0.164:8134/v1/models` devuelve qwen4-base.
 7. Smoke de conversión (opcional, requiere GPU libre y Basalt sin carga): un PDF pequeño →
