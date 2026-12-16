@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<meta charset="utf-8">
+<title>Managing a Logical Standby Database</title>
+<meta name="generator" content="Oracle DARB XHTML Converter (Mode = document) - Version 5.1.2 Build 748" />
+<meta name="dcterms.created" content="2014-02-25T8:43:1Z" />
+<meta name="robots" content="all" />
+<meta name="dcterms.title" content="Data Guard Concepts and Administration" />
+<meta name="dcterms.identifier" content="E41134-03" />
+<meta name="dcterms.isVersionOf" content="SBYDB" />
+<meta name="dcterms.rights" content="Copyright&nbsp;&copy;&nbsp;1999, 2014,&nbsp;Oracle&nbsp;and/or&nbsp;its&nbsp;affiliates.&nbsp;All&nbsp;rights&nbsp;reserved." />
+<link rel="Start" href="../../index.htm" title="Home" type="text/html" />
+<link rel="Copyright" href="../../dcommon/html/cpyr.htm" title="Copyright" type="text/html" />
+
+<script type="application/javascript"  src="../../dcommon/js/headfoot.js"></script>
+<script type="application/javascript"  src="../../nav/js/doccd.js"></script>
+<link rel="Contents" href="toc.htm" title="Contents" type="text/html" />
+<link rel="Index" href="index.htm" title="Index" type="text/html" />
+<link rel="Prev" href="manage_ps.htm" title="Previous" type="text/html" />
+<link rel="Next" href="rman.htm" title="Next" type="text/html" />
+<link rel="alternate" href="../e41134.pdf" title="PDF version" type="application/pdf" />
+<link rel="schema.dcterms" href="http://purl.org/dc/terms/" />
+<link rel="stylesheet" href="../../dcommon/css/fusiondoc.css">
+<link rel="stylesheet" type="text/css"  href="../../dcommon/css/header.css">
+<link rel="stylesheet" type="text/css"  href="../../dcommon/css/footer.css">
+<link rel="stylesheet" type="text/css"  href="../../dcommon/css/fonts.css">
+<link rel="stylesheet" href="../../dcommon/css/foundation.css">
+<link rel="stylesheet" href="../../dcommon/css/codemirror.css">
+<link rel="stylesheet" type="text/css" title="Default" href="../../nav/css/html5.css">
+<link rel="stylesheet" href="../../dcommon/css/respond-480-tablet.css">
+<link rel="stylesheet" href="../../dcommon/css/respond-768-laptop.css">
+<link rel="stylesheet" href="../../dcommon/css/respond-1140-deskop.css">
+<script type="application/javascript" src="../../dcommon/js/modernizr.js"></script>
+<script type="application/javascript" src="../../dcommon/js/codemirror.js"></script>
+<script type="application/javascript" src="../../dcommon/js/jquery.js"></script>
+<script type="application/javascript" src="../../dcommon/js/foundation.min.js"></script>
+<script type="application/javascript" src="../../dcommon/js/jqfns.js"></script>
+<script type="application/javascript" src="../../dcommon/js/ohc-inline-videos.js"></script>
+<!-- Add fancyBox -->
+<link rel="stylesheet" href="../../dcommon/fancybox/jquery.fancybox.css?v=2.1.5" type="text/css" media="screen" />
+<script type="text/javascript" src="../../dcommon/fancybox/jquery.fancybox.pack.js?v=2.1.5"></script>
+<!-- Optionally add helpers - button, thumbnail and/or media -->
+<link rel="stylesheet"  href="../../dcommon/fancybox/helpers/jquery.fancybox-buttons.css?v=1.0.5"  type="text/css" media="screen" />
+<script type="text/javascript" src="../../dcommon/fancybox/helpers/jquery.fancybox-buttons.js?v=1.0.5"></script>
+<script type="text/javascript" src="../../dcommon/fancybox/helpers/jquery.fancybox-media.js?v=1.0.6"></script>
+<link rel="stylesheet"  href="../../dcommon/fancybox/helpers/jquery.fancybox-thumbs.css?v=1.0.7"  type="text/css" media="screen" />
+<script type="text/javascript" src="../../dcommon/fancybox/helpers/jquery.fancybox-thumbs.js?v=1.0.7"></script>
+<script>window.ohcglobal || document.write('<script src="/en/dcommon/js/global.js">\x3C/script>')</script></head>
+<body>
+<a href="#BEGIN" class="accessibility-top skipto" tabindex="0">Go to main content</a> <!-- <header>
+<div class="zz-skip-header"><a id="top" href="#BEGIN">DPS-81160 fix</a> </header> --><header><!--
+<div class="zz-skip-header"><a id="top" href="#BEGIN">Go to main content</a>--></header>
+<div class="row" id="CONTENT">
+<div class="IND large-9 medium-8 columns" dir="ltr">
+<a id="BEGIN" name="BEGIN"></a>
+<span id="PAGE" style="display:none;">18/34</span> <!-- End Header -->
+<div id="SBYDB00800" class="chapter"><a id="g1057004"></a> <a id="i1015776"></a>
+<h1 class="chapter"><span class="secnum">10</span> Managing a Logical Standby Database</h1>
+<p>This chapter contains the following topics:</p>
+<ul>
+<li>
+<p><a href="#CHDFCDGB">Overview of the SQL Apply Architecture</a></p>
+</li>
+<li>
+<p><a href="#CHDGFGHG">Controlling User Access to Tables in a Logical Standby Database</a></p>
+</li>
+<li>
+<p><a href="#CHDEFEFC">Views Related to Managing and Monitoring a Logical Standby Database</a></p>
+</li>
+<li>
+<p><a href="#CHDGBCGI">Monitoring a Logical Standby Database</a></p>
+</li>
+<li>
+<p><a href="#CHDDIHHI">Customizing a Logical Standby Database</a></p>
+</li>
+<li>
+<p><a href="#CHDJHCIA">Managing Specific Workloads In the Context of a Logical Standby Database</a></p>
+</li>
+<li>
+<p><a href="#CHDEEDJG">Tuning a Logical Standby Database</a></p>
+</li>
+<li>
+<p><a href="#BEIHFGCC">Backup and Recovery in the Context of a Logical Standby Database</a></p>
+</li>
+</ul>
+<a id="CHDFCDGB"></a>
+<div id="SBYDB4804" class="sect1"><!-- infolevel="all" infotype="General" -->
+<h2 class="sect1"><span class="secnum">10.1</span> Overview of the SQL Apply Architecture</h2>
+<p><a id="sthref701"></a><a id="sthref702"></a>SQL Apply uses a collection of background processes to apply changes from the primary database to the logical standby database.</p>
+<p><a href="#i1039995">Figure 10-1</a> shows the flow of information and the role that each process performs.</p>
+<div id="SBYDB5042" class="figure">
+<p class="titleinfigure"><a id="i1039995"></a>Figure 10-1 SQL Apply Processing</p>
+<img width="672" height="383" src="img/sbydb055.gif" alt="Description of Figure 10-1 follows" /><br />
+<a id="sthref703" href="img_text/sbydb055.htm">Description of "Figure 10-1 SQL Apply Processing"</a><br />
+<br /></div>
+<!-- class="figure" -->
+<p>The different processes involved and their functions during log mining and apply processing are as follows:</p>
+<p>During log mining:</p>
+<ul>
+<li>
+<p>The <code><a id="sthref704"></a><a id="sthref705"></a>READER</code> process reads redo records from the archived redo log files or standby redo log files.</p>
+</li>
+<li>
+<p>The <code><a id="sthref706"></a><a id="sthref707"></a><a id="sthref708"></a>PREPARER</code> process converts block changes contained in redo records into logical change records (LCRs). Multiple <code>PREPARER</code> processes can be active for a given redo log file. The LCRs are staged in the <a id="sthref709"></a><a id="sthref710"></a><a id="sthref711"></a>system global area (SGA), known as the <span class="italic">LCR cache</span>.</p>
+</li>
+<li>
+<p>The <code><a id="sthref712"></a><a id="sthref713"></a>BUILDER</code> process groups LCRs into transactions, and performs other tasks, such as memory management in the LCR cache, checkpointing related to SQL Apply restart and filtering out of uninteresting changes.</p>
+</li>
+</ul>
+<p>During apply processing:</p>
+<ul>
+<li>
+<p>The <code><a id="sthref714"></a><a id="sthref715"></a>ANALYZER</code> process identifies dependencies between different transactions.</p>
+</li>
+<li>
+<p>The <code><a id="sthref716"></a><a id="sthref717"></a>COORDINATOR</code> process <a id="sthref718"></a><a id="sthref719"></a><a id="sthref720"></a><a id="sthref721"></a>(LSP) assigns transactions to different appliers and coordinates among them to ensure that dependencies between transactions are honored.</p>
+</li>
+<li>
+<p>The <code><a id="sthref722"></a><a id="sthref723"></a>APPLIER</code> processes applies transactions to the logical standby database under the supervision of the coordinator process.</p>
+</li>
+</ul>
+<p>You can query the <code>V$LOGSTDBY_PROCESS<a id="sthref724"></a><a id="sthref725"></a><a id="sthref726"></a></code> view to examine the activity of the SQL Apply processes. Another view that provides information about current activity is the <code>V$LOGSTDBY_STATS<a id="sthref727"></a><a id="sthref728"></a><a id="sthref729"></a></code> view that displays statistics, current state, and status information for the logical standby database during SQL Apply activities. These and other relevant views are discussed in more detail in <a href="#CHDEFEFC">Section 10.3, "Views Related to Managing and Monitoring a Logical Standby Database"</a>.</p>
+<div class="infobox-note">
+<p class="notep1">Note:</p>
+All SQL Apply processes (including the coordinator process <code>lsp0</code>) are true background processes. They are not regulated by resource manager. Therefore, creating resource groups at the logical standby database does not affect the SQL Apply processes.</div>
+<a id="CHDGDGED"></a>
+<div id="SBYDB4805" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.1.1</span> Various Considerations for SQL Apply</h3>
+<p>This section contains the following topics:</p>
+<ul>
+<li>
+<p><a href="#CHDJIHGE">Transaction Size Considerations</a></p>
+</li>
+<li>
+<p><a href="#CHDFDFAG">Pageout Considerations</a></p>
+</li>
+<li>
+<p><a href="#CHDHCHDB">Restart Considerations</a></p>
+</li>
+<li>
+<p><a href="#CHDEGHBI">DML Apply Considerations</a></p>
+</li>
+<li>
+<p><a href="#CHDCAIIF">DDL Apply Considerations</a></p>
+</li>
+<li>
+<p><a href="#BEIHBACE">Password Verification Functions</a></p>
+</li>
+</ul>
+<a id="CHDJIHGE"></a>
+<div id="SBYDB4806" class="sect3"><!-- infolevel="all" infotype="General" -->
+<h4 class="sect3"><span class="secnum">10.1.1.1</span> Transaction Size Considerations<a id="sthref730"></a><a id="sthref731"></a><a id="sthref732"></a><a id="sthref733"></a></h4>
+<p>SQL Apply categorizes transactions into two classes: small and large:</p>
+<ul>
+<li>
+<p>Small transactions&mdash;SQL Apply starts applying LCRs belonging to a small transaction once it has encountered the commit record for the transaction in the redo log files.</p>
+</li>
+<li>
+<p>Large transactions&mdash;SQL Apply breaks large transactions into smaller pieces called <span class="italic">transaction chunks</span>, and starts applying the chunks before the commit record for the large transaction is seen in the redo log files. This is done to reduce memory pressure on the LCR cache and to reduce the overall failover time.</p>
+<p>For example, without breaking into smaller pieces, a SQL*Loader load of ten million rows, each 100 bytes in size, would use more than 1 GB of memory in the LCR cache. If the memory allocated to the LCR cache was less than 1 GB, it would result in pageouts from the LCR cache.</p>
+<p>Apart from the memory considerations, if SQL Apply did not start applying the changes related to the ten million row SQL*Loader load until it encountered the <code>COMMIT</code> record for the transaction, it could stall a role transition. A switchover or a failover that is initiated after the transaction commit cannot finish until SQL Apply has applied the transaction on the logical standby database.</p>
+<p>Despite the use of transaction chunks, SQL Apply performance may degrade when processing transactions that modify more than eight million rows. For transactions larger than 8 million rows, SQL Apply uses the temporary segment to stage some of the internal metadata required to process the transaction. You will need to allocate enough space in your temporary segment for SQL Apply to successfully process transactions larger than 8 million rows.</p>
+</li>
+</ul>
+<p>All transactions start out categorized as small transactions. Depending on the amount of memory available for the LCR cache and the amount of memory consumed by LCRs belonging to a transaction, SQL Apply determines when to recategorize a transaction as a large transaction.</p>
+</div>
+<!-- class="sect3" -->
+<a id="CHDFDFAG"></a>
+<div id="SBYDB4807" class="sect3"><!-- infolevel="all" infotype="General" -->
+<h4 class="sect3"><span class="secnum">10.1.1.2</span> Pageout Considerations<a id="sthref734"></a><a id="sthref735"></a><a id="sthref736"></a></h4>
+<p>Pageouts occur in the context of SQL Apply when memory in the <a id="sthref737"></a><a id="sthref738"></a>LCR cache is exhausted and space needs to be released for SQL Apply to make progress.</p>
+<p>For example, assume the memory allocated to the LCR cache is 100 MB and SQL Apply encounters an <code>INSERT</code> transaction to a table with a <code>LONG</code> column of size 300 MB. In this case, the log-mining component will page out the first part of the <code>LONG</code> data to read the later part of the column modification. In a well-tuned logical standby database, pageout activities will occur occasionally and should not effect the overall throughput of the system.</p>
+<div class="infoboxnotealso">
+<p class="notep1">See Also:</p>
+See <a href="#CHDDIHHI">Section 10.5, "Customizing a Logical Standby Database"</a> for more information about how to identify problematic pageouts and perform corrective actions</div>
+</div>
+<!-- class="sect3" -->
+<a id="CHDHCHDB"></a>
+<div id="SBYDB4808" class="sect3"><!-- infolevel="all" infotype="General" -->
+<h4 class="sect3"><span class="secnum">10.1.1.3</span> Restart Considerations<a id="sthref739"></a><a id="sthref740"></a></h4>
+<p>Modifications made to the logical standby database do not become persistent until the commit record of the transaction is mined from the redo log files and applied to the logical standby database. Thus, every time SQL Apply is stopped, whether as a result of a user directive or because of a system failure, SQL Apply must go back and mine the earliest uncommitted transaction again.</p>
+<p>In cases where a transaction does little work but remains open for a long period of time, restarting SQL Apply from the start could be prohibitively costly because SQL Apply would have to mine a large number of archived redo log files again, just to read the redo data for a few uncommitted transactions. To mitigate this, SQL Apply periodically checkpoints old uncommitted data. The SCN at which the checkpoint is taken is reflected in the <code>RESTART_SCN</code> column of <a id="sthref741"></a><a id="sthref742"></a><code>V$LOGSTDBY_PROGRESS</code> view. Upon restarting, SQL Apply starts mining redo records that are generated at an SCN greater than value shown by the <code>RESTART_SCN</code> column. Archived redo log files that are not needed for restart are automatically deleted by SQL Apply.</p>
+<p>Certain workloads, such as large DDL transactions, parallel DML statements (PDML)<a id="sthref743"></a><a id="sthref744"></a>, and direct-path loads, will prevent the <code>RESTART_SCN</code> from advancing for the duration of the workload.</p>
+</div>
+<!-- class="sect3" -->
+<a id="CHDEGHBI"></a>
+<div id="SBYDB4809" class="sect3"><!-- infolevel="all" infotype="General" -->
+<h4 class="sect3"><span class="secnum">10.1.1.4</span> DML Apply Considerations<a id="sthref745"></a><a id="sthref746"></a></h4>
+<p>SQL Apply has the following characteristics when applying DML transactions that affect the <a id="sthref747"></a><a id="sthref748"></a><a id="sthref749"></a>throughput and latency on the logical standby database:</p>
+<ul>
+<li>
+<p>Batch updates<a id="sthref750"></a><a id="sthref751"></a> or deletes done on the primary database, where a single statement results in multiple rows being modified, are applied as individual row modifications on the logical standby database. Thus, it is imperative for each maintained table to have a unique<a id="sthref752"></a><a id="sthref753"></a><a id="sthref754"></a> index or a primary key. See <a href="create_ls.htm#i77026">Section 4.1.2, "Ensure Table Rows in the Primary Database Can Be Uniquely Identified"</a> for more information.</p>
+</li>
+<li>
+<p><a id="sthref755"></a>Direct path inserts performed on the primary database are applied using a conventional <code>INSERT</code> statement on the logical standby database.</p>
+</li>
+<li>
+<p><a id="sthref756"></a><a id="sthref757"></a>Parallel DML (PDML) transactions are not executed in parallel on the logical standby database.</p>
+</li>
+</ul>
+</div>
+<!-- class="sect3" -->
+<a id="CHDCAIIF"></a>
+<div id="SBYDB4810" class="sect3"><!-- infolevel="all" infotype="General" -->
+<h4 class="sect3"><span class="secnum">10.1.1.5</span> DDL Apply Considerations<a id="sthref758"></a><a id="sthref759"></a><a id="sthref760"></a></h4>
+<p>SQL Apply has the following characteristics when applying DDL transactions that affect the thr<a id="sthref761"></a><a id="sthref762"></a><a id="sthref763"></a>oughput and latency on the logical standby database:</p>
+<ul>
+<li>
+<p><a id="sthref764"></a><a id="sthref765"></a>DDL transactions are applied serially on the logical standby database. Thus, DDL transactions applied concurrently on the primary database are applied one at a time on the logical standby database.</p>
+</li>
+<li>
+<p><a id="sthref766"></a><a id="sthref767"></a><code>CREATE TABLE AS SELECT</code> (CTAS) statements are executed such that the DML activities (that are part of the CTAS statement) are suppressed on the logical standby database. The rows inserted in the newly created table as part of the CTAS statement are mined from the redo log files and applied to the logical standby database using <code>INSERT</code> statements.</p>
+</li>
+<li>
+<p>SQL Apply reissues the DDL that was performed at the primary database, and ensures that DMLs that occur within the same transaction on the same object that is the target of the DDL operation are not replicated at the logical standby database. Thus, the following two cases will cause the primary and standby sites to diverge from each other:</p>
+<ul>
+<li>
+<p>The DDL contains a non-literal value that is derived from the state at the primary database. An example of such a DDL is:</p>
+<pre>
+ALTER TABLE hr.employees ADD (start_date date default sysdate);
+</pre>
+<p>Because SQL Apply will reissue the same DDL at the logical standby, the function <code>sysdate()</code> will be reevaluated at the logical standby. Thus, the column <code>start_date</code> will be created with a different default value than at the primary database.</p>
+</li>
+<li>
+<p>The DDL fires DML triggers defined on the target table. Since the triggered DMLs occur in the same transaction as the DDL, and operate on the table that is the target of the DDL, these triggered DMLs will not be replicated at the logical standby.</p>
+<p>For example, assume you create a table as follows:</p>
+<pre>
+ create table HR.TEMP_EMPLOYEES (
+ emp_id       number primary key,
+ first_name   varchar2(64),
+ last_name    varchar2(64),
+ modify_date  timestamp);
+</pre>
+<p>Assume you then create a trigger on the table such that any time the table is updated the <code>modify_date</code> is updated to reflect the time of change:</p>
+<pre>
+ CREATE OR REPLACE TRIGGER TRG_TEST_MOD_DT  BEFORE UPDATE ON HR.TEST_EMPLOYEES
+ REFERENCING  
+ NEW  AS NEW_ROW  FOR EACH ROW
+ BEGIN  
+ :NEW_ROW.MODIFY_DATE:= SYSTIMESTAMP;  
+ END;
+/
+</pre>
+<p>This table will be maintained correctly under the usual DML/DDL workload. However if you add a column with the default value to the table, the <code>ADD COLUMN</code> DDL fires this update trigger and changes the <code>MODIFY_DATE</code> column of all rows in the table to a new timestamp. These changes to the <code>MODIFY_DATE</code> column are not replicated at the logical standby database. Subsequent DMLs to the table will stop SQL Apply because the <code>MODIFY_DATE</code> column data recorded in the redo stream will not match the data that exists at the logical standby database.</p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<!-- class="sect3" -->
+<a id="BEIHBACE"></a>
+<div id="SBYDB4811" class="sect3"><!-- infolevel="all" infotype="General" -->
+<h4 class="sect3"><span class="secnum">10.1.1.6</span> Password Verification Functions</h4>
+<p>Password verification functions that check for the complexity of passwords must be created in the <code>SYS</code> schema. Because SQL Apply does not replicate objects created in the <code>SYS</code> schema, such verification functions will not be replicated to the logical standby database. You must create the password verification function manually at the logical standby database, and associate it with the appropriate profiles.</p>
+</div>
+<!-- class="sect3" --></div>
+<!-- class="sect2" --></div>
+<!-- class="sect1" -->
+<a id="CHDGFGHG"></a>
+<div id="SBYDB4812" class="sect1"><!-- infolevel="all" infotype="General" -->
+<h2 class="sect1"><span class="secnum">10.2</span> Controlling User Access to Tables in a Logical Standby Database</h2>
+<p>The SQL <code>ALTER DATABASE GUARD</code> statement<a id="sthref768"></a><a id="sthref769"></a> controls user access to tables in a logical standby database. The database guard is set to <code>ALL</code> by default on a logical standby database.</p>
+<p>The <code>ALTER DATABASE GUARD</code> statement allows the following keywords:</p>
+<ul>
+<li>
+<p><code>ALL</code></p>
+<p>Specify ALL to prevent all users, other than SYS, from making changes to any data in the logical standby database.</p>
+</li>
+<li>
+<p><code>STANDBY</code></p>
+<p>Specify STANDBY to prevent all users, other than SYS, from making DML and DDL changes to any table or sequence being maintained through SQL Apply.</p>
+</li>
+<li>
+<p><code>NONE</code></p>
+<p>Specify NONE if you want typical security for all data in the database.</p>
+</li>
+</ul>
+<p>For example, use the following statement to enable users to modify tables not maintained by SQL Apply:</p>
+<pre>
+SQL&gt; ALTER DATABASE GUARD STANDBY;
+</pre>
+<p>Privileged users can temporarily turn the database guard off and on for the current session using the <code>ALTER SESSION DISABLE GUARD</code> and <code>ALTER SESSION ENABLE GUARD</code> statements, respectively. This statement replaces the <code>DBMS_LOGSTDBY.GUARD_BYPASS</code> PL/SQL procedure that performed the same function in Oracle9i. The <code>ALTER SESSION [ENABLE|DISABLE] GUARD</code> statement is useful when you want to temporarily disable the database guard to make changes to the database, as described in <a href="#i1045623">Section 10.5.4</a>.</p>
+<div class="infobox-note">
+<p class="notep1">Note:</p>
+Be careful not to let the primary and logical standby databases diverge while the database guard is disabled.</div>
+</div>
+<!-- class="sect1" -->
+<a id="CHDEFEFC"></a>
+<div id="SBYDB4813" class="sect1"><!-- infolevel="all" infotype="General" -->
+<h2 class="sect1"><span class="secnum">10.3</span> Views Related to Managing and Monitoring a Logical Standby Database</h2>
+<p>The following performance views monitor the behavior of SQL Apply maintaining a logical standby database. The following sections describe the key views that can be used to monitor a logical standby database:</p>
+<ul>
+<li>
+<p><a href="#CHDBFGBB">DBA_LOGSTDBY_EVENTS View</a></p>
+</li>
+<li>
+<p><a href="#CHDCABAA">DBA_LOGSTDBY_LOG View</a></p>
+</li>
+<li>
+<p><a href="#CHDIIGGF">V$DATAGUARD_STATS View</a></p>
+</li>
+<li>
+<p><a href="#CHDBHHJE">V$LOGSTDBY_PROCESS View</a></p>
+</li>
+<li>
+<p><a href="#CHDIIFBF">V$LOGSTDBY_PROGRESS View</a></p>
+</li>
+<li>
+<p><a href="#CHDJCCEA">V$LOGSTDBY_STATE View</a></p>
+</li>
+<li>
+<p><a href="#CHDDAIGH">V$LOGSTDBY_STATS View</a></p>
+</li>
+</ul>
+<div class="infoboxnotealso">
+<p class="notep1">See Also:</p>
+<a class="olink REFRN" href="../e40402/toc.htm"><span class="italic">Oracle Database Reference</span></a> for complete reference information about views</div>
+<a id="CHDBFGBB"></a>
+<div id="SBYDB4814" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.3.1</span> DBA_LOGSTDBY_EVENTS View</h3>
+<p>The <code>DBA_LOGSTDBY_EVENTS</code><a id="sthref770"></a><a id="sthref771"></a> view records interesting events that occurred during the operation of SQL Apply. By default, the view records the most recent 10,000 events. However, you can change the number of recorded events by calling <code>DBMS_LOGSTDBY.APPLY_SET()</code> PL/SQL procedure. If SQL Apply should stop unexpectedly, the reason for the problem is also recorded in this view.</p>
+<div class="infobox-note">
+<p class="notep1">Note:</p>
+Errors that cause SQL Apply to stop are recorded in the events table These events are put into the <code>ALERT.LOG</code> file as well, with the <code>LOGSTDBY</code> keyword included in the text. When querying the view, select the columns in order by <code>EVENT_TIME_STAMP</code>, <code>COMMIT_SCN</code>, and <code>CURRENT_SCN</code> to ensure the desired ordering of events.</div>
+<p>The view can be customized to contain other information, such as which DDL transactions were applied and which were skipped. For example:</p>
+<pre>
+SQL&gt; ALTER SESSION SET NLS_DATE_FORMAT  = 'DD-MON-YY HH24:MI:SS';
+Session altered.
+SQL&gt; COLUMN STATUS FORMAT A60
+SQL&gt; SELECT EVENT_TIME, STATUS, EVENT FROM DBA_LOGSTDBY_EVENTS -
+&gt; ORDER BY EVENT_TIMESTAMP, COMMIT_SCN, CURRENT_SCN;
+
+EVENT_TIME         STATUS
+------------------------------------------------------------------------------
+EVENT
+-------------------------------------------------------------------------------
+23-JUL-02 18:20:12 ORA-16111: log mining and apply setting up
+23-JUL-02 18:25:12 ORA-16128: User initiated shut down successfully completed
+23-JUL-02 18:27:12 ORA-16112: log mining and apply stopping
+23-JUL-02 18:55:12 ORA-16128: User initiated shut down successfully completed
+23-JUL-02 18:57:09 ORA-16111: log mining and apply setting up
+23-JUL-02 20:21:47 ORA-16204: DDL successfully applied
+create table hr.test_emp (empno number, ename varchar2(64))
+23-JUL-02 20:22:55 ORA-16205: DDL skipped due to skip setting 
+create database link link_to_boston connect to system identified by change_on_inst
+7 rows selected.
+</pre>
+<p>This query shows that SQL Apply was started and stopped a few times. It also shows what DDL was applied and skipped.</p>
+</div>
+<!-- class="sect2" -->
+<a id="CHDCABAA"></a>
+<div id="SBYDB4815" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.3.2</span> DBA_LOGSTDBY_LOG View</h3>
+<p>The <code>DBA_LOGSTDBY_LOG</code><a id="sthref772"></a><a id="sthref773"></a> view provides dynamic information about archived logs being processed by SQL Apply.</p>
+<p>For example:</p>
+<pre>
+SQL&gt; COLUMN DICT_BEGIN FORMAT A10;
+SQL&gt; SET NUMF 99999999;
+SQL&gt; SELECT FILE_NAME, SEQUENCE# AS SEQ#, FIRST_CHANGE# AS F_SCN#, -
+&gt;  NEXT_CHANGE# AS N_SCN#, TIMESTAMP, -
+&gt;  DICT_BEGIN AS BEG, DICT_END AS END, -
+&gt;  THREAD# AS THR#, APPLIED FROM DBA_LOGSTDBY_LOG -
+&gt;  ORDER BY SEQUENCE#;
+
+FILE_NAME                 SEQ# F_SCN    N_SCN TIMESTAM BEG END THR# APPLIED
+------------------------- ---- ------- ------- -------- --- --- --- ---------
+/oracle/dbs/hq_nyc_2.log  2     101579  101588 11:02:58 NO  NO  1     YES
+/oracle/dbs/hq_nyc_3.log  3     101588  142065 11:02:02 NO  NO  1     YES
+/oracle/dbs/hq_nyc_4.log  4     142065  142307 11:02:10 NO  NO  1     YES
+/oracle/dbs/hq_nyc_5.log  5     142307  142739 11:02:48 YES YES 1     YES
+/oracle/dbs/hq_nyc_6.log  6     142739  143973 12:02:10 NO  NO  1     YES
+/oracle/dbs/hq_nyc_7.log  7     143973  144042 01:02:11 NO  NO  1     YES
+/oracle/dbs/hq_nyc_8.log  8     144042  144051 01:02:01 NO  NO  1     YES
+/oracle/dbs/hq_nyc_9.log  9     144051  144054 01:02:16 NO  NO  1     YES
+/oracle/dbs/hq_nyc_10.log 10    144054  144057 01:02:21 NO  NO  1     YES
+/oracle/dbs/hq_nyc_11.log 11    144057  144060 01:02:26 NO  NO  1  CURRENT
+/oracle/dbs/hq_nyc_12.log 12    144060  144089 01:02:30 NO  NO  1  CURRENT
+/oracle/dbs/hq_nyc_13.log 13    144089  144147 01:02:41 NO  NO  1       NO
+</pre>
+<p>The <code>YES</code> entries in the <code>BEG</code> and <code>END</code> columns indicate that a LogMiner dictionary build starts at log file sequence number 5. The most recent archived redo log file is sequence number 13, and it was received at the logical standby database at 01:02:41.The <code>APPLIED</code> column indicates that SQL Apply has applied all redo before SCN 144057. Since transactions can span multiple archived log files, multiple archived log files may show the value <code>CURRENT</code> in the <code>APPLIED</code> column.</p>
+</div>
+<!-- class="sect2" -->
+<a id="CHDIIGGF"></a>
+<div id="SBYDB4816" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.3.3</span> V$DATAGUARD_STATS View<a id="sthref774"></a><a id="sthref775"></a><a id="sthref776"></a></h3>
+<p>This view provides information related to the failover characteristics of the logical standby database, including:</p>
+<ul>
+<li>
+<p>The time to failover (<code>apply finish time</code>)</p>
+</li>
+<li>
+<p>How current is the committed data in the logical standby database (<code>apply lag</code>)</p>
+</li>
+<li>
+<p>What the potential data loss will be in the event of a disaster (<code>transport lag</code>).</p>
+</li>
+</ul>
+<p>For example:</p>
+<pre>
+SQL&gt; COL NAME FORMAT A20
+SQL&gt; COL VALUE FORMAT A12
+SQL&gt; COL UNIT FORMAT A30
+SQL&gt; SELECT NAME, VALUE, UNIT FROM V$DATAGUARD_STATS;
+ 
+NAME                 VALUE        UNIT
+-------------------- ------------ ------------------------------
+apply finish time    +00 00:00:00 day(2) to second(1) interval
+apply lag            +00 00:00:00 day(2) to second(0) interval
+transport lag        +00 00:00:00 day(2) to second(0) interval
+</pre>
+<p>This output is from a logical standby database that has received and applied all redo generated from the primary database.</p>
+</div>
+<!-- class="sect2" -->
+<a id="CHDBHHJE"></a>
+<div id="SBYDB4817" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.3.4</span> V$LOGSTDBY_PROCESS<a id="sthref777"></a><a id="sthref778"></a> View</h3>
+<p>This view provides information about the current state of the various processes involved with SQL Apply, including;</p>
+<ul>
+<li>
+<p>Identifying information (<code>sid</code> | <code>serial#</code> | <code>spid</code>)</p>
+</li>
+<li>
+<p>SQL Apply process: <code>COORDINATOR</code>, <code>READER</code>, <code>BUILDER</code>, <code>PREPARER</code>, <code>ANALYZER</code>, or <code>APPLIER</code> (<code>type</code>)</p>
+</li>
+<li>
+<p>Status of the process's current activity (<code>status_code</code> | <code>status</code>)</p>
+</li>
+<li>
+<p>Highest redo record processed by this process (<code>high_scn</code>)</p>
+</li>
+</ul>
+<p>For example:</p>
+<pre>
+SQL&gt; COLUMN SERIAL# FORMAT 9999
+SQL&gt; COLUMN SID FORMAT 9999
+SQL&gt; SELECT SID, SERIAL#, SPID, TYPE, HIGH_SCN FROM V$LOGSTDBY_PROCESS;
+ 
+  SID   SERIAL#   SPID         TYPE            HIGH_SCN
+  ----- -------   ----------- ---------------- ----------
+   48        6    11074        COORDINATOR     7178242899
+   56       56    10858        READER          7178243497
+   46        1    10860        BUILDER         7178242901
+   45        1    10862        PREPARER        7178243295
+   37        1    10864        ANALYZER        7178242900
+   36        1    10866        APPLIER         7178239467
+   35        3    10868        APPLIER         7178239463
+   34        7    10870        APPLIER         7178239461
+   33        1    10872        APPLIER         7178239472
+ 
+9 rows selected.
+</pre>
+<p>The <code>HIGH_SCN</code> column shows that the reader process is ahead of all other processes, and the <code>PREPARER</code> and <code>BUILDER</code> process ahead of the rest.</p>
+<pre>
+SQL&gt; COLUMN STATUS FORMAT A40
+SQL&gt; SELECT TYPE, STATUS_CODE, STATUS FROM V$LOGSTDBY_PROCESS<a id="sthref779"></a>;
+ 
+TYPE             STATUS_CODE STATUS
+---------------- ----------- -----------------------------------------
+COORDINATOR            16117 ORA-16117: processing
+READER                 16127 ORA-16127: stalled waiting for additional
+                             transactions to be applied
+BUILDER                16116 ORA-16116: no work available
+PREPARER               16116 ORA-16117: processing
+ANALYZER               16120 ORA-16120: dependencies being computed for
+                             transaction at SCN 0x0001.abdb440a
+APPLIER                16124 ORA-16124: transaction 1 13 1427 is waiting
+                             on another transaction
+APPLIER                16121 ORA-16121: applying transaction with commit
+                             SCN 0x0001.abdb4390
+APPLIER                16123 ORA-16123: transaction 1 23  1231 is waiting
+                             for commit approval
+APPLIER                16116 ORA-16116: no work available
+</pre>
+<p>The output shows a snapshot of SQL Apply running. On the mining side, the <code>READER</code> process is waiting for additional memory to become available before it can read more, the <code>PREPARER</code> process is processing redo records, and the <code>BUILDER</code> process has no work available. On the apply side, the <code>COORDINATOR</code> is assigning more transactions to <code>APPLIER</code> processes, the <code>ANALYZER</code> is computing dependencies at SCN 7178241034, one <code>APPLIER</code> has no work available, while two have outstanding dependencies that are not yet satisfied.</p>
+<div class="infoboxnotealso">
+<p class="notep1">See Also:</p>
+<a href="#CHDGEGEH">Section 10.4.1, "Monitoring SQL Apply Progress"</a> for example output</div>
+</div>
+<!-- class="sect2" -->
+<a id="CHDIIFBF"></a>
+<div id="SBYDB4818" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.3.5</span> V$LOGSTDBY_PROGRESS<a id="sthref780"></a><a id="sthref781"></a><a id="sthref782"></a> View</h3>
+<p>This view provides detailed information regarding progress made by SQL Apply, including:</p>
+<ul>
+<li>
+<p>SCN and time at which all transactions that have been committed on the primary database have been applied to the logical standby database (<code>applied_scn</code>, <code>applied_time</code>)</p>
+</li>
+<li>
+<p>SCN and time at which SQL Apply would begin reading redo records (<code>restart_scn</code>, <code>restart_time</code>) on restart</p>
+</li>
+<li>
+<p>SCN and time of the latest redo record received on the logical standby database (<code>latest_scn</code>, <code>latest_time</code>)</p>
+</li>
+<li>
+<p>SCN and time of the latest record processed by the <code>BUILDER</code> process (<code>mining_scn</code>, <code>mining_time</code>)</p>
+</li>
+</ul>
+<p>For example:</p>
+<pre>
+SQL&gt; SELECT APPLIED_SCN, LATEST_SCN, MINING_SCN, RESTART_SCN -
+&gt; FROM V$LOGSTDBY_PROGRESS;
+ 
+APPLIED_SCN  LATEST_SCN MINING_SCN RESTART_SCN
+----------- ----------- ---------- -----------
+ 7178240496  7178240507 7178240507  7178219805
+</pre>
+<p>According to the output:</p>
+<ul>
+<li>
+<p>SQL Apply has applied all transactions committed on or before SCN of 7178240496</p>
+</li>
+<li>
+<p>The latest redo record received at the logical standby database was generated at SCN 7178240507</p>
+</li>
+<li>
+<p>The mining component has processed all redo records generate on or before SCN 7178240507</p>
+</li>
+<li>
+<p>If SQL Apply stops and restarts for any reason, it will start mining redo records generated on or after SCN 7178219805</p>
+</li>
+</ul>
+<pre>
+SQL&gt; ALTER SESSION SET NLS_DATE_FORMAT='yy-mm-dd hh24:mi:ss';
+Session altered
+ 
+SQL&gt; SELECT APPLIED_TIME, LATEST_TIME, MINING_TIME, RESTART_TIME - 
+&gt; FROM V$LOGSTDBY_PROGRESS;
+ 
+APPLIED_TIME      LATEST_TIME       MINING_TIME       RESTART_TIME     
+----------------- ----------------- ----------------- -----------------
+05-05-12 10:38:21 05-05-12 10:41:53 05-05-12 10:41:21 05-05-12 10:09:30
+</pre>
+<p>According to the output:</p>
+<ul>
+<li>
+<p>SQL Apply has applied all transactions committed on or before the time 05-05-12 10:38:21 (<code>APPLIED_TIME</code>)</p>
+</li>
+<li>
+<p>The last redo was generated at time 05-05-12 10:41:53 at the primary database (<code>LATEST_TIME</code>)</p>
+</li>
+<li>
+<p>The mining engine has processed all redo records generated on or before 05-05-12 10:41:21 (<code>MINING_TIME</code>)</p>
+</li>
+<li>
+<p>In the event of a restart, SQL Apply will start mining redo records generated after the time 05-05-12 10:09:30</p>
+</li>
+</ul>
+<div class="infoboxnotealso">
+<p class="notep1">See Also:</p>
+<a href="#CHDGEGEH">Section 10.4.1, "Monitoring SQL Apply Progress"</a> for example output</div>
+</div>
+<!-- class="sect2" -->
+<a id="CHDJCCEA"></a>
+<div id="SBYDB4819" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.3.6</span> V$LOGSTDBY_STATE<a id="sthref783"></a><a id="sthref784"></a><a id="sthref785"></a> View</h3>
+<p>This view provides a synopsis of the current state of SQL Apply, including:</p>
+<ul>
+<li>
+<p>The DBID of the primary database (<code>primary_dbid</code>).</p>
+</li>
+<li>
+<p>The LogMiner session ID allocated to SQL Apply (<code>session_id</code>).</p>
+</li>
+<li>
+<p>Whether or not SQL Apply is applying in real time (<code>realtime_apply</code>).</p>
+</li>
+</ul>
+<p>For example:</p>
+<pre>
+SQL&gt; COLUMN REALTIME_APPLY FORMAT a15
+SQL&gt; COLUMN STATE FORMAT a16
+SQL&gt; SELECT * FROM V$LOGSTDBY_STATE;
+
+PRIMARY_DBID SESSION_ID REALTIME_APPLY  STATE
+------------ ---------- --------------- ----------------
+  1562626987          1 Y               APPLYING
+</pre>
+<p>The output shows that SQL Apply is running in the real-time apply mode and is currently applying redo data received from the primary database, the primary database's <code>DBID</code> is 1562626987 and the LogMiner session identifier associated the SQL Apply session is 1.</p>
+<div class="infoboxnotealso">
+<p class="notep1">See Also:</p>
+<a href="#CHDGEGEH">Section 10.4.1, "Monitoring SQL Apply Progress"</a> for example output</div>
+</div>
+<!-- class="sect2" -->
+<a id="CHDDAIGH"></a>
+<div id="SBYDB4820" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.3.7</span> V$LOGSTDBY_STATS<a id="sthref786"></a><a id="sthref787"></a><a id="sthref788"></a><a id="sthref789"></a> View</h3>
+<p>The <code>V$LOGSTDBY_STATS</code> view displays statistics, current state, and status information related to SQL Apply. No rows are returned from this view when SQL Apply is not running. This view is only meaningful in the context of a logical standby database.</p>
+<p>For example:</p>
+<pre>
+ SQL&gt; ALTER SESSION SET NLS_DATE_FORMAT='dd-mm-yyyy hh24:mi:ss';
+ Session altered
+
+ SQL&gt; SELECT SUBSTR(name, 1, 40) AS NAME, SUBSTR(value,1,32) AS VALUE FROM V$LOGSTDBY_STATS;
+ 
+ NAME                                     VALUE
+ ---------------------------------------- --------------------------------
+ logminer session id                      1
+ number of preparers                      1
+ number of appliers                       5
+ server processes in use                  9
+ maximum SGA for LCR cache (MB)           30
+ maximum events recorded                  10000
+ preserve commit order                    TRUE
+ transaction consistency                  FULL
+ record skipped errors                    Y
+ record skipped DDLs                      Y
+ record applied DDLs                      N
+ record unsupported operations            N
+ realtime apply                           Y
+ apply delay (minutes)                    0
+ coordinator state                        APPLYING
+ coordinator startup time                 19-06-2007 09:55:47
+ coordinator uptime (seconds)             3593
+ txns received from logminer              56
+ txns assigned to apply                   23
+ txns applied                             22
+ txns discarded during restart            33
+ large txns waiting to be assigned        2
+ rolled back txns mined                   4
+ DDL txns mined                           40
+ CTAS txns mined                          0
+ bytes of redo mined                      60164040
+ bytes paged out                          0
+ pageout time (seconds)                   0
+ bytes checkpointed                       4845
+ checkpoint time (seconds)                0
+ system idle time (seconds)               2921
+ standby redo logs mined                  0
+ archived logs mined                      5
+ gap fetched logs mined                   0
+ standby redo log reuse detected          1
+ logfile open failures                    0
+ current logfile wait (seconds)           0
+ total logfile wait (seconds)             2910
+ thread enable mined                      0
+ thread disable mined                     0
+ .
+ 40 rows selected. 
+</pre></div>
+<!-- class="sect2" --></div>
+<!-- class="sect1" -->
+<a id="CHDGBCGI"></a>
+<div id="SBYDB4821" class="sect1"><!-- infolevel="all" infotype="General" -->
+<h2 class="sect1"><span class="secnum">10.4</span> Monitoring a Logical Standby Database</h2>
+<p>This section contains the following topics:</p>
+<ul>
+<li>
+<p><a href="#CHDGEGEH">Monitoring SQL Apply Progress</a></p>
+</li>
+<li>
+<p><a href="#CHDDGEBB">Automatic Deletion of Log Files</a></p>
+</li>
+</ul>
+<a id="CHDGEGEH"></a>
+<div id="SBYDB4822" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.4.1</span> Monitoring SQL Apply Progress</h3>
+<p><a id="sthref790"></a><a id="sthref791"></a>SQL Apply can be in any of six states of progress: initializing SQL Apply, waiting for dictionary logs, loading the LogMiner dictionary, applying (redo data), waiting for an archive gap to be resolved, and idle. <a href="#CHDJFHAG">Figure 10-2</a> shows the flow of these states.</p>
+<div id="SBYDB5043" class="figure">
+<p class="titleinfigure"><a id="CHDJFHAG"></a>Figure 10-2 Progress States During SQL Apply Processing</p>
+<img width="242" height="264" src="img/sbydb031.gif" alt="Description of Figure 10-2 follows" /><br />
+<a id="sthref792" href="img_text/sbydb031.htm">Description of "Figure 10-2 Progress States During SQL Apply Processing"</a><br />
+<br /></div>
+<!-- class="figure" -->
+<p>The following subsections describe each state in more detail.</p>
+<p class="subhead2"><a id="SBYDB5044"></a><a id="sthref793"></a><a id="sthref794"></a>Initializing State</p>
+<p>When you start SQL Apply by issuing an <code>ALTER DATABASE START LOGICAL STANDBY APPLY</code> statement, it goes into the <span class="italic">initializing</span> state.</p>
+<p>To determine the current state of SQL Apply, query the <code>V$LOGSTDBY_STATE</code> view<a id="sthref795"></a>. For example:</p>
+<pre>
+SQL&gt; SELECT SESSION_ID, STATE FROM V$LOGSTDBY_STATE;
+
+SESSION_ID    STATE
+----------    -------------
+1             INITIALIZING
+</pre>
+<p>The <code>SESSION_ID</code> column identifies the persistent LogMiner session created by SQL Apply to mine the archived redo log files generated by the primary database.</p>
+<p class="subhead2"><a id="SBYDB5045"></a>Waiting for Dictionary Logs</p>
+<p>The first time the SQL Apply is started, it needs to load the LogMiner dictionary captured in the redo log files. SQL Apply will stay in the <a id="sthref796"></a><code>WAITING FOR DICTIONARY LOGS</code> state until it has received all redo data required to load the LogMiner dictionary.</p>
+<p class="subhead2"><a id="SBYDB5046"></a>Loading Dictionary State</p>
+<p>This <a id="sthref797"></a><a id="sthref798"></a><span class="italic">loading dictionary</span> state can persist for a while. Loading the LogMiner dictionary on a large database can take a long time. Querying the <code>V$LOGSTDBY_STATE</code> view returns the following output when loading the dictionary:</p>
+<pre>
+SQL&gt; SELECT SESSION_ID, STATE FROM V$LOGSTDBY_STATE;
+
+SESSION_ID    STATE
+----------    ------------------
+1             LOADING DICTIONARY
+</pre>
+<p>Only the <code>COORDINATOR</code> process and the mining processes are spawned until the LogMiner dictionary is fully loaded. Therefore, if you query the <code>V$LOGSTDBY_PROCESS</code><a id="sthref799"></a> at this point, you will not see any of the <code>APPLIER</code> processes. For example:</p>
+<pre>
+SQL&gt; SELECT SID, SERIAL#, SPID, TYPE FROM V$LOGSTDBY_PROCESS;
+
+SID     SERIAL#     SPID       TYPE
+------  ---------   ---------  ---------------------
+47      3           11438      COORDINATOR
+50      7           11334      READER
+45      1           11336      BUILDER
+44      2           11338      PREPARER
+43      2           11340      PREPARER
+</pre>
+<p>You can get more detailed information about the progress in loading the dictionary by querying the <code>V$LOGMNR_DICTIONARY_LOAD</code> view. The dictionary load happens in three phases:</p>
+<ol>
+<li>
+<p>The relevant archived redo log files or standby redo logs files are mined to gather the redo changes relevant to load the LogMiner dictionary.</p>
+</li>
+<li>
+<p>The changes are processed and loaded in staging tables inside the database.</p>
+</li>
+<li>
+<p>The LogMiner dictionary tables are loaded by issuing a series of DDL statements.</p>
+</li>
+</ol>
+<p>For example:</p>
+<pre>
+SQL&gt; SELECT PERCENT_DONE, COMMAND -
+&gt; FROM V$LOGMNR_DICTIONARY_LOAD -
+&gt; WHERE SESSION_ID = (SELECT SESSION_ID FROM V$LOGSTDBY_STATE);
+
+PERCENT_DONE     COMMAND
+-------------    -------------------------------
+40               alter table SYSTEM.LOGMNR_CCOL$ exchange partition 
+                 P101 with table SYS.LOGMNRLT_101_CCOL$ excluding
+                 indexes without validation
+</pre>
+<p>If the <code>PERCENT_DONE</code> or the <code>COMMAND</code> column does not change for a long time, query the <code>V$SESSION_LONGOPS</code> view to monitor the progress of the DDL transaction in question.</p>
+<p class="subhead2"><a id="SBYDB5047"></a>Applying State<a id="sthref800"></a><a id="sthref801"></a></p>
+<p>In this state, SQL Apply has successfully loaded the initial snapshot of the LogMiner dictionary, and is currently applying redo data to the logical standby database.</p>
+<p>For detailed information about the SQL Apply progress, query the <code>V$LOGSTDBY_PROGRESS</code> view:</p>
+<pre>
+SQL&gt; ALTER SESSION SET NLS_DATE_FORMAT = 'DD-MON-YYYY HH24:MI:SS';
+SQL&gt; SELECT APPLIED_TIME, APPLIED_SCN, MINING_TIME, MINING_SCN -
+&gt; FROM V$LOGSTDBY_PROGRESS;
+
+APPLIED_TIME            APPLIED_SCN   MINING_TIME           MINING_SCN
+--------------------    -----------   --------------------  -----------
+10-JAN-2005 12:00:05    346791023     10-JAN-2005 12:10:05  3468810134
+</pre>
+<p>All committed transactions seen at or before <code>APPLIED_SCN</code> (or <code>APPLIED_TIME</code>) on the primary database have been applied to the logical standby database. The mining engine has processed all redo records generated at or before <code>MINING_SCN</code> (and <code>MINING_TIME</code>) on the primary database. At steady state, the value of <code>MINING_SCN</code> (and <code>MINING_TIME</code>) will always be ahead of <code>APPLIED_SCN</code> (and <code>APPLIED_TIME</code>).</p>
+<p class="subhead2"><a id="SBYDB5048"></a>Waiting On Gap State<a id="sthref802"></a><a id="sthref803"></a></p>
+<p>This state occurs when SQL Apply has mined and applied all available redo records, and is waiting for a new log file (or a missing log file) to be archived by the RFS process.</p>
+<pre>
+SQL&gt; SELECT STATUS FROM V$LOGSTDBY_PROCESS WHERE TYPE = 'READER';
+
+STATUS
+------------------------------------------------------------------------
+ORA-16240: waiting for log file (thread# 1, sequence# 99)
+</pre>
+<p class="subhead2"><a id="SBYDB5049"></a>Idle State<a id="sthref804"></a><a id="sthref805"></a></p>
+<p>SQL Apply enters this state once it has applied all redo generated by the primary database.</p>
+</div>
+<!-- class="sect2" -->
+<a id="CHDDGEBB"></a>
+<div id="SBYDB00810" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.4.2</span> Automatic Deletion of Log Files<a id="sthref806"></a><a id="sthref807"></a><a id="sthref808"></a><a id="sthref809"></a><a id="sthref810"></a></h3>
+<p>Foreign archived logs contain redo that was shipped from the primary database. There are two ways to store foreign archive logs:</p>
+<ul>
+<li>
+<p>In the fast recovery area</p>
+</li>
+<li>
+<p>In a directory outside of the fast recovery area</p>
+</li>
+</ul>
+<p>Foreign archived logs stored in the fast recovery area are always managed by SQL Apply. After all redo records contained in the log have been applied at the logical standby database, they are retained for the time period specified by the <code>DB_FLASHBACK_RETENTION_TARGET</code> parameter (or for 1440 minutes if <code>DB_FLASHBACK_RETENTION_TARGET</code> is not specified). You cannot override automatic management of foreign archived logs that are stored in the fast recovery area.</p>
+<p>Foreign archived logs that are not stored in fast recovery area are by default managed by SQL Apply. Under automatic management, foreign archived logs that are not stored in the fast recovery area are retained for the time period specified by the <code>LOG_AUTO_DEL_RETENTION_TARGET</code> parameter once all redo records contained in the log have been applied at the logical standby database. You can override automatic management of foreign archived logs not stored in fast recovery area by executing the following PL/SQL procedure:</p>
+<pre>
+SQL&gt; EXECUTE DBMS_LOGSTDBY.APPLY_SET('LOG_AUTO_DELETE', 'FALSE');
+</pre>
+<div class="infobox-note">
+<p class="notep1">Note:</p>
+Use the <code>DBMS_LOGTSDBY.APPLY_SET</code> procedure to set this parameter. If you do not specify <code>LOG_AUTO_DEL_RETENTION_TARGET</code> explicitly, it defaults to <code>DB_FLASHBACK_RETENTION_TARGET</code> set in the logical standby database, or to 1440 minutes in case <code>DB_FLASHBACK_RETENTION_TARGET</code> is not set.</div>
+<p>If you are overriding the default automatic log deletion capability, periodically perform the following steps to identify and delete archived redo log files that are no longer needed by SQL Apply:</p>
+<ol>
+<li>
+<p>To purge the logical standby session of metadata that is no longer needed, enter the following PL/SQL statement:</p>
+<pre>
+SQL&gt; EXECUTE DBMS_LOGSTDBY.PURGE_SESSION;
+</pre>
+<p>This statement also updates the <code>DBA_LOGMNR_PURGED_LOG</code> view that displays the archived redo log files that are no longer needed.</p>
+</li>
+<li>
+<p>Query the <code>DBA_LOGMNR_PURGED_LOG</code> view to list the archived redo log files that can be removed:</p>
+<pre>
+SQL&gt; SELECT * FROM DBA_LOGMNR_PURGED_LOG;
+
+   FILE_NAME
+   ------------------------------------
+   /boston/arc_dest/arc_1_40_509538672.log
+   /boston/arc_dest/arc_1_41_509538672.log
+   /boston/arc_dest/arc_1_42_509538672.log
+   /boston/arc_dest/arc_1_43_509538672.log
+   /boston/arc_dest/arc_1_44_509538672.log
+   /boston/arc_dest/arc_1_45_509538672.log
+   /boston/arc_dest/arc_1_46_509538672.log
+   /boston/arc_dest/arc_1_47_509538672.log
+</pre></li>
+<li>
+<p>Use an operating system-specific command to delete the archived redo log files listed by the query.</p>
+</li>
+</ol>
+</div>
+<!-- class="sect2" --></div>
+<!-- class="sect1" -->
+<a id="CHDDIHHI"></a>
+<div id="SBYDB4823" class="sect1"><!-- infolevel="all" infotype="General" -->
+<h2 class="sect1"><span class="secnum">10.5</span> Customizing a Logical Standby Database</h2>
+<p>This section contains the following topics:</p>
+<ul>
+<li>
+<p><a href="#CHDEEEDD">Customizing Logging of Events in the DBA_LOGSTDBY_EVENTS View</a></p>
+</li>
+<li>
+<p><a href="#CHDGBCJG">Using DBMS_LOGSTDBY.SKIP to Prevent Changes to Specific Schema Objects</a></p>
+</li>
+<li>
+<p><a href="#CHDCGBAJ">Setting up a Skip Handler for a DDL Statement</a></p>
+</li>
+<li>
+<p><a href="#i1045623">Modifying a Logical Standby Database</a></p>
+</li>
+<li>
+<p><a href="#i1016645">Adding or Re-Creating Tables On a Logical Standby Database</a></p>
+<div class="infoboxnotealso">
+<p class="notep1">See Also:</p>
+The <code>DBMS_LOGSTDBY</code> package in <a class="olink ARPLS363" href="../../appdev.112/e40758/d_lsbydb.htm#ARPLS363"><span class="italic">Oracle Database PL/SQL Packages and Types Reference</span></a></div>
+</li>
+</ul>
+<a id="CHDEEEDD"></a>
+<div id="SBYDB4824" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.5.1</span> Customizing Logging of Events in the DBA_LOGSTDBY_EVENTS View</h3>
+<p>The <code>DBA_LOGSTDBY_EVENTS</code> view can be thought of as a circular log containing the most recent interesting events that occurred in the context of SQL Apply. By default the last 10,000 events are remembered in the event view. You can change the number of events logged by invoking the <code>DBMS_LOGSTDBY.APPLY_SET</code> procedure. For example, to ensure that the last 100,000 events are recorded, you can issue the following statement:</p>
+<pre>
+SQL&gt; EXECUTE DBMS_LOGSTDBY.APPLY_SET ('MAX_EVENTS_RECORDED', '100000');
+</pre>
+<p>Errors that cause SQL Apply to stop are always recorded in the DBA_LOGSTDBY_EVENTS view (unless there is insufficient space in the <code>SYSTEM</code> tablespace). These events are always put into the alert file as well, with the keyword <code>LOGSTDBY</code> included in the text. When querying the view, select the columns in order by <code>EVENT_TIME</code>, <code>COMMIT_SCN</code>, and <code>CURRENT_SCN</code>. This ordering ensures a shutdown failure appears last in the view.</p>
+<p>The following examples show <code>DBMS_LOGSTDBY</code> subprograms that specify events to be recorded in the view.</p>
+<dl>
+<dd><a id="SBYDB5204"></a><a id="sthref811"></a></dd>
+<dt class="seghead">Example 1&nbsp;&nbsp;&nbsp;Determining If DDL Statements Have Been Applied</dt>
+<dd>
+<p>For example, to record applied DDL transactions to the <code>DBA_LOGSTDBY_EVENTS</code> view, issue the following statement:</p>
+<pre>
+SQL&gt; EXECUTE DBMS_LOGSTDBY.APPLY_SET ('RECORD_APPLIED_DDL', 'TRUE');
+</pre></dd>
+<dd><a id="SBYDB5205"></a><a id="sthref812"></a></dd>
+<dt class="seghead">Example 2&nbsp;&nbsp;&nbsp;Checking the <a id="sthref813"></a><a id="sthref814"></a><a id="sthref815"></a>DBA_LOGSTDBY_EVENTS View for Unsupported Operations</dt>
+<dd>
+<p>To capture information about transactions running on the primary database that will not be supported by a logical standby database, issue the following statements:</p>
+<pre>
+SQL&gt; ALTER DATABASE STOP LOGICAL STANDBY APPLY;SQL&gt; EXEC DBMS_LOGSTDBY.APPLY_SET('RECORD_UNSUPPORTED_OPERATIONS', 'TRUE');SQL&gt; ALTER DATABASE START LOGICAL STANDBY APPLY IMMEDIATE; 
+</pre>
+<p>Then, check the <code>DBA_LOGSTDBY_EVENTS</code> view for any unsupported operations. Usually, an operation on an unsupported table is silently ignored by SQL Apply. However, during rolling upgrade (while the standby database is at a higher version and mining redo generated by a lower versioned primary database), if you performed an unsupported operation on the primary database, the logical standby database may not be the one to which you want to perform a switchover. Data Guard will log at least one unsupported operation per table in the <code>DBA_LOGSTDBY_EVENTS</code> view. <a href="rollup.htm#BABGHIGF">Chapter 12, "Using SQL Apply to Upgrade the Oracle Database"</a> provides detailed information about rolling upgrades.</p>
+</dd>
+</dl>
+</div>
+<!-- class="sect2" -->
+<a id="CHDGBCJG"></a>
+<div id="SBYDB4825" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.5.2</span> Using DBMS_LOGSTDBY.SKIP to Prevent Changes to Specific Schema Objects</h3>
+<p>By default, all supported tables in the primary database are replicated in the logical standby database. You can change the default behavior by specifying rules to skip applying modifications to specific tables. For example, to omit changes to the <code>HR.EMPLOYEES</code> table, you can specify rules to prevent application of DML and DDL changes to the specific table. For example:</p>
+<ol>
+<li>
+<p>Stop SQL Apply:</p>
+<pre>
+SQL&gt; ALTER DATABASE STOP LOGICAL STANDBY APPLY;
+</pre></li>
+<li>
+<p>Register the <code>SKIP</code> rules:</p>
+<pre>
+SQL&gt; EXECUTE DBMS_LOGSTDBY.SKIP (stmt =&gt; 'DML', schema_name =&gt; 'HR', -
+&gt; object_name =&gt; 'EMPLOYEES');
+
+SQL&gt; EXECUTE DBMS_LOGSTDBY.SKIP (stmt =&gt; 'SCHEMA_DDL', schema_name =&gt; 'HR', -
+&gt; object_name =&gt; 'EMPLOYEES');
+</pre></li>
+<li>
+<p>Start SQL Apply:</p>
+<pre>
+SQL&gt; ALTER DATABASE START LOGICAL STANDBY APPLY IMMEDIATE;
+</pre></li>
+</ol>
+</div>
+<!-- class="sect2" -->
+<a id="CHDCGBAJ"></a>
+<div id="SBYDB4826" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.5.3</span> Setting up a Skip Handler for a DDL Statement<a id="sthref816"></a><a id="sthref817"></a></h3>
+<p>You can create a procedure to intercept certain DDL statements and replace the original DDL statement with a different one. For example, if the file system organization in the logical standby database is different than that in the primary database, you can write a <code>DBMS_LOGSTDBY.SKIP</code> procedure to transparently handle DDL transactions with <a id="sthref818"></a><a id="sthref819"></a>file specifications.</p>
+<p>The following procedure can handle different file system organization between the primary database and standby database, as long as you use a specific naming convention for your file-specification string.</p>
+<ol>
+<li>
+<p>Create the skip procedure to handle tablespace DDL transactions:</p>
+<pre>
+CREATE OR REPLACE PROCEDURE SYS.HANDLE_TBS_DDL ( 
+  OLD_STMT  IN  VARCHAR2, 
+  STMT_TYP  IN  VARCHAR2, 
+  SCHEMA    IN  VARCHAR2, 
+  NAME      IN  VARCHAR2, 
+  XIDUSN    IN  NUMBER, 
+  XIDSLT    IN  NUMBER, 
+  XIDSQN    IN  NUMBER, 
+  ACTION    OUT NUMBER, 
+  NEW_STMT  OUT VARCHAR2 
+) AS 
+BEGIN 
+  
+-- All primary file specification that contains a directory 
+-- /usr/orcl/primary/dbs 
+-- should go to /usr/orcl/stdby directory specification
+ 
+ 
+  NEW_STMT := REPLACE(OLD_STMT, 
+                     '/usr/orcl/primary/dbs', 
+                     '/usr/orcl/stdby');
+ 
+  ACTION := DBMS_LOGSTDBY.SKIP_ACTION_REPLACE;
+ 
+EXCEPTION
+  WHEN OTHERS THEN
+    ACTION := DBMS_LOGSTDBY.SKIP_ACTION_ERROR;
+    NEW_STMT := NULL;
+END HANDLE_TBS_DDL; 
+</pre></li>
+<li>
+<p>Stop SQL Apply:</p>
+<pre>
+SQL&gt; ALTER DATABASE STOP LOGICAL STANDBY APPLY;
+</pre></li>
+<li>
+<p>Register the skip procedure with SQL Apply:</p>
+<pre>
+SQL&gt; EXECUTE DBMS_LOGSTDBY.SKIP (stmt =&gt; 'TABLESPACE', -
+&gt; proc_name =&gt; 'sys.handle_tbs_ddl');
+</pre></li>
+<li>
+<p>Start SQL Apply:</p>
+<pre>
+SQL&gt; ALTER DATABASE START LOGICAL STANDBY APPLY IMMEDIATE;
+</pre></li>
+</ol>
+</div>
+<!-- class="sect2" -->
+<a id="i1045623"></a>
+<div id="SBYDB4827" class="sect2">
+<h3 class="sect2"><span class="secnum">10.5.4</span> <a id="sthref820"></a>Modifying a Logical Standby Database</h3>
+<p>Logical standby databases can be used for reporting activities, even while SQL statements are being applied. The <a id="sthref821"></a><span class="italic">database guard</span> controls user access to tables in a logical standby database, and the <code>ALTER SESSION DISABLE GUARD</code> statement is used to bypass the database guard and allow modifications to the tables in the logical standby database.</p>
+<div class="infobox-note">
+<p class="notep1">Note:</p>
+To use a logical standby database to host other applications that process data being replicated from the primary database while creating other tables of their own, the database guard must be set to <code>STANDBY</code>. For such applications to work seamlessly, make sure that you are running with <code>PRESERVE_COMMIT_ORDER</code> set to <code>TRUE</code> (the default setting for SQL Apply). (See <a class="olink ARPLS" href="../../appdev.112/e40758/toc.htm"><span class="italic">Oracle Database PL/SQL Packages and Types Reference</span></a> for information about the <code>PRESERVE_COMMIT_ORDER</code> parameter in the <code>DBMS_LOGSTDBY</code> PL/SQL package.)
+<p>Issue the following SQL statement to set the database guard to <code>STANDBY</code>:</p>
+<pre>
+SQL&gt; ALTER DATABASE GUARD STANDBY;
+</pre>
+<p>Under this guard setting, tables being replicated from the primary database are protected from user modifications, but tables created on the standby database can be modified by the applications running on the logical standby.</p>
+</div>
+<p>By default, a logical standby database operates with the database guard set to <code>ALL</code>, which is its most restrictive setting, and does not allow any user changes to be performed to the database. You can override the <a id="sthref822"></a><a id="sthref823"></a><a id="sthref824"></a>database guard to allow changes to the logical standby database by executing the <code>ALTER SESSION DISABLE GUARD</code> statement. Privileged users can issue this statement to turn the database guard off for the current session.</p>
+<p>The following sections provide some examples. The discussions in these sections assume that the database guard is set to <code>ALL</code> or <code>STANDBY</code>.</p>
+<a id="i1019533"></a>
+<div id="SBYDB4828" class="sect3">
+<h4 class="sect3"><span class="secnum">10.5.4.1</span> Performing DDL on a Logical Standby Database</h4>
+<p>This section describes how to <a id="sthref825"></a><a id="sthref826"></a><a id="sthref827"></a>add a constraint to a table maintained through SQL Apply.</p>
+<p>By default, only accounts with <code>SYS</code> privileges can modify the database while the database guard is set to <code>ALL</code> or <code>STANDBY</code>. If you are logged in as <code>SYSTEM</code> or another privileged account, you will not be able to issue DDL statements on the logical standby database without first bypassing the database guard for the session.</p>
+<p>The following example shows how to stop SQL Apply, bypass the database guard, execute SQL statements on the logical standby database, and then reenable the guard. In this example, a soundex index is added to the surname column of <code>SCOTT.EMP</code> in order to speed up partial match queries. A soundex index could be prohibitive to maintain on the primary server.</p>
+<pre>
+SQL&gt; ALTER DATABASE STOP LOGICAL STANDBY APPLY;
+Database altered.
+
+SQL&gt; ALTER SESSION DISABLE GUARD;
+PL/SQL procedure successfully completed.
+
+SQL&gt; CREATE INDEX EMP_SOUNDEX ON SCOTT.EMP(SOUNDEX(ENAME));
+Table altered.
+
+SQL&gt; ALTER SESSION ENABLE GUARD;
+PL/SQL procedure successfully completed.
+
+SQL&gt; ALTER DATABASE START LOGICAL STANDBY APPLY IMMEDIATE;
+Database altered.
+
+SQL&gt; SELECT ENAME,MGR FROM SCOTT.EMP WHERE SOUNDEX(ENAME) = SOUNDEX('CLARKE');
+
+ENAME            MGR
+----------       ----------
+CLARK             7839
+</pre>
+<p>Oracle recommends that you do not perform DML operations on tables maintained by SQL Apply while the database guard bypass is enabled. This will introduce deviations between the primary and standby databases that will make it impossible for the logical standby database to be maintained.</p>
+</div>
+<!-- class="sect3" -->
+<a id="i1019534"></a>
+<div id="SBYDB4829" class="sect3">
+<h4 class="sect3"><span class="secnum">10.5.4.2</span> Modifying Tables That Are Not Maintained by SQL Apply</h4>
+<p>Sometimes, a reporting application must collect summary results and store them temporarily or track the number of times a report was run. Although the main purpose of the application is to perform reporting activities, the application might need to issue DML (insert, update, and delete) operations on a logical standby database. It might even need to create or drop tables.</p>
+<p>You can set up the database guard to allow reporting operations to modify data as long as the data is not being maintained through SQL Apply. To do this, you must:</p>
+<ul>
+<li>
+<p>Specify the set of tables on the logical standby database to which an application can write data by executing the <code>DBMS_LOGSTDBY.SKIP</code> procedure. Skipped tables are not maintained through SQL Apply.</p>
+</li>
+<li>
+<p>Set the database guard to protect only standby tables.</p>
+</li>
+</ul>
+<p>In the following example, it is assumed that the tables to which the report is writing are also on the primary database.</p>
+<p>The example stops SQL Apply, skips the tables, and then restarts SQL Apply. The reporting application will be able to write to <code>TESTEMP%</code> in <code>HR</code>. They will no longer be maintained through SQL Apply.</p>
+<pre>
+SQL&gt; ALTER DATABASE STOP LOGICAL STANDBY APPLY;
+Database altered.
+
+SQL&gt; EXECUTE DBMS_LOGSTDBY.SKIP(stmt =&gt; 'SCHEMA_DDL',-
+     schema_name =&gt; 'HR', -
+     object_name =&gt; 'TESTEMP%');
+PL/SQL procedure successfully completed.
+
+SQL&gt; EXECUTE DBMS_LOGSTDBY.SKIP('DML','HR','TESTEMP%');
+PL/SQL procedure successfully completed.
+
+SQL&gt; ALTER DATABASE START LOGICAL STANDBY APPLY IMMEDIATE;
+Database altered.
+</pre>
+<p>Once SQL Apply starts, it needs to update metadata on the standby database for the newly specified tables added in the skip rules. Attempts to modify the newly skipped table until SQL Apply has had a chance to update the metadata will fail. You can find out if SQL Apply has successfully taken into account the <code>SKIP</code> rule you just added by issuing the following query:</p>
+<pre>
+SQL&gt; SELECT VALUE FROM SYSTEM.LOGSTDBY$PARAMETERS WHERE NAME = 'GUARD_STANDBY';
+
+VALUE
+---------------
+Ready  
+</pre>
+<p>When the <code>VALUE</code> column displays <code>Ready</code>, SQL Apply has successfully updated all relevant metadata for the skipped table, and it is safe to modify the table.</p>
+<div class="infoboxnotealso">
+<p class="notep1">See Also:</p>
+<a href="data_support.htm#CHDEAGBF">Section C.12, "DDL Statements Supported by a Logical Standby Database"</a> and the <a class="olink ARPLS363" href="../../appdev.112/e40758/d_lsbydb.htm#ARPLS363"><code>DBMS_LOGSTDBY</code></a> package in <a class="olink ARPLS" href="../../appdev.112/e40758/toc.htm"><span class="italic">Oracle Database PL/SQL Packages and Types Reference</span></a></div>
+</div>
+<!-- class="sect3" --></div>
+<!-- class="sect2" -->
+<a id="i1016645"></a>
+<div id="SBYDB4830" class="sect2">
+<h3 class="sect2"><span class="secnum">10.5.5</span> Adding <a id="sthref828"></a><a id="sthref829"></a>or Re-Creating Tables On a Logical Standby Database</h3>
+<p>Typically, you use the <code>DBMS_LOGSTDBY.INSTANTIATE_TABLE</code> procedure to <a id="sthref830"></a><a id="sthref831"></a>re-create a table after an unrecoverable operation. You can also use this procedure to enable SQL Apply on a table that was formerly skipped.</p>
+<p>Before you can create a table, it must meet the requirements described in <a href="create_ls.htm#i77026">Section 4.1.2, "Ensure Table Rows in the Primary Database Can Be Uniquely Identified"</a>. Then, you can use the following steps to re-create a table named <code>HR.EMPLOYEES</code> and resume SQL Apply. The directions assume that there is already a database link <code>BOSTON</code> defined to access the primary database.</p>
+<p>The following list shows how to re-create a table and restart SQL Apply on that table:</p>
+<ol>
+<li>
+<p>Stop SQL Apply:</p>
+<pre>
+SQL&gt; ALTER DATABASE STOP LOGICAL STANDBY APPLY;
+</pre></li>
+<li>
+<p>Ensure no operations are being skipped for the table in question by querying the <code>DBA_LOGSTDBY_SKIP</code> view:</p>
+<pre>
+SQL&gt; SELECT * FROM DBA_LOGSTDBY_SKIP;
+
+ERROR  STATEMENT_OPT        OWNER          NAME                PROC
+-----  -------------------  -------------  ----------------    -----
+N      SCHEMA_DDL           HR             EMPLOYEES
+N      DML                  HR             EMPLOYEES
+N      SCHEMA_DDL           OE             TEST_ORDER
+N      DML                  OE             TEST_ORDER
+</pre>
+<p>Because you already have skip rules associated with the table that you want to re-create on the logical standby database, you must first delete those rules. You can accomplish that by calling the <code>DBMS_LOGSTDBY.UNSKIP</code> procedure. For example:</p>
+<pre>
+SQL&gt; EXECUTE DBMS_LOGSTDBY.UNSKIP(stmt =&gt; 'DML', -
+&gt; schema_name =&gt; 'HR', -
+&gt; object_name =&gt; 'EMPLOYEES');
+</pre>
+<pre>
+SQL&gt; EXECUTE DBMS_LOGSTDBY.UNSKIP(stmt =&gt; 'SCHEMA_DDL', -
+&gt; schema_name =&gt; 'HR', -
+&gt; object_name =&gt; 'EMPLOYEES');
+</pre></li>
+<li>
+<p>Re-create the table <code>HR.EMPLOYEES</code> with all its data in the logical standby database by using the <code>DBMS_LOGSTDBY.INSTANTIATE_TABLE</code><a id="sthref832"></a><a id="sthref833"></a> procedure. For example:</p>
+<pre>
+SQL&gt; EXECUTE DBMS_LOGSTDBY.INSTANTIATE_TABLE(schema_name =&gt; 'HR', -
+&gt; table_name =&gt; 'EMPLOYEES', -
+&gt; dblink =&gt; 'BOSTON');
+</pre></li>
+<li>
+<p>Start SQL Apply:</p>
+<pre>
+SQL&gt; ALTER DATABASE START LOGICAL STANDBY APPLY IMMEDIATE;
+</pre>
+<div class="infoboxnotealso">
+<p class="notep1">See Also:</p>
+<a class="olink ARPLS" href="../../appdev.112/e40758/toc.htm"><span class="italic">Oracle Database PL/SQL Packages and Types Reference</span></a> for information about the <code>DBMS_LOGSTDBY.UNSKIP</code> and the <code>DBMS_LOGSTDBY.INSTANTIATE_TABLE</code> procedures</div>
+</li>
+</ol>
+<p>To ensure a consistent view across the newly instantiated table and the rest of the database, wait for SQL Apply to catch up with the primary database before querying this table. You can do this by performing the following steps:</p>
+<ol>
+<li>
+<p>On the primary database, determine the current SCN by querying the <code>V$DATABASE</code> view:</p>
+<pre>
+SQL&gt; SELECT CURRENT_SCN FROM V$DATABASE@BOSTON;
+
+CURRENT_SCN
+---------------------
+345162788
+</pre></li>
+<li>
+<p>Make sure SQL Apply has applied all transactions committed before the <code>CURRENT_SCN</code> returned in the previous query:</p>
+<pre>
+SQL&gt; SELECT APPLIED_SCN FROM V$LOGSTDBY_PROGRESS;
+
+APPLIED_SCN
+--------------------------
+345161345
+</pre>
+<p>When the <code>APPLIED_SCN</code> returned in this query is greater than the <code>CURRENT_SCN</code> returned in the first query, it is safe to query the newly re-created table.</p>
+</li>
+</ol>
+</div>
+<!-- class="sect2" --></div>
+<!-- class="sect1" -->
+<a id="CHDJHCIA"></a>
+<div id="SBYDB4831" class="sect1"><!-- infolevel="all" infotype="General" -->
+<h2 class="sect1"><span class="secnum">10.6</span> Managing Specific Workloads In the Context of a Logical Standby Database</h2>
+<p>This section contains the following topics:</p>
+<ul>
+<li>
+<p><a href="#CHDHBFBI">Importing a Transportable Tablespace to the Primary Database</a></p>
+</li>
+<li>
+<p><a href="#CHDFCHIC">Using Materialized Views</a></p>
+</li>
+<li>
+<p><a href="#i1017342">How Triggers and Constraints Are Handled on a Logical Standby Database</a></p>
+</li>
+<li>
+<p><a href="#CHDGCFGB">Using Triggers to Replicate Unsupported Tables</a></p>
+</li>
+<li>
+<p><a href="#CHDFCEDD">Recovering Through the Point-in-Time Recovery Performed at the Primary</a></p>
+</li>
+<li>
+<p><a href="#CHDEJJHH">Running an Oracle Streams Capture Process on a Logical Standby Database</a></p>
+</li>
+</ul>
+<a id="CHDHBFBI"></a>
+<div id="SBYDB4832" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.6.1</span> Importing a Transportable Tablespace to the Primary Database</h3>
+<p>Perform the following steps to import a tablespace to the primary database.</p>
+<ol>
+<li>
+<p>Disable the guard setting so that you can modify the logical standby database:</p>
+<pre>
+SQL&gt; ALTER DATABASE GUARD STANDBY;
+</pre></li>
+<li>
+<p>Import the tablespace at the logical standby database.</p>
+</li>
+<li>
+<p>Enable the database guard setting:</p>
+<pre>
+SQL&gt; ALTER DATABASE GUARD ALL;
+</pre></li>
+<li>
+<p>Import the tablespace at the primary database.</p>
+</li>
+</ol>
+</div>
+<!-- class="sect2" -->
+<a id="CHDFCHIC"></a>
+<div id="SBYDB4833" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.6.2</span> Using Materialized Views</h3>
+<p>Logical Standby automatically skips DDL statements related to materialized views:</p>
+<ul>
+<li>
+<p><code>CREATE</code>, <code>ALTER</code>, or <code>DROP MATERIALIZED VIEW</code></p>
+</li>
+<li>
+<p><code>CREATE</code>, <code>ALTER</code> or <code>DROP MATERIALIZED VIEW LOG</code></p>
+</li>
+</ul>
+<p>New materialized views that are created, altered, or dropped on the primary database after the logical standby database has been created will not be created on the logical standby database. However, materialized views created on the primary database prior to the logical standby database being created will be present on the logical standby database.</p>
+<p>Logical Standby supports the creation and maintenance of new materialized views locally on the logical standby database in addition to other kinds of auxiliary data structure. For example, online transaction processing (OLTP) systems frequently use highly normalized tables for update performance but these can lead to slower response times for complex decision support queries. Materialized views that denormalize the replicated data for more efficient query support on the logical standby database can be created, as follows (connect as user <code>SYS</code> before issuing these statements):</p>
+<pre>
+SQL&gt; ALTER SESSION DISABLE GUARD; 
+ 
+SQL&gt; CREATE MATERIALIZED VIEW LOG ON SCOTT.EMP -
+&gt;  WITH ROWID (EMPNO, ENAME, MGR, DEPTNO) INCLUDING NEW VALUES;
+
+SQL&gt; CREATE MATERIALIZED VIEW LOG ON SCOTT.DEPT -
+&gt;  WITH ROWID (DEPTNO, DNAME) INCLUDING NEW VALUES;
+
+SQL&gt; CREATE MATERIALIZED VIEW SCOTT.MANAGED_BY -
+&gt;  REFRESH ON DEMAND -
+&gt;  ENABLE QUERY REWRITE -
+&gt;  AS SELECT  E.ENAME, M.ENAME AS MANAGER -
+&gt;  FROM SCOTT.EMP E, SCOTT.EMP M WHERE E.MGR=M.EMPNO;
+
+SQL&gt; CREATE MATERIALIZED VIEW SCOTT.IN_DEPT -
+&gt;  REFRESH FAST ON COMMIT -
+&gt;  ENABLE QUERY REWRITE -
+&gt;  AS SELECT E.ROWID AS ERID, D.ROWID AS DRID, E.ENAME, D.DNAME -
+&gt;  FROM SCOTT.EMP E, SCOTT.DEPT D WHERE E.DEPTNO=D.DEPTNO;
+</pre>
+<p>On a logical standby database:</p>
+<ul>
+<li>
+<p>An ON-COMMIT materialized view is refreshed automatically on the logical standby database when the transaction commit occurs.</p>
+</li>
+<li>
+<p>An ON-DEMAND materialized view is not automatically refreshed: the <code>DBMS_MVIEW.REFRESH</code> procedure must be executed to refresh it.</p>
+</li>
+</ul>
+<p>For example, issuing the following command would refresh the ON-DEMAND materialized view created in the previous example:</p>
+<pre>
+SQL&gt; ALTER SESSION DISABLE GUARD; 
+ 
+SQL&gt; EXECUTE DBMS_MVIEW.REFRESH (LIST =&gt; 'SCOTT.MANAGED_BY', METHOD =&gt; 'C');
+</pre>
+<p>If <code>DBMS_SCHEDULER</code> jobs are being used to periodically refresh on-demand materialized views, the database guard must be set to <code>STANDBY</code>. (It is not possible to use the <code>ALTER SESSION DISABLE GUARD</code> statement inside a PL/SQL block and have it take effect.)</p>
+</div>
+<!-- class="sect2" -->
+<a id="i1017342"></a>
+<div id="SBYDB4834" class="sect2">
+<h3 class="sect2"><span class="secnum">10.6.3</span> <a id="sthref834"></a><a id="sthref835"></a>How Triggers and Constraints Are Handled on a Logical Standby Database</h3>
+<p>By default, triggers and constraints are automatically enabled and handled on logical standby databases.</p>
+<p>For triggers and constraints on tables <span class="italic">maintained</span> by SQL Apply:</p>
+<ul>
+<li>
+<p>Constraints &mdash; Check constraints are evaluated on the primary database and do not need to be re-evaluated on the logical standby database.</p>
+</li>
+<li>
+<p>Triggers &mdash; The effects of the triggers executed on the primary database are logged and applied on the standby database.</p>
+</li>
+</ul>
+<p>For triggers and constraints on tables <span class="italic">not</span> <span class="italic">maintained</span> by SQL Apply:</p>
+<ul>
+<li>
+<p>Constraints are evaluated</p>
+</li>
+<li>
+<p>Triggers are fired</p>
+</li>
+</ul>
+</div>
+<!-- class="sect2" -->
+<a id="CHDGCFGB"></a>
+<div id="SBYDB4835" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.6.4</span> Using Triggers to Replicate Unsupported Tables</h3>
+<p>DML triggers created on a table have their <code>DBMS_DDL.SET_TRIGGER_FIRING_PROPERTY</code> <code>fire_once</code> parameter set to <code>TRUE</code> by default. The triggers fire only when the table is modified by a user process. They are automatically disabled inside SQL Apply processes, and thus do not fire when a SQL Apply process modifies the table. There are two ways to fire a trigger as a result of SQL Apply process making a change to a maintained table:</p>
+<ul>
+<li>
+<p>Set the <code>fire_once</code> parameter of a trigger to <code>FALSE</code>, which allows it to fire in either the context of a user process or a SQL Apply process</p>
+</li>
+<li>
+<p>Set the <code>apply_server_only</code> parameter to <code>TRUE</code> which results in the trigger firing only in the context of a SQL Apply process and not in the context of a user process</p>
+</li>
+</ul>
+<div class="inftblhruleinformal">
+<table class="cellalignment1031" title="Effect of DML triggers" summary="Effect of DML Triggers" dir="ltr">
+<thead>
+<tr class="cellalignment1022">
+<th class="cellalignment1032" id="r1c1-t15">fire_once</th>
+<th class="cellalignment1032" id="r1c2-t15">apply_server_only</th>
+<th class="cellalignment1032" id="r1c3-t15">description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r2c1-t15" headers="r1c1-t15"><code>TRUE</code></td>
+<td class="cellalignment1028" headers="r2c1-t15 r1c2-t15"><code>FALSE</code></td>
+<td class="cellalignment1028" headers="r2c1-t15 r1c3-t15">This is the default property setting for a DML trigger. The trigger fires only when a user process modifies the base table.</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r3c1-t15" headers="r1c1-t15"><code>FALSE</code></td>
+<td class="cellalignment1028" headers="r3c1-t15 r1c2-t15"><code>FALSE</code></td>
+<td class="cellalignment1028" headers="r3c1-t15 r1c3-t15">The trigger will fire both in the context of a user process and in the context of a SQL Apply process modifying the base table.You can distinguish the two contexts by using the <code>DBMS_LOGSTDBY.IS_APPLY_SERVER</code> function.</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r4c1-t15" headers="r1c1-t15"><code>TRUE</code>/<code>FALSE</code></td>
+<td class="cellalignment1028" headers="r4c1-t15 r1c2-t15"><code>TRUE</code></td>
+<td class="cellalignment1028" headers="r4c1-t15 r1c3-t15">The trigger only fires when a SQL Apply process modifies the base table. The trigger does not fire when a user process modifies the base table.Thus, the <code>apply_server_only</code> property overrides the <code>fire_once</code> parameter of a trigger.</td>
+</tr>
+</tbody>
+</table>
+<br /></div>
+<!-- class="inftblhruleinformal" -->
+<p>Tables that are unsupported due to simple object type columns can be replicated by creating triggers that will fire in the context of a SQL Apply process (either by setting the <code>fire_once</code> parameter of such a trigger to <code>FALSE</code> or by setting the apply_server_only parameter of such a trigger to <code>TRUE</code>). A regular DML trigger can be used on the primary database to flatten the object type into a table that can be supported. The trigger that will fire in the context of SQL Apply process on the logical standby will reconstitute the object type and update the unsupported table in a transactional manner.</p>
+<div class="infoboxnotealso">
+<p class="notep1">See Also:</p>
+<ul>
+<li>
+<p><a class="olink ARPLS" href="../../appdev.112/e40758/toc.htm"><span class="italic">Oracle Database PL/SQL Packages and Types Reference</span></a> for descriptions of the <code>DBMS_DDL.SET_TRIGGER_FIRING_PROPERTY</code> procedure and the <code>DBMS_LOGSTDBY.IS_APPLY_SERVER</code> function</p>
+</li>
+</ul>
+</div>
+<p>The following example shows how a table with a simple object type could be replicated using triggers. This example shows how to handle inserts; the same principle can be applied to updating and deleting. Nested tables and <code>VARRAY</code>s can also be replicated using this technique with the additional step of a loop to normalize the nested data.</p>
+<pre>
+-- simple object type
+create or replace type Person as object
+(
+  FirstName    varchar2(50),
+  LastName     varchar2(50),
+  BirthDate    Date
+)
+ 
+-- unsupported object table
+create table employees
+(
+  IdNumber     varchar2(10) ,
+  Department   varchar2(50),
+  Info         Person
+)
+ 
+-- supported table populated via trigger
+create table employees_transfer
+(
+  t_IdNumber   varchar2(10),
+  t_Department varchar2(50),
+  t_FirstName  varchar2(50),
+  t_LastName   varchar2(50),
+  t_BirthDate  Date
+)
+--
+-- create this trigger to flatten object table on the primary
+-- this trigger will not fire on the standby
+--
+create or replace trigger flatten_employees
+  after insert on employees for each row
+declare
+begin
+  insert into employees_transfer
+    (t_IdNumber, t_Department, t_FirstName, t_LastName, t_BirthDate)
+  values
+    (:new.IdNumber, :new.Department,
+ :new.Info.FirstName,:new.Info.LastName, :new.Info.BirthDate);
+end
+ 
+--
+-- Option#1 (Better Option: Create a trigger and 
+-- set its apply-server-only property to TRUE)
+-- create this trigger at the logical standby database
+-- to populate object table on the standby
+-- this trigger only fires when apply replicates rows 
+-- to the standby
+--
+create or replace trigger reconstruct_employees_aso
+  after insert on employees_transfer for each row
+begin
+  
+    insert into employees (IdNumber, Department, Info)
+    values (:new.t_IdNumber, :new.t_Department,
+Person(:new.t_FirstName, :new.t_LastName,  :new.t_BirthDate));
+  
+end
+ 
+-- set this trigger to fire from the apply server
+execute dbms_ddl.set_trigger_firing_property( -
+trig_owner =&gt; 'scott', -
+trig_name  =&gt; 'reconstruct_employees_aso', 
+property =&gt; dbms_ddl.apply_server_only,
+setting =&gt; TRUE);
+ 
+--
+-- Option#2 (Create a trigger and set 
+--           its fire-once property to FALSE)
+-- create this trigger at the logical standby database
+-- to populate object table on the standby
+-- this trigger will fire when apply replicates rows to -- the standby, but we will need to make sure we are
+-- are executing inside a SQL Apply process by invoking
+-- dbms_logstdby.is_apply_server function
+--
+create or replace trigger reconstruct_employees_nfo
+  after insert on employees_transfer for each row
+begin
+  if dbms_logstdby.is_apply_server() then
+    insert into employees (IdNumber, Department, Info)
+    values (:new.t_IdNumber, :new.t_Department,
+Person(:new.t_FirstName, :new.t_LastName,  :new.t_BirthDate));
+  end if;
+end
+ 
+-- set this trigger to fire from the apply server
+execute dbms_ddl.set_trigger_firing_property( -
+trig_owner =&gt; 'scott', -
+trig_name  =&gt; 'reconstruct_employees_nfo', 
+property =&gt; dbms_ddl.fire_once,
+setting =&gt; FALSE);
+</pre></div>
+<!-- class="sect2" -->
+<a id="CHDFCEDD"></a>
+<div id="SBYDB4836" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.6.5</span> Recovering Through the Point-in-Time Recovery Performed at the Primary<a id="sthref836"></a></h3>
+<p>When a logical standby database receives a new branch of redo data, SQL Apply automatically takes the new branch of redo data. For logical standby databases, no manual intervention is required if the standby database did not apply redo data past the new resetlogs SCN (past the start of the new branch of redo data)</p>
+<p>The following table describes how to <a id="sthref837"></a><a id="sthref838"></a><a id="sthref839"></a><a id="sthref840"></a>resynchronize the standby database with the primary database branch.</p>
+<div class="inftblinformalwide">
+<table class="cellalignment1031" title="Resynchronizing the Logical Standby Database After an OPEN RESETLOGS on the Primary Database" summary="Describes how to resynchronize the standby database with the primary database branch after you issue an OPEN RESETLOGS statement." dir="ltr">
+<thead>
+<tr class="cellalignment1022">
+<th class="cellalignment1032" id="r1c1-t17">If the standby database. . .</th>
+<th class="cellalignment1032" id="r1c2-t17">Then. . .</th>
+<th class="cellalignment1032" id="r1c3-t17">Perform these steps. . .</th>
+</tr>
+</thead>
+<tbody>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r2c1-t17" headers="r1c1-t17">Has not applied redo data past the new resetlogs SCN (past the start of the new branch of redo data)</td>
+<td class="cellalignment1028" headers="r2c1-t17 r1c2-t17">SQL Apply automatically takes the new branch of redo data.</td>
+<td class="cellalignment1028" headers="r2c1-t17 r1c3-t17">No manual intervention is necessary. SQL Apply automatically resynchronizes the standby database with the new branch of redo data.</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r3c1-t17" headers="r1c1-t17">Has applied redo data past the new resetlogs SCN (past the start of the new branch of redo data) and Flashback Database is enabled on the standby database</td>
+<td class="cellalignment1028" headers="r3c1-t17 r1c2-t17">The standby database is recovered <span class="italic">in the future</span> of the new branch of redo data.</td>
+<td class="cellalignment1028" headers="r3c1-t17 r1c3-t17">
+<ol>
+<li>Follow the procedure in <a href="scenarios.htm#CIHDJICD">Section 13.3.2, "Flashing Back a Logical Standby Database to a Specific Point-in-Time"</a> to flash back a logical standby database.</li>
+<li>
+<p>Restart SQL Apply to continue application of redo onto the new reset logs branch.</p>
+</li>
+</ol>
+<p>SQL Apply automatically resynchronizes the standby database with the new branch.</p>
+</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r4c1-t17" headers="r1c1-t17">Has applied redo data past the new resetlogs SCN (past the start of the new branch of redo data) and Flashback Database is not enabled on the standby database</td>
+<td class="cellalignment1028" headers="r4c1-t17 r1c2-t17">The primary database has diverged from the standby on the indicated primary database branch.</td>
+<td class="cellalignment1028" headers="r4c1-t17 r1c3-t17">Re-create the logical standby database following the procedures in <a href="create_ls.htm#g105412">Chapter 4, "Creating a Logical Standby Database"</a>.</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r5c1-t17" headers="r1c1-t17">Is missing archived redo log files from the end of the previous branch of redo data</td>
+<td class="cellalignment1028" headers="r5c1-t17 r1c2-t17">SQL Apply cannot continue until the missing log files are retrieved.</td>
+<td class="cellalignment1028" headers="r5c1-t17 r1c3-t17">Locate and register missing archived redo log files from the previous branch.</td>
+</tr>
+</tbody>
+</table>
+<br /></div>
+<!-- class="inftblinformalwide" -->
+<p>See <a class="olink BRADV" href="../../backup.112/e10642/toc.htm"><span class="italic">Oracle Database Backup and Recovery User's Guide</span></a> for more information about database incarnations, recovering through an <code>OPEN RESETLOGS</code> operation, and Flashback Database.</p>
+</div>
+<!-- class="sect2" -->
+<a id="CHDEJJHH"></a>
+<div id="SBYDB4837" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.6.6</span> Running an Oracle Streams Capture Process on a Logical Standby Database</h3>
+<p>You can run an Oracle Streams capture<a id="sthref841"></a> process on a logical standby database to capture changes from any table that exists on the logical standby database (whether it is a local table or a maintained table that is being replicated from the primary database). When capturing changes to a maintained table, there will be additional latency as compared to running an Oracle Streams capture process at the primary database. The additional latency is because of the fact that when you are running at a logical standby, the Oracle Streams capture process must wait for the changes to be shipped from the primary to the logical standby and applied by SQL Apply. In most cases, if you are running real time apply, this will be no more than a few seconds.</p>
+<p>It is important to note that the Oracle Streams capture process is associated with the database where it was created; the role of the database is irrelevant. For example, suppose you have a primary database named <code>Boston</code> and a logical standby named <code>London</code>. You cannot move the Oracle Streams capture process from one database to the other as you go through role transitions. For instance, if you created an Oracle Streams capture process on <code>London</code> when it was a logical standby, it will remain on <code>London</code> even when <code>London</code> becomes the primary as a result of a role transition operation such as a switchover or failover. For the Oracle Streams capture process to continue working after a role transition, you must write a role transition trigger such as the following:</p>
+<pre>
+create or replace trigger streams_aq_job_role_change1 
+after DB_ROLE_CHANGE on database 
+declare
+cursor capture_aq_jobs is 
+  select job_name, database_role 
+   from dba_scheduler_job_roles 
+   where job_name like 'AQ_JOB%'; 
+u capture_aq_jobs%ROWTYPE; 
+my_db_role  varchar2(16); 
+begin 
+ 
+  if (dbms_logstdby.db_is_logstdby() = 1) then my_db_role := 'LOGICAL STANDBY';
+  else my_db_role := 'PRIMARY';
+  end if; 
+ 
+ open capture_aq_jobs; 
+ loop 
+   fetch capture_aq_jobs into u; 
+   exit when capture_aq_jobs%NOTFOUND; 
+ 
+   if (u.database_role != my_db_role) then 
+     dbms_scheduler.set_attribute(u.job_name, 
+              'database_role', 
+               my_db_role); 
+ 
+   end if; 
+ end loop; 
+ close capture_aq_jobs; 
+ 
+exception
+ when others then 
+ begin 
+   raise; 
+ end;  
+end;
+</pre></div>
+<!-- class="sect2" --></div>
+<!-- class="sect1" -->
+<a id="CHDEEDJG"></a>
+<div id="SBYDB4838" class="sect1"><!-- infolevel="all" infotype="General" -->
+<h2 class="sect1"><span class="secnum">10.7</span> Tuning a Logical Standby Database</h2>
+<p>This section contains the following topics:</p>
+<ul>
+<li>
+<p><a href="#CHDCJJEG">Create a Primary Key RELY Constraint</a></p>
+</li>
+<li>
+<p><a href="#CHDFFHCH">Gather Statistics for the Cost-Based Optimizer</a></p>
+</li>
+<li>
+<p><a href="#CHDBGBFC">Adjust the Number of Processes</a></p>
+</li>
+<li>
+<p><a href="#CHDHIBEA">Adjust the Memory Used for LCR Cache</a></p>
+</li>
+<li>
+<p><a href="#CHDJFBJG">Adjust How Transactions are Applied On the Logical Standby Database</a></p>
+</li>
+</ul>
+<a id="CHDCJJEG"></a>
+<div id="SBYDB4839" class="sect2">
+<h3 class="sect2"><span class="secnum">10.7.1</span> Create a Primary Key RELY Constraint</h3>
+<p>On the primary database, if a table does not have a primary key or a unique index and you are certain the rows are unique, then create a primary key <code>RELY</code> constraint. On the logical standby database, create an index on the columns that make up the primary key. The following query generates a list of tables with no index information that can be used by a logical standby database to apply to uniquely identify rows. By creating an index on the following tables, performance can be improved significantly.</p>
+<pre>
+SQL&gt; SELECT OWNER, TABLE_NAME FROM DBA_TABLES -
+&gt; WHERE OWNER NOT IN (SELECT OWNER FROM DBA_LOGSTDBY_SKIP -
+&gt; WHERE STATEMENT_OPT = 'INTERNAL SCHEMA') -
+&gt; MINUS -
+&gt; SELECT DISTINCT TABLE_OWNER, TABLE_NAME FROM DBA_INDEXES -
+&gt; WHERE INDEX_TYPE NOT LIKE ('FUNCTION-BASED%') -
+&gt; MINUS -
+&gt; SELECT OWNER, TABLE_NAME FROM DBA_LOGSTDBY_UNSUPPORTED;
+</pre>
+<pre>
+</pre>
+<p>You can add a rely primary key constraint to a table on the primary database, as follows:</p>
+<ol>
+<li>
+<p>Add the primary key rely constraint at the primary database:</p>
+<pre>
+SQL&gt; ALTER TABLE HR.TEST_EMPLOYEES ADD PRIMARY KEY (EMPNO) RELY DISABLE;
+</pre>
+<p>This will ensure that the <code>EMPNO</code> column, which can be used to uniquely identify the rows in <code>HR.TEST_EMPLOYEES</code> table, will be supplementally logged as part of any updates done on that table.</p>
+<p>Note that the <code>HR.TEST_EMPLOYEES</code> table still does not have any unique index specified on the logical standby database. This may cause <code>UPDATE</code> statements to do full table scans on the logical standby database. You can remedy that by adding a unique index on the <code>EMPNO</code> column on the logical standby database.See <a href="create_ls.htm#i77026">Section 4.1.2, "Ensure Table Rows in the Primary Database Can Be Uniquely Identified"</a> and <a class="olink SQLRF" href="../e41084/toc.htm"><span class="italic">Oracle Database SQL Language Reference</span></a> for more information about <code>RELY</code> constraints.</p>
+<p>Perform the remaining steps on the logical standby database.</p>
+</li>
+<li>
+<p>Stop SQL Apply:</p>
+<pre>
+SQL&gt; ALTER DATABASE STOP LOGICAL STANDBY APPLY;
+</pre></li>
+<li>
+<p>Disable the guard so that you can modify a maintained table on the logical standby database:</p>
+<pre>
+SQL&gt; ALTER SESSION DISABLE GUARD;
+</pre></li>
+<li>
+<p>Add a unique index on <code>EMPNO</code> column:</p>
+<pre>
+SQL&gt; CREATE UNIQUE INDEX UI_TEST_EMP ON HR.TEST_EMPLOYEES (EMPNO);
+</pre></li>
+<li>
+<p>Enable the guard:</p>
+<pre>
+SQL&gt; ALTER SESSION ENABLE GUARD;
+</pre></li>
+<li>
+<p>Start SQL Apply:</p>
+<pre>
+SQL&gt; ALTER DATABASE START LOGICAL STANDBY APPLY IMMEDIATE;
+</pre></li>
+</ol>
+</div>
+<!-- class="sect2" -->
+<a id="CHDFFHCH"></a>
+<div id="SBYDB4840" class="sect2">
+<h3 class="sect2"><span class="secnum">10.7.2</span> Gather Statistics for the Cost-Based Optimizer</h3>
+<p>Statistics should be gathered on the standby database because the cost-based optimizer (CBO) uses them to determine the optimal query execution path. New statistics should be gathered after the data or structure of a schema object is modified in ways that make the previous statistics inaccurate. For example, after inserting or deleting a significant number of rows into a table, collect new statistics on the number of rows.</p>
+<p>Statistics should be gathered on the standby database because DML and DDL operations on the primary database are executed as a function of the workload. While the standby database is logically equivalent to the primary database, SQL Apply might execute the workload in a different way. This is why using the STATS pack on the logical standby database and the <code>V$SYSSTAT</code> view can be useful in determining which tables are consuming the most resources and table scans.</p>
+<div class="infoboxnotealso">
+<p class="notep1">See Also:</p>
+<ul>
+<li>
+<p><a href="create_ls.htm#i77026">Section 4.1.2, "Ensure Table Rows in the Primary Database Can Be Uniquely Identified"</a></p>
+</li>
+<li>
+<p><a class="olink SQLRF" href="../e41084/toc.htm"><span class="italic">Oracle Database SQL Language Reference</span></a> for more information about <code>RELY</code> constraints</p>
+</li>
+</ul>
+</div>
+</div>
+<!-- class="sect2" -->
+<a id="CHDBGBFC"></a>
+<div id="SBYDB4841" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.7.3</span> Adjust the Number of Processes</h3>
+<p>The following sections describe:</p>
+<ul>
+<li>
+<p><a href="#CHDBDIDA">Adjusting the Number of APPLIER Processes</a></p>
+</li>
+<li>
+<p><a href="#CHDIDBHJ">Adjusting the Number of PREPARER Processes</a></p>
+</li>
+</ul>
+<p>There are three parameters that can be modified to control the number of processes allocated to SQL Apply: MAX_SERVERS, APPLY_SERVERS, and PREPARE_SERVERS. The following relationships must always hold true:</p>
+<ul>
+<li>
+<p><code>APPLY_SERVERS + P</code><code>REPARE_SERVERS =</code> <code>MAX_SERVERS - 3</code></p>
+<p>This is because SQL Apply always allocates one process for the <code>READER</code>, <code>BUILDER</code>, and <code>ANALYZER</code> roles.</p>
+</li>
+<li>
+<p>By default, <code>MAX_SERVERS</code> is set to 9, <code>PREPARE_SERVERS</code> is set to 1, and <code>APPLY_SERVERS</code> is set to 5.</p>
+</li>
+<li>
+<p>Oracle recommends that you only change the <code>MAX_SERVERS</code> parameter through the <code>DBMS_LOGSTDBY.APPLY_SET</code> procedure, and allow SQL Apply to distribute the server processes appropriately between prepare and apply processes.</p>
+</li>
+<li>
+<p>SQL Apply uses a process allocation algorithm that allocates 1 <code>PREPARE_SERVER</code> for every 20 server processes allocated to SQL Apply as specified by <code>MAX_SERVER</code> and limits the number of <code>PREPARE_SERVERS</code> to 5. Thus, if you set <code>MAX_SERVERS</code> to any value between 1 and 20, SQL Apply allocates 1 server process to act as a <code>PREPARER</code>, and allocates the rest of the processes as <code>APPLIERS</code> while satisfying the relationship previously described. Similarly, if you set <code>MAX_SERVERS</code> to a value between 21 and 40, SQL Apply allocates 2 server processes to act as <code>PREPARERS</code> and the rest as <code>APPLIERS</code>, while satisfying the relationship previously described. You can override this internal process allocation algorithm by setting <code>APPLY_SERVERS</code> and <code>PREPARE_SERVERS</code> directly, provided that the previously described relationship is satisfied.</p>
+</li>
+</ul>
+<a id="CHDBDIDA"></a>
+<div id="SBYDB4842" class="sect3"><!-- infolevel="all" infotype="General" -->
+<h4 class="sect3"><span class="secnum">10.7.3.1</span> Adjusting the Number of APPLIER Processes</h4>
+<p>Perform the following steps to find out whether adjusting the number of <code>APPLIER</code> processes will help you achieve greater throughput<a id="sthref842"></a>:</p>
+<ol>
+<li>
+<p>Determine if <code>APPLIER</code> processes are busy by issuing the following query:</p>
+<pre>
+SQL&gt; SELECT COUNT(*) AS IDLE_APPLIER -
+&gt; FROM V$LOGSTDBY_PROCESS -
+&gt; WHERE TYPE = 'APPLIER' and status_code = 16116;
+
+IDLE_APPLIER
+-------------------------
+0
+</pre></li>
+<li>
+<p>Once you are sure there are no idle <code>APPLIER</code> processes, issue the following query to ensure there is enough work available for additional <code>APPLIER</code> processes if you choose to adjust the number of <code>APPLIERS</code>:</p>
+<pre>
+SELECT NAME, VALUE FROM V$LOGSTDBY_STATS WHERE NAME = 'txns applied' OR NAME = 'distinct txns in queue';
+</pre>
+<p>These two statistics keep a cumulative total of transactions that are ready to be applied by the <code>APPLIER</code> processes and the number of transactions that have already been applied.</p>
+<p>If the number (<code>distinct txns in queue - txns applied</code>) is higher than twice the number of <code>APPLIER</code> processes available, an improvement in throughput is possible if you increase the number of <code>APPLIER</code> processes.</p>
+<div class="infobox-note">
+<p class="notep1">Note:</p>
+The number is a rough measure of ready work. The workload may be such that an interdependency between ready transactions will prevent additional available <code>APPLIER</code> processes from applying them. For instance, if the majority of the transactions that are ready to be applied are DDL transactions, adding more <code>APPLIER</code> processes will not result in a higher throughput.</div>
+<p>Suppose you want to adjust the number of <code>APPLIER</code> processes to 20 from the default value of 5, while keeping the number of <code>PREPARER</code> processes to 1. Because you have to satisfy the following equation:</p>
+<pre>
+APPLY_SERVERS + PREPARE_SERVERS = MAX_SERVERS - 3
+</pre>
+<p>you will first need to set <code>MAX_SERVERS</code> to 24. Once you have done that, you can then set the number of <code>APPLY_SERVERS</code> to 20, as follows:</p>
+<pre>
+SQL&gt; EXECUTE DBMS_LOGSTDBY.APPLY_SET('MAX_SERVERS', 24);
+SQL&gt; EXECUTE DBMS_LOGSTDBY.APPLY_SET('APPLY_SERVERS', 20);
+</pre></li>
+</ol>
+</div>
+<!-- class="sect3" -->
+<a id="CHDIDBHJ"></a>
+<div id="SBYDB4843" class="sect3"><!-- infolevel="all" infotype="General" -->
+<h4 class="sect3"><span class="secnum">10.7.3.2</span> Adjusting the Number of PREPARER Processes</h4>
+<p>In only rare cases do you need to adjust the number of <code>PREPARER</code> processes. Before you decide to increase the number of <code>PREPARER</code> processes, ensure the following conditions are true:</p>
+<ul>
+<li>
+<p>All <code>PREPARER</code> processes are busy</p>
+</li>
+<li>
+<p>The number of transactions ready to be applied is less than the number of <code>APPLIER</code> processes available</p>
+</li>
+<li>
+<p>There are idle <code>APPLIER</code> processes</p>
+</li>
+</ul>
+<p>The following steps show how to determine these conditions are true:</p>
+<ol>
+<li>
+<p>Ensure all <code>PREPARER</code> processes are busy<a id="sthref843"></a>:</p>
+<pre>
+SQL&gt; SELECT COUNT(*) AS IDLE_PREPARER -
+&gt; FROM V$LOGSTDBY_PROCESS -
+&gt; WHERE TYPE = 'PREPARER' and status_code = 16116;
+
+IDLE_PREPARER
+-------------
+0
+</pre></li>
+<li>
+<p>Ensure the number of transactions ready to be applied is less than the number of <code>APPLIER</code> processes:</p>
+<pre>
+SQL&gt; SELECT NAME, VALUE FROM V$LOGSTDBY_STATS WHERE NAME = 'txns applied' OR - &gt; NAME = 'distinct txns in queue';
+
+NAME                          VALUE
+---------------------         -------
+txns applied                   27892
+distinct txns in queue         12896
+</pre>
+<pre>
+SQL&gt; SELECT COUNT(*) AS APPLIER_COUNT -
+&gt; FROM V$LOGSTDBY_PROCESS WHERE TYPE = 'APPLIER';
+
+APPLIER_COUNT
+-------------
+20
+</pre>
+<p>Note: Issue this query several times to ensure this is not a transient event.</p>
+</li>
+<li>
+<p>Ensure there are idle <code>APPLIER</code> processes:</p>
+<pre>
+SQL&gt; SELECT COUNT(*) AS IDLE_APPLIER -
+&gt; FROM V$LOGSTDBY_PROCESS -
+&gt; WHERE TYPE = 'APPLIER' and status_code = 16116;
+
+IDLE_APPLIER
+-------------------------
+19
+</pre></li>
+</ol>
+<p>In the example, all three conditions necessary for increasing the number of <code>PREPARER</code> processes have been satisfied. Suppose you want to keep the number of <code>APPLIER</code> processes set to 20, and increase the number of <code>PREPARER</code> processes from 1 to 3. Because you always have to satisfy the following equation:</p>
+<pre>
+APPLY_SERVERS + PREPARE_SERVERS = MAX_SERVERS - 3
+</pre>
+<p>you will first need to increase the number <code>MAX_SERVERS</code> from 24 to 26 to accommodate the increased number of preparers. You can then increase the number of <code>PREPARER</code> processes, as follows:</p>
+<pre>
+SQL&gt; EXECUTE DBMS_LOGSTDBY.APPLY_SET('MAX_SERVERS', 26);
+SQL&gt; EXECUTE DBMS_LOGSTDBY.APPLY_SET('PREPARE_SERVERS', 3);
+</pre></div>
+<!-- class="sect3" --></div>
+<!-- class="sect2" -->
+<a id="CHDHIBEA"></a>
+<div id="SBYDB4844" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.7.4</span> Adjust the Memory Used for LCR Cache</h3>
+<p>For some workloads, SQL Apply may use a large number of pageout operations, thereby reducing the overall throughput of the system. To find out whether increasing memory allocated to LCR cache will be beneficial, perform the following steps:</p>
+<ol>
+<li>
+<p>Issue the following query to obtain a snapshot of pageout activity:</p>
+<pre>
+SQL&gt; SELECT NAME, VALUE FROM V$LOGSTDBY_STATS WHERE NAME LIKE '%page%' -
+&gt; OR NAME LIKE '%uptime%' OR NAME LIKE '%idle%';
+</pre>
+<pre>
+NAME                             VALUE
+----------------------------     --------------
+coordinator uptime (seconds)             894856
+bytes paged out                           20000
+pageout time (seconds)                        2
+system idle time (seconds)                 1000
+</pre></li>
+<li>
+<p>Issue the query again in 5 minutes:</p>
+<pre>
+SQL&gt; SELECT NAME, VALUE FROM V$LOGSTDBY_STATS WHERE NAME LIKE '%page%' -
+&gt; OR NAME LIKE '%uptime%' OR NAME LIKE '%idle%';
+</pre>
+<pre>
+NAME                             VALUE
+----------------------------     --------------
+coordinator uptime (seconds)             895156
+bytes paged out                         1020000
+pageout time (seconds)                      100
+system idle time (seconds)                 1000
+</pre></li>
+<li>
+<p>Compute the normalized pageout activity. For example:</p>
+<pre>
+Change in coordinator uptime (C)= (895156 &ndash; 894856) = 300 secs
+Amount of additional idle time (I)= (1000 &ndash; 1000) = 0
+Change in time spent in pageout (P) = (100 &ndash; 2) = 98 secs
+Pageout time in comparison to uptime = P/(C-I) = 98/300 ~ 32.67%
+</pre></li>
+</ol>
+<p>Ideally, the pageout activity should not consume more than 5 percent of the total uptime. If you continue to take snapshots over an extended interval and you find the pageout activities continue to consume a significant portion of the apply time, increasing the memory size may provide some benefits. You can increase the memory allocated to SQL Apply by setting the memory allocated to LCR cache (for this example, the SGA is set to 1 GB):</p>
+<pre>
+SQL&gt; EXECUTE DBMS_LOGSTDBY.APPLY_SET('MAX_SGA', 1024);
+PL/SQL procedure successfully completed
+</pre></div>
+<!-- class="sect2" -->
+<a id="CHDJFBJG"></a>
+<div id="SBYDB4845" class="sect2"><!-- infolevel="all" infotype="General" -->
+<h3 class="sect2"><span class="secnum">10.7.5</span> Adjust How Transactions are Applied On the Logical Standby Database</h3>
+<p>By default transactions are applied on the logical standby database in the exact order in which they were committed on the primary database. The strict default order of committing transactions allow any application to run transparently on the logical standby database.</p>
+<p>However, many applications do not require such strict ordering among all transactions. Such applications do not require transactions containing non-overlapping sets of rows to be committed in the same order that they were committed at the primary database. This less strict ordering typically results in higher apply rates at the logical standby database. You can change the default order of committing transactions by performing the following steps:</p>
+<ol>
+<li>
+<p>Stop SQL Apply:</p>
+<pre>
+SQL&gt; ALTER DATABASE STOP LOGICAL STANDBY APPLY;
+Database altered
+</pre></li>
+<li>
+<p>Issue the following to allow transactions to be applied out of order from how they were committed on the primary databases:</p>
+<pre>
+SQL&gt; EXECUTE DBMS_LOGSTDBY.APPLY_SET('PRESERVE_COMMIT_ORDER', 'FALSE');
+PL/SQL procedure successfully completed
+</pre></li>
+<li>
+<p>Start SQL Apply:</p>
+<pre>
+SQL&gt; ALTER DATABASE START LOGICAL STANDBY APPLY IMMEDIATE;
+Database altered
+</pre></li>
+</ol>
+<p>Should you ever wish to, you can change back the apply mode as follows:</p>
+<ol>
+<li>
+<p>Stop SQL Apply:</p>
+<pre>
+SQL&gt; ALTER DATABASE STOP LOGICAL STANDBY APPLY;
+Database altered
+</pre></li>
+<li>
+<p>Restore the default value for the <code>PRESERVE_COMMIT_ORDER</code> parameter:</p>
+<pre>
+SQL&gt; EXECUTE DBMS_LOGSTDBY.APPLY_UNSET('PRESERVE_COMMIT_ORDER');
+PL/SQL procedure successfully completed
+</pre></li>
+<li>
+<p>Start SQL Apply:</p>
+<pre>
+SQL&gt; ALTER DATABASE START LOGICAL STANDBY APPLY IMMEDIATE;
+Database altered
+</pre>
+<p>For a typical online transaction processing (OLTP) workload, the nondefault mode can provide a 50 percent or better throughput improvement over the default apply mode.</p>
+</li>
+</ol>
+</div>
+<!-- class="sect2" --></div>
+<!-- class="sect1" -->
+<a id="BEIHFGCC"></a>
+<div id="SBYDB4846" class="sect1"><!-- infolevel="all" infotype="General" -->
+<h2 class="sect1"><span class="secnum">10.8</span> Backup and Recovery in the Context of a Logical Standby Database</h2>
+<p>You can back up your logical standby database using the traditional methods available and then recover it by restoring the database backup and performing media recovery on the archived logs, in conjunction with the backup. The following items are relevant in the context of a logical standby database.</p>
+<p class="subhead1"><a id="SBYDB5050"></a>Considerations When Creating and Using a Local RMAN Recovery Catalog</p>
+<p>If you plan to create the RMAN recovery catalog or perform any RMAN activity that modifies the catalog, you must be running with <code>GUARD</code> set to <code>STANDBY</code> at the logical standby database.</p>
+<p>You can leave <code>GUARD</code> set to <code>ALL</code>, if the local recovery catalog is kept only in the logical standby control file.</p>
+<p class="subhead1"><a id="SBYDB5051"></a>Considerations For Control File Backup</p>
+<p>Oracle recommends that you take a control file backup immediately after instantiating a logical standby database.</p>
+<p class="subhead1"><a id="SBYDB5052"></a>Considerations For Point-in-Time Recovery</p>
+<p>When SQL Apply is started for the first time following point-in-time recovery, it must be able to either find the required archived logs on the local system or to fetch them from the primary database. Use the <code>V$LOGSTDBY_PROCESS</code> view to determine if any archived logs need to be restored on the primary database.</p>
+<p class="subhead1"><a id="SBYDB5053"></a>Considerations For Tablespace Point-in-Time Recovery</p>
+<p>If you perform point-in-time recovery for a tablespace in a logical standby database, you must ensure one of the following:</p>
+<ul>
+<li>
+<p>The tablespace contains no tables or partitions that are being maintained by the SQL Apply process</p>
+</li>
+<li>
+<p>If the tablespace contains tables or partitions that are being maintained by the SQL Apply process, you should either use the <code>DBMS_LOGSTDBY.INSTANTIATE_TABL</code>E procedure to reinstantiate all of the maintained tables contained in the recovered tablespace at the logical standby database, or use <code>DBMS_LOGSTDBY.SKIP</code> procedure to register all tables contained in the recovered tablespace to be skipped from the maintained table list at the logical standby database.</p>
+</li>
+</ul>
+</div>
+<!-- class="sect1" --></div>
+<!-- class="chapter" --></div>
+<!-- class="ind" -->
+<!-- Start Footer -->
+</div>
+<!-- add extra wrapper close div-->
+<footer><!--
+<hr />
+<table class="cellalignment1021">
+<tr>
+<td class="cellalignment1028">
+<table class="cellalignment1026">
+<tr>
+<td class="cellalignment1025"><a href="manage_ps.htm"><img width="24" height="24" src="../../dcommon/gifs/leftnav.gif" alt="Go to previous page" /><br />
+<span class="icon">Previous</span></a></td>
+<td class="cellalignment1025"><a href="rman.htm"><img width="24" height="24" src="../../dcommon/gifs/rightnav.gif" alt="Go to next page" /><br />
+<span class="icon">Next</span></a></td>
+</tr>
+</table>
+</td>
+<td class="cellalignment-copyrightlogo"><img width="144" height="18" src="../../dcommon/gifs/oracle.gif" alt="Oracle" /><br />
+Copyright&nbsp;&copy;&nbsp;1999, 2014,&nbsp;Oracle&nbsp;and/or&nbsp;its&nbsp;affiliates.&nbsp;All&nbsp;rights&nbsp;reserved.<br />
+<a href="../../dcommon/html/cpyr.htm">Legal Notices</a></td>
+<td class="cellalignment1030">
+<table class="cellalignment1024">
+<tr>
+<td class="cellalignment1025"><a href="../../index.htm"><img width="24" height="24" src="../../dcommon/gifs/doclib.gif" alt="Go to Documentation Home" /><br />
+<span class="icon">Home</span></a></td>
+<td class="cellalignment1025"><a href="../../nav/portal_booklist.htm"><img width="24" height="24" src="../../dcommon/gifs/booklist.gif" alt="Go to Book List" /><br />
+<span class="icon">Book List</span></a></td>
+<td class="cellalignment1025"><a href="toc.htm"><img width="24" height="24" src="../../dcommon/gifs/toc.gif" alt="Go to Table of Contents" /><br />
+<span class="icon">Contents</span></a></td>
+<td class="cellalignment1025"><a href="index.htm"><img width="24" height="24" src="../../dcommon/gifs/index.gif" alt="Go to Index" /><br />
+<span class="icon">Index</span></a></td>
+<td class="cellalignment1025"><a href="../../nav/mindx.htm"><img width="24" height="24" src="../../dcommon/gifs/masterix.gif" alt="Go to Master Index" /><br />
+<span class="icon">Master Index</span></a></td>
+<td class="cellalignment1025"><a href="../../dcommon/html/feedback.htm"><img width="24" height="24" src="../../dcommon/gifs/feedbck2.gif" alt="Go to Feedback page" /><br />
+<span class="icon">Contact Us</span></a></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+--></footer>
+<noscript>
+<p>Scripting on this page enhances content navigation, but does not change the content in any way.</p>
+</noscript>
+</body>
+</html>

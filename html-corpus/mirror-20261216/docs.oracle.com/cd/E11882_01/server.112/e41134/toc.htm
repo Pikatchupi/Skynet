@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Data Guard Concepts and Administration - Contents</title>
+<meta name="generator" content="Oracle DARB XHTML Converter (Mode = document) - Version 5.1.2 Build 748" />
+<meta name="dcterms.created" content="2014-02-25T8:43:2Z" />
+<meta name="robots" content="all" />
+<meta name="dcterms.title" content="Data Guard Concepts and Administration" />
+<meta name="dcterms.identifier" content="E41134-03" />
+<meta name="dcterms.isVersionOf" content="SBYDB" />
+<meta name="dcterms.rights" content="Copyright&nbsp;&copy;&nbsp;1999, 2014,&nbsp;Oracle&nbsp;and/or&nbsp;its&nbsp;affiliates.&nbsp;All&nbsp;rights&nbsp;reserved." />
+<link rel="Start" href="../../index.htm" title="Home" type="text/html" />
+<link rel="Copyright" href="../../dcommon/html/cpyr.htm" title="Copyright" type="text/html" />
+
+<script type="application/javascript"   src="../../dcommon/js/headfoot.js"></script>
+<script type="application/javascript"   src="../../nav/js/doccd.js"></script>
+<link rel="Index" href="index.htm" title="Index" type="text/html" />
+<link rel="Next" href="loe.htm" title="Next" type="text/html" />
+<link rel="alternate" href="../e41134.pdf" title="PDF version" type="application/pdf" />
+<link rel="schema.dcterms" href="http://purl.org/dc/terms/" />
+<link rel="stylesheet" href="../../dcommon/css/fusiondoc.css">
+<link rel="stylesheet" type="text/css"  href="../../dcommon/css/header.css">
+<link rel="stylesheet" type="text/css"  href="../../dcommon/css/footer.css">
+<link rel="stylesheet" type="text/css"  href="../../dcommon/css/fonts.css">
+<link rel="stylesheet" href="../../dcommon/css/foundation.css">
+<link rel="stylesheet" href="../../dcommon/css/codemirror.css">
+<link rel="stylesheet" type="text/css" title="Default" href="../../nav/css/html5.css">
+<link rel="stylesheet" href="../../dcommon/css/respond-480-tablet.css">
+<link rel="stylesheet" href="../../dcommon/css/respond-768-laptop.css">
+<link rel="stylesheet" href="../../dcommon/css/respond-1140-deskop.css">
+<script type="application/javascript"  src="../../dcommon/js/modernizr.js"></script>
+<script type="application/javascript"  src="../../dcommon/js/codemirror.js"></script>
+<script type="application/javascript"  src="../../dcommon/js/jquery.js"></script>
+<script type="application/javascript"  src="../../dcommon/js/foundation.min.js"></script>
+<script type="application/javascript"  src="../../dcommon/js/jqfns.js"></script>
+<script type="application/javascript"  src="../../dcommon/js/ohc-inline-videos.js"></script>
+<!-- Add fancyBox -->
+<link rel="stylesheet" href="../../dcommon/fancybox/jquery.fancybox.css?v=2.1.5" type="text/css" media="screen" />
+<script type="application/javascript"  src="../../dcommon/fancybox/jquery.fancybox.pack.js?v=2.1.5"></script>
+<!-- Optionally add helpers - button, thumbnail and/or media -->
+<link rel="stylesheet"  href="../../dcommon/fancybox/helpers/jquery.fancybox-buttons.css?v=1.0.5"  type="text/css" media="screen" />
+<script type="application/javascript"  src="../../dcommon/fancybox/helpers/jquery.fancybox-buttons.js?v=1.0.5"></script>
+<script type="application/javascript"  src="../../dcommon/fancybox/helpers/jquery.fancybox-media.js?v=1.0.6"></script>
+<link rel="stylesheet"  href="../../dcommon/fancybox/helpers/jquery.fancybox-thumbs.css?v=1.0.7"  type="text/css" media="screen" />
+<script type="application/javascript"  src="../../dcommon/fancybox/helpers/jquery.fancybox-thumbs.js?v=1.0.7"></script>
+<link rel="schema.dcterms" href="http://purl.org/dc/terms/" />
+<script>window.ohcglobal || document.write('<script src="/en/dcommon/js/global.js">\x3C/script>')</script></head>
+<body>
+<a href="#BEGIN" class="accessibility-top skipto" tabindex="0">Go to main content</a> <!-- <header>
+<div class="zz-skip-header"><a id="top" href="#BEGIN">DPS-81160 fix</a> </header> --><header><!--
+<div class="zz-skip-header"><a id="top" href="#BEGIN">Go to main content</a>--></header>
+<div class="row" id="CONTENT">
+<div class="IND large-9 medium-8 columns">
+<a id="BEGIN" name="BEGIN"></a>
+<span id="PAGE" style="display:none;">1/34</span> <!-- End Header -->
+<h1 class="toc">Contents</h1>
+<h2 class="tocheader"><a href="loe.htm">List of Examples</a></h2>
+<h2 class="tocheader"><a href="lof.htm">List of Figures</a></h2>
+<h2 class="tocheader"><a href="lot.htm">List of Tables</a></h2>
+<h2 class="tocheader"><a href="title.htm">Title and Copyright Information</a></h2>
+<h2 class="tocheader"><a href="preface.htm#sthref2">Preface</a></h2>
+<ul style="list-style-type:none">
+<li><a href="preface.htm#i970531">Audience</a></li>
+<li><a href="preface.htm#sthref3">Documentation Accessibility</a></li>
+<li><a href="preface.htm#i970674">Related Documents</a></li>
+<li><a href="preface.htm#sthref5">Conventions</a></li>
+</ul>
+<h2 class="tocheader"><a href="whatsnew.htm#sthref6">What's New in Oracle Data Guard?</a></h2>
+<ul style="list-style-type:none">
+<li><a href="whatsnew.htm#sthref7">Oracle Database 11g Release 2 (11.2.0.3) New Features in Oracle Data Guard</a></li>
+<li><a href="whatsnew.htm#sthref8">New Features in Oracle Data Guard 11.2</a></li>
+<li><a href="whatsnew.htm#sthref9">New Features in Oracle Data Guard 11.1</a></li>
+</ul>
+<h2 class="tocheader"><a href="partpage1.htm#i436379">Part I Concepts and Administration</a></h2>
+<h2 class="tocheader"><a href="concepts.htm#i1039416"><span class="secnum">1</span> Introduction to Oracle Data Guard</a></h2>
+<ul style="list-style-type:none">
+<li><a href="concepts.htm#i1033723"><span class="secnum">1.1</span> Data Guard Configurations</a>
+<ul style="list-style-type:none">
+<li><a href="concepts.htm#sthref19"><span class="secnum">1.1.1</span> Primary Database</a></li>
+<li><a href="concepts.htm#i1033706"><span class="secnum">1.1.2</span> Standby Databases</a></li>
+<li><a href="concepts.htm#sthref44"><span class="secnum">1.1.3</span> Configuration Example</a></li>
+</ul>
+</li>
+<li><a href="concepts.htm#i1033747"><span class="secnum">1.2</span> Data Guard Services</a>
+<ul style="list-style-type:none">
+<li><a href="concepts.htm#i1033862"><span class="secnum">1.2.1</span> Redo Transport Services</a></li>
+<li><a href="concepts.htm#i1033870"><span class="secnum">1.2.2</span> Apply Services</a></li>
+<li><a href="concepts.htm#i1033808"><span class="secnum">1.2.3</span> Role Transitions</a></li>
+</ul>
+</li>
+<li><a href="concepts.htm#i1037162"><span class="secnum">1.3</span> Data Guard Broker</a>
+<ul style="list-style-type:none">
+<li><a href="concepts.htm#sthref117"><span class="secnum">1.3.1</span> Using Oracle Enterprise Manager Grid Control</a></li>
+<li><a href="concepts.htm#sthref118"><span class="secnum">1.3.2</span> Using the Data Guard Command-Line Interface</a></li>
+</ul>
+</li>
+<li><a href="concepts.htm#i1029121"><span class="secnum">1.4</span> Data Guard Protection Modes</a></li>
+<li><a href="concepts.htm#CIHJEBEC"><span class="secnum">1.5</span> Client Failover</a></li>
+<li><a href="concepts.htm#i1040787"><span class="secnum">1.6</span> Data Guard and Complementary Technologies</a></li>
+<li><a href="concepts.htm#i1039945"><span class="secnum">1.7</span> Summary of Data Guard Benefits</a></li>
+</ul>
+<h2 class="tocheader"><a href="standby.htm#i50947"><span class="secnum">2</span> Getting Started with Data Guard</a></h2>
+<ul style="list-style-type:none">
+<li><a href="standby.htm#i72627"><span class="secnum">2.1</span> Standby Database Types</a>
+<ul style="list-style-type:none">
+<li><a href="standby.htm#i50960"><span class="secnum">2.1.1</span> Physical Standby Databases</a></li>
+<li><a href="standby.htm#i50975"><span class="secnum">2.1.2</span> Logical Standby Databases</a></li>
+<li><a href="standby.htm#sthref180"><span class="secnum">2.1.3</span> Snapshot Standby Databases</a></li>
+</ul>
+</li>
+<li><a href="standby.htm#i52161"><span class="secnum">2.2</span> User Interfaces for Administering Data Guard Configurations</a></li>
+<li><a href="standby.htm#i58150"><span class="secnum">2.3</span> Data Guard Operational Prerequisites</a>
+<ul style="list-style-type:none">
+<li><a href="standby.htm#i72053"><span class="secnum">2.3.1</span> Hardware and Operating System Requirements</a></li>
+<li><a href="standby.htm#i72073"><span class="secnum">2.3.2</span> Oracle Software Requirements</a></li>
+</ul>
+</li>
+<li><a href="standby.htm#i64471"><span class="secnum">2.4</span> Standby Database Directory Structure Considerations</a></li>
+</ul>
+<h2 class="tocheader"><a href="create_ps.htm#i63561"><span class="secnum">3</span> Creating a Physical Standby Database</a></h2>
+<ul style="list-style-type:none">
+<li><a href="create_ps.htm#i66205"><span class="secnum">3.1</span> Preparing the Primary Database for Standby Database Creation</a>
+<ul style="list-style-type:none">
+<li><a href="create_ps.htm#i70011"><span class="secnum">3.1.1</span> Enable Forced Logging</a></li>
+<li><a href="create_ps.htm#i69583"><span class="secnum">3.1.2</span> Configure Redo Transport Authentication</a></li>
+<li><a href="create_ps.htm#i1225703"><span class="secnum">3.1.3</span> Configure the Primary Database to Receive Redo Data</a></li>
+<li><a href="create_ps.htm#i68626"><span class="secnum">3.1.4</span> Set Primary Database Initialization Parameters</a></li>
+<li><a href="create_ps.htm#BACIFFBC"><span class="secnum">3.1.5</span> Enable Archiving</a></li>
+</ul>
+</li>
+<li><a href="create_ps.htm#i67520"><span class="secnum">3.2</span> Step-by-Step Instructions for Creating a Physical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="create_ps.htm#i70835"><span class="secnum">3.2.1</span> Create a Backup Copy of the Primary Database Datafiles</a></li>
+<li><a href="create_ps.htm#i68937"><span class="secnum">3.2.2</span> Create a Control File for the Standby Database</a></li>
+<li><a href="create_ps.htm#i70517"><span class="secnum">3.2.3</span> Create a Parameter File for the Standby Database</a></li>
+<li><a href="create_ps.htm#i58318"><span class="secnum">3.2.4</span> Copy Files from the Primary System to the Standby System</a></li>
+<li><a href="create_ps.htm#i72105"><span class="secnum">3.2.5</span> Set Up the Environment to Support the Standby Database</a></li>
+<li><a href="create_ps.htm#i57454"><span class="secnum">3.2.6</span> Start the Physical Standby Database</a></li>
+<li><a href="create_ps.htm#i77231"><span class="secnum">3.2.7</span> Verify the Physical Standby Database Is Performing Properly</a></li>
+</ul>
+</li>
+<li><a href="create_ps.htm#i77130"><span class="secnum">3.3</span> Post-Creation Steps</a></li>
+</ul>
+<h2 class="tocheader"><a href="create_ls.htm#g105412"><span class="secnum">4</span> Creating a Logical Standby Database</a></h2>
+<ul style="list-style-type:none">
+<li><a href="create_ls.htm#i76646"><span class="secnum">4.1</span> Prerequisite Conditions for Creating a Logical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="create_ls.htm#i76902"><span class="secnum">4.1.1</span> Determine Support for Data Types and Storage Attributes for Tables</a></li>
+<li><a href="create_ls.htm#i77026"><span class="secnum">4.1.2</span> Ensure Table Rows in the Primary Database Can Be Uniquely Identified</a></li>
+</ul>
+</li>
+<li><a href="create_ls.htm#i98939"><span class="secnum">4.2</span> Step-by-Step Instructions for Creating a Logical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="create_ls.htm#i91653"><span class="secnum">4.2.1</span> Create a Physical Standby Database</a></li>
+<li><a href="create_ls.htm#CIHIAHHG"><span class="secnum">4.2.2</span> Stop Redo Apply on the Physical Standby Database</a></li>
+<li><a href="create_ls.htm#i91652"><span class="secnum">4.2.3</span> Prepare the Primary Database to Support a Logical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="create_ls.htm#i93974"><span class="secnum">4.2.3.1</span> Prepare the Primary Database for Role Transitions</a></li>
+<li><a href="create_ls.htm#BEIGHEIA"><span class="secnum">4.2.3.2</span> Build a Dictionary in the Redo Data</a></li>
+</ul>
+</li>
+<li><a href="create_ls.htm#i92346"><span class="secnum">4.2.4</span> Transition to a Logical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="create_ls.htm#BEIGJCAC"><span class="secnum">4.2.4.1</span> Convert to a Logical Standby Database</a></li>
+<li><a href="create_ls.htm#BEIDIBAG"><span class="secnum">4.2.4.2</span> Adjust Initialization Parameters for the Logical Standby Database</a></li>
+</ul>
+</li>
+<li><a href="create_ls.htm#i75998"><span class="secnum">4.2.5</span> Open the Logical Standby Database</a></li>
+<li><a href="create_ls.htm#i70028"><span class="secnum">4.2.6</span> Verify the Logical Standby Database Is Performing Properly</a></li>
+</ul>
+</li>
+<li><a href="create_ls.htm#i90444"><span class="secnum">4.3</span> Post-Creation Steps</a></li>
+</ul>
+<h2 class="tocheader"><a href="protection.htm#CHDEDGIF"><span class="secnum">5</span> Data Guard Protection Modes</a></h2>
+<ul style="list-style-type:none">
+<li><a href="protection.htm#CHDDAHJD"><span class="secnum">5.1</span> Data Guard Protection Modes</a></li>
+<li><a href="protection.htm#CHDHFHJI"><span class="secnum">5.2</span> Setting the Data Protection Mode of a Primary Database</a></li>
+</ul>
+<h2 class="tocheader"><a href="log_transport.htm#i1148216"><span class="secnum">6</span> Redo Transport Services</a></h2>
+<ul style="list-style-type:none">
+<li><a href="log_transport.htm#i1182869"><span class="secnum">6.1</span> Introduction to Redo Transport Services</a></li>
+<li><a href="log_transport.htm#BABDJJDA"><span class="secnum">6.2</span> Configuring Redo Transport Services</a>
+<ul style="list-style-type:none">
+<li><a href="log_transport.htm#BABJEIFI"><span class="secnum">6.2.1</span> Redo Transport Security</a>
+<ul style="list-style-type:none">
+<li><a href="log_transport.htm#sthref327"><span class="secnum">6.2.1.1</span> Redo Transport Authentication Using SSL</a></li>
+<li><a href="log_transport.htm#sthref329"><span class="secnum">6.2.1.2</span> Redo Transport Authentication Using a Password File</a></li>
+</ul>
+</li>
+<li><a href="log_transport.htm#BABCEEAI"><span class="secnum">6.2.2</span> Configuring an Oracle Database to Send Redo Data</a>
+<ul style="list-style-type:none">
+<li><a href="log_transport.htm#sthref343"><span class="secnum">6.2.2.1</span> Viewing Attributes With V$ARCHIVE_DEST</a></li>
+</ul>
+</li>
+<li><a href="log_transport.htm#BABHIDDA"><span class="secnum">6.2.3</span> Configuring an Oracle Database to Receive Redo Data</a>
+<ul style="list-style-type:none">
+<li><a href="log_transport.htm#BABCBEGJ"><span class="secnum">6.2.3.1</span> Creating and Managing a Standby Redo Log</a></li>
+<li><a href="log_transport.htm#BABEAJBG"><span class="secnum">6.2.3.2</span> Configuring Standby Redo Log Archival</a></li>
+<li><a href="log_transport.htm#CIHCFBEI"><span class="secnum">6.2.3.3</span> Cases Where Redo Is Written Directly To an Archived Redo Log File</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="log_transport.htm#BEHBIGHF"><span class="secnum">6.3</span> Cascaded Redo Transport Destinations</a>
+<ul style="list-style-type:none">
+<li><a href="log_transport.htm#BEHDGBFH"><span class="secnum">6.3.1</span> Configuring a Cascaded Destination</a></li>
+<li><a href="log_transport.htm#BEHJFEDH"><span class="secnum">6.3.2</span> Data Protection Considerations</a></li>
+<li><a href="log_transport.htm#BEHHICCH"><span class="secnum">6.3.3</span> Cascading Scenarios</a>
+<ul style="list-style-type:none">
+<li><a href="log_transport.htm#BEHFGAFJ"><span class="secnum">6.3.3.1</span> Cascading to a Physical Standby</a></li>
+<li><a href="log_transport.htm#BEHCIGCH"><span class="secnum">6.3.3.2</span> Cascading to Multiple Physical Standbys</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="log_transport.htm#BABDGGID"><span class="secnum">6.4</span> Monitoring Redo Transport Services</a>
+<ul style="list-style-type:none">
+<li><a href="log_transport.htm#BABBGDDF"><span class="secnum">6.4.1</span> Monitoring Redo Transport Status</a></li>
+<li><a href="log_transport.htm#BABIHAEB"><span class="secnum">6.4.2</span> Monitoring Synchronous Redo Transport Response Time</a></li>
+<li><a href="log_transport.htm#BABBFCDE"><span class="secnum">6.4.3</span> Redo Gap Detection and Resolution</a>
+<ul style="list-style-type:none">
+<li><a href="log_transport.htm#BABIDDDC"><span class="secnum">6.4.3.1</span> Manual Gap Resolution</a></li>
+</ul>
+</li>
+<li><a href="log_transport.htm#BABBAGAD"><span class="secnum">6.4.4</span> Redo Transport Services Wait Events</a></li>
+</ul>
+</li>
+<li><a href="log_transport.htm#BABEBHHB"><span class="secnum">6.5</span> Tuning Redo Transport</a></li>
+</ul>
+<h2 class="tocheader"><a href="log_apply.htm#i1027052"><span class="secnum">7</span> Apply Services</a></h2>
+<ul style="list-style-type:none">
+<li><a href="log_apply.htm#i1015213"><span class="secnum">7.1</span> Introduction to Apply Services</a></li>
+<li><a href="log_apply.htm#i1023371"><span class="secnum">7.2</span> Apply Services Configuration Options</a>
+<ul style="list-style-type:none">
+<li><a href="log_apply.htm#i1022881"><span class="secnum">7.2.1</span> Using Real-Time Apply to Apply Redo Data Immediately</a></li>
+<li><a href="log_apply.htm#i1022811"><span class="secnum">7.2.2</span> Specifying a Time Delay for the Application of Archived Redo Log Files</a>
+<ul style="list-style-type:none">
+<li><a href="log_apply.htm#sthref412"><span class="secnum">7.2.2.1</span> Using Flashback Database as an Alternative to Setting a Time Delay</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="log_apply.htm#i1020855"><span class="secnum">7.3</span> Applying Redo Data to Physical Standby Databases</a>
+<ul style="list-style-type:none">
+<li><a href="log_apply.htm#i1034632"><span class="secnum">7.3.1</span> Starting Redo Apply</a></li>
+<li><a href="log_apply.htm#i1035622"><span class="secnum">7.3.2</span> Stopping Redo Apply</a></li>
+<li><a href="log_apply.htm#BGBHGCED"><span class="secnum">7.3.3</span> Monitoring Redo Apply on Physical Standby Databases</a></li>
+</ul>
+</li>
+<li><a href="log_apply.htm#i1040509"><span class="secnum">7.4</span> Applying Redo Data to Logical Standby Databases</a>
+<ul style="list-style-type:none">
+<li><a href="log_apply.htm#i1019687"><span class="secnum">7.4.1</span> Starting SQL Apply</a></li>
+<li><a href="log_apply.htm#i1036181"><span class="secnum">7.4.2</span> Stopping SQL Apply on a Logical Standby Database</a></li>
+<li><a href="log_apply.htm#i1036189"><span class="secnum">7.4.3</span> Monitoring SQL Apply on Logical Standby Databases</a></li>
+</ul>
+</li>
+</ul>
+<h2 class="tocheader"><a href="role_management.htm#i1033702"><span class="secnum">8</span> Role Transitions</a></h2>
+<ul style="list-style-type:none">
+<li><a href="role_management.htm#i1027411"><span class="secnum">8.1</span> Introduction to Role Transitions</a>
+<ul style="list-style-type:none">
+<li><a href="role_management.htm#i1030646"><span class="secnum">8.1.1</span> Preparing for a Role Transition</a></li>
+<li><a href="role_management.htm#DAFGFEHG"><span class="secnum">8.1.2</span> Choosing a Target Standby Database for a Role Transition</a></li>
+<li><a href="role_management.htm#i1026400"><span class="secnum">8.1.3</span> Switchovers</a></li>
+<li><a href="role_management.htm#i1026404"><span class="secnum">8.1.4</span> Failovers</a></li>
+<li><a href="role_management.htm#sthref526"><span class="secnum">8.1.5</span> Role Transition Triggers</a></li>
+</ul>
+</li>
+<li><a href="role_management.htm#i1026398"><span class="secnum">8.2</span> Role Transitions Involving Physical Standby Databases</a>
+<ul style="list-style-type:none">
+<li><a href="role_management.htm#i1026464"><span class="secnum">8.2.1</span> Performing a Switchover to a Physical Standby Database</a></li>
+<li><a href="role_management.htm#i1026491"><span class="secnum">8.2.2</span> Performing a Failover to a Physical Standby Database</a></li>
+</ul>
+</li>
+<li><a href="role_management.htm#i1055473"><span class="secnum">8.3</span> Role Transitions Involving Logical Standby Databases</a>
+<ul style="list-style-type:none">
+<li><a href="role_management.htm#i1026468"><span class="secnum">8.3.1</span> Performing a Switchover to a Logical Standby Database</a></li>
+<li><a href="role_management.htm#i1026495"><span class="secnum">8.3.2</span> Performing a Failover to a Logical Standby Database</a></li>
+</ul>
+</li>
+<li><a href="role_management.htm#DAFEEJCH"><span class="secnum">8.4</span> Using Flashback Database After a Role Transition</a>
+<ul style="list-style-type:none">
+<li><a href="role_management.htm#sthref585"><span class="secnum">8.4.1</span> Using Flashback Database After a Switchover</a></li>
+<li><a href="role_management.htm#sthref586"><span class="secnum">8.4.2</span> Using Flashback Database After a Failover</a></li>
+</ul>
+</li>
+</ul>
+<h2 class="tocheader"><a href="manage_ps.htm#i1006374"><span class="secnum">9</span> Managing Physical and Snapshot Standby Databases</a></h2>
+<ul style="list-style-type:none">
+<li><a href="manage_ps.htm#i1007681"><span class="secnum">9.1</span> Starting Up and Shutting Down a Physical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="manage_ps.htm#i1022747"><span class="secnum">9.1.1</span> Starting Up a Physical Standby Database</a></li>
+<li><a href="manage_ps.htm#i1007729"><span class="secnum">9.1.2</span> Shutting Down a Physical Standby Database</a></li>
+</ul>
+</li>
+<li><a href="manage_ps.htm#i1017111"><span class="secnum">9.2</span> Opening a Physical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="manage_ps.htm#CHDGJEFF"><span class="secnum">9.2.1</span> Real-time query</a>
+<ul style="list-style-type:none">
+<li><a href="manage_ps.htm#sthref603"><span class="secnum">9.2.1.1</span> Monitoring Apply Lag in a Real-time Query Environment</a></li>
+<li><a href="manage_ps.htm#sthref606"><span class="secnum">9.2.1.2</span> Configuring Apply Lag Tolerance in a Real-time Query Environment</a></li>
+<li><a href="manage_ps.htm#CHDCDIBD"><span class="secnum">9.2.1.3</span> Forcing Redo Apply Synchronization in a Real-time Query Environment</a></li>
+<li><a href="manage_ps.htm#sthref610"><span class="secnum">9.2.1.4</span> Real-time Query Restrictions</a></li>
+<li><a href="manage_ps.htm#sthref612"><span class="secnum">9.2.1.5</span> Automatic Repair of Corrupt Data Blocks</a></li>
+<li><a href="manage_ps.htm#sthref615"><span class="secnum">9.2.1.6</span> Manual Repair of Corrupt Data Blocks</a></li>
+<li><a href="manage_ps.htm#sthref616"><span class="secnum">9.2.1.7</span> Tuning Queries on a Physical Standby Database</a></li>
+<li><a href="manage_ps.htm#sthref617"><span class="secnum">9.2.1.8</span> Adding Temp Files to a Physical Standby Database</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="manage_ps.htm#i1022518"><span class="secnum">9.3</span> Primary Database Changes That Require Manual Intervention at a Physical Standby</a>
+<ul style="list-style-type:none">
+<li><a href="manage_ps.htm#i1010428"><span class="secnum">9.3.1</span> Adding a Datafile or Creating a Tablespace</a>
+<ul style="list-style-type:none">
+<li><a href="manage_ps.htm#BACDIDFG"><span class="secnum">9.3.1.1</span> Using the STANDBY_FILE_MANAGEMENT Parameter with Raw Devices</a></li>
+<li><a href="manage_ps.htm#sthref625"><span class="secnum">9.3.1.2</span> Recovering from Errors</a></li>
+</ul>
+</li>
+<li><a href="manage_ps.htm#i1010512"><span class="secnum">9.3.2</span> Dropping Tablespaces and Deleting Datafiles</a>
+<ul style="list-style-type:none">
+<li><a href="manage_ps.htm#sthref626"><span class="secnum">9.3.2.1</span> Using DROP TABLESPACE INCLUDING CONTENTS AND DATAFILES</a></li>
+</ul>
+</li>
+<li><a href="manage_ps.htm#i1040493"><span class="secnum">9.3.3</span> Using Transportable Tablespaces with a Physical Standby Database</a></li>
+<li><a href="manage_ps.htm#i1034172"><span class="secnum">9.3.4</span> Renaming a Datafile in the Primary Database</a></li>
+<li><a href="manage_ps.htm#i1010565"><span class="secnum">9.3.5</span> Add or Drop a Redo Log File Group</a></li>
+<li><a href="manage_ps.htm#i1018551"><span class="secnum">9.3.6</span> NOLOGGING or Unrecoverable Operations</a></li>
+<li><a href="manage_ps.htm#BACIBGFF"><span class="secnum">9.3.7</span> Refresh the Password File</a></li>
+<li><a href="manage_ps.htm#BACDDACH"><span class="secnum">9.3.8</span> Reset the TDE Master Encryption Key</a></li>
+</ul>
+</li>
+<li><a href="manage_ps.htm#i1026480"><span class="secnum">9.4</span> Recovering Through the OPEN RESETLOGS Statement</a></li>
+<li><a href="manage_ps.htm#i1005610"><span class="secnum">9.5</span> Monitoring Primary, Physical Standby, and Snapshot Standby Databases</a>
+<ul style="list-style-type:none">
+<li><a href="manage_ps.htm#i1035175"><span class="secnum">9.5.1</span> Using Views to Monitor Primary, Physical, and Snapshot Standby Databases</a>
+<ul style="list-style-type:none">
+<li><a href="manage_ps.htm#CHDDJEHG"><span class="secnum">9.5.1.1</span> V$DATABASE</a></li>
+<li><a href="manage_ps.htm#i1035680"><span class="secnum">9.5.1.2</span> V$MANAGED_STANDBY</a></li>
+<li><a href="manage_ps.htm#i1035245"><span class="secnum">9.5.1.3</span> V$ARCHIVED_LOG</a></li>
+<li><a href="manage_ps.htm#i1035262"><span class="secnum">9.5.1.4</span> V$LOG_HISTORY</a></li>
+<li><a href="manage_ps.htm#i1035274"><span class="secnum">9.5.1.5</span> V$DATAGUARD_STATUS</a></li>
+<li><a href="manage_ps.htm#BACGDHJI"><span class="secnum">9.5.1.6</span> V$ARCHIVE_DEST</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="manage_ps.htm#i1033033"><span class="secnum">9.6</span> Tuning Redo Apply</a></li>
+<li><a href="manage_ps.htm#BACIEJJI"><span class="secnum">9.7</span> Managing a Snapshot Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="manage_ps.htm#sthref699"><span class="secnum">9.7.1</span> Converting a Physical Standby Database into a Snapshot Standby Database</a></li>
+<li><a href="manage_ps.htm#sthref700"><span class="secnum">9.7.2</span> Using a Snapshot Standby Database</a></li>
+<li><a href="manage_ps.htm#CHDIFADF"><span class="secnum">9.7.3</span> Converting a Snapshot Standby Database into a Physical Standby Database</a></li>
+</ul>
+</li>
+</ul>
+<h2 class="tocheader"><a href="manage_ls.htm#i1015776"><span class="secnum">10</span> Managing a Logical Standby Database</a></h2>
+<ul style="list-style-type:none">
+<li><a href="manage_ls.htm#CHDFCDGB"><span class="secnum">10.1</span> Overview of the SQL Apply Architecture</a>
+<ul style="list-style-type:none">
+<li><a href="manage_ls.htm#CHDGDGED"><span class="secnum">10.1.1</span> Various Considerations for SQL Apply</a>
+<ul style="list-style-type:none">
+<li><a href="manage_ls.htm#CHDJIHGE"><span class="secnum">10.1.1.1</span> Transaction Size Considerations</a></li>
+<li><a href="manage_ls.htm#CHDFDFAG"><span class="secnum">10.1.1.2</span> Pageout Considerations</a></li>
+<li><a href="manage_ls.htm#CHDHCHDB"><span class="secnum">10.1.1.3</span> Restart Considerations</a></li>
+<li><a href="manage_ls.htm#CHDEGHBI"><span class="secnum">10.1.1.4</span> DML Apply Considerations</a></li>
+<li><a href="manage_ls.htm#CHDCAIIF"><span class="secnum">10.1.1.5</span> DDL Apply Considerations</a></li>
+<li><a href="manage_ls.htm#BEIHBACE"><span class="secnum">10.1.1.6</span> Password Verification Functions</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="manage_ls.htm#CHDGFGHG"><span class="secnum">10.2</span> Controlling User Access to Tables in a Logical Standby Database</a></li>
+<li><a href="manage_ls.htm#CHDEFEFC"><span class="secnum">10.3</span> Views Related to Managing and Monitoring a Logical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="manage_ls.htm#CHDBFGBB"><span class="secnum">10.3.1</span> DBA_LOGSTDBY_EVENTS View</a></li>
+<li><a href="manage_ls.htm#CHDCABAA"><span class="secnum">10.3.2</span> DBA_LOGSTDBY_LOG View</a></li>
+<li><a href="manage_ls.htm#CHDIIGGF"><span class="secnum">10.3.3</span> V$DATAGUARD_STATS View</a></li>
+<li><a href="manage_ls.htm#CHDBHHJE"><span class="secnum">10.3.4</span> V$LOGSTDBY_PROCESS View</a></li>
+<li><a href="manage_ls.htm#CHDIIFBF"><span class="secnum">10.3.5</span> V$LOGSTDBY_PROGRESS View</a></li>
+<li><a href="manage_ls.htm#CHDJCCEA"><span class="secnum">10.3.6</span> V$LOGSTDBY_STATE View</a></li>
+<li><a href="manage_ls.htm#CHDDAIGH"><span class="secnum">10.3.7</span> V$LOGSTDBY_STATS View</a></li>
+</ul>
+</li>
+<li><a href="manage_ls.htm#CHDGBCGI"><span class="secnum">10.4</span> Monitoring a Logical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="manage_ls.htm#CHDGEGEH"><span class="secnum">10.4.1</span> Monitoring SQL Apply Progress</a></li>
+<li><a href="manage_ls.htm#CHDDGEBB"><span class="secnum">10.4.2</span> Automatic Deletion of Log Files</a></li>
+</ul>
+</li>
+<li><a href="manage_ls.htm#CHDDIHHI"><span class="secnum">10.5</span> Customizing a Logical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="manage_ls.htm#CHDEEEDD"><span class="secnum">10.5.1</span> Customizing Logging of Events in the DBA_LOGSTDBY_EVENTS View</a></li>
+<li><a href="manage_ls.htm#CHDGBCJG"><span class="secnum">10.5.2</span> Using DBMS_LOGSTDBY.SKIP to Prevent Changes to Specific Schema Objects</a></li>
+<li><a href="manage_ls.htm#CHDCGBAJ"><span class="secnum">10.5.3</span> Setting up a Skip Handler for a DDL Statement</a></li>
+<li><a href="manage_ls.htm#i1045623"><span class="secnum">10.5.4</span> Modifying a Logical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="manage_ls.htm#i1019533"><span class="secnum">10.5.4.1</span> Performing DDL on a Logical Standby Database</a></li>
+<li><a href="manage_ls.htm#i1019534"><span class="secnum">10.5.4.2</span> Modifying Tables That Are Not Maintained by SQL Apply</a></li>
+</ul>
+</li>
+<li><a href="manage_ls.htm#i1016645"><span class="secnum">10.5.5</span> Adding or Re-Creating Tables On a Logical Standby Database</a></li>
+</ul>
+</li>
+<li><a href="manage_ls.htm#CHDJHCIA"><span class="secnum">10.6</span> Managing Specific Workloads In the Context of a Logical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="manage_ls.htm#CHDHBFBI"><span class="secnum">10.6.1</span> Importing a Transportable Tablespace to the Primary Database</a></li>
+<li><a href="manage_ls.htm#CHDFCHIC"><span class="secnum">10.6.2</span> Using Materialized Views</a></li>
+<li><a href="manage_ls.htm#i1017342"><span class="secnum">10.6.3</span> How Triggers and Constraints Are Handled on a Logical Standby Database</a></li>
+<li><a href="manage_ls.htm#CHDGCFGB"><span class="secnum">10.6.4</span> Using Triggers to Replicate Unsupported Tables</a></li>
+<li><a href="manage_ls.htm#CHDFCEDD"><span class="secnum">10.6.5</span> Recovering Through the Point-in-Time Recovery Performed at the Primary</a></li>
+<li><a href="manage_ls.htm#CHDEJJHH"><span class="secnum">10.6.6</span> Running an Oracle Streams Capture Process on a Logical Standby Database</a></li>
+</ul>
+</li>
+<li><a href="manage_ls.htm#CHDEEDJG"><span class="secnum">10.7</span> Tuning a Logical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="manage_ls.htm#CHDCJJEG"><span class="secnum">10.7.1</span> Create a Primary Key RELY Constraint</a></li>
+<li><a href="manage_ls.htm#CHDFFHCH"><span class="secnum">10.7.2</span> Gather Statistics for the Cost-Based Optimizer</a></li>
+<li><a href="manage_ls.htm#CHDBGBFC"><span class="secnum">10.7.3</span> Adjust the Number of Processes</a>
+<ul style="list-style-type:none">
+<li><a href="manage_ls.htm#CHDBDIDA"><span class="secnum">10.7.3.1</span> Adjusting the Number of APPLIER Processes</a></li>
+<li><a href="manage_ls.htm#CHDIDBHJ"><span class="secnum">10.7.3.2</span> Adjusting the Number of PREPARER Processes</a></li>
+</ul>
+</li>
+<li><a href="manage_ls.htm#CHDHIBEA"><span class="secnum">10.7.4</span> Adjust the Memory Used for LCR Cache</a></li>
+<li><a href="manage_ls.htm#CHDJFBJG"><span class="secnum">10.7.5</span> Adjust How Transactions are Applied On the Logical Standby Database</a></li>
+</ul>
+</li>
+<li><a href="manage_ls.htm#BEIHFGCC"><span class="secnum">10.8</span> Backup and Recovery in the Context of a Logical Standby Database</a></li>
+</ul>
+<h2 class="tocheader"><a href="rman.htm#CHDHAJFD"><span class="secnum">11</span> Using RMAN to Back Up and Restore Files</a></h2>
+<ul style="list-style-type:none">
+<li><a href="rman.htm#BAJDCCGD"><span class="secnum">11.1</span> About RMAN File Management in a Data Guard Configuration</a>
+<ul style="list-style-type:none">
+<li><a href="rman.htm#sthref846"><span class="secnum">11.1.1</span> Interchangeability of Backups in a Data Guard Environment</a></li>
+<li><a href="rman.htm#sthref848"><span class="secnum">11.1.2</span> Association of Backups in a Data Guard Environment</a></li>
+<li><a href="rman.htm#sthref850"><span class="secnum">11.1.3</span> Accessibility of Backups in a Data Guard Environment</a></li>
+</ul>
+</li>
+<li><a href="rman.htm#BAJEDHFB"><span class="secnum">11.2</span> About RMAN Configuration in a Data Guard Environment</a></li>
+<li><a href="rman.htm#BAJBGEIF"><span class="secnum">11.3</span> Recommended RMAN and Oracle Database Configurations</a>
+<ul style="list-style-type:none">
+<li><a href="rman.htm#BAJBBBDI"><span class="secnum">11.3.1</span> Oracle Database Configurations on Primary and Standby Databases</a></li>
+<li><a href="rman.htm#BAJHHAEB"><span class="secnum">11.3.2</span> RMAN Configurations at the Primary Database</a></li>
+<li><a href="rman.htm#BAJEFADI"><span class="secnum">11.3.3</span> RMAN Configurations at a Standby Database Where Backups are Performed</a></li>
+<li><a href="rman.htm#BAJDJEBE"><span class="secnum">11.3.4</span> RMAN Configurations at a Standby Where Backups Are Not Performed</a></li>
+</ul>
+</li>
+<li><a href="rman.htm#CHDEDICG"><span class="secnum">11.4</span> Backup Procedures</a>
+<ul style="list-style-type:none">
+<li><a href="rman.htm#BAJFFFFJ"><span class="secnum">11.4.1</span> Using Disk as Cache for Tape Backups</a>
+<ul style="list-style-type:none">
+<li><a href="rman.htm#sthref852"><span class="secnum">11.4.1.1</span> Commands for Daily Tape Backups Using Disk as Cache</a></li>
+<li><a href="rman.htm#sthref853"><span class="secnum">11.4.1.2</span> Commands for Weekly Tape Backups Using Disk as Cache</a></li>
+</ul>
+</li>
+<li><a href="rman.htm#BAJBIDAG"><span class="secnum">11.4.2</span> Performing Backups Directly to Tape</a>
+<ul style="list-style-type:none">
+<li><a href="rman.htm#sthref854"><span class="secnum">11.4.2.1</span> Commands for Daily Backups Directly to Tape</a></li>
+<li><a href="rman.htm#sthref855"><span class="secnum">11.4.2.2</span> Commands for Weekly Backups Directly to Tape</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="rman.htm#BAJFBBBB"><span class="secnum">11.5</span> Registering and Unregistering Databases in a Data Guard Environment</a></li>
+<li><a href="rman.htm#BAJFJGGB"><span class="secnum">11.6</span> Reporting in a Data Guard Environment</a></li>
+<li><a href="rman.htm#BAJHDFIH"><span class="secnum">11.7</span> Performing Backup Maintenance in a Data Guard Environment</a>
+<ul style="list-style-type:none">
+<li><a href="rman.htm#BAJFGAGF"><span class="secnum">11.7.1</span> Changing Metadata in the Recovery Catalog</a></li>
+<li><a href="rman.htm#BAJJJDCB"><span class="secnum">11.7.2</span> Deleting Archived Logs or Backups</a></li>
+<li><a href="rman.htm#BAJFCAHG"><span class="secnum">11.7.3</span> Validating Recovery Catalog Metadata</a></li>
+</ul>
+</li>
+<li><a href="rman.htm#i1024051"><span class="secnum">11.8</span> Recovery Scenarios in a Data Guard Environment</a>
+<ul style="list-style-type:none">
+<li><a href="rman.htm#BAJCEFEG"><span class="secnum">11.8.1</span> Recovery from Loss of Datafiles on the Primary Database</a></li>
+<li><a href="rman.htm#BAJDFBDD"><span class="secnum">11.8.2</span> Recovery from Loss of Datafiles on the Standby Database</a></li>
+<li><a href="rman.htm#CHDDHACE"><span class="secnum">11.8.3</span> Recovery from Loss of a Standby Control File</a></li>
+<li><a href="rman.htm#CHDBEGHD"><span class="secnum">11.8.4</span> Recovery from Loss of the Primary Control File</a></li>
+<li><a href="rman.htm#BAJFDAGD"><span class="secnum">11.8.5</span> Recovery from Loss of an Online Redo Log File</a></li>
+<li><a href="rman.htm#BAJJICIH"><span class="secnum">11.8.6</span> Incomplete Recovery of the Primary Database</a></li>
+</ul>
+</li>
+<li><a href="rman.htm#CHDBEICE"><span class="secnum">11.9</span> Additional Backup Situations</a>
+<ul style="list-style-type:none">
+<li><a href="rman.htm#BAJBJCEA"><span class="secnum">11.9.1</span> Standby Databases Too Geographically Distant to Share Backups</a></li>
+<li><a href="rman.htm#sthref860"><span class="secnum">11.9.2</span> Standby Database Does Not Contain Datafiles, Used as a FAL Server</a></li>
+<li><a href="rman.htm#sthref861"><span class="secnum">11.9.3</span> Standby Database File Names Are Different From Primary Database</a></li>
+</ul>
+</li>
+<li><a href="rman.htm#CIHIAADC"><span class="secnum">11.10</span> Using RMAN Incremental Backups to Roll Forward a Physical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="rman.htm#CIHEGFEG"><span class="secnum">11.10.1</span> Steps for Using RMAN Incremental Backups</a></li>
+</ul>
+</li>
+</ul>
+<h2 class="tocheader"><a href="rollup.htm#BABGHIGF"><span class="secnum">12</span> Using SQL Apply to Upgrade the Oracle Database</a></h2>
+<ul style="list-style-type:none">
+<li><a href="rollup.htm#BABCFBDD"><span class="secnum">12.1</span> Benefits of a Rolling Upgrade Using SQL Apply</a></li>
+<li><a href="rollup.htm#BABDHFGH"><span class="secnum">12.2</span> Requirements to Perform a Rolling Upgrade Using SQL Apply</a></li>
+<li><a href="rollup.htm#BABIHHIE"><span class="secnum">12.3</span> Figures and Conventions Used in the Upgrade Instructions</a></li>
+<li><a href="rollup.htm#BABJIDHI"><span class="secnum">12.4</span> Performing a Rolling Upgrade By Creating a New Logical Standby Database</a></li>
+<li><a href="rollup.htm#BABGFCAI"><span class="secnum">12.5</span> Performing a Rolling Upgrade With an Existing Logical Standby Database</a></li>
+<li><a href="rollup.htm#CHDHCBGA"><span class="secnum">12.6</span> Performing a Rolling Upgrade With an Existing Physical Standby Database</a></li>
+</ul>
+<h2 class="tocheader"><a href="scenarios.htm#i1008082"><span class="secnum">13</span> Data Guard Scenarios</a></h2>
+<ul style="list-style-type:none">
+<li><a href="scenarios.htm#CIHEIIEA"><span class="secnum">13.1</span> Configuring Logical Standby Databases After a Failover</a>
+<ul style="list-style-type:none">
+<li><a href="scenarios.htm#CIHCIBAB"><span class="secnum">13.1.1</span> When the New Primary Database Was Formerly a Physical Standby Database</a></li>
+<li><a href="scenarios.htm#CIHGHFFF"><span class="secnum">13.1.2</span> When the New Primary Database Was Formerly a Logical Standby Database</a></li>
+</ul>
+</li>
+<li><a href="scenarios.htm#i1049997"><span class="secnum">13.2</span> Converting a Failed Primary Into a Standby Database Using Flashback Database</a>
+<ul style="list-style-type:none">
+<li><a href="scenarios.htm#i1050055"><span class="secnum">13.2.1</span> Flashing Back a Failed Primary Database into a Physical Standby Database</a></li>
+<li><a href="scenarios.htm#CIHEDFHH"><span class="secnum">13.2.2</span> Flashing Back a Failed Primary Database into a Logical Standby Database</a></li>
+<li><a href="scenarios.htm#CIHDGEJE"><span class="secnum">13.2.3</span> Flashing Back a Logical Standby Database to a Specific Applied SCN</a></li>
+</ul>
+</li>
+<li><a href="scenarios.htm#i1049616"><span class="secnum">13.3</span> Using Flashback Database After Issuing an Open Resetlogs Statement</a>
+<ul style="list-style-type:none">
+<li><a href="scenarios.htm#i1067797"><span class="secnum">13.3.1</span> Flashing Back a Physical Standby Database to a Specific Point-in-Time</a></li>
+<li><a href="scenarios.htm#CIHDJICD"><span class="secnum">13.3.2</span> Flashing Back a Logical Standby Database to a Specific Point-in-Time</a></li>
+</ul>
+</li>
+<li><a href="scenarios.htm#i1015738"><span class="secnum">13.4</span> Recovering After the NOLOGGING Clause Is Specified</a>
+<ul style="list-style-type:none">
+<li><a href="scenarios.htm#sthref940"><span class="secnum">13.4.1</span> Recovery Steps for Logical Standby Databases</a></li>
+<li><a href="scenarios.htm#sthref941"><span class="secnum">13.4.2</span> Recovery Steps for Physical Standby Databases</a></li>
+<li><a href="scenarios.htm#sthref951"><span class="secnum">13.4.3</span> Determining If a Backup Is Required After Unrecoverable Operations</a></li>
+</ul>
+</li>
+<li><a href="scenarios.htm#i1067236"><span class="secnum">13.5</span> Creating a Standby Database That Uses OMF or Oracle ASM</a></li>
+<li><a href="scenarios.htm#BACJHHFF"><span class="secnum">13.6</span> Recovering From Lost-Write Errors on a Primary Database</a></li>
+<li><a href="scenarios.htm#BACJCDGH"><span class="secnum">13.7</span> Converting a Failed Primary into a Standby Database Using RMAN Backups</a>
+<ul style="list-style-type:none">
+<li><a href="scenarios.htm#CIHGIICE"><span class="secnum">13.7.1</span> Converting a Failed Primary into a Physical Standby Using RMAN Backups</a></li>
+<li><a href="scenarios.htm#CIHBDFAC"><span class="secnum">13.7.2</span> Converting a Failed Primary into a Logical Standby Using RMAN Backups</a></li>
+</ul>
+</li>
+<li><a href="scenarios.htm#CIHCAIGA"><span class="secnum">13.8</span> Changing the Character Set of a Primary Without Re-Creating Physical Standbys</a></li>
+</ul>
+<h2 class="tocheader"><a href="partpage2.htm#i436640">Part II Reference</a></h2>
+<h2 class="tocheader"><a href="init_params.htm#i88512"><span class="secnum">14</span> Initialization Parameters</a></h2>
+<h2 class="tocheader"><a href="log_arch_dest_param.htm#i109594"><span class="secnum">15</span> LOG_ARCHIVE_DEST_n Parameter Attributes</a></h2>
+<ul style="list-style-type:none">
+<li><a href="log_arch_dest_param.htm#CHDGFEHJ">AFFIRM and NOAFFIRM</a></li>
+<li><a href="log_arch_dest_param.htm#i91817">ALTERNATE</a></li>
+<li><a href="log_arch_dest_param.htm#BABBFBDI">COMPRESSION</a></li>
+<li><a href="log_arch_dest_param.htm#i104031">DB_UNIQUE_NAME</a></li>
+<li><a href="log_arch_dest_param.htm#i77472">DELAY</a></li>
+<li><a href="log_arch_dest_param.htm#i94221">LOCATION and SERVICE</a></li>
+<li><a href="log_arch_dest_param.htm#i77784">MANDATORY</a></li>
+<li><a href="log_arch_dest_param.htm#CACBBFDA">MAX_CONNECTIONS</a></li>
+<li><a href="log_arch_dest_param.htm#i77878">MAX_FAILURE</a></li>
+<li><a href="log_arch_dest_param.htm#i83182">NET_TIMEOUT</a></li>
+<li><a href="log_arch_dest_param.htm#i81866">NOREGISTER</a></li>
+<li><a href="log_arch_dest_param.htm#i78421">REOPEN</a></li>
+<li><a href="log_arch_dest_param.htm#CACHJEEJ">SYNC and ASYNC</a></li>
+<li><a href="log_arch_dest_param.htm#BABJAIJI">TEMPLATE</a></li>
+<li><a href="log_arch_dest_param.htm#i83986">VALID_FOR</a></li>
+</ul>
+<h2 class="tocheader"><a href="sql_stmts.htm#i1005572"><span class="secnum">16</span> SQL Statements Relevant to Data Guard</a></h2>
+<ul style="list-style-type:none">
+<li><a href="sql_stmts.htm#i1027843"><span class="secnum">16.1</span> ALTER DATABASE Statements</a></li>
+<li><a href="sql_stmts.htm#BABBJJJF"><span class="secnum">16.2</span> ALTER SESSION Statements</a></li>
+<li><a href="sql_stmts.htm#CIHCFGGH"><span class="secnum">16.3</span> ALTER SYSTEM Statements</a></li>
+</ul>
+<h2 class="tocheader"><a href="views.htm#i79129"><span class="secnum">17</span> Views Relevant to Oracle Data Guard</a></h2>
+<h2 class="tocheader"><a href="partpage3.htm#i436792">Part III Appendixes</a></h2>
+<h2 class="tocheader"><a href="troubleshooting.htm#i634208"><span class="secnum">A</span> Troubleshooting Data Guard</a></h2>
+<ul style="list-style-type:none">
+<li><a href="troubleshooting.htm#i639379"><span class="secnum">A.1</span> Common Problems</a>
+<ul style="list-style-type:none">
+<li><a href="troubleshooting.htm#i639341"><span class="secnum">A.1.1</span> Renaming Datafiles with the ALTER DATABASE Statement</a></li>
+<li><a href="troubleshooting.htm#i634242"><span class="secnum">A.1.2</span> Standby Database Does Not Receive Redo Data from the Primary Database</a></li>
+<li><a href="troubleshooting.htm#i634270"><span class="secnum">A.1.3</span> You Cannot Mount the Physical Standby Database</a></li>
+</ul>
+</li>
+<li><a href="troubleshooting.htm#i636223"><span class="secnum">A.2</span> Log File Destination Failures</a></li>
+<li><a href="troubleshooting.htm#i636211"><span class="secnum">A.3</span> Handling Logical Standby Database Failures</a></li>
+<li><a href="troubleshooting.htm#i634277"><span class="secnum">A.4</span> Problems Switching Over to a Physical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="troubleshooting.htm#i637332"><span class="secnum">A.4.1</span> Switchover Fails Because Redo Data Was Not Transmitted</a></li>
+<li><a href="troubleshooting.htm#i637658"><span class="secnum">A.4.2</span> Switchover Fails Because SQL Sessions Are Still Active</a></li>
+<li><a href="troubleshooting.htm#i637861"><span class="secnum">A.4.3</span> Switchover Fails with the ORA-01102 Error</a></li>
+<li><a href="troubleshooting.htm#i634321"><span class="secnum">A.4.4</span> Redo Data Is Not Applied After Switchover</a></li>
+<li><a href="troubleshooting.htm#i637876"><span class="secnum">A.4.5</span> Roll Back After Unsuccessful Switchover and Start Over</a></li>
+</ul>
+</li>
+<li><a href="troubleshooting.htm#BABJHACH"><span class="secnum">A.5</span> Problems Switching Over to a Logical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="troubleshooting.htm#sthref1295"><span class="secnum">A.5.1</span> Failures During the Prepare Phase of a Switchover Operation</a>
+<ul style="list-style-type:none">
+<li><a href="troubleshooting.htm#BABIADHC"><span class="secnum">A.5.1.1</span> Failure While Preparing the Primary Database</a></li>
+<li><a href="troubleshooting.htm#BABDBDED"><span class="secnum">A.5.1.2</span> Failure While Preparing the Logical Standby Database</a></li>
+</ul>
+</li>
+<li><a href="troubleshooting.htm#BABJAADG"><span class="secnum">A.5.2</span> Failures During the Commit Phase of a Switchover Operation</a>
+<ul style="list-style-type:none">
+<li><a href="troubleshooting.htm#sthref1296"><span class="secnum">A.5.2.1</span> Failure to Convert the Original Primary Database</a></li>
+<li><a href="troubleshooting.htm#sthref1297"><span class="secnum">A.5.2.2</span> Failure to Convert the Target Logical Standby Database</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="troubleshooting.htm#i634786"><span class="secnum">A.6</span> What to Do If SQL Apply Stops</a></li>
+<li><a href="troubleshooting.htm#i635902"><span class="secnum">A.7</span> Network Tuning for Redo Data Transmission</a></li>
+<li><a href="troubleshooting.htm#i637895"><span class="secnum">A.8</span> Slow Disk Performance on Standby Databases</a></li>
+<li><a href="troubleshooting.htm#i639505"><span class="secnum">A.9</span> Log Files Must Match to Avoid Primary Database Shutdown</a></li>
+<li><a href="troubleshooting.htm#CHDBDBHH"><span class="secnum">A.10</span> Troubleshooting a Logical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="troubleshooting.htm#i1014367"><span class="secnum">A.10.1</span> Recovering from Errors</a>
+<ul style="list-style-type:none">
+<li><a href="troubleshooting.htm#sthref1319"><span class="secnum">A.10.1.1</span> DDL Transactions Containing File Specifications</a></li>
+<li><a href="troubleshooting.htm#sthref1325"><span class="secnum">A.10.1.2</span> Recovering from DML Failures</a></li>
+</ul>
+</li>
+<li><a href="troubleshooting.htm#CHDHHHFC"><span class="secnum">A.10.2</span> Troubleshooting SQL*Loader Sessions</a></li>
+<li><a href="troubleshooting.htm#CHDDIEGJ"><span class="secnum">A.10.3</span> Troubleshooting Long-Running Transactions</a></li>
+<li><a href="troubleshooting.htm#CHDFEDBG"><span class="secnum">A.10.4</span> Troubleshooting ORA-1403 Errors with Flashback Transactions</a></li>
+</ul>
+</li>
+</ul>
+<h2 class="tocheader"><a href="upgrades.htm#CHDEGEBB"><span class="secnum">B</span> Upgrading and Downgrading Databases in a Data Guard Configuration</a></h2>
+<ul style="list-style-type:none">
+<li><a href="upgrades.htm#CHDHHHHA"><span class="secnum">B.1</span> Before You Upgrade the Oracle Database Software</a></li>
+<li><a href="upgrades.htm#CHDBJAGG"><span class="secnum">B.2</span> Upgrading Oracle Database with a Physical Standby Database in Place</a></li>
+<li><a href="upgrades.htm#CHDGJIIA"><span class="secnum">B.3</span> Upgrading Oracle Database with a Logical Standby Database in Place</a></li>
+<li><a href="upgrades.htm#CIHJIICA"><span class="secnum">B.4</span> Modifying the COMPATIBLE Initialization Parameter After Upgrading</a></li>
+<li><a href="upgrades.htm#CIHCCHEE"><span class="secnum">B.5</span> Downgrading Oracle Database with No Logical Standby in Place</a></li>
+<li><a href="upgrades.htm#CIHBCHDF"><span class="secnum">B.6</span> Downgrading Oracle Database with a Logical Standby in Place</a></li>
+</ul>
+<h2 class="tocheader"><a href="data_support.htm#CHDGFADJ"><span class="secnum">C</span> Data Type and DDL Support on a Logical Standby Database</a></h2>
+<ul style="list-style-type:none">
+<li><a href="data_support.htm#CHDGEHCC"><span class="secnum">C.1</span> Datatype Considerations</a>
+<ul style="list-style-type:none">
+<li><a href="data_support.htm#CHDIHEGA"><span class="secnum">C.1.1</span> Supported Datatypes in a Logical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="data_support.htm#sthref1341"><span class="secnum">C.1.1.1</span> Compatibility Requirements</a></li>
+</ul>
+</li>
+<li><a href="data_support.htm#CHDDCCIG"><span class="secnum">C.1.2</span> Unsupported Datatypes in a Logical Standby Database</a></li>
+</ul>
+</li>
+<li><a href="data_support.htm#CHDFFJAJ"><span class="secnum">C.2</span> Support for Transparent Data Encryption (TDE)</a></li>
+<li><a href="data_support.htm#BEHEJJIH"><span class="secnum">C.3</span> Support for Tablespace Encryption</a></li>
+<li><a href="data_support.htm#BEHFBIII"><span class="secnum">C.4</span> Support For Row-level Security and Fine-Grained Auditing</a>
+<ul style="list-style-type:none">
+<li><a href="data_support.htm#sthref1365"><span class="secnum">C.4.1</span> Row-level Security</a></li>
+<li><a href="data_support.htm#sthref1366"><span class="secnum">C.4.2</span> Fine-Grained Auditing</a></li>
+<li><a href="data_support.htm#sthref1367"><span class="secnum">C.4.3</span> Skipping and Enabling PL/SQL Replication</a></li>
+</ul>
+</li>
+<li><a href="data_support.htm#CHDEAEBI"><span class="secnum">C.5</span> Oracle Label Security</a></li>
+<li><a href="data_support.htm#CHDHEIDJ"><span class="secnum">C.6</span> Oracle E-Business Suite</a></li>
+<li><a href="data_support.htm#CHDCIACJ"><span class="secnum">C.7</span> Supported Table Storage Types</a></li>
+<li><a href="data_support.htm#BEHJHJFD"><span class="secnum">C.8</span> Unsupported Table Storage Types</a></li>
+<li><a href="data_support.htm#CHDDDHDG"><span class="secnum">C.9</span> PL/SQL Supplied Packages Considerations</a>
+<ul style="list-style-type:none">
+<li><a href="data_support.htm#CHDFGHCA"><span class="secnum">C.9.1</span> Supported PL/SQL Supplied Packages</a></li>
+<li><a href="data_support.htm#CHDEBJEH"><span class="secnum">C.9.2</span> Unsupported PL/SQL Supplied Packages</a></li>
+<li><a href="data_support.htm#BEHGGFFE"><span class="secnum">C.9.3</span> Handling XML and XDB PL/SQL Packages in Logical Standby</a>
+<ul style="list-style-type:none">
+<li><a href="data_support.htm#BEHJDJJJ"><span class="secnum">C.9.3.1</span> The DBMS_XMLSCHEMA Schema</a></li>
+<li><a href="data_support.htm#sthref1392"><span class="secnum">C.9.3.2</span> The DBMS_XMLINDEX Package</a></li>
+<li><a href="data_support.htm#BEHGCBFA"><span class="secnum">C.9.3.3</span> Dealing With Unsupported PL/SQL Procedures</a></li>
+<li><a href="data_support.htm#sthref1393"><span class="secnum">C.9.3.4</span> Manually Compensating for Unsupported PL/SQL</a></li>
+<li><a href="data_support.htm#sthref1394"><span class="secnum">C.9.3.5</span> Proactively Compensating for Unsupported PL/SQL</a></li>
+<li><a href="data_support.htm#BEHCBEBG"><span class="secnum">C.9.3.6</span> Compensating for Ordering Sensitive Unsupported PL/SQL</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="data_support.htm#i637080"><span class="secnum">C.10</span> Unsupported Tables</a></li>
+<li><a href="data_support.htm#CHDFIDDI"><span class="secnum">C.11</span> Skipped SQL Statements on a Logical Standby Database</a></li>
+<li><a href="data_support.htm#CHDEAGBF"><span class="secnum">C.12</span> DDL Statements Supported by a Logical Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="data_support.htm#sthref1404"><span class="secnum">C.12.1</span> DDL Statements that Use DBLINKS</a></li>
+<li><a href="data_support.htm#CHDCDDJA"><span class="secnum">C.12.2</span> Replication of AUD$ and FGA_LOG$ on Logical Standbys</a></li>
+</ul>
+</li>
+<li><a href="data_support.htm#CHDIGCFH"><span class="secnum">C.13</span> Distributed transactions and XA Support</a></li>
+<li><a href="data_support.htm#CHDIEIIJ"><span class="secnum">C.14</span> Support for SecureFiles LOBs</a></li>
+<li><a href="data_support.htm#CHDCFHEB"><span class="secnum">C.15</span> Character Set Considerations</a></li>
+</ul>
+<h2 class="tocheader"><a href="rac_support.htm#i641721"><span class="secnum">D</span> Data Guard and Oracle Real Application Clusters</a></h2>
+<ul style="list-style-type:none">
+<li><a href="rac_support.htm#i635645"><span class="secnum">D.1</span> Configuring Standby Databases in an Oracle RAC Environment</a>
+<ul style="list-style-type:none">
+<li><a href="rac_support.htm#sthref1412"><span class="secnum">D.1.1</span> Setting Up a Multi-Instance Primary with a Single-Instance Standby</a></li>
+<li><a href="rac_support.htm#sthref1416"><span class="secnum">D.1.2</span> Setting Up Oracle RAC Primary and Standby Databases</a>
+<ul style="list-style-type:none">
+<li><a href="rac_support.htm#sthref1417"><span class="secnum">D.1.2.1</span> Configuring an Oracle RAC Standby Database to Receive Redo Data</a></li>
+<li><a href="rac_support.htm#sthref1418"><span class="secnum">D.1.2.2</span> Configuring an Oracle RAC Primary Database to Send Redo Data</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="rac_support.htm#i635649"><span class="secnum">D.2</span> Configuration Considerations in an Oracle RAC Environment</a>
+<ul style="list-style-type:none">
+<li><a href="rac_support.htm#i635201"><span class="secnum">D.2.1</span> Format for Archived Redo Log Filenames</a></li>
+<li><a href="rac_support.htm#i635213"><span class="secnum">D.2.2</span> Data Protection Modes</a></li>
+<li><a href="rac_support.htm#i635222"><span class="secnum">D.2.3</span> Role Transitions</a>
+<ul style="list-style-type:none">
+<li><a href="rac_support.htm#i641732"><span class="secnum">D.2.3.1</span> Switchovers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="rac_support.htm#i636168"><span class="secnum">D.3</span> Troubleshooting</a>
+<ul style="list-style-type:none">
+<li><a href="rac_support.htm#i636145"><span class="secnum">D.3.1</span> Switchover Fails in an Oracle RAC Configuration</a></li>
+</ul>
+</li>
+</ul>
+<h2 class="tocheader"><a href="rcmbackp.htm#i636377"><span class="secnum">E</span> Creating a Standby Database with Recovery Manager</a></h2>
+<ul style="list-style-type:none">
+<li><a href="rcmbackp.htm#CHDCJHGE"><span class="secnum">E.1</span> Prerequisites</a></li>
+<li><a href="rcmbackp.htm#i636427"><span class="secnum">E.2</span> Overview of Standby Database Creation with RMAN</a>
+<ul style="list-style-type:none">
+<li><a href="rcmbackp.htm#sthref1426"><span class="secnum">E.2.1</span> Purpose of Standby Database Creation with RMAN</a></li>
+<li><a href="rcmbackp.htm#sthref1431"><span class="secnum">E.2.2</span> Basic Concepts of Standby Creation with RMAN</a>
+<ul style="list-style-type:none">
+<li><a href="rcmbackp.htm#sthref1434"><span class="secnum">E.2.2.1</span> Active Database and Backup-Based Duplication</a></li>
+<li><a href="rcmbackp.htm#sthref1435"><span class="secnum">E.2.2.2</span> DB_UNIQUE_NAME Values in an RMAN Environment</a></li>
+<li><a href="rcmbackp.htm#sthref1436"><span class="secnum">E.2.2.3</span> Recovery of a Standby Database</a></li>
+<li><a href="rcmbackp.htm#sthref1437"><span class="secnum">E.2.2.4</span> Standby Database Redo Log Files</a></li>
+<li><a href="rcmbackp.htm#sthref1443"><span class="secnum">E.2.2.5</span> Password Files for the Standby Database</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="rcmbackp.htm#i637825"><span class="secnum">E.3</span> Using the DUPLICATE Command to Create a Standby Database</a>
+<ul style="list-style-type:none">
+<li><a href="rcmbackp.htm#sthref1445"><span class="secnum">E.3.1</span> Creating a Standby Database with Active Database Duplication</a></li>
+<li><a href="rcmbackp.htm#sthref1446"><span class="secnum">E.3.2</span> Creating a Standby Database with Backup-Based Duplication</a></li>
+</ul>
+</li>
+</ul>
+<h2 class="tocheader"><a href="trace.htm#i637070"><span class="secnum">F</span> Setting Archive Tracing</a></h2>
+<ul style="list-style-type:none">
+<li><a href="trace.htm#CACIEGFI"><span class="secnum">F.1</span> Setting the LOG_ARCHIVE_TRACE Initialization Parameter</a></li>
+<li><a href="trace.htm#CACBEFAD"><span class="secnum">F.2</span> Choosing an Integer Value</a></li>
+</ul>
+<h2 class="tocheader"><a href="index.htm">Index</a></h2>
+</div>
+<!-- class="ind" -->
+<!-- Start Footer -->
+</div>
+<!-- add extra wrapper close div-->
+<footer><!--
+<hr />
+<table class="cellalignment1021">
+<tr>
+<td class="cellalignment1028">
+<table class="cellalignment1034">
+<tr>
+<td class="cellalignment1025"><a href="loe.htm"><img width="24" height="24" src="../../dcommon/gifs/rightnav.gif" alt="Go to next page" /><br />
+<span class="icon">Next</span></a></td>
+</tr>
+</table>
+</td>
+<td class="cellalignment-copyrightlogo"><img width="144" height="18" src="../../dcommon/gifs/oracle.gif" alt="Oracle" /><br />
+Copyright&nbsp;&copy;&nbsp;1999, 2014,&nbsp;Oracle&nbsp;and/or&nbsp;its&nbsp;affiliates.&nbsp;All&nbsp;rights&nbsp;reserved.<br />
+<a href="../../dcommon/html/cpyr.htm">Legal Notices</a></td>
+<td class="cellalignment1030">
+<table class="cellalignment1033">
+<tr>
+<td class="cellalignment1025"><a href="../../index.htm"><img width="24" height="24" src="../../dcommon/gifs/doclib.gif" alt="Go to Documentation Home" /><br />
+<span class="icon">Home</span></a></td>
+<td class="cellalignment1025"><a href="../../nav/portal_booklist.htm"><img width="24" height="24" src="../../dcommon/gifs/booklist.gif" alt="Go to Book List" /><br />
+<span class="icon">Book List</span></a></td>
+<td class="cellalignment1025"><a href="index.htm"><img width="24" height="24" src="../../dcommon/gifs/index.gif" alt="Go to Index" /><br />
+<span class="icon">Index</span></a></td>
+<td class="cellalignment1025"><a href="../../nav/mindx.htm"><img width="24" height="24" src="../../dcommon/gifs/masterix.gif" alt="Go to Master Index" /><br />
+<span class="icon">Master Index</span></a></td>
+<td class="cellalignment1025"><a href="../../dcommon/html/feedback.htm"><img width="24" height="24" src="../../dcommon/gifs/feedbck2.gif" alt="Go to Feedback page" /><br />
+<span class="icon">Contact Us</span></a></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+--></footer>
+<noscript>
+<p>Scripting on this page enhances content navigation, but does not change the content in any way.</p>
+</noscript>
+</body>
+</html>

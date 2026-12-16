@@ -1,0 +1,854 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html xml:lang="en-us" lang="en-us">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="DC.Type" content="topic">
+      <meta name="DC.Title" content="Oracle Business Process Management Custom WLST Commands">
+      <meta name="DC.Publisher" content="August2019">
+      <meta name="DC.Format" content="XHTML">
+      <meta name="DC.Identifier" content="GUID-3360B77A-F459-4189-8163-5DCFB8A37E99">
+      <meta name="DC.Language" content="en-US">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>Oracle Business Process Management Custom WLST Commands</title>
+      <meta property="og:site_name" content="Oracle Help Center">
+      <meta property="og:title" content="WLST Command Reference for SOA Suite">
+      <meta property="og:description" content>
+      <link rel="stylesheet" href="/sp_common/book-template/ohc-book-template/css/book.css">
+      <link rel="shortcut icon" href="/sp_common/book-template/ohc-common/img/favicon.ico">
+      <meta name="application-name" content="WLST Command Reference for SOA Suite">
+      <meta name="generator" content="DITA Open Toolkit version 1.8.5 (Mode = doc)">
+      <meta name="plugin" content="SP_docbuilder HTML plugin release 18.2.2">
+      <link rel="alternate" href="wlst-command-reference-oracle-soa-suite.pdf" title="PDF File" type="application/pdf">
+      <meta name="robots" content="all">
+      <link rel="schema.dcterms" href="http://purl.org/dc/terms/">
+      <meta name="dcterms.created" content="2019-08-28T13:45:58-07:00">
+      
+      <meta name="dcterms.dateCopyrighted" content="2007, 2019">
+      <meta name="dcterms.category" content="middleware">
+      <meta name="dcterms.identifier" content="E96877-03">
+      
+      <meta name="dcterms.product" content="en/middleware/soa-suite/soa/12.2.1.3">
+      
+      <link rel="prev" href="oracle-soa-suite-custom-wlst-commands.html" title="Previous" type="text/html">
+      <link rel="next" href="oracle-enterprise-scheduler-custom-wlst-commands.html" title="Next" type="text/html">
+      <script>
+        document.write('<style type="text/css">');
+        document.write('body > .noscript, body > .noscript ~ * { visibility: hidden; }');
+        document.write('</style>');
+     </script>
+      <script data-main="/sp_common/book-template/ohc-book-template/js/book-config" src="/sp_common/book-template/requirejs/require.js"></script>
+      <script>
+            if (window.require === undefined) {
+                document.write('<script data-main="sp_common/book-template/ohc-book-template/js/book-config" src="sp_common/book-template/requirejs/require.js"><\/script>');
+                document.write('<link href="sp_common/book-template/ohc-book-template/css/book.css" rel="stylesheet"/>');
+            }
+        </script>
+      <script type="application/json" id="ssot-metadata">{"primary":{"category":{"short_name":"middleware","element_name":"Middleware","display_in_url":true},"suite":{"short_name":"soa-suite","element_name":"SOA Suite","display_in_url":true},"product_group":{"short_name":"not-applicable","element_name":"Not Applicable","display_in_url":false},"product":{"short_name":"soa","element_name":"SOA","display_in_url":true},"release":{"short_name":"12.2.1.3","element_name":"Release 12.2.1.3","display_in_url":true}}}</script>
+      
+    <meta name="dcterms.title" content="WLST Command Reference for Oracle SOA Suite">
+    <meta name="dcterms.isVersionOf" content="SOACR">
+    <meta name="dcterms.release" content="Release 12.2.1.3">
+  <script>window.ohcglobal || document.write('<script src="/en/dcommon/js/global.js">\x3C/script>')</script></head>
+   <body>
+      <div class="noscript alert alert-danger text-center" role="alert">
+         <a href="oracle-soa-suite-custom-wlst-commands.html" class="pull-left"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>Previous</a>
+         <a href="oracle-enterprise-scheduler-custom-wlst-commands.html" class="pull-right">Next<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span></a>
+         <span class="fa fa-exclamation-triangle" aria-hidden="true"></span> JavaScript must be enabled to correctly display this content
+        
+      </div>
+      <article>
+         <header>
+            <ol class="breadcrumb" vocab="http://schema.org/" typeof="BreadcrumbList">
+               <li property="itemListElement" typeof="ListItem"><a href="index.html" property="item" typeof="WebPage"><span property="name">WLST Command Reference for SOA Suite</span></a></li>
+               <li class="active" property="itemListElement" typeof="ListItem">Oracle Business Process Management Custom WLST Commands </li>
+            </ol>
+            <a id="GUID-3360B77A-F459-4189-8163-5DCFB8A37E99" name="GUID-3360B77A-F459-4189-8163-5DCFB8A37E99"></a><a id="SOACR11434"></a><a id="SOACR11434"></a>
+            
+            <h2 id="SOACR-GUID-3360B77A-F459-4189-8163-5DCFB8A37E99" class="sect2"><span class="enumeration_chapter">2 </span><span id="BPM">Oracle Business Process Management</span> Custom WLST Commands 
+            </h2>
+         </header>
+         <div class="ind">
+            <div>
+               <p>This chapter lists and describes the custom WLST commands for <span id="GUID-3360B77A-F459-4189-8163-5DCFB8A37E99__BPM">Oracle Business Process Management</span>.
+               </p>
+            </div><a id="SOACR10913"></a><a id="SOACR10912"></a><a id="SOACR10913"></a><a id="SOACR10912"></a><div class="sect2"><a id="GUID-66A80C7F-691F-47A4-9E98-5EEA773568A2" name="GUID-66A80C7F-691F-47A4-9E98-5EEA773568A2"></a><h3 id="SOACR-GUID-66A80C7F-691F-47A4-9E98-5EEA773568A2" class="sect3"><span class="enumeration_section">2.1 </span>BPMLifecycleAdmin Command Group
+               </h3>
+               <div>
+                  <div class="section">
+                     <p><a href="custom-wlst-commands.html#GUID-66A80C7F-691F-47A4-9E98-5EEA773568A2__BABJDJFA" title="This table describes the BPMLifecycleAdmin commands for project lifecycle administration">Table 2-1</a> lists and describes the BPMLifecycleAdmin commands for project lifecycle administration.
+                     </p>
+                  </div>
+                  <!-- class="section" -->
+                  <div class="tblformal" id="GUID-66A80C7F-691F-47A4-9E98-5EEA773568A2__BABJDJFA">
+                     <p class="titleintable">Table 2-1 BPMLifecycleAdmin Commands for Project Lifecycle Administration</p>
+                     <table cellpadding="4" cellspacing="0" class="Formal" title="BPMLifecycleAdmin Commands for Project Lifecycle Administration" summary="This table describes the BPMLifecycleAdmin commands for project lifecycle administration" width="100%" frame="hsides" border="1" rules="rows">
+                        <thead>
+                           <tr align="left" valign="top">
+                              <th align="left" valign="bottom" width="27%" id="d29060e59">Use this command...</th>
+                              <th align="left" valign="bottom" width="49%" id="d29060e62">To...</th>
+                              <th align="left" valign="bottom" width="24%" id="d29060e65">Use with WLST...</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d29060e70" headers="d29060e59 ">
+                                 <p><a href="custom-wlst-commands.html#GUID-EFA8E061-F05C-44C9-8B97-3DEE4F51588A">create_public_share</a></p>
+                              </td>
+                              <td align="left" valign="top" width="49%" headers="d29060e70 d29060e62 ">
+                                 <p>Create a public share</p>
+                              </td>
+                              <td align="left" valign="top" width="24%" headers="d29060e70 d29060e65 ">
+                                 <p>Offline</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d29060e82" headers="d29060e59 ">
+                                 <p><a href="custom-wlst-commands.html#GUID-48C59193-A535-470E-A30D-2EC86826DCAE">unlock_public_share</a></p>
+                              </td>
+                              <td align="left" valign="top" width="49%" headers="d29060e82 d29060e62 ">
+                                 <p>Unlock a public share</p>
+                              </td>
+                              <td align="left" valign="top" width="24%" headers="d29060e82 d29060e65 ">
+                                 <p>Offline</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d29060e94" headers="d29060e59 ">
+                                 <p><a href="custom-wlst-commands.html#GUID-95020038-994B-4C61-AD5B-8E61B0C32721">export_public_share</a></p>
+                              </td>
+                              <td align="left" valign="top" width="49%" headers="d29060e94 d29060e62 ">
+                                 <p>Export a public share to the file system</p>
+                              </td>
+                              <td align="left" valign="top" width="24%" headers="d29060e94 d29060e65 ">
+                                 <p>Offline</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d29060e106" headers="d29060e59 ">
+                                 <p><a href="custom-wlst-commands.html#GUID-A45E3391-A128-4DDF-A715-5E5621E113C0">delete_public_share</a></p>
+                              </td>
+                              <td align="left" valign="top" width="49%" headers="d29060e106 d29060e62 ">
+                                 <p>Delete a public share</p>
+                              </td>
+                              <td align="left" valign="top" width="24%" headers="d29060e106 d29060e65 ">
+                                 <p>Offline</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d29060e118" headers="d29060e59 ">
+                                 <p><a href="custom-wlst-commands.html#GUID-8EB5B104-EC60-46E5-A9CB-9FE64569D954">publish_template</a></p>
+                              </td>
+                              <td align="left" valign="top" width="49%" headers="d29060e118 d29060e62 ">
+                                 <p>Publish a template to MDS</p>
+                              </td>
+                              <td align="left" valign="top" width="24%" headers="d29060e118 d29060e65 ">
+                                 <p>Offline</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d29060e130" headers="d29060e59 ">
+                                 <p><a href="custom-wlst-commands.html#GUID-ECC94583-62B6-457F-AA9B-EB9E3968B0F7">export_template</a></p>
+                              </td>
+                              <td align="left" valign="top" width="49%" headers="d29060e130 d29060e62 ">
+                                 <p>Export a template to the file system</p>
+                              </td>
+                              <td align="left" valign="top" width="24%" headers="d29060e130 d29060e65 ">
+                                 <p>Offline</p>
+                              </td>
+                           </tr>
+                           <tr align="left" valign="top">
+                              <td align="left" valign="top" width="27%" id="d29060e142" headers="d29060e59 ">
+                                 <p><a href="custom-wlst-commands.html#GUID-DD9E9126-EA2C-473A-A518-1562086433F1">delete_template</a></p>
+                              </td>
+                              <td align="left" valign="top" width="49%" headers="d29060e142 d29060e62 ">
+                                 <p>Delete a template from MDS</p>
+                              </td>
+                              <td align="left" valign="top" width="24%" headers="d29060e142 d29060e65 ">
+                                 <p>Offline</p>
+                              </td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+                  <!-- class="inftblhruleinformal" -->
+               </div><a id="SOACR10914"></a><a id="SOACR10914"></a><div class="sect3"><a id="GUID-EFA8E061-F05C-44C9-8B97-3DEE4F51588A" name="GUID-EFA8E061-F05C-44C9-8B97-3DEE4F51588A"></a><h4 id="SOACR-GUID-EFA8E061-F05C-44C9-8B97-3DEE4F51588A" class="sect4"><span class="enumeration_section">2.1.1 </span>create_public_share
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>Command Category: BPMLifecycleAdmin Commands</p>
+                        <p>Use with WLST: Offline</p>
+                     </div>
+                     <!-- class="section" -->
+                  </div><a id="SOACR10915"></a><a id="SOACR10915"></a><div class="sect4"><a id="GUID-AB38A426-95CB-4768-B1FA-F0D7E1C8B088" name="GUID-AB38A426-95CB-4768-B1FA-F0D7E1C8B088"></a><h5 id="SOACR-GUID-AB38A426-95CB-4768-B1FA-F0D7E1C8B088" class="sect5"><span class="enumeration_section">2.1.1.1 </span>Description
+                     </h5>
+                     <div>
+                        <div class="section">
+                           <p>Use this command to create a public share from a template. The template must exist in MDS.</p>
+                        </div>
+                        <!-- class="section" -->
+                     </div>
+                  </div><a id="SOACR10916"></a><a id="SOACR10916"></a><div class="sect4"><a id="GUID-26DB3677-D9D8-4395-BCE1-118744F5403A" name="GUID-26DB3677-D9D8-4395-BCE1-118744F5403A"></a><h5 id="SOACR-GUID-26DB3677-D9D8-4395-BCE1-118744F5403A" class="sect5"><span class="enumeration_section">2.1.1.2 </span>Syntax
+                     </h5>
+                     <div>
+                        <div class="section"><pre class="oac_no_warn" dir="ltr">create_public_share(composerUser, composerPassword, connectionURL, templateName, publicshareId, mdsconfigLocation, [Override], [oracleHome] )</pre></div>
+                        <!-- class="section" -->
+                        <div class="tblformal" id="GUID-26DB3677-D9D8-4395-BCE1-118744F5403A__GUID-E7011B50-AE0D-42E0-B328-E9778D26183B">
+                           <table cellpadding="4" cellspacing="0" class="Formal" title summary="This table lists the arguments for create_public_share command" width="100%" frame="hsides" border="1" rules="rows">
+                              <thead>
+                                 <tr align="left" valign="top">
+                                    <th align="left" valign="bottom" width="26%" id="d29060e223">Argument</th>
+                                    <th align="left" valign="bottom" width="74%" id="d29060e226">Definition</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e231" headers="d29060e223 ">
+                                       <p><span class="italic"><code class="codeph">composerUser</code></span></p>
+                                    </td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e231 d29060e226 ">
+                                       <p>The <span>Oracle Business Process Composer</span> user who performs the current operation.
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e243" headers="d29060e223 "><pre class="oac_no_warn" dir="ltr"><span class="italic"><code class="codeph">composerPassword</code></span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e243 d29060e226 ">
+                                       <p>BPM Composer user's password</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e252" headers="d29060e223 "><pre class="oac_no_warn" dir="ltr"><span class="italic"><code class="codeph">connectionURL</code></span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e252 d29060e226 ">
+                                       <p>JNDI connection URL to the security server service in format <span class="italic"><code class="codeph">host</code></span>:<span class="italic"><code class="codeph">port</code></span></p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e268" headers="d29060e223 "><pre class="oac_no_warn" dir="ltr"><span class="italic">templateName</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e268 d29060e226 ">
+                                       <p>Name of the template in MDS</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e276" headers="d29060e223 "><pre class="oac_no_warn" dir="ltr"><span class="italic">publicshareId</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e276 d29060e226 ">
+                                       <p>Name of the public share to be created</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e284" headers="d29060e223 "><pre class="oac_no_warn" dir="ltr"><span class="italic">mdsconfigLocation</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e284 d29060e226 ">
+                                       <p>Location of the <code class="codeph">mds-config.xml</code> to be used to connect to MDS
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e295" headers="d29060e223 ">
+                                       <p><code class="codeph">projectLocation</code></p>
+                                    </td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e295 d29060e226 ">
+                                       <p>The path where the public share will be created. If the path does not exists it will be created. The root is '/'.</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e303" headers="d29060e223 "><pre class="oac_no_warn" dir="ltr"><span class="italic">Override</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e303 d29060e226 ">
+                                       <p>Enables you to override the public share if a public share exists in MDS with the same name. The template is not overwritten when you execute this command.</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e311" headers="d29060e223 "><pre class="oac_no_warn" dir="ltr"><span class="italic">oracleHome</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e311 d29060e226 ">
+                                       <p>Optional. The Oracle home to be used.</p>
+                                    </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </div>
+                        <!-- class="inftblhruleinformal" -->
+                     </div>
+                  </div><a id="SOACR10917"></a><a id="SOACR10917"></a><div class="sect4"><a id="GUID-8F78BFEE-CA94-4480-B015-1BCCAC842E83" name="GUID-8F78BFEE-CA94-4480-B015-1BCCAC842E83"></a><h5 id="SOACR-GUID-8F78BFEE-CA94-4480-B015-1BCCAC842E83" class="sect5"><span class="enumeration_section">2.1.1.3 </span>Examples
+                     </h5>
+                     <div>
+                        <div class="section">
+                           <p>The following example creates a public share named Sample_PublicShare. It is based on the template with name <code class="codeph">Sample_Template</code>. The name of the public share is <code class="codeph">Sample_PublicShare</code>, and the location of the <code class="codeph">mds-config.xml</code> file is <code class="codeph">/tmp/mds-config.xml</code>.
+                           </p><pre class="oac_no_warn" dir="ltr">create_public_share('<span class="italic">user_name</span>', '<span class="italic">password</span>', '<span class="italic">host:port</span>','Sample_Template', 'Sample_PublicShare','/tmp/mds-config.xml')
+</pre><p>The following example creates a public share named <code class="codeph">Sample_PublicShare</code>. It is based on the template named <code class="codeph">Sample_Template</code> that exists in MDS. The public share, not the template, is overridden. The location of the <code class="codeph">mds-config.xml</code> file is <code class="codeph">/tmp/mds-config.xml</code>.
+                           </p><pre class="oac_no_warn" dir="ltr">create_public_share('<span class="italic">user_name</span>', '<span class="italic">password</span>', '<span class="italic">host:port</span>','Sample_Template', 'Sample_PublicShare','/tmp/mds-config.xml','true')"</pre></div>
+                        <!-- class="section" -->
+                     </div>
+                  </div>
+               </div><a id="SOACR10938"></a><a id="SOACR10938"></a><div class="sect3"><a id="GUID-48C59193-A535-470E-A30D-2EC86826DCAE" name="GUID-48C59193-A535-470E-A30D-2EC86826DCAE"></a><h4 id="SOACR-GUID-48C59193-A535-470E-A30D-2EC86826DCAE" class="sect4"><span class="enumeration_section">2.1.2 </span>unlock_public_share
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>Command Category: BPMLifecycleAdmin Commands</p>
+                        <p>Use with WLST: Offline</p>
+                     </div>
+                     <!-- class="section" -->
+                  </div><a id="SOACR10939"></a><a id="SOACR10939"></a><div class="sect4"><a id="GUID-65B06231-F9C2-4E06-91B7-B089C8BB32E6" name="GUID-65B06231-F9C2-4E06-91B7-B089C8BB32E6"></a><h5 id="SOACR-GUID-65B06231-F9C2-4E06-91B7-B089C8BB32E6" class="sect5"><span class="enumeration_section">2.1.2.1 </span>Description
+                     </h5>
+                     <div>
+                        <div class="section">
+                           <p>Use this command to unlock a public share. For example, when you create project by using the Ant task <code class="codeph">create_public_share</code> command, the project is created as locked. You can then unlock it by using the <code class="codeph">unlock_public_share</code> command. 
+                           </p>
+                           <p>A lock is also set by enabling or disabling the check box <span class="bold">enable sharing</span> in the project creation page in <span>Oracle Business Process Composer</span>.
+                           </p>
+                           <p>It is also released when the user publishes a project from <span>Oracle Business Process Composer</span>. 
+                           </p>
+                           <p>The public share must exist in MDS.</p>
+                        </div>
+                        <!-- class="section" -->
+                     </div>
+                  </div><a id="SOACR10940"></a><a id="SOACR10940"></a><div class="sect4"><a id="GUID-AA0149BF-952C-4BC0-828A-ACB012C93E31" name="GUID-AA0149BF-952C-4BC0-828A-ACB012C93E31"></a><h5 id="SOACR-GUID-AA0149BF-952C-4BC0-828A-ACB012C93E31" class="sect5"><span class="enumeration_section">2.1.2.2 </span>Syntax
+                     </h5>
+                     <div>
+                        <div class="section"><pre class="oac_no_warn" dir="ltr">unlock_public_share(composerUser, composerPassword, connectionURL, publicshareId, mdsconfigLocation, [oracleHome] )</pre></div>
+                        <!-- class="section" -->
+                        <div class="tblformal" id="GUID-AA0149BF-952C-4BC0-828A-ACB012C93E31__GUID-4E73E7A9-D898-41B1-98F8-948E0DAEE07D">
+                           <table cellpadding="4" cellspacing="0" class="Formal" title summary="This table lists the arguments for unlock_public_share command" width="100%" frame="hsides" border="1" rules="rows">
+                              <thead>
+                                 <tr align="left" valign="top">
+                                    <th align="left" valign="bottom" width="26%" id="d29060e478">Argument</th>
+                                    <th align="left" valign="bottom" width="74%" id="d29060e481">Definition</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e486" headers="d29060e478 ">
+                                       <p><span class="italic"><code class="codeph">composerUser</code></span></p>
+                                    </td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e486 d29060e481 ">
+                                       <p>The <span>Oracle Business Process Composer</span> user who performs the current operation.
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e498" headers="d29060e478 "><pre class="oac_no_warn" dir="ltr"><span class="italic"><code class="codeph">composerPassword</code></span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e498 d29060e481 ">
+                                       <p>BPM Composer user's password</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e507" headers="d29060e478 "><pre class="oac_no_warn" dir="ltr"><span class="italic"><code class="codeph">connectionURL</code></span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e507 d29060e481 ">
+                                       <p>JNDI connection URL to the security server service in format <span class="italic"><code class="codeph">host</code></span>:<span class="italic"><code class="codeph">port</code></span></p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e523" headers="d29060e478 "><pre class="oac_no_warn" dir="ltr"><span class="italic">publicshareId</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e523 d29060e481 ">
+                                       <p>Name of the public share to be unlocked </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e531" headers="d29060e478 "><pre class="oac_no_warn" dir="ltr"><span class="italic">mdsconfigLocation</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e531 d29060e481 ">
+                                       <p>Location of the <code class="codeph">mds-config.xml</code> to be used to connect to MDS 
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e542" headers="d29060e478 "><pre class="oac_no_warn" dir="ltr"><span class="italic">oracleHome</span> </pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e542 d29060e481 ">
+                                       <p>Optional. The Oracle home to be used</p>
+                                    </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </div>
+                        <!-- class="inftblhruleinformal" -->
+                     </div>
+                  </div><a id="SOACR10941"></a><a id="SOACR10941"></a><div class="sect4"><a id="GUID-3FAD08EF-724D-414E-B50A-593B85D7AC6F" name="GUID-3FAD08EF-724D-414E-B50A-593B85D7AC6F"></a><h5 id="SOACR-GUID-3FAD08EF-724D-414E-B50A-593B85D7AC6F" class="sect5"><span class="enumeration_section">2.1.2.3 </span>Example
+                     </h5>
+                     <div>
+                        <div class="section">
+                           <p>The following example unlocks a public share named <code class="codeph">Sample_PublicShare</code>. The location of the <code class="codeph">mds-config.xml</code> file is <code class="codeph">/tmp/mds-config.xml</code>. 
+                           </p><pre class="oac_no_warn" dir="ltr">unlock_public_share('<span class="italic">user_name</span>', '<span class="italic">password</span>', '<span class="italic">host:port</span>','Sample_PublicShare', '/tmp/mds-config.xml')</pre></div>
+                        <!-- class="section" -->
+                     </div>
+                  </div>
+               </div><a id="SOACR10922"></a><a id="SOACR10922"></a><div class="sect3"><a id="GUID-95020038-994B-4C61-AD5B-8E61B0C32721" name="GUID-95020038-994B-4C61-AD5B-8E61B0C32721"></a><h4 id="SOACR-GUID-95020038-994B-4C61-AD5B-8E61B0C32721" class="sect4"><span class="enumeration_section">2.1.3 </span>export_public_share
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>Command Category: BPMLifecycleAdmin Commands</p>
+                        <p>Use with WLST: Offline</p>
+                     </div>
+                     <!-- class="section" -->
+                  </div><a id="SOACR10923"></a><a id="SOACR10923"></a><div class="sect4"><a id="GUID-8B197F8F-95A7-41FA-8A41-B615CF431CDB" name="GUID-8B197F8F-95A7-41FA-8A41-B615CF431CDB"></a><h5 id="SOACR-GUID-8B197F8F-95A7-41FA-8A41-B615CF431CDB" class="sect5"><span class="enumeration_section">2.1.3.1 </span>Description
+                     </h5>
+                     <div>
+                        <div class="section">
+                           <p>Use this command to export the public share from MDS to the file system.</p>
+                        </div>
+                        <!-- class="section" -->
+                     </div>
+                  </div><a id="SOACR10924"></a><a id="SOACR10924"></a><div class="sect4"><a id="GUID-8A37986D-34FC-4EEB-824B-DB6471E4DEE0" name="GUID-8A37986D-34FC-4EEB-824B-DB6471E4DEE0"></a><h5 id="SOACR-GUID-8A37986D-34FC-4EEB-824B-DB6471E4DEE0" class="sect5"><span class="enumeration_section">2.1.3.2 </span>Syntax
+                     </h5>
+                     <div>
+                        <div class="section"><pre class="oac_no_warn" dir="ltr">export_public_share(composerUser, composerPassword, connectionURL, publicshareId,fsLocation, mdsconfigLocation, [oracleHome] )</pre></div>
+                        <!-- class="section" -->
+                        <div class="tblformal" id="GUID-8A37986D-34FC-4EEB-824B-DB6471E4DEE0__GUID-6C638729-AF5E-437B-A174-16BBAF9EFB6E">
+                           <table cellpadding="4" cellspacing="0" class="Formal" title summary="This table lists the arguments for export_public_share command" width="100%" frame="hsides" border="1" rules="rows">
+                              <thead>
+                                 <tr align="left" valign="top">
+                                    <th align="left" valign="bottom" width="26%" id="d29060e662">Argument</th>
+                                    <th align="left" valign="bottom" width="74%" id="d29060e665">Definition</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e670" headers="d29060e662 ">
+                                       <p><span class="italic"><code class="codeph">composerUser</code></span></p>
+                                    </td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e670 d29060e665 ">
+                                       <p>The <span>Oracle Business Process Composer</span> user who performs the current operation.
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e682" headers="d29060e662 "><pre class="oac_no_warn" dir="ltr"><span class="italic"><code class="codeph">composerPassword</code></span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e682 d29060e665 ">
+                                       <p>BPM Composer user's password</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e691" headers="d29060e662 "><pre class="oac_no_warn" dir="ltr"><span class="italic"><code class="codeph">connectionURL</code></span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e691 d29060e665 ">
+                                       <p>JNDI connection URL to the security server service in format <span class="italic"><code class="codeph">host</code></span>:<span class="italic"><code class="codeph">port</code></span></p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e707" headers="d29060e662 "><pre class="oac_no_warn" dir="ltr"><span class="italic">publicshareId</span> </pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e707 d29060e665 ">
+                                       <p>Name of the public share to be exported </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e716" headers="d29060e662 "><pre class="oac_no_warn" dir="ltr"><span class="italic">fsLocation</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e716 d29060e665 ">
+                                       <p>File system location where the project is to be downloaded</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e724" headers="d29060e662 "><pre class="oac_no_warn" dir="ltr"><span class="italic">mdsconfigLocation</span> </pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e724 d29060e665 ">
+                                       <p>Location of the <code class="codeph">mds-config.xml</code> to be used to connect to MDS
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e736" headers="d29060e662 "><pre class="oac_no_warn" dir="ltr"><span class="italic">oracleHome</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e736 d29060e665 ">
+                                       <p>Optional. The Oracle home to be used</p>
+                                    </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </div>
+                        <!-- class="inftblhruleinformal" -->
+                     </div>
+                  </div><a id="SOACR10925"></a><a id="SOACR10925"></a><div class="sect4"><a id="GUID-96581897-A35B-4110-8614-6FD28292086F" name="GUID-96581897-A35B-4110-8614-6FD28292086F"></a><h5 id="SOACR-GUID-96581897-A35B-4110-8614-6FD28292086F" class="sect5"><span class="enumeration_section">2.1.3.3 </span>Example
+                     </h5>
+                     <div>
+                        <div class="section">
+                           <p>The following example specifies the public share name as Sample_PublicShare, the file system location as /tmp, and the location of the <code class="codeph">mds-config.xml</code> file as <code class="codeph">/tmp/mds-config.xml</code>.
+                           </p><pre class="oac_no_warn" dir="ltr">export_public_share('<span class="italic">user_name</span>', '<span class="italic">password</span>', '<span class="italic">host:port</span>','Sample_PublicShare','/tmp', '/tmp/mds-config.xml')</pre></div>
+                        <!-- class="section" -->
+                     </div>
+                  </div>
+               </div><a id="SOACR10918"></a><a id="SOACR10918"></a><div class="sect3"><a id="GUID-A45E3391-A128-4DDF-A715-5E5621E113C0" name="GUID-A45E3391-A128-4DDF-A715-5E5621E113C0"></a><h4 id="SOACR-GUID-A45E3391-A128-4DDF-A715-5E5621E113C0" class="sect4"><span class="enumeration_section">2.1.4 </span>delete_public_share
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>Command Category: BPMLifecycleAdmin Commands</p>
+                        <p>Use with WLST: Offline</p>
+                     </div>
+                     <!-- class="section" -->
+                  </div><a id="SOACR10919"></a><a id="SOACR10919"></a><div class="sect4"><a id="GUID-5279393B-FDED-423C-8652-D71E4C230238" name="GUID-5279393B-FDED-423C-8652-D71E4C230238"></a><h5 id="SOACR-GUID-5279393B-FDED-423C-8652-D71E4C230238" class="sect5"><span class="enumeration_section">2.1.4.1 </span>Description
+                     </h5>
+                     <div>
+                        <div class="section">
+                           <p>Use this command to delete a public share from MDS. Executing this command requires that the public share is not locked.</p>
+                        </div>
+                        <!-- class="section" -->
+                     </div>
+                  </div><a id="SOACR10920"></a><a id="SOACR10920"></a><div class="sect4"><a id="GUID-4C130307-2297-47D8-BCD5-DEAB5AF0EA6F" name="GUID-4C130307-2297-47D8-BCD5-DEAB5AF0EA6F"></a><h5 id="SOACR-GUID-4C130307-2297-47D8-BCD5-DEAB5AF0EA6F" class="sect5"><span class="enumeration_section">2.1.4.2 </span>Syntax
+                     </h5>
+                     <div>
+                        <div class="section"><pre class="oac_no_warn" dir="ltr">delete_public_share(composerUser, composerPassword, connectionURL, publicshareId, mdsconfigLocation, [releaseLock], [oracleHome] )</pre></div>
+                        <!-- class="section" -->
+                        <div class="tblformal" id="GUID-4C130307-2297-47D8-BCD5-DEAB5AF0EA6F__GUID-49EEFBD5-C8B5-4E64-B382-54A6E1EE1EA6">
+                           <table cellpadding="4" cellspacing="0" class="Formal" title summary="This table lists the arguments for delete_public_share command" width="100%" frame="hsides" border="1" rules="rows">
+                              <thead>
+                                 <tr align="left" valign="top">
+                                    <th align="left" valign="bottom" width="26%" id="d29060e851">Argument</th>
+                                    <th align="left" valign="bottom" width="74%" id="d29060e854">Definition</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e859" headers="d29060e851 ">
+                                       <p><span class="italic"><code class="codeph">composerUser</code></span></p>
+                                    </td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e859 d29060e854 ">
+                                       <p>The <span>Oracle Business Process Composer</span> user who performs the current operation.
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e871" headers="d29060e851 "><pre class="oac_no_warn" dir="ltr"><span class="italic"><code class="codeph">composerPassword</code></span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e871 d29060e854 ">
+                                       <p>BPM Composer user's password</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e880" headers="d29060e851 "><pre class="oac_no_warn" dir="ltr"><span class="italic"><code class="codeph">connectionURL</code></span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e880 d29060e854 ">
+                                       <p>JNDI connection URL to the security server service in format <span class="italic"><code class="codeph">host</code></span>:<span class="italic"><code class="codeph">port</code></span></p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e896" headers="d29060e851 "><pre class="oac_no_warn" dir="ltr"><span class="italic">publicshareId</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e896 d29060e854 ">
+                                       <p>Name of the public share to be deleted </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e904" headers="d29060e851 "><pre class="oac_no_warn" dir="ltr"><span class="italic">mdsconfigLocation</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e904 d29060e854 ">
+                                       <p>Location of the <code class="codeph">mds-config.xml</code> to be used to connect to MDS
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e915" headers="d29060e851 "><pre class="oac_no_warn" dir="ltr"><span class="italic">releaseLock</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e915 d29060e854 ">
+                                       <p>Optional. If the public share is locked, this lock can be released and the delete operation completed. You can set this attribute to either <code class="codeph">true</code> or <code class="codeph">false</code>. If not specified, default value is <code class="codeph">false</code>.
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e932" headers="d29060e851 "><pre class="oac_no_warn" dir="ltr"><span class="italic">oracleHome</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e932 d29060e854 ">
+                                       <p>Optional. The Oracle home to be used</p>
+                                    </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </div>
+                        <!-- class="inftblhruleinformal" -->
+                     </div>
+                  </div><a id="SOACR10921"></a><a id="SOACR10921"></a><div class="sect4"><a id="GUID-D3CB48F0-CE89-4E7E-991E-D4AED1D3BB7D" name="GUID-D3CB48F0-CE89-4E7E-991E-D4AED1D3BB7D"></a><h5 id="SOACR-GUID-D3CB48F0-CE89-4E7E-991E-D4AED1D3BB7D" class="sect5"><span class="enumeration_section">2.1.4.3 </span>Examples
+                     </h5>
+                     <div>
+                        <div class="section">
+                           <p>The following example specifies the name and location of a public share to be deleted.</p><pre class="oac_no_warn" dir="ltr">delete_public_share('Sample_PublicShare','/tmp/mds-config.xml')
+</pre><p>The following example specifies the name and location of a public share to be deleted, and that the public share should be deleted even if locked.</p><pre class="oac_no_warn" dir="ltr">delete_public_share('<span class="italic">user_name</span>', '<span class="italic">password</span>', '<span class="italic">host:port</span>','Sample_PublicShare','/tmp/mds-config.xml','true')
+</pre></div>
+                        <!-- class="section" -->
+                     </div>
+                  </div>
+               </div><a id="SOACR10930"></a><a id="SOACR10930"></a><div class="sect3"><a id="GUID-8EB5B104-EC60-46E5-A9CB-9FE64569D954" name="GUID-8EB5B104-EC60-46E5-A9CB-9FE64569D954"></a><h4 id="SOACR-GUID-8EB5B104-EC60-46E5-A9CB-9FE64569D954" class="sect4"><span class="enumeration_section">2.1.5 </span>publish_template
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>Command Category: BPMLifecycleAdmin Commands</p>
+                        <p>Use with WLST: Offline</p>
+                     </div>
+                     <!-- class="section" -->
+                  </div><a id="SOACR10931"></a><a id="SOACR10931"></a><div class="sect4"><a id="GUID-D63CF23B-CC7F-4BEB-840E-BDE50C5BF210" name="GUID-D63CF23B-CC7F-4BEB-840E-BDE50C5BF210"></a><h5 id="SOACR-GUID-D63CF23B-CC7F-4BEB-840E-BDE50C5BF210" class="sect5"><span class="enumeration_section">2.1.5.1 </span>Description
+                     </h5>
+                     <div>
+                        <div class="section">
+                           <p>Use this command to publish the template from the file system to MDS.</p>
+                        </div>
+                        <!-- class="section" -->
+                     </div>
+                  </div><a id="SOACR10932"></a><a id="SOACR10932"></a><div class="sect4"><a id="GUID-B5DF8B4B-4031-4AFD-91F9-A97CFE786EFF" name="GUID-B5DF8B4B-4031-4AFD-91F9-A97CFE786EFF"></a><h5 id="SOACR-GUID-B5DF8B4B-4031-4AFD-91F9-A97CFE786EFF" class="sect5"><span class="enumeration_section">2.1.5.2 </span>Syntax
+                     </h5>
+                     <div>
+                        <div class="section"><pre class="oac_no_warn" dir="ltr">publish_template(composerUser, composerPassword, connectionURL, templateName,fsLocation, mdsconfigLocation, [Override], [oracleHome] )</pre></div>
+                        <!-- class="section" -->
+                        <div class="tblformal" id="GUID-B5DF8B4B-4031-4AFD-91F9-A97CFE786EFF__GUID-3B0CD277-38F8-4DBD-8EE3-62B3D772A24B">
+                           <table cellpadding="4" cellspacing="0" class="Formal" title summary="This table lists the arguments for publish_template command" width="100%" frame="hsides" border="1" rules="rows">
+                              <thead>
+                                 <tr align="left" valign="top">
+                                    <th align="left" valign="bottom" width="26%" id="d29060e1045">Argument</th>
+                                    <th align="left" valign="bottom" width="74%" id="d29060e1048">Definition</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1053" headers="d29060e1045 ">
+                                       <p><span class="italic"><code class="codeph">composerUser</code></span></p>
+                                    </td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1053 d29060e1048 ">
+                                       <p>The <span>Oracle Business Process Composer</span> user who performs the current operation.
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1065" headers="d29060e1045 "><pre class="oac_no_warn" dir="ltr"><span class="italic"><code class="codeph">composerPassword</code></span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1065 d29060e1048 ">
+                                       <p>BPM Composer user's password</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1074" headers="d29060e1045 "><pre class="oac_no_warn" dir="ltr"><span class="italic"><code class="codeph">connectionURL</code></span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1074 d29060e1048 ">
+                                       <p>JNDI connection URL to the security server service in format <span class="italic"><code class="codeph">host</code></span>:<span class="italic"><code class="codeph">port</code></span></p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1090" headers="d29060e1045 "><pre class="oac_no_warn" dir="ltr"><span class="italic">templateName</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1090 d29060e1048 ">
+                                       <p>Name of the template to be published</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1098" headers="d29060e1045 "><pre class="oac_no_warn" dir="ltr"><span class="italic">fsLocation</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1098 d29060e1048 ">
+                                       <p>File system location of the template project</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1106" headers="d29060e1045 "><pre class="oac_no_warn" dir="ltr"><span class="italic">mdsconfigLocation</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1106 d29060e1048 ">
+                                       <p>Location of the <code class="codeph">mds-config.xml </code>to be used to connect to MDS
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1117" headers="d29060e1045 ">
+                                       <p><code class="codeph">projectLocation</code></p>
+                                    </td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1117 d29060e1048 ">
+                                       <p>The path where the public share will be created. If the path does not exists it will be created. The root is '/' .</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1125" headers="d29060e1045 "><pre class="oac_no_warn" dir="ltr"><span class="italic">Override</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1125 d29060e1048 ">
+                                       <p>When you publish a template in MDS, this attribute enables you to override an existing template with the same name. Can either be 'true' or 'false'. If not specified, default value is 'false'.</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1133" headers="d29060e1045 "><pre class="oac_no_warn" dir="ltr"><span class="italic">oracleHome</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1133 d29060e1048 ">
+                                       <p>Optional. The Oracle home to be used</p>
+                                    </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </div>
+                        <!-- class="inftblhruleinformal" -->
+                     </div>
+                  </div><a id="SOACR10933"></a><a id="SOACR10933"></a><div class="sect4"><a id="GUID-A1AF6CAB-4B67-41A4-9151-36007EA0A431" name="GUID-A1AF6CAB-4B67-41A4-9151-36007EA0A431"></a><h5 id="SOACR-GUID-A1AF6CAB-4B67-41A4-9151-36007EA0A431" class="sect5"><span class="enumeration_section">2.1.5.3 </span>Example
+                     </h5>
+                     <div>
+                        <div class="section">
+                           <p>The following example publishes a template named <code class="codeph">Sample_Template_Name_MDS</code>. to the root folder.
+                           </p><pre class="oac_no_warn" dir="ltr">f('<span class="italic">user_name</span>', '<span class="italic">password</span>', '<span class="italic">host:port</span>','Sample_Template','/tmp/MyTemplate','/', '/tmp/mds-config.xml')
+</pre><p>The following example publishes a template named <code class="codeph">Sample_Template_Name_MDS</code>.to the <code class="codeph"> '/WorkingOn/'</code> folder.
+                           </p><pre class="oac_no_warn" dir="ltr">publish_template('<span class="italic">user_name</span>', '<span class="italic">password</span>', '<span class="italic">host:port</span>','Sample_Template','/tmp/MyTemplate','/WorkingOn', '/tmp/mds-config.xml')
+</pre></div>
+                        <!-- class="section" -->
+                     </div>
+                  </div>
+               </div><a id="SOACR10926"></a><a id="SOACR10926"></a><div class="sect3"><a id="GUID-ECC94583-62B6-457F-AA9B-EB9E3968B0F7" name="GUID-ECC94583-62B6-457F-AA9B-EB9E3968B0F7"></a><h4 id="SOACR-GUID-ECC94583-62B6-457F-AA9B-EB9E3968B0F7" class="sect4"><span class="enumeration_section">2.1.6 </span>export_template
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>Command Category: BPMLifecycleAdmin Commands</p>
+                        <p>Use with WLST: Offline</p>
+                     </div>
+                     <!-- class="section" -->
+                  </div><a id="SOACR10927"></a><a id="SOACR10927"></a><div class="sect4"><a id="GUID-32F8BAB0-DE17-4B88-91AF-FD136C564179" name="GUID-32F8BAB0-DE17-4B88-91AF-FD136C564179"></a><h5 id="SOACR-GUID-32F8BAB0-DE17-4B88-91AF-FD136C564179" class="sect5"><span class="enumeration_section">2.1.6.1 </span>Description
+                     </h5>
+                     <div>
+                        <div class="section">
+                           <p>Use this command to export the template from MDS to the file system.</p>
+                        </div>
+                        <!-- class="section" -->
+                     </div>
+                  </div><a id="SOACR10928"></a><a id="SOACR10928"></a><div class="sect4"><a id="GUID-DA412090-B6FD-4C9C-BADC-CC5D5AFA76B5" name="GUID-DA412090-B6FD-4C9C-BADC-CC5D5AFA76B5"></a><h5 id="SOACR-GUID-DA412090-B6FD-4C9C-BADC-CC5D5AFA76B5" class="sect5"><span class="enumeration_section">2.1.6.2 </span>Syntax
+                     </h5>
+                     <div>
+                        <div class="section"><pre class="oac_no_warn" dir="ltr">export_template(composerUser, composerPassword, connectionURL, templateName, fsLocation, mdsconfigLocation, [oracleHome] )</pre></div>
+                        <!-- class="section" -->
+                        <div class="tblformal" id="GUID-DA412090-B6FD-4C9C-BADC-CC5D5AFA76B5__GUID-86EE690F-AFF5-4BDE-9F1E-794CB7E46B31">
+                           <table cellpadding="4" cellspacing="0" class="Formal" title summary="This table lists the arguments for export_template command" width="100%" frame="hsides" border="1" rules="rows">
+                              <thead>
+                                 <tr align="left" valign="top">
+                                    <th align="left" valign="bottom" width="26%" id="d29060e1265">Argument</th>
+                                    <th align="left" valign="bottom" width="74%" id="d29060e1268">Definition</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1273" headers="d29060e1265 ">
+                                       <p><span class="italic"><code class="codeph">composerUser</code></span></p>
+                                    </td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1273 d29060e1268 ">
+                                       <p>The <span>Oracle Business Process Composer</span> user who performs the current operation.
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1285" headers="d29060e1265 "><pre class="oac_no_warn" dir="ltr"><span class="italic"><code class="codeph">composerPassword</code></span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1285 d29060e1268 ">
+                                       <p>BPM Composer user's password</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1294" headers="d29060e1265 "><pre class="oac_no_warn" dir="ltr"><span class="italic"><code class="codeph">connectionURL</code></span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1294 d29060e1268 ">
+                                       <p>JNDI connection URL to the security server service in format <span class="italic"><code class="codeph">host</code></span>:<span class="italic"><code class="codeph">port</code></span></p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1310" headers="d29060e1265 "><pre class="oac_no_warn" dir="ltr"><span class="italic">templateName</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1310 d29060e1268 ">
+                                       <p>Name of the template to be exported</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1318" headers="d29060e1265 "><pre class="oac_no_warn" dir="ltr"><span class="italic">fsLocation</span> </pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1318 d29060e1268 ">
+                                       <p>File system location where the project is to be downloaded</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1327" headers="d29060e1265 "><pre class="oac_no_warn" dir="ltr"><span class="italic">mdsconfigLocation</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1327 d29060e1268 ">
+                                       <p>Location of the <code class="codeph">mds-config.xml</code> to be used to connect to MDS
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1338" headers="d29060e1265 "><pre class="oac_no_warn" dir="ltr"><span class="italic">oracleHome</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1338 d29060e1268 ">
+                                       <p>Optional. The Oracle home to be used</p>
+                                    </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </div>
+                        <!-- class="inftblhruleinformal" -->
+                     </div>
+                  </div><a id="SOACR10929"></a><a id="SOACR10929"></a><div class="sect4"><a id="GUID-482D734A-3C8C-4D0B-AC8D-1AA045BD0AB0" name="GUID-482D734A-3C8C-4D0B-AC8D-1AA045BD0AB0"></a><h5 id="SOACR-GUID-482D734A-3C8C-4D0B-AC8D-1AA045BD0AB0" class="sect5"><span class="enumeration_section">2.1.6.3 </span>Example
+                     </h5>
+                     <div>
+                        <div class="section">
+                           <p>The following example specifies the template name as <code class="codeph">Sample_Template</code>, the file system location as <code class="codeph">/tmp</code>, and the location of the <code class="codeph">mds-config.xml</code> file as <code class="codeph">/tmp/mds-config.xml</code>.
+                           </p><pre class="oac_no_warn" dir="ltr">export_template('<span class="italic">user_name</span>', '<span class="italic">password</span>', '<span class="italic">host:port</span>','Sample_Template','/tmp','/tmp/mds-config.xml')</pre></div>
+                        <!-- class="section" -->
+                     </div>
+                  </div>
+               </div><a id="SOACR11435"></a><a id="SOACR11435"></a><div class="sect3"><a id="GUID-DD9E9126-EA2C-473A-A518-1562086433F1" name="GUID-DD9E9126-EA2C-473A-A518-1562086433F1"></a><h4 id="SOACR-GUID-DD9E9126-EA2C-473A-A518-1562086433F1" class="sect4"><span class="enumeration_section">2.1.7 </span>delete_template
+                  </h4>
+                  <div>
+                     <div class="section">
+                        <p>Command Category: BPMLifecycleAdmin Commands</p>
+                        <p>Use with WLST: Offline</p>
+                     </div>
+                     <!-- class="section" -->
+                  </div><a id="SOACR11436"></a><a id="SOACR11436"></a><div class="sect4"><a id="GUID-77C8E080-8BFE-42C3-BCAC-6E269EB7E2F0" name="GUID-77C8E080-8BFE-42C3-BCAC-6E269EB7E2F0"></a><h5 id="SOACR-GUID-77C8E080-8BFE-42C3-BCAC-6E269EB7E2F0" class="sect5"><span class="enumeration_section">2.1.7.1 </span>Description
+                     </h5>
+                     <div>
+                        <div class="section">
+                           <p>Use this command to delete the template from MDS.</p>
+                        </div>
+                        <!-- class="section" -->
+                     </div>
+                  </div><a id="SOACR11437"></a><a id="SOACR11437"></a><div class="sect4"><a id="GUID-B982BC63-6DE0-413F-8C0F-1910EE2AFD88" name="GUID-B982BC63-6DE0-413F-8C0F-1910EE2AFD88"></a><h5 id="SOACR-GUID-B982BC63-6DE0-413F-8C0F-1910EE2AFD88" class="sect5"><span class="enumeration_section">2.1.7.2 </span>Syntax
+                     </h5>
+                     <div>
+                        <div class="section"><pre class="oac_no_warn" dir="ltr">delete_template(composerUser, composerPassword, connectionURL, templateName,mdsconfigLocation, [oracleHome] )</pre></div>
+                        <!-- class="section" -->
+                        <div class="tblformal" id="GUID-B982BC63-6DE0-413F-8C0F-1910EE2AFD88__GUID-0E8F56A1-6DA3-4B0F-8624-71F61728DC12">
+                           <table cellpadding="4" cellspacing="0" class="Formal" title summary="This table lists the arguments for publish_template command" width="100%" frame="hsides" border="1" rules="rows">
+                              <thead>
+                                 <tr align="left" valign="top">
+                                    <th align="left" valign="bottom" width="26%" id="d29060e1459">Argument</th>
+                                    <th align="left" valign="bottom" width="74%" id="d29060e1462">Definition</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1467" headers="d29060e1459 ">
+                                       <p><span class="italic"><code class="codeph">composerUser</code></span></p>
+                                    </td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1467 d29060e1462 ">
+                                       <p>The <span>Oracle Business Process Composer</span> user who performs the current operation.
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1479" headers="d29060e1459 "><pre class="oac_no_warn" dir="ltr"><span class="italic"><code class="codeph">composerPassword</code></span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1479 d29060e1462 ">
+                                       <p>BPM Composer user's password</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1488" headers="d29060e1459 "><pre class="oac_no_warn" dir="ltr"><span class="italic"><code class="codeph">connectionURL</code></span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1488 d29060e1462 ">
+                                       <p>JNDI connection URL to the security server service in format <span class="italic"><code class="codeph">host</code></span>:<span class="italic"><code class="codeph">port</code></span></p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1504" headers="d29060e1459 "><pre class="oac_no_warn" dir="ltr"><span class="italic">templateName</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1504 d29060e1462 ">
+                                       <p>Name of the template to be deleted</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1512" headers="d29060e1459 "><pre class="oac_no_warn" dir="ltr"><span class="italic">fsLocation</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1512 d29060e1462 ">
+                                       <p>File system location of the template project</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1520" headers="d29060e1459 "><pre class="oac_no_warn" dir="ltr"><span class="italic">mdsconfigLocation</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1520 d29060e1462 ">
+                                       <p>Location of the <code class="codeph">mds-config.xml </code>to be used to connect to MDS
+                                       </p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1531" headers="d29060e1459 ">
+                                       <p><code class="codeph">projectLocation</code></p>
+                                    </td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1531 d29060e1462 ">
+                                       <p>The path where the public share will be created. If the path does not exists it will be created. The root is '/' .</p>
+                                    </td>
+                                 </tr>
+                                 <tr align="left" valign="top">
+                                    <td align="left" valign="top" width="26%" id="d29060e1539" headers="d29060e1459 "><pre class="oac_no_warn" dir="ltr"><span class="italic">oracleHome</span></pre></td>
+                                    <td align="left" valign="top" width="74%" headers="d29060e1539 d29060e1462 ">
+                                       <p>Optional. The Oracle home to be used</p>
+                                    </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </div>
+                        <!-- class="inftblhruleinformal" -->
+                     </div>
+                  </div><a id="SOACR11438"></a><a id="SOACR11438"></a><div class="sect4"><a id="GUID-4BDEA688-7A4B-4BBE-A0C6-356AE93203DA" name="GUID-4BDEA688-7A4B-4BBE-A0C6-356AE93203DA"></a><h5 id="SOACR-GUID-4BDEA688-7A4B-4BBE-A0C6-356AE93203DA" class="sect5"><span class="enumeration_section">2.1.7.3 </span>Example
+                     </h5>
+                     <div>
+                        <div class="section">
+                           <p>The following example deletes the template named <code class="codeph">Sample_template</code> from MDS.
+                           </p><pre class="oac_no_warn" dir="ltr">delete_template('weblogic', 'welcome1', '<span class="italic">host</span>:<span class="italic">port</span>','/Sample_template','/tmp/mds-config.xml')</pre></div>
+                        <!-- class="section" -->
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </article>
+   </body>
+</html>

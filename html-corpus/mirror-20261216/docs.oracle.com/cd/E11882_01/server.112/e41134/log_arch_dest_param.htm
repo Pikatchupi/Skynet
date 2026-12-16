@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<meta charset="utf-8">
+<title>LOG_ARCHIVE_DEST_n Parameter Attributes</title>
+<meta name="generator" content="Oracle DARB XHTML Converter (Mode = document) - Version 5.1.2 Build 748" />
+<meta name="dcterms.created" content="2014-02-25T8:43:2Z" />
+<meta name="robots" content="all" />
+<meta name="dcterms.title" content="Data Guard Concepts and Administration" />
+<meta name="dcterms.identifier" content="E41134-03" />
+<meta name="dcterms.isVersionOf" content="SBYDB" />
+<meta name="dcterms.rights" content="Copyright&nbsp;&copy;&nbsp;1999, 2014,&nbsp;Oracle&nbsp;and/or&nbsp;its&nbsp;affiliates.&nbsp;All&nbsp;rights&nbsp;reserved." />
+<link rel="Start" href="../../index.htm" title="Home" type="text/html" />
+<link rel="Copyright" href="../../dcommon/html/cpyr.htm" title="Copyright" type="text/html" />
+
+<script type="application/javascript"  src="../../dcommon/js/headfoot.js"></script>
+<script type="application/javascript"  src="../../nav/js/doccd.js"></script>
+<link rel="Contents" href="toc.htm" title="Contents" type="text/html" />
+<link rel="Index" href="index.htm" title="Index" type="text/html" />
+<link rel="Prev" href="init_params.htm" title="Previous" type="text/html" />
+<link rel="Next" href="sql_stmts.htm" title="Next" type="text/html" />
+<link rel="alternate" href="../e41134.pdf" title="PDF version" type="application/pdf" />
+<link rel="schema.dcterms" href="http://purl.org/dc/terms/" />
+<link rel="stylesheet" href="../../dcommon/css/fusiondoc.css">
+<link rel="stylesheet" type="text/css"  href="../../dcommon/css/header.css">
+<link rel="stylesheet" type="text/css"  href="../../dcommon/css/footer.css">
+<link rel="stylesheet" type="text/css"  href="../../dcommon/css/fonts.css">
+<link rel="stylesheet" href="../../dcommon/css/foundation.css">
+<link rel="stylesheet" href="../../dcommon/css/codemirror.css">
+<link rel="stylesheet" type="text/css" title="Default" href="../../nav/css/html5.css">
+<link rel="stylesheet" href="../../dcommon/css/respond-480-tablet.css">
+<link rel="stylesheet" href="../../dcommon/css/respond-768-laptop.css">
+<link rel="stylesheet" href="../../dcommon/css/respond-1140-deskop.css">
+<script type="application/javascript" src="../../dcommon/js/modernizr.js"></script>
+<script type="application/javascript" src="../../dcommon/js/codemirror.js"></script>
+<script type="application/javascript" src="../../dcommon/js/jquery.js"></script>
+<script type="application/javascript" src="../../dcommon/js/foundation.min.js"></script>
+<script type="application/javascript" src="../../dcommon/js/jqfns.js"></script>
+<script type="application/javascript" src="../../dcommon/js/ohc-inline-videos.js"></script>
+<!-- Add fancyBox -->
+<link rel="stylesheet" href="../../dcommon/fancybox/jquery.fancybox.css?v=2.1.5" type="text/css" media="screen" />
+<script type="text/javascript" src="../../dcommon/fancybox/jquery.fancybox.pack.js?v=2.1.5"></script>
+<!-- Optionally add helpers - button, thumbnail and/or media -->
+<link rel="stylesheet"  href="../../dcommon/fancybox/helpers/jquery.fancybox-buttons.css?v=1.0.5"  type="text/css" media="screen" />
+<script type="text/javascript" src="../../dcommon/fancybox/helpers/jquery.fancybox-buttons.js?v=1.0.5"></script>
+<script type="text/javascript" src="../../dcommon/fancybox/helpers/jquery.fancybox-media.js?v=1.0.6"></script>
+<link rel="stylesheet"  href="../../dcommon/fancybox/helpers/jquery.fancybox-thumbs.css?v=1.0.7"  type="text/css" media="screen" />
+<script type="text/javascript" src="../../dcommon/fancybox/helpers/jquery.fancybox-thumbs.js?v=1.0.7"></script>
+<script>window.ohcglobal || document.write('<script src="/en/dcommon/js/global.js">\x3C/script>')</script></head>
+<body>
+<a href="#BEGIN" class="accessibility-top skipto" tabindex="0">Go to main content</a> <!-- <header>
+<div class="zz-skip-header"><a id="top" href="#BEGIN">DPS-81160 fix</a> </header> --><header><!--
+<div class="zz-skip-header"><a id="top" href="#BEGIN">Go to main content</a>--></header>
+<div class="row" id="CONTENT">
+<div class="IND large-9 medium-8 columns" dir="ltr">
+<a id="BEGIN" name="BEGIN"></a>
+<span id="PAGE" style="display:none;">24/34</span> <!-- End Header -->
+<script  >
+
+<!-- // <![CDATA[
+window.name='log_arch_dest_param'
+// ]]> -->
+</script> 
+<script  >
+
+// <![CDATA[
+function footdisplay(footnum,footnote) {
+    var msg = window.open('', 'NewWindow' + footnum,
+        'directories=no,height=120,location=no,menubar=no,resizable=yes,' +
+        'scrollbars=yes,status=no,toolbar=no,width=598');
+    msg.document.open('text/html');
+    msg.document.write('<!DOCTYPE html ');
+    msg.document.write('PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" ');
+
+    msg.document.write('"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">');
+    msg.document.write('<html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><title>');
+    msg.document.write('Footnote ' + footnum);
+    msg.document.write('<\/title><meta http-equiv="Content-Type" ');
+    msg.document.write('content="text/html; charset=utf-8" />');
+    msg.document.write('');
+    msg.document.write('<style> <![CDATA[ ');
+    msg.document.write('h1 {text-align: center; font-size: 14pt;}');
+    msg.document.write('fieldset {border: none;}');
+    msg.document.write('form {text-align: center;}');
+    msg.document.write(' ]]\u003e <\/style>');
+    msg.document.write('<\/head><body><h1>Footnote ' + footnum + '<\/h1><p>');
+    msg.document.write(footnote);
+    msg.document.write('<\/p><form action="" method="post"><fieldset>');
+    msg.document.write('<input type="button" value="OK" ');
+    msg.document.write('onclick="window.close();" />');
+    msg.document.write('<\/fieldset><\/form><\/body><\/html>');
+    msg.document.close();
+    msg.focus();
+}
+// ]]>
+</script> <noscript>
+<p>The script content on this page is for navigation purposes only and does not alter the content in any way.</p>
+</noscript>
+<div id="SBYDB01100" class="chapter"><a id="g1017491"></a> <a id="i109594"></a>
+<h1 class="chapter"><span class="secnum">15</span> LOG_ARCHIVE_DEST_n Parameter Attributes</h1>
+<p>This chapter provides reference information for the attributes of the <code>LOG_ARCHIVE_DEST_</code><code><span class="codeinlineitalic">n</span></code> initialization parameter, where <code><span class="codeinlineitalic">n</span></code> is an integer between 1 and 31. The following list shows the attributes for the parameter:</p>
+<ul>
+<li>
+<p><a href="#CHDGFEHJ">AFFIRM and NOAFFIRM</a></p>
+</li>
+<li>
+<p><a href="#i91817">ALTERNATE</a> (not supported for <code>LOG_ARCHIVE_DEST_11</code> through <code>LOG_ARCHIVE_DEST_31</code>)</p>
+</li>
+<li>
+<p><a href="#BABBFBDI">COMPRESSION</a></p>
+</li>
+<li>
+<p><a href="#i104031">DB_UNIQUE_NAME</a></p>
+</li>
+<li>
+<p><a href="#i77472">DELAY</a></p>
+</li>
+<li>
+<p><a href="#i94221">LOCATION and SERVICE</a> (<code>LOCATION</code> is not supported for <code>LOG_ARCHIVE_DEST_11</code> through <code>LOG_ARCHIVE_DEST_31)</code></p>
+</li>
+<li>
+<p><a href="#i77784">MANDATORY</a> (not supported for <code>LOG_ARCHIVE_DEST_11</code> through <code>LOG_ARCHIVE_DEST_31</code>)</p>
+</li>
+<li>
+<p><a href="#CACBBFDA">MAX_CONNECTIONS</a></p>
+</li>
+<li>
+<p><a href="#i77878">MAX_FAILURE</a></p>
+</li>
+<li>
+<p><a href="#i83182">NET_TIMEOUT</a></p>
+</li>
+<li>
+<p><a href="#i81866">NOREGISTER</a></p>
+</li>
+<li>
+<p><a href="#i78421">REOPEN</a></p>
+</li>
+<li>
+<p><a href="#i78506">SYNC and ASYNC</a> (<code>SYNC</code> is not supported for <code>LOG_ARCHIVE_DEST_11</code> through <code>LOG_ARCHIVE_DEST_31)</code></p>
+</li>
+<li>
+<p><a href="#BABJAIJI">TEMPLATE</a></p>
+</li>
+<li>
+<p><a href="#i83986">VALID_FOR</a></p>
+</li>
+</ul>
+<p class="subhead1"><a id="SBYDB5077"></a>Usage Notes</p>
+<ul>
+<li>
+<p>Each database in a Data Guard configuration will typically have one destination with the <code>LOCATION</code> attribute for the archival of the online and standby redo logs and one destination with the <code>REMOTE</code> attribute for every other database in the configuration.</p>
+</li>
+<li>
+<p>If configured, each <code>LOG_ARCHIVE_DEST_1</code> through <code>LOG_ARCHIVE_DEST_10</code> destination must contain either a <code>LOCATION</code> or <code>SERVICE</code> attribute to specify a local disk directory or a remotely accessed database, respectively. Each <code>LOG_ARCHIVE_DEST_11</code> through <code>LOG_ARCHIVE_DEST_31</code> destination must contain a SERVICE attribute.</p>
+<p>All other attributes are optional.</p>
+</li>
+<li>
+<p><code>LOG_ARCHIVE_DEST_11</code> through <code>LOG_ARCHIVE_DEST_31</code> cannot be specified as an <code>ALTERNATE</code> redo transport location.</p>
+</li>
+<li>
+<p><code>LOG_ARCHIVE_DEST_11</code> through <code>LOG_ARCHIVE_DEST_31</code> can only be used when the <code>COMPATIBLE</code> initialization parameter is set to 11.2.0.0 or later.</p>
+</li>
+</ul>
+<div class="infobox-note">
+<p class="notep1">Note:</p>
+Several attributes of the <a id="sthref977"></a><a id="sthref978"></a><a id="sthref979"></a><code>LOG_ARCHIVE_DEST_</code><code><span class="codeinlineitalic">n</span></code> initialization parameter have been deprecated. These attributes are supported for backward compatibility only and are documented in the <a class="olink REFRN10086" href="../../server.112/e40402/initparams125.htm#REFRN10086"><span class="italic">Oracle Database Reference</span></a>.</div>
+<div class="infoboxnotealso">
+<p class="notep1">See Also:</p>
+<a href="log_transport.htm#g1296022">Chapter 6</a> for more information about defining <code>LOG_ARCHIVE_DEST_</code><code><span class="codeinlineitalic">n</span></code> destinations and setting up redo transport services</div>
+<div class="refentry"><a id="CHDGFEHJ"></a>
+<div id="SBYDB01101" class="refsect1">
+<h2 class="refsect1"><a id="sthref980"></a><a id="sthref981"></a>AFFIRM and <a id="sthref982"></a><a id="sthref983"></a><a id="sthref984"></a><a id="sthref985"></a>NOAFFIRM</h2>
+<p>Controls whether a redo transport destination acknowledges received redo data before or after writing it to the standby redo log:</p>
+<ul>
+<li>
+<p><code>AFFIRM</code>&mdash;specifies that a redo transport destination acknowledges received redo data <span class="italic">after</span> writing it to the standby redo log.</p>
+</li>
+<li>
+<p><code>NOAFFIRM</code>&mdash;specifies that a redo transport destination acknowledges received redo data <span class="italic">before</span> writing it to the standby redo log.</p>
+</li>
+</ul>
+<div class="inftblruleinformal">
+<table class="cellalignment1031" title="Setting Values for the AFFIRM and NOAFIRM attributes" summary="Shows the minimum and maximum attribute values, and provides other statistics for the AFFIRM and NOAFFIRM attributes." >
+<thead>
+<tr class="cellalignment1022">
+<th class="cellalignment1032" id="r1c1-t4">Category</th>
+<th class="cellalignment1032" id="r1c2-t4">AFFIRM</th>
+<th class="cellalignment1032" id="r1c3-t4">NOAFFIRM</th>
+</tr>
+</thead>
+<tbody>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r2c1-t4" headers="r1c1-t4">Data type</td>
+<td class="cellalignment1028" headers="r2c1-t4 r1c2-t4">Keyword</td>
+<td class="cellalignment1028" headers="r2c1-t4 r1c3-t4">Keyword</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r3c1-t4" headers="r1c1-t4">Valid values</td>
+<td class="cellalignment1028" headers="r3c1-t4 r1c2-t4">Not applicable</td>
+<td class="cellalignment1028" headers="r3c1-t4 r1c3-t4">Not applicable</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r4c1-t4" headers="r1c1-t4">Default Value</td>
+<td class="cellalignment1028" headers="r4c1-t4 r1c2-t4">Not applicable</td>
+<td class="cellalignment1028" headers="r4c1-t4 r1c3-t4">Not applicable</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r5c1-t4" headers="r1c1-t4">Requires attributes</td>
+<td class="cellalignment1028" headers="r5c1-t4 r1c2-t4"><code>SERVICE</code></td>
+<td class="cellalignment1028" headers="r5c1-t4 r1c3-t4"><code>SERVICE</code></td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r6c1-t4" headers="r1c1-t4">Conflicts with attributes</td>
+<td class="cellalignment1028" headers="r6c1-t4 r1c2-t4"><code>NOAFFIRM</code></td>
+<td class="cellalignment1028" headers="r6c1-t4 r1c3-t4"><code>AFFIRM</code></td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="MaxFail-ct" headers="r1c1-t4">Corresponds to</td>
+<td class="cellalignment1028" headers="MaxFail-ct r1c2-t4"><code>AFFIRM</code> column of the <code>V$ARCHIVE_DEST</code> view</td>
+<td class="cellalignment1028" headers="MaxFail-ct r1c3-t4"><code>AFFIRM</code> column of the <code>V$ARCHIVE_DEST</code> view</td>
+</tr>
+</tbody>
+</table>
+<br /></div>
+<!-- class="inftblruleinformal" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref986"></a>Usage Notes</p>
+<ul>
+<li>
+<p>If neither the <code>AFFIRM</code> nor the <code>NOAFFIRM</code> attribute is specified, the default is <code>AFFIRM</code> when the <code>SYNC</code> attribute is specified and <code>NOAFFIRM</code> when the <code>ASYNC</code> attribute is specified.</p>
+</li>
+<li>
+<p>Specification of the <code>AFFIRM</code> attribute without the <code>SYNC</code> attribute is deprecated and will not be supported in future releases.</p>
+</li>
+</ul>
+<div class="infoboxnotealso">
+<p class="notep1">See also:</p>
+<a href="#i78506">SYNC and ASYNC</a> attributes</div>
+</div>
+<!-- class="refsubsect" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref987"></a>Examples</p>
+<p>The following example shows the <code>AFFIRM</code> attribute for a remote destination.</p>
+<pre>
+LOG_ARCHIVE_DEST_3='SERVICE=stby1 SYNC AFFIRM'
+LOG_ARCHIVE_DEST_STATE_3=ENABLE
+</pre></div>
+<!-- class="refsubsect" --></div>
+<!-- class="refsect1" -->
+<a id="i91817"></a>
+<div id="SBYDB01102" class="refsect1">
+<h2 class="refsect1"><a id="sthref988"></a><a id="sthref989"></a>ALTERNAT<a id="sthref990"></a><a id="sthref991"></a>E</h2>
+<p>Specifies an alternate archiving destination to be used when the original destination fails.</p>
+<div class="inftblruleinformal">
+<table class="cellalignment1031" title="Setting Values for the ALTERNATE and NOALTERNATE attributes" summary="Shows the minimum and maximum attribute values, and provides other statistics for the ALTERNATE and NOALTERNATE attributes." dir="ltr">
+<thead>
+<tr class="cellalignment1022">
+<th class="cellalignment1032" id="r1c1-t6">Category</th>
+<th class="cellalignment1032" id="r1c2-t6">ALTERNATE=LOG_ARCHIVE_DEST_<code><span class="codeinlineitalic">n</span></code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r2c1-t6" headers="r1c1-t6">Data Type</td>
+<td class="cellalignment1028" headers="r2c1-t6 r1c2-t6">String</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r3c1-t6" headers="r1c1-t6">Valid Value</td>
+<td class="cellalignment1028" headers="r3c1-t6 r1c2-t6">A <code>LOG_ARCHIVE_DEST_</code><code><span class="codeinlineitalic">n</span></code> destination, where <code><span class="codeinlineitalic">n</span></code> is a value from 1 through 10.</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r4c1-t6" headers="r1c1-t6">Default Value</td>
+<td class="cellalignment1028" headers="r4c1-t6 r1c2-t6">None. If an alternate destination is not specified, then redo transport services do not automatically change to another destination.</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r5c1-t6" headers="r1c1-t6">Requires attributes</td>
+<td class="cellalignment1028" headers="r5c1-t6 r1c2-t6">Not applicable</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r6c1-t6" headers="r1c1-t6">Conflicts with attributes</td>
+<td class="cellalignment1028" headers="r6c1-t6 r1c2-t6">None <a id="sthref992" href="#sthref992" onclick='footdisplay(1,"If the \u003ccode\u003eREOPEN\u003c/code\u003e attribute is specified with a nonzero value, the \u003ccode\u003eALTERNATE\u003c/code\u003e attribute is ignored. If the \u003ccode\u003eMAX_FAILURE\u003c/code\u003e attribute is also specified with a nonzero value, and the failure count exceeds the specified failure threshold, the \u003ccode\u003eALTERNATE\u003c/code\u003e destination is enabled. Therefore, the \u003ccode\u003eALTERNATE\u003c/code\u003e attribute does not conflict with a nonzero \u003ccode\u003eREOPEN\u003c/code\u003e attribute value.")'><sup class="tablefootnote">Foot&nbsp;1&nbsp;</sup></a></td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r7c1-t6" headers="r1c1-t6">Corresponds to</td>
+<td class="cellalignment1028" headers="r7c1-t6 r1c2-t6"><code>ALTERNATE</code> and <code>STATUS</code> columns of the <code>V$ARCHIVE_DEST</code> view</td>
+</tr>
+</tbody>
+</table>
+<br /></div>
+<!-- class="inftblruleinformal" -->
+<p class="tablefootnote"><sup class="tablefootnote">Footnote&nbsp;1&nbsp;</sup>If the <code>REOPEN</code> attribute is specified with a nonzero value, the <code>ALTERNATE</code> attribute is ignored. If the <code>MAX_FAILURE</code> attribute is also specified with a nonzero value, and the failure count exceeds the specified failure threshold, the <code>ALTERNATE</code> destination is enabled. Therefore, the <code>ALTERNATE</code> attribute does not conflict with a nonzero <code>REOPEN</code> attribute value.</p>
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref993"></a>Usage Notes</p>
+<ul>
+<li>
+<p><code>LOG_ARCHIVE_DEST_11</code> through <code>LOG_ARCHIVE_DEST_31</code> cannot be specified as an alternate redo transport location.</p>
+</li>
+<li>
+<p>The <code>ALTERNATE</code> attribute is optional. If an alternate destination is not specified, then redo transport services do not automatically change to another destination if the original destination fails.</p>
+</li>
+<li>
+<p>You can specify only one alternate destination for each <code>LOG_ARCHIVE_DEST_</code><code><span class="codeinlineitalic">n</span></code> parameter, but several enabled destinations can share the same alternate destination.</p>
+</li>
+<li>
+<p>Ideally, an alternate destination should specify either:</p>
+<ul>
+<li>
+<p>A different disk location on the same local standby database system (shown in <a href="#i77370">Example 15-1</a>)</p>
+</li>
+<li>
+<p>A different network route to the same standby database system (shown in <a href="#i77382">Example 15-2</a>)</p>
+</li>
+<li>
+<p>A remote standby database system that closely mirrors that of the enabled destination</p>
+</li>
+</ul>
+</li>
+<li>
+<p>If no enabled destinations reference an alternate destination, the alternate destination is implied to be deferred, because there is no automatic method of enabling the alternate destination. However, you can enable (or defer) alternate destinations at runtime using <code>ALTER SYSTEM</code>.</p>
+</li>
+<li>
+<p>Any destination can be designated as an alternate destination, given the following restrictions:</p>
+<ul>
+<li>
+<p>At least one local mandatory destination is enabled.</p>
+</li>
+<li>
+<p>The number of enabled destinations must meet the defined <code>LOG_ARCHIVE_MIN_SUCCEED_DEST</code> parameter value.</p>
+</li>
+<li>
+<p>A destination cannot be its own alternate.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Increasing the number of enabled destinations decreases the number of available alternate archiving destinations.</p>
+</li>
+<li>
+<p>When a destination fails, its alternate destination is enabled on the next archival operation. There is no support for enabling the alternate destination in the middle of the archival operation because that would require rereading already processed blocks. This is identical to the <code>REOPEN</code> attribute behavior.</p>
+</li>
+<li>
+<p>If the <code>REOPEN</code> attribute is specified with a nonzero value, the <code>ALTERNATE</code> attribute is ignored unless the <code>MAX_FAILURE</code> attribute has a nonzero value. If the <code>MAX_FAILURE</code> and <code>REOPEN</code> attributes have nonzero values and the failure count exceeds the specified failure threshold, the <code>ALTERNATE</code> destination is enabled. Therefore, the <code>ALTERNATE</code> attribute does not conflict with a nonzero <code>REOPEN</code> attribute value.</p>
+</li>
+</ul>
+</div>
+<!-- class="refsubsect" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref994"></a>Examples</p>
+<p>In the sample initialization parameter file in <a href="#i77370">Example 15-1</a>, <code>LOG_ARCHIVE_DEST_1</code> automatically fails over to the alternate destination <code>LOG_ARCHIVE_DEST_2</code> on the next archival operation if an error occurs or the device becomes full.</p>
+<div id="SBYDB5078" class="example">
+<p class="titleinexample"><a id="i77370"></a>Example 15-1 Automatically Failing Over to an Alternate Destination</p>
+<pre>
+LOG_ARCHIVE_DEST_1='LOCATION=/disk1 MANDATORY MAX_FAILURE=1 
+ ALTERNATE=LOG_ARCHIVE_DEST_2'
+LOG_ARCHIVE_DEST_STATE_1=ENABLE
+LOG_ARCHIVE_DEST_2='LOCATION=/disk2 MANDATORY'
+LOG_ARCHIVE_DEST_STATE_2=ALTERNATE
+</pre></div>
+<!-- class="example" -->
+<p>In both this example and in the following example, the <code>MAX_FAILURE</code> attribute must be specified or the destination will not fail over to the alternate destination when a problem is encountered. There is no default value for <code>MAX_FAILURE</code>; you must supply a value.</p>
+<div id="SBYDB5079" class="example">
+<p class="titleinexample"><a id="i77382"></a>Example 15-2 Defining an Alternate Oracle Net Service Name to the Same Standby Database</p>
+<p>This example shows how to define an alternate Oracle Net service name to the same standby database.</p>
+<pre>
+LOG_ARCHIVE_DEST_1='LOCATION=/disk1 MANDATORY MAX_FAILURE=1'
+LOG_ARCHIVE_DEST_STATE_1=ENABLE
+LOG_ARCHIVE_DEST_2='SERVICE=stby1_path1 ALTERNATE=LOG_ARCHIVE_DEST_3'
+LOG_ARCHIVE_DEST_STATE_2=ENABLE
+LOG_ARCHIVE_DEST_3='SERVICE=stby1_path2'
+LOG_ARCHIVE_DEST_STATE_3=ALTERNATE
+</pre></div>
+<!-- class="example" --></div>
+<!-- class="refsubsect" --></div>
+<!-- class="refsect1" -->
+<a id="BABBFBDI"></a>
+<div id="SBYDB4902" class="refsect1"><!-- infolevel="all" infotype="General" -->
+<h2 class="refsect1">COMPRESSION<a id="sthref995"></a><a id="sthref996"></a></h2>
+<p>The <code>COMPRESSION</code> attribute is used to specify whether redo data is compressed before transmission to a redo transport destination.</p>
+<div class="infobox-note">
+<p class="notep1">Note:</p>
+Redo transport compression is a feature of the Oracle Advanced Compression option. You must purchase a license for this option before using the redo transport compression feature.</div>
+<div class="inftblruleinformal">
+<table class="cellalignment1031" title="COMPRESSION Attribute of LOG_ARCHIVE_DEST_n" summary="Reference information for the COMPRESSION attribute of LOG_ARCHIVE_DEST_n" dir="ltr">
+<thead>
+<tr class="cellalignment1022">
+<th class="cellalignment1032" id="r1c1-t8">Category</th>
+<th class="cellalignment1032" id="r1c2-t8">COMPRESSION=ENABLE or DISABLE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r2c1-t8" headers="r1c1-t8">Data Type</td>
+<td class="cellalignment1028" headers="r2c1-t8 r1c2-t8">Boolean</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r3c1-t8" headers="r1c1-t8">Valid values</td>
+<td class="cellalignment1028" headers="r3c1-t8 r1c2-t8"><code>ENABLE</code> or <code>DISABLE</code></td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r4c1-t8" headers="r1c1-t8">Default value</td>
+<td class="cellalignment1028" headers="r4c1-t8 r1c2-t8"><code>DISABLE</code></td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r5c1-t8" headers="r1c1-t8">Requires attributes</td>
+<td class="cellalignment1028" headers="r5c1-t8 r1c2-t8">None</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r6c1-t8" headers="r1c1-t8">Conflicts with attributes</td>
+<td class="cellalignment1028" headers="r6c1-t8 r1c2-t8">None</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r7c1-t8" headers="r1c1-t8">Corresponds to</td>
+<td class="cellalignment1028" headers="r7c1-t8 r1c2-t8"><code>COMPRESSION</code> column of the <code>V$ARCHIVE_DEST</code> view</td>
+</tr>
+</tbody>
+</table>
+<br /></div>
+<!-- class="inftblruleinformal" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref997"></a>Usage Notes</p>
+<ul>
+<li>
+<p>The <code>COMPRESSION</code> attribute is optional. If it is not specified, the default compression behavior is <code>DISABLE</code>.</p>
+</li>
+</ul>
+</div>
+<!-- class="refsubsect" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref998"></a>Example</p>
+<p>The following example shows the <code>COMPRESSION</code> attribute with the <code>LOG_ARCHIVE_DEST_</code><code><span class="codeinlineitalic">n</span></code> parameter.</p>
+<pre>
+LOG_ARCHIVE_DEST_3='SERVICE=denver SYNC COMPRESSION=ENABLE'
+LOG_ARCHIVE_DEST_STATE_3=ENABLE
+</pre></div>
+<!-- class="refsubsect" --></div>
+<!-- class="refsect1" -->
+<a id="i104031"></a>
+<div id="SBYDB01104" class="refsect1">
+<h2 class="refsect1">DB_UNIQUE_NAME<a id="sthref999"></a><a id="sthref1000"></a></h2>
+<p>Specifies a unique name for the database at this destination.</p>
+<div class="inftblruleinformal">
+<table class="cellalignment1031" title="Setting Values for the DB_UNIQUE_NAME and NODB_UNIQUE_NAME attributes" summary="Shows the minimum and maximum attribute values, and provides other statistics for the DB_UNIQUE_NAME and NODB_UNIQUE_NAME attributes." dir="ltr">
+<thead>
+<tr class="cellalignment1022">
+<th class="cellalignment1032" id="r1c1-t9">Category</th>
+<th class="cellalignment1032" id="r1c2-t9">DB_UNIQUE_NAME=<span class="variable">name</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r2c1-t9" headers="r1c1-t9">Data Type</td>
+<td class="cellalignment1028" headers="r2c1-t9 r1c2-t9">String</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r3c1-t9" headers="r1c1-t9">Valid values</td>
+<td class="cellalignment1028" headers="r3c1-t9 r1c2-t9">The name must match the value that was defined for this database with the <code>DB_UNIQUE_NAME</code> parameter.</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r4c1-t9" headers="r1c1-t9">Default value</td>
+<td class="cellalignment1028" headers="r4c1-t9 r1c2-t9">None</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r5c1-t9" headers="r1c1-t9">Requires attributes</td>
+<td class="cellalignment1028" headers="r5c1-t9 r1c2-t9">None</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r6c1-t9" headers="r1c1-t9">Conflicts with attributes</td>
+<td class="cellalignment1028" headers="r6c1-t9 r1c2-t9">None</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r7c1-t9" headers="r1c1-t9">Corresponds to</td>
+<td class="cellalignment1028" headers="r7c1-t9 r1c2-t9"><code>DB_UNIQUE_NAME</code> column of the <code>V$ARCHIVE_DEST</code> view</td>
+</tr>
+</tbody>
+</table>
+<br /></div>
+<!-- class="inftblruleinformal" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1001"></a>Usage Notes</p>
+<ul>
+<li>
+<p>This attribute <span class="italic">is optional</span> if:</p>
+<ul>
+<li>
+<p>The <code>LOG_ARCHIVE_CONFIG<a id="sthref1002"></a><a id="sthref1003"></a>=DG_CONFIG</code> initialization parameter is not specified.</p>
+</li>
+<li>
+<p>This is a local destination (specified with the <code>LOCATION</code> attribute).</p>
+</li>
+</ul>
+</li>
+<li>
+<p>This attributes <span class="italic">is required</span> if the <code>LOG_ARCHIVE_CONFIG=DG_CONFIG</code> initialization parameter is specified and if this is a remote destination (specified with the <code>SERVICE</code> attribute).</p>
+</li>
+<li>
+<p>Use the <code>DB_UNIQUE_NAME</code> attribute to clearly identify the relationship between a primary and standby databases. This attribute is particularly helpful if there are multiple standby databases in the Data Guard configuration.</p>
+</li>
+<li>
+<p>The name specified by the <code>DB_UNIQUE_NAME</code> must match one of the <code>DB_UNIQUE_NAME</code> values in the <code>DG_CONFIG</code> list. Redo transport services validate that the <code>DB_UNIQUE_NAME</code> attribute of the database at the specified destination matches the <code>DB_UNIQUE_NAME</code> attribute or the connection to that destination is refused.</p>
+</li>
+<li>
+<p>The name specified by the <code>DB_UNIQUE_NAME</code> attribute must match the name specified by the <code>DB_UNIQUE_NAME</code> initialization parameter of the database identified by the destination.</p>
+</li>
+</ul>
+</div>
+<!-- class="refsubsect" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1004"></a>Example</p>
+<p>In the following example<a id="sthref1005"></a>, the <code>DB_UNIQUE_NAME</code> parameter specifies <code>boston</code> (<code>DB_UNIQUE_NAME=boston</code>), which is also specified with the <code>DB_UNIQUE_NAME</code> attribute on the <code>LOG_ARCHIVE_DEST_1</code> parameter. The <code>DB_UNIQUE_NAME</code> attribute on the <code>LOG_ARCHIVE_DEST_2</code> parameter specifies the <code>chicago</code> destination. Both <code>boston</code> and <code>chicago</code> are listed in the <code>LOG_ARCHIVE_CONFIG=DG_CONFIG</code> parameter.</p>
+<pre>
+DB_UNIQUE_NAME=boston
+LOG_ARCHIVE_CONFIG='DG_CONFIG=(chicago,boston,denver)'
+LOG_ARCHIVE_DEST_1='LOCATION=/arch1/ 
+  VALID_FOR=(ALL_LOGFILES,ALL_ROLES) 
+  DB_UNIQUE_NAME=boston'
+LOG_ARCHIVE_DEST_2='SERVICE=Sales_DR 
+  VALID_FOR=(ONLINE_LOGFILES,PRIMARY_ROLE) 
+  DB_UNIQUE_NAME=chicago'
+</pre></div>
+<!-- class="refsubsect" --></div>
+<!-- class="refsect1" -->
+<a id="i77472"></a>
+<div id="SBYDB01105" class="refsect1">
+<h2 class="refsect1"><a id="sthref1006"></a><a id="sthref1007"></a>DE<a id="sthref1008"></a><a id="sthref1009"></a><a id="sthref1010"></a><a id="sthref1011"></a>LAY</h2>
+<p>Specifies a minimum time lag between when redo data from the primary site is archived on a standby site and when the archived redo log file is applied to the standby database or any standbys cascaded from it.</p>
+<div class="inftblruleinformal">
+<table class="cellalignment1031" title="Setting Values for the DELAY and NODELAY attributes" summary="Shows the minimum and maximum attribute values, and provides other statistics for the DELAY and NODELAY attributes." dir="ltr">
+<thead>
+<tr class="cellalignment1022">
+<th class="cellalignment1032" id="r1c1-t10">Category</th>
+<th class="cellalignment1032" id="r1c2-t10">DELAY[=<span class="italic">minutes</span>]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r2c1-t10" headers="r1c1-t10">Data Type</td>
+<td class="cellalignment1028" headers="r2c1-t10 r1c2-t10">Numeric</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r3c1-t10" headers="r1c1-t10">Valid values</td>
+<td class="cellalignment1028" headers="r3c1-t10 r1c2-t10">&gt;=0 minutes</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r4c1-t10" headers="r1c1-t10">Default Value</td>
+<td class="cellalignment1028" headers="r4c1-t10 r1c2-t10">30 minutes</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r5c1-t10" headers="r1c1-t10">Requires attributes</td>
+<td class="cellalignment1028" headers="r5c1-t10 r1c2-t10"><code>SERVICE</code></td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r6c1-t10" headers="r1c1-t10">Conflicts with attributes</td>
+<td class="cellalignment1028" headers="r6c1-t10 r1c2-t10"><code>LOCATION</code>, VALID_FOR=(*,STANDBY_ROLE)</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r7c1-t10" headers="r1c1-t10">Corresponds to</td>
+<td class="cellalignment1028" headers="r7c1-t10 r1c2-t10"><code>DELAY_MINS</code> and <code>DESTINATION</code> columns of the <code>V$ARCHIVE_DEST</code> view</td>
+</tr>
+</tbody>
+</table>
+<br /></div>
+<!-- class="inftblruleinformal" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1012"></a>Usage Notes</p>
+<ul>
+<li>
+<p>The <code>DELAY</code> attribute is optional. By default there is no delay.</p>
+</li>
+<li>
+<p>The <code>DELAY</code> attribute indicates the archived redo log files at the standby destination are not available for recovery until the specified time interval has expired. The time interval is expressed in minutes, and it starts when the redo data is successfully transmitted to, and archived at, the standby site.</p>
+</li>
+<li>
+<p>The <code>DELAY</code> attribute may be used to protect a standby database from corrupted or erroneous primary data. However, there is a tradeoff because during failover it takes more time to apply all of the redo up to the point of corruption.</p>
+</li>
+<li>
+<p>The <code>DELAY</code> attribute does not affect the transmittal of redo data to a standby destination.</p>
+</li>
+<li>
+<p>If you have real-time apply enabled, any delay that you set will be ignored.</p>
+</li>
+<li>
+<p>Changes to the <code>DELAY</code> attribute take effect the next time redo data is archived (after a log switch). In-progress archiving is not affected.</p>
+</li>
+<li>
+<p>You can override the specified delay interval at the standby site, as follows:</p>
+<ul>
+<li>
+<p>For a physical standby database:</p>
+<pre>
+SQL&gt; ALTER DATABASE RECOVER MANAGED STANDBY DATABASE NODELAY;
+</pre></li>
+<li>
+<p>For a logical standby database:</p>
+<pre>
+SQL&gt; ALTER DATABASE START LOGICAL STANDBY APPLY NODELAY;
+</pre></li>
+</ul>
+</li>
+<li>
+<p>The <code>DELAY</code> value that a cascaded standby uses is the value that was set for the <code>LOG_ARCHIVE_DEST_</code><code><span class="codeinlineitalic">n</span></code> parameter on the primary that shipped the redo to the cascading standby.</p>
+</li>
+</ul>
+<div class="infoboxnotealso">
+<p class="notep1">See Also:</p>
+<a class="olink SQLRF" href="../e41084/toc.htm"><span class="italic">Oracle Database SQL Language Reference</span></a> for more information about these <code>ALTER DATABASE</code> statements</div>
+</div>
+<!-- class="refsubsect" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1013"></a>Examples</p>
+<p>You can use the <code>DELAY</code> attribute to set up a configuration where multiple standby databases are maintained in varying degrees of synchronization with the primary database. However, this protection incurs some overhead during failover, because it takes Redo Apply more time to apply all the redo up to the corruption point.</p>
+<p>For example, assume primary database A has standby databases B and C. Standby database B is set up as the disaster recovery database and therefore has no time lag. Standby database C is set up with a 2-hour delay, which is enough time to allow user errors to be discovered before they are propagated to the standby database.</p>
+<p>The following example shows how to specify the <code>DELAY</code> attribute for this configuration:</p>
+<pre>
+LOG_ARCHIVE_DEST_1='LOCATION=/arch/dest MANDATORY'
+LOG_ARCHIVE_DEST_STATE_1=ENABLE
+LOG_ARCHIVE_DEST_2='SERVICE=stbyB SYNC AFFIRM'
+LOG_ARCHIVE_DEST_STATE_2=ENABLE
+LOG_ARCHIVE_DEST_3='SERVICE=stbyC DELAY=120'
+LOG_ARCHIVE_DEST_STATE_3=ENABLE
+</pre>
+<div class="infobox-note">
+<p class="notep1">Note:</p>
+Alternatively, you can use Flashback Database to revert the database to a point-in-time or SCN in a different database incarnation as long as there is sufficient flashback log data. Using Flashback Database is described in <a class="olink BRADV" href="../../backup.112/e10642/toc.htm"><span class="italic">Oracle Database Backup and Recovery User's Guide</span></a>.</div>
+</div>
+<!-- class="refsubsect" --></div>
+<!-- class="refsect1" -->
+<a id="i94221"></a>
+<div id="SBYDB01107" class="refsect1">
+<h2 class="refsect1"><a id="sthref1014"></a><a id="sthref1015"></a>LOCATION and <a id="sthref1016"></a><a id="sthref1017"></a>SERVICE</h2>
+<p>Each destination <span class="italic">must</span> specify either the <code>LOCATION</code> or the <code>SERVICE</code> attribute to identify either a local disk directory or a remote database destination where redo transport services can transmit redo data.</p>
+<p><code>LOG_ARCHIVE_DEST_1</code> through <code>LOG_ARCHIVE_DEST_10</code> destinations can contain either a <code>LOCATION</code> attribute or a <code>SERVICE</code> attribute.</p>
+<p><code>LOG_ARCHIVE_DEST_11</code> through <code>LOG_ARCHIVE_DEST_31</code> destinations can only contain a <code>SERVICE</code> attribute.</p>
+<div class="inftblruleinformal">
+<table class="cellalignment1031" title="LOCATION and SERVICE attributes on the LOG_ARCHIVE_DEST_n initialization parameter" summary="Provides the minimum and maximum values and other usage information for the LOCATION and SERVICE attributes." dir="ltr">
+<thead>
+<tr class="cellalignment1022">
+<th class="cellalignment1032" id="r1c1-t13">Category</th>
+<th class="cellalignment1032" id="r1c2-t13">LOCATION=<span class="bolditalic">local_disk_directory</span> or <code><span class="codeinlinebold">USE_DB_RECOVERY_FILE_DEST</span></code></th>
+<th class="cellalignment1032" id="r1c3-t13">SERVICE=<span class="bolditalic">net_service_name</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r2c1-t13" headers="r1c1-t13">Data type</td>
+<td class="cellalignment1028" headers="r2c1-t13 r1c2-t13">String value</td>
+<td class="cellalignment1028" headers="r2c1-t13 r1c3-t13">String value</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r3c1-t13" headers="r1c1-t13">Valid values</td>
+<td class="cellalignment1028" headers="r3c1-t13 r1c2-t13">Not applicable</td>
+<td class="cellalignment1028" headers="r3c1-t13 r1c3-t13">Not applicable</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r4c1-t13" headers="r1c1-t13">Default Value</td>
+<td class="cellalignment1028" headers="r4c1-t13 r1c2-t13">None</td>
+<td class="cellalignment1028" headers="r4c1-t13 r1c3-t13">None</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r5c1-t13" headers="r1c1-t13">Requires attributes</td>
+<td class="cellalignment1028" headers="r5c1-t13 r1c2-t13">Not applicable</td>
+<td class="cellalignment1028" headers="r5c1-t13 r1c3-t13">Not applicable</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r6c1-t13" headers="r1c1-t13">Conflicts with attributes</td>
+<td class="cellalignment1028" headers="r6c1-t13 r1c2-t13"><code>SERVICE</code>, <code>DELAY</code>, <code>NOREGISTER</code>, <code>SYNC</code>, <code>ASYNC</code>, <code>NET_TIMEOUT, AFFIRM,NOAFFIRM</code>, <code>COMPRESSION</code>, <code>MAX_CONNECTIONS</code></td>
+<td class="cellalignment1028" headers="r6c1-t13 r1c3-t13"><code>LOCATION</code></td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r7c1-t13" headers="r1c1-t13">Corresponds to</td>
+<td class="cellalignment1028" headers="r7c1-t13 r1c2-t13"><code>DESTINATION</code> and <code>TARGET</code> columns of the <code>V$ARCHIVE_DEST</code> view</td>
+<td class="cellalignment1028" headers="r7c1-t13 r1c3-t13"><code>DESTINATION</code> and <code>TARGET</code> columns of the <code>V$ARCHIVE_DEST</code> view</td>
+</tr>
+</tbody>
+</table>
+<br /></div>
+<!-- class="inftblruleinformal" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1018"></a>Usage Notes</p>
+<ul>
+<li>
+<p>Either the <code>LOCATION</code> or the <code>SERVICE</code> attribute must be specified. There is no default.</p>
+</li>
+<li>
+<p>The <code>LOG_ARCHIVE_DEST_11</code> through <code>LOG_ARCHIVE_DEST_31</code> parameters do not support the <code>LOCATION</code> attribute.</p>
+</li>
+<li>
+<p>If you are specifying multiple attributes, specify the <code>LOCATION</code> or <code>SERVICE</code> attribute first in the list of attributes.</p>
+</li>
+<li>
+<p>You must specify at least one local disk directory with the <code>LOCATION</code> attribute. This ensures that local archived redo log files are accessible should media recovery of a database be necessary. You can specify up to thirty additional local or remote destinations.</p>
+</li>
+<li>
+<p>For the <code>LOCATION</code> attribute, you can specify one of the following:</p>
+<ul>
+<li>
+<p><code>LOCATION=</code><span class="variable">local_disk_directory</span></p>
+<p>This specifies a unique directory path name for a disk directory on the system that hosts the database. This is the local destination for archived redo log files.</p>
+</li>
+<li>
+<p><code>LOCATION=USE_DB_RECOVERY_FILE_DEST</code></p>
+<p>To configure a fast recovery area, specify the directory or Oracle Storage Manager disk group that will serve as the fast recovery area using the <code>DB_RECOVERY_FILE_DEST</code> initialization parameter. For more information about fast recovery areas, see <a class="olink BRADV" href="../../backup.112/e10642/toc.htm"><span class="italic">Oracle Database Backup and Recovery User's Guide</span></a>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>When you specify a <code>SERVICE</code> attribute:</p>
+<ul>
+<li>
+<p>You identify remote destinations by specifying the <code>SERVICE</code> attribute with a valid Oracle Net service name (<code>SERVICE=</code><span class="variable">net_service_name</span>) that identifies the remote Oracle database instance to which the redo data will be sent.</p>
+<p>The Oracle Net service name that you specify with the <code>SERVICE</code> attribute is translated into a connection descriptor that contains the information necessary for connecting to the remote database.</p>
+<div class="infoboxnotealso">
+<p class="notep1">See Also:</p>
+<a class="olink NETAG" href="../../network.112/e41945/toc.htm"><span class="italic">Oracle Database Net Services Administrator's Guide</span></a> for details about setting up Oracle Net service names</div>
+</li>
+<li>
+<p>Transmitting redo data to a remote destination requires a network connection and an Oracle database instance associated with the remote destination to receive the incoming redo data.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>To verify the current settings for <code>LOCATION</code> and <code>SERVICE</code> attributes, query the <code>V$ARCHIVE_DEST</code> fixed view:</p>
+<ul>
+<li>
+<p>The <code>TARGET</code> column identifies if the destination is local or remote to the primary database.</p>
+</li>
+<li>
+<p>The <code>DESTINATION</code> column identifies the values that were specified for a destination. For example, the destination parameter value specifies the Oracle Net service name identifying the remote Oracle instance where the archived redo log files are located.</p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<!-- class="refsubsect" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1019"></a>Examples</p>
+<dl>
+<dd><a id="SBYDB5282"></a><a id="sthref1020"></a></dd>
+<dt class="seghead">Example 1&nbsp;&nbsp;&nbsp;Specifying the LOCATION Attribute</dt>
+<dd>
+<pre>
+LOG_ARCHIVE_DEST_2='LOCATION=/disk1/oracle/oradata/payroll/arch/'
+LOG_ARCHIVE_DEST_STATE_2=ENABLE
+</pre></dd>
+<dd><a id="SBYDB5283"></a><a id="sthref1021"></a></dd>
+<dt class="seghead">Example 2&nbsp;&nbsp;&nbsp;Specifying the SERVICE Attribute</dt>
+<dd>
+<pre>
+LOG_ARCHIVE_DEST_3='SERVICE=stby1'
+LOG_ARCHIVE_DEST_STATE_3=ENABLE
+</pre></dd>
+</dl>
+</div>
+<!-- class="refsubsect" --></div>
+<!-- class="refsect1" -->
+<a id="i77784"></a>
+<div id="SBYDB01108" class="refsect1">
+<h2 class="refsect1"><a id="sthref1022"></a><a id="sthref1023"></a>MANDATORY</h2>
+<p>Specifies that filled online log files must be successfully archived to the destination before they can be reused.</p>
+<div class="inftblruleinformal">
+<table class="cellalignment1031" title="MANDATORY and OPTIONAL Attributes of the LOG_ARCHIVE_DEST_n initialization parameter" summary="Provides the minimum and maximum values and other usage information for the MANDATORY and OPTIONAL attributes." dir="ltr">
+<thead>
+<tr class="cellalignment1022">
+<th class="cellalignment1032" id="r1c1-t15">Category</th>
+<th class="cellalignment1032" id="r1c2-t15">MANDATORY</th>
+</tr>
+</thead>
+<tbody>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r2c1-t15" headers="r1c1-t15">Data type</td>
+<td class="cellalignment1028" headers="r2c1-t15 r1c2-t15">Keyword</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r3c1-t15" headers="r1c1-t15">Valid values</td>
+<td class="cellalignment1028" headers="r3c1-t15 r1c2-t15">Not applicable</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r4c1-t15" headers="r1c1-t15">Default value</td>
+<td class="cellalignment1028" headers="r4c1-t15 r1c2-t15">Not applicable</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r5c1-t15" headers="r1c1-t15">Requires attributes</td>
+<td class="cellalignment1028" headers="r5c1-t15 r1c2-t15">Not applicable</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r6c1-t15" headers="r1c1-t15">Conflicts with attributes</td>
+<td class="cellalignment1028" headers="r6c1-t15 r1c2-t15">Optional</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r7c1-t15" headers="r1c1-t15">Corresponds to</td>
+<td class="cellalignment1028" headers="r7c1-t15 r1c2-t15"><code>BINDING</code> column of the <code>V$ARCHIVE_DEST</code> view</td>
+</tr>
+</tbody>
+</table>
+<br /></div>
+<!-- class="inftblruleinformal" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1024"></a>Usage Notes</p>
+<ul>
+<li>
+<p>The <code>LOG_ARCHIVE_DEST_11</code> through <code>LOG_ARCHIVE_DEST_31</code> parameters do not support the <code>MANDATORY</code> attribute.</p>
+</li>
+<li>
+<p>If <code>MANDATORY</code> is not specified, then, by default, the destination is considered to be optional.</p>
+<p>At least one destination must succeed, even if all destinations are optional. If archiving to an optional destination fails, the online redo log file is still available for reuse and may be overwritten eventually. However, if the archival operation of a mandatory destination fails, online redo log files cannot be overwritten.</p>
+</li>
+<li>
+<p><a id="sthref1025"></a><a id="sthref1026"></a>The <code>LOG_ARCHIVE_MIN_SUCCEED_DEST=</code><span class="variable">n</span> parameter (where <span class="variable">n</span> is an integer from 1 to 10) specifies the number of destinations that must archive successfully before online redo log files can be overwritten.</p>
+<p>All <code>MANDATORY</code> destinations and optional local destinations contribute to satisfying the <code>LOG_ARCHIVE_MIN_SUCCEED_DEST=</code><span class="italic">n</span> count. If the value set for the <code>LOG_ARCHIVE_MIN_SUCCEED_DEST</code> parameter is met, the online redo log file is available for reuse. For example, you can set the parameter as follows:</p>
+<pre>
+# Database must archive to at least two locations before 
+# overwriting the online redo log files.
+LOG_ARCHIVE_MIN_SUCCEED_DEST = 2 
+</pre></li>
+<li>
+<p>You must have at least one local destination, which you can declare <code>MANDATORY</code> or leave as optional.</p>
+<p>At least one local destination is operationally treated as mandatory, because the minimum value for the <code>LOG_ARCHIVE_MIN_SUCCEED_DEST</code> parameter is 1.</p>
+</li>
+<li>
+<p>The failure of any mandatory destination makes the <code>LOG_ARCHIVE_MIN_SUCCEED_DEST</code> parameter irrelevant.</p>
+</li>
+<li>
+<p>The <code>LOG_ARCHIVE_MIN_SUCCEED_DEST</code> parameter value cannot be greater than the number of mandatory destinations plus the number of optional local destinations.</p>
+</li>
+<li>
+<p>The <code>BINDING</code> column of the <code>V$ARCHIVE_DEST</code> fixed view specifies how failure affects the archival operation</p>
+</li>
+</ul>
+</div>
+<!-- class="refsubsect" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1027"></a>Examples</p>
+<p>The following example shows the <code>MANDATORY</code> attribute:</p>
+<pre>
+LOG_ARCHIVE_DEST_1='LOCATION=/arch/dest MANDATORY'
+LOG_ARCHIVE_DEST_STATE_1=ENABLE
+LOG_ARCHIVE_DEST_3='SERVICE=denver MANDATORY'
+LOG_ARCHIVE_DEST_STATE_3=ENABLE
+</pre></div>
+<!-- class="refsubsect" --></div>
+<!-- class="refsect1" -->
+<a id="CACBBFDA"></a>
+<div id="SBYDB01109" class="refsect1"><!-- infolevel="all" infotype="General" -->
+<h2 class="refsect1">MAX_CONNECTION<a id="sthref1028"></a><a id="sthref1029"></a><a id="sthref1030"></a>S<a id="sthref1031"></a></h2>
+<p>Enables multiple network connections to be used when sending an archived redo log file to a redo transport destination. Using multiple network connections can improve redo transport performance over high-latency network links.</p>
+<div class="inftblruleinformal">
+<table class="cellalignment1031" title="MAXCONNECTIONS attribute of the LOG_ARCHIVE_DEST_n initialization parameter." summary="Provides the minimum and maximum values and other usage information for the MAXCONNECTIONS attribute." dir="ltr">
+<thead>
+<tr class="cellalignment1022">
+<th class="cellalignment1032" id="r1c1-t16">Category</th>
+<th class="cellalignment1032" id="r1c2-t16">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r2c1-t16" headers="r1c1-t16">Data type</td>
+<td class="cellalignment1028" headers="r2c1-t16 r1c2-t16">Integer</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r3c1-t16" headers="r1c1-t16">Valid values</td>
+<td class="cellalignment1028" headers="r3c1-t16 r1c2-t16">1 to 20</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r4c1-t16" headers="r1c1-t16">Default value</td>
+<td class="cellalignment1028" headers="r4c1-t16 r1c2-t16">1</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r5c1-t16" headers="r1c1-t16">Requires attributes</td>
+<td class="cellalignment1028" headers="r5c1-t16 r1c2-t16">None</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r6c1-t16" headers="r1c1-t16">Conflicts with attributes</td>
+<td class="cellalignment1028" headers="r6c1-t16 r1c2-t16">None</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r7c1-t16" headers="r1c1-t16">Corresponds to</td>
+<td class="cellalignment1028" headers="r7c1-t16 r1c2-t16"><code>MAX_CONNECTIONS</code> column of the <code>V$ARCHIVE_DEST</code> view of the primary database</td>
+</tr>
+</tbody>
+</table>
+<br /></div>
+<!-- class="inftblruleinformal" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1032"></a>Usage Notes</p>
+<ul>
+<li>
+<p>The <code>MAX_CONNECTIONS</code> attribute is optional. If it is specified, it is only used when redo transport services use ARC<span class="variable">n</span> processes for archival.</p>
+<ul>
+<li>
+<p>If <code>MAX_CONNECTIONS</code> is set to 1 (the default), redo transport services use a single ARC<span class="italic">n</span> process to transmit redo data to the remote destination.</p>
+</li>
+<li>
+<p>If <code>MAX_CONNECTIONS</code> is set to a value greater than 1, redo transport services use multiple ARC<span class="italic">n</span> processes to transmit redo in parallel to archived redo log files at the remote destination. Each archiver (ARC<span class="variable">n</span>) process uses a separate network connection.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>With multiple ARC<span class="italic">n</span> processes, redo transmission occurs in parallel, thus increasing the speed at which redo is transmitted to the remote destination.</p>
+</li>
+<li>
+<p>Redo that is received from an ARC<span class="italic">n</span> process is written directly to an archived redo log file. Therefore, it cannot be applied in real-time as it is received.</p>
+</li>
+<li>
+<p>The actual number of archiver processes in use at any given time may vary based on the archiver workload and the value of the <a id="sthref1033"></a><a id="sthref1034"></a><code>LOG_ARCHIVE_MAX_PROCESSES</code> initialization parameter. For example, if the total of <code>MAX_CONNECTIONS</code> attributes on all destinations exceeds the value of <code>LOG_ARCHIVE_MAX_PROCESSES</code>, then Data Guard will use as many ARC<span class="italic">n</span> processes as possible, but the number may be less than what is specified by the <code>MAX_CONNECTIONS</code> attribute.</p>
+</li>
+<li>
+<p>When using multiple <a id="sthref1035"></a><a id="sthref1036"></a><a id="sthref1037"></a>ARC<span class="italic">n</span> processes in an Oracle RAC environment, configure the primary instance to transport redo data to a single standby database instance. If redo transport services are not configured as such, then archival will return to the default behavior for remote archival, which is to transport redo data using a single ARC<span class="italic">n</span> process.</p>
+</li>
+</ul>
+</div>
+<!-- class="refsubsect" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1038"></a>Examples</p>
+<p>The following example shows the <code>MAX_CONNECTIONS</code> attribute:</p>
+<pre>
+LOG_ARCHIVE_DEST_1='LOCATION=/arch/dest'
+LOG_ARCHIVE_DEST_STATE_1=ENABLE
+LOG_ARCHIVE_DEST_3='SERVICE=denver MAX_CONNECTIONS=3'
+LOG_ARCHIVE_DEST_STATE_3=ENABLE
+</pre></div>
+<!-- class="refsubsect" --></div>
+<!-- class="refsect1" -->
+<a id="i77878"></a>
+<div id="SBYDB01110" class="refsect1">
+<h2 class="refsect1"><a id="sthref1039"></a><a id="sthref1040"></a>MAX_FAILURE</h2>
+<p>Controls the consecutive number of times redo transport services attempt to reestablish communication and transmit redo data to a failed destination before the primary database gives up on the destination.</p>
+<div class="inftblruleinformal">
+<table class="cellalignment1031" title="MAX_FAILURE Attributes of the LOG_ARCHIVE_DEST_n initialization parameter" summary="Provides the minimum and maximum values and other usage information for the MAX_FAILURE attribute." dir="ltr">
+<thead>
+<tr class="cellalignment1022">
+<th class="cellalignment1032" id="r1c1-t17">Category</th>
+<th class="cellalignment1032" id="r1c2-t17">MAX_FAILURE=<span class="italic">count</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r2c1-t17" headers="r1c1-t17">Data type</td>
+<td class="cellalignment1028" headers="r2c1-t17 r1c2-t17">Numeric</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r3c1-t17" headers="r1c1-t17">Valid value</td>
+<td class="cellalignment1028" headers="r3c1-t17 r1c2-t17">&gt;=0</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r4c1-t17" headers="r1c1-t17">Default value</td>
+<td class="cellalignment1028" headers="r4c1-t17 r1c2-t17">None</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r5c1-t17" headers="r1c1-t17">Requires attributes</td>
+<td class="cellalignment1028" headers="r5c1-t17 r1c2-t17"><code>REOPEN</code></td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r6c1-t17" headers="r1c1-t17">Conflicts with attributes</td>
+<td class="cellalignment1028" headers="r6c1-t17 r1c2-t17">None</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r7c1-t17" headers="r1c1-t17">Corresponds to</td>
+<td class="cellalignment1028" headers="r7c1-t17 r1c2-t17"><code>MAX_FAILURE</code>, <code>FAILURE_COUNT</code>, and <code>REOPEN_SECS</code> columns of the <code>V$ARCHIVE_DEST</code> view</td>
+</tr>
+</tbody>
+</table>
+<br /></div>
+<!-- class="inftblruleinformal" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1041"></a>Usage Notes</p>
+<ul>
+<li>
+<p>The <code>MAX_FAILURE</code> attribute is optional. By default, there are an unlimited number of archival attempts to the failed destination.</p>
+</li>
+<li>
+<p>This attribute is useful for providing failure resolution for destinations to which you want to retry transmitting redo data after a failure, but not retry indefinitely.</p>
+</li>
+<li>
+<p>When you specify the <code>MAX_FAILURE</code> attribute, you must also set the <code>REOPEN</code> attribute. Once the specified number of consecutive attempts is exceeded, the destination is treated as if the <code>REOPEN</code> attribute was not specified.</p>
+</li>
+<li>
+<p>You can view the failure count in the <code>FAILURE_COUNT</code> column of the <code>V$ARCHIVE_DEST</code> fixed view. The related column <code>REOPEN_SECS</code> identifies the <code>REOPEN</code> attribute value.</p>
+<div class="infobox-note">
+<p class="notep1">Note:</p>
+Once the failure count for the destination reaches the specified <code>MAX_FAILURE</code> attribute value, the only way to reuse the destination is to modify the <code>MAX_FAILURE</code> attribute value or any attribute. This has the effect of resetting the failure count to zero (0).</div>
+</li>
+<li>
+<p>The failure count is reset to zero (0) whenever the destination is modified by an <code>ALTER SYSTEM SET</code> statement. This avoids the problem of setting the <code>MAX_FAILURE</code> attribute to a value less than the current failure count value.</p>
+</li>
+<li>
+<p>Once the failure count is greater than or equal to the value set for the <code>MAX_FAILURE</code> attribute, the <code>REOPEN</code> attribute value is implicitly set to zero, which causes redo transport services to transport redo data to an alternate destination (defined with the <code>ALTERNATE</code> attribute) on the next archival operation.</p>
+</li>
+<li>
+<p>Redo transport services attempt to archive to the failed destination indefinitely if you do not specify the <code>MAX_FAILURE</code> attribute (or if you specify <code>MAX_FAILURE=0</code>), and you specify a nonzero value for the <code>REOPEN</code> attribute. If the destination has the <code>MANDATORY</code> attribute, the online redo log file is not reusable until it has been archived to this destination.</p>
+</li>
+</ul>
+</div>
+<!-- class="refsubsect" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1042"></a>Examples</p>
+<p>The following example allows redo transport services up to three consecutive archival attempts, tried every 5 seconds, to the <code>arc_dest</code> destination. If the archival operation fails after the third attempt, the destination is treated as if the <code>REOPEN</code> attribute was not specified.</p>
+<pre>
+LOG_ARCHIVE_DEST_1='LOCATION=/arc_dest REOPEN=5 MAX_FAILURE=3'
+LOG_ARCHIVE_DEST_STATE_1=ENABLE
+</pre></div>
+<!-- class="refsubsect" --></div>
+<!-- class="refsect1" -->
+<a id="i83182"></a>
+<div id="SBYDB01111" class="refsect1">
+<h2 class="refsect1">NET_TIME<a id="sthref1043"></a><a id="sthref1044"></a><a id="sthref1045"></a>OUT<a id="sthref1046"></a><a id="sthref1047"></a><a id="sthref1048"></a><a id="sthref1049"></a></h2>
+<p>Specifies the number of seconds that the LGWR background process will block waiting for a redo transport destination to acknowledge redo data sent to it. If an acknowledgement is not received within <code>NET_TIMEOUT</code> seconds, an error is logged and the redo transport session to that destination is terminated.</p>
+<div class="inftblruleinformal">
+<table class="cellalignment1031" title="NET_TIMEOUT attribute of the LOG_ARCHIVE_DEST_n initialization parameter" summary="Provides the minimum and maximum values and other usage information for the NET_TIMEOUT attribute." dir="ltr">
+<thead>
+<tr class="cellalignment1022">
+<th class="cellalignment1032" id="r1c1-t19">Category</th>
+<th class="cellalignment1032" id="r1c2-t19">NET_TIMEOUT=<span class="italic">seconds</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r2c1-t19" headers="r1c1-t19">Data type</td>
+<td class="cellalignment1028" headers="r2c1-t19 r1c2-t19">Numeric</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r3c1-t19" headers="r1c1-t19">Valid values</td>
+<td class="cellalignment1028" headers="r3c1-t19 r1c2-t19">1<a id="sthref1050" href="#sthref1050" onclick='footdisplay(1,"Although a minimum value of 1 second is allowed, Oracle recommends a minimum value of 8 to 10 seconds to avoid disconnecting from the standby database due to transient network errors.")'><sup class="tablefootnote">Foot&nbsp;1&nbsp;</sup></a> to 1200</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r4c1-t19" headers="r1c1-t19">Default value</td>
+<td class="cellalignment1028" headers="r4c1-t19 r1c2-t19">30 seconds</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r5c1-t19" headers="r1c1-t19">Requires attributes</td>
+<td class="cellalignment1028" headers="r5c1-t19 r1c2-t19"><code>SYNC</code></td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r6c1-t19" headers="r1c1-t19">Conflicts with attributes</td>
+<td class="cellalignment1028" headers="r6c1-t19 r1c2-t19"><code>ASYNC</code> (If you specify the <code>ASYNC</code> attribute, redo transport services ignores it; no error is returned.)</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r7c1-t19" headers="r1c1-t19">Corresponds to</td>
+<td class="cellalignment1028" headers="r7c1-t19 r1c2-t19"><code>NET_TIMEOUT</code> column of the <code>V$ARCHIVE_DEST</code> view of the primary database</td>
+</tr>
+</tbody>
+</table>
+<br /></div>
+<!-- class="inftblruleinformal" -->
+<p class="tablefootnote"><sup class="tablefootnote">Footnote&nbsp;1&nbsp;</sup>Although a minimum value of 1 second is allowed, Oracle recommends a minimum value of 8 to 10 seconds to avoid disconnecting from the standby database due to transient network errors.</p>
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1051"></a>Usage Notes</p>
+<ul>
+<li>
+<p>The <code>NET_TIMEOUT</code> attribute is optional. However, if you do not specify the <code>NET_TIMEOUT</code> attribute it will be set to 30 seconds, but the <a id="sthref1052"></a>primary database can potentially stall. To avoid this situation, specify a small, nonzero value for the <code>NET_TIMEOUT</code> attribute so the primary database can continue operation after the user-specified timeout interval expires when waiting for status from the network server.</p>
+</li>
+</ul>
+</div>
+<!-- class="refsubsect" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1053"></a>Examples</p>
+<p>The following example shows how to specify a 10-second network timeout value on the primary database with the <code>NET_TIMEOUT</code> attribute.</p>
+<pre>
+LOG_ARCHIVE_DEST_2='SERVICE=stby1 SYNC NET_TIMEOUT=10'
+LOG_ARCHIVE_DEST_STATE_2=ENABLE
+</pre></div>
+<!-- class="refsubsect" --></div>
+<!-- class="refsect1" -->
+<a id="i81866"></a>
+<div id="SBYDB01112" class="refsect1">
+<h2 class="refsect1"><a id="sthref1054"></a><a id="sthref1055"></a>NOREGISTER</h2>
+<p>Indicates that the location of the archived redo log file should not be recorded at the corresponding destination.</p>
+<div class="inftblruleinformal">
+<table class="cellalignment1031" title="NOREGISTER Attribute of the LOG_ARCHIVE_DEST_n initialization parameter" summary="Provides the minimum and maximum values and other usage information for the NOREGISTER attribute." dir="ltr">
+<thead>
+<tr class="cellalignment1022">
+<th class="cellalignment1032" id="r1c1-t20">Category</th>
+<th class="cellalignment1032" id="r1c2-t20">NOREGISTER</th>
+</tr>
+</thead>
+<tbody>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r2c1-t20" headers="r1c1-t20">Data type</td>
+<td class="cellalignment1028" headers="r2c1-t20 r1c2-t20">Keyword</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r3c1-t20" headers="r1c1-t20">Valid values</td>
+<td class="cellalignment1028" headers="r3c1-t20 r1c2-t20">Not applicable</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r4c1-t20" headers="r1c1-t20">Default value</td>
+<td class="cellalignment1028" headers="r4c1-t20 r1c2-t20">Not applicable</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r5c1-t20" headers="r1c1-t20">Requires attributes</td>
+<td class="cellalignment1028" headers="r5c1-t20 r1c2-t20"><code>SERVICE</code></td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r6c1-t20" headers="r1c1-t20">Conflicts with attributes</td>
+<td class="cellalignment1028" headers="r6c1-t20 r1c2-t20"><code>LOCATION</code></td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r7c1-t20" headers="r1c1-t20">Corresponds to</td>
+<td class="cellalignment1028" headers="r7c1-t20 r1c2-t20"><code>DESTINATION</code> and <code>TARGET</code> columns of the <code>V$ARCHIVE_DEST</code> view</td>
+</tr>
+</tbody>
+</table>
+<br /></div>
+<!-- class="inftblruleinformal" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1056"></a>Usage Notes</p>
+<ul>
+<li>
+<p>The <code>NOREGISTER</code> attribute <span class="italic">is optional</span> if the standby database destination is a part of a Data Guard configuration.</p>
+</li>
+<li>
+<p>The <code>NOREGISTER</code> attribute <span class="italic">is required</span> if the destination is not part of a Data Guard configuration.</p>
+</li>
+<li>
+<p>This attribute pertains to remote destinations only. The location of each archived redo log file is always recorded in the primary database control file.</p>
+</li>
+</ul>
+</div>
+<!-- class="refsubsect" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1057"></a>Examples</p>
+<p>The following example shows the <code>NOREGISTER</code> attribute:</p>
+<pre>
+LOG_ARCHIVE_DEST_5='NOREGISTER'
+</pre></div>
+<!-- class="refsubsect" --></div>
+<!-- class="refsect1" -->
+<a id="i78421"></a>
+<div id="SBYDB01113" class="refsect1">
+<h2 class="refsect1"><a id="sthref1058"></a><a id="sthref1059"></a>REOP<a id="sthref1060"></a><a id="sthref1061"></a>E<a id="sthref1062"></a>N<a id="sthref1063"></a><a id="sthref1064"></a><a id="sthref1065"></a><a id="sthref1066"></a></h2>
+<p>Specifies the minimum number of seconds before redo transport services should try to reopen a failed destination.</p>
+<div class="inftblruleinformal">
+<table class="cellalignment1031" title="Setting Values for the REOPEN and NOREOPEN Attributes" summary="Shows the minimum and maximum attribute values, and provides other statistics for the REOPEN and NOREOPEN attributes." dir="ltr">
+<thead>
+<tr class="cellalignment1022">
+<th class="cellalignment1032" id="r1c1-t21">Category</th>
+<th class="cellalignment1032" id="r1c2-t21">REOPEN [=<span class="variable">seconds</span>]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r2c1-t21" headers="r1c1-t21">Data Type</td>
+<td class="cellalignment1028" headers="r2c1-t21 r1c2-t21">Numeric</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r3c1-t21" headers="r1c1-t21">Valid values</td>
+<td class="cellalignment1028" headers="r3c1-t21 r1c2-t21">&gt;=0 seconds</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r4c1-t21" headers="r1c1-t21">Default Value</td>
+<td class="cellalignment1028" headers="r4c1-t21 r1c2-t21">300 seconds</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r5c1-t21" headers="r1c1-t21">Requires attributes</td>
+<td class="cellalignment1028" headers="r5c1-t21 r1c2-t21">None</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r6c1-t21" headers="r1c1-t21">Conflicts with attributes</td>
+<td class="cellalignment1028" headers="r6c1-t21 r1c2-t21"><code>Not applicable</code></td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r7c1-t21" headers="r1c1-t21">Corresponds to</td>
+<td class="cellalignment1028" headers="r7c1-t21 r1c2-t21"><code>REOPEN_SECS</code> and <code>MAX_FAILURE</code> columns of the <code>V$ARCHIVE_DEST</code> view</td>
+</tr>
+</tbody>
+</table>
+<br /></div>
+<!-- class="inftblruleinformal" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1067"></a>Usage Notes</p>
+<ul>
+<li>
+<p>The <code>REOPEN</code> attribute is optional.</p>
+</li>
+<li>
+<p>Redo transport services attempt to reopen failed destinations at log switch time.</p>
+</li>
+<li>
+<p>Redo transport services check if the time of the last error plus the <code>REOPEN</code> interval is less than the current time. If it is, redo transport services attempt to reopen the destination.</p>
+</li>
+<li>
+<p><code>REOPEN</code> applies to all errors, not just connection failures. These errors include, but are not limited to, network failures, disk errors, and quota exceptions.</p>
+</li>
+<li>
+<p>If you specify <code>REOPEN</code> for an optional destination, it is possible for the Oracle database to overwrite online redo log files if there is an error. If you specify <code>REOPEN</code> for a <code>MANDATORY</code> destination, redo transport services will stall the primary database when it is not possible to successfully transmit redo data. When this situation occurs, consider the following options:</p>
+<ul>
+<li>
+<p>Change the destination by deferring the destination, specifying the destination as optional, or changing the <code>SERVICE</code> attribute value.</p>
+</li>
+<li>
+<p>Specify an alternate destination.</p>
+</li>
+<li>
+<p>Disable the destination.</p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<!-- class="refsubsect" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1068"></a>Examples</p>
+<p>The following example shows the <code>REOPEN</code> attribute.</p>
+<pre>
+LOG_ARCHIVE_DEST_3='SERVICE=stby1 MANDATORY REOPEN=60'
+LOG_ARCHIVE_DEST_STATE_3=ENABLE
+</pre></div>
+<!-- class="refsubsect" --></div>
+<!-- class="refsect1" -->
+<a id="i78506"></a>
+<div id="SBYDB01114" class="refsect1"><a id="CACHJEEJ"></a>
+<h2 class="refsect1">S<a id="sthref1069"></a><a id="sthref1070"></a>YNC and <a id="sthref1071"></a><a id="sthref1072"></a>ASYNC</h2>
+<p>Specifies whether the synchronous (<code>SYNC</code>) or asynchronous (<code>ASYNC</code>) redo transport mode is to be used.<a id="sthref1073"></a><a id="sthref1074"></a></p>
+<div class="inftblruleinformal">
+<table class="cellalignment1031" title="SYNC and ASYNC attributes of the LOG_ARCHIVE_DEST_n initialization parameter" summary="Provides the minimum and maximum values and other usage information for the SYNC and ASYNC attributes." dir="ltr">
+<thead>
+<tr class="cellalignment1022">
+<th class="cellalignment1032" id="r1c1-t22">Category</th>
+<th class="cellalignment1032" id="r1c2-t22">SYNC</th>
+<th class="cellalignment1032" id="r1c3-t22">ASYNC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r2c1-t22" headers="r1c1-t22">Data type</td>
+<td class="cellalignment1028" headers="r2c1-t22 r1c2-t22">Keyword</td>
+<td class="cellalignment1028" headers="r2c1-t22 r1c3-t22">Keyword</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r3c1-t22" headers="r1c1-t22">Valid values</td>
+<td class="cellalignment1028" headers="r3c1-t22 r1c2-t22">Not applicable</td>
+<td class="cellalignment1028" headers="r3c1-t22 r1c3-t22">Not applicable</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r4c1-t22" headers="r1c1-t22">Default value</td>
+<td class="cellalignment1028" headers="r4c1-t22 r1c2-t22">Not applicable</td>
+<td class="cellalignment1028" headers="r4c1-t22 r1c3-t22">None</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r5c1-t22" headers="r1c1-t22">Requires attributes</td>
+<td class="cellalignment1028" headers="r5c1-t22 r1c2-t22">None</td>
+<td class="cellalignment1028" headers="r5c1-t22 r1c3-t22">None</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r6c1-t22" headers="r1c1-t22">Conflicts with attributes</td>
+<td class="cellalignment1028" headers="r6c1-t22 r1c2-t22"><code>ASYNC</code>, <code>LOCATION</code></td>
+<td class="cellalignment1028" headers="r6c1-t22 r1c3-t22"><code>SYNC</code>, <code>LOCATION</code></td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r7c1-t22" headers="r1c1-t22">Corresponds to</td>
+<td class="cellalignment1028" headers="r7c1-t22 r1c2-t22"><code>TRANSMIT_MODE</code> column of the <code>V$ARCHIVE_DEST</code> view</td>
+<td class="cellalignment1028" headers="r7c1-t22 r1c3-t22"><code>TRANSMIT_MODE</code> and column of the <code>V$ARCHIVE_DEST</code> view</td>
+</tr>
+</tbody>
+</table>
+<br /></div>
+<!-- class="inftblruleinformal" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1075"></a>Usage Notes</p>
+<ul>
+<li>
+<p>The <code>LOG_ARCHIVE_DEST_11</code> through <code>LOG_ARCHIVE_DEST_31</code> parameters do not support the <code>SYNC</code> attribute.</p>
+</li>
+<li>
+<p>The redo data generated by a transaction must have been received by every enabled destination that has the <code>SYNC</code> attribute before that transaction can commit.</p>
+</li>
+<li>
+<p>The redo data generated by a transaction need <span class="italic">not</span> have been received at a destination that has the <code>ASYNC</code> attribute before that transaction can commit. This is the default behavior if neither <code>SYNC</code> or <code>ASYNC</code> is specified.</p>
+</li>
+</ul>
+</div>
+<!-- class="refsubsect" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1076"></a>Examples</p>
+<p>The following example shows the <code>SYNC</code> attribute with the <code>LOG_ARCHIVE_DEST_</code><code><span class="codeinlineitalic">n</span></code> parameter.</p>
+<pre>
+LOG_ARCHIVE_DEST_3='SERVICE=stby1 SYNC'
+LOG_ARCHIVE_DEST_STATE_3=ENABLE
+</pre></div>
+<!-- class="refsubsect" --></div>
+<!-- class="refsect1" -->
+<a id="BABJAIJI"></a>
+<div id="SBYDB5115" class="refsect1"><!-- infolevel="all" infotype="General" -->
+<h2 class="refsect1">TEMPLATE</h2>
+<p>Defines a directory specification and format template for names of archived redo log files at the destination. The template is used to generate a filename that is different from the default filename format defined by the <code>LOG_ARCHIVE_FORMAT</code> initialization parameter at the redo destination.</p>
+<div class="inftblruleinformal">
+<table class="cellalignment1031" title="TEMPLATE Attribute of LOG_ARCHIVE_DEST_n" summary="TEMPLATE attribute of LOG_ARCHIVE_DEST_n" dir="ltr">
+<thead>
+<tr class="cellalignment1022">
+<th class="cellalignment1032" id="r1c1-t23">Category</th>
+<th class="cellalignment1032" id="r1c2-t23">TEMPLATE=filename_template_%t_%s_%r</th>
+</tr>
+</thead>
+<tbody>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r2c1-t23" headers="r1c1-t23">Data Type</td>
+<td class="cellalignment1028" headers="r2c1-t23 r1c2-t23">String value</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r3c1-t23" headers="r1c1-t23">Valid values</td>
+<td class="cellalignment1028" headers="r3c1-t23 r1c2-t23">Not applicable</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r4c1-t23" headers="r1c1-t23">Default value</td>
+<td class="cellalignment1028" headers="r4c1-t23 r1c2-t23">None</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r5c1-t23" headers="r1c1-t23">Requires attributes ...</td>
+<td class="cellalignment1028" headers="r5c1-t23 r1c2-t23"><code>SERVICE</code></td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r6c1-t23" headers="r1c1-t23">Conflicts with attributes ...</td>
+<td class="cellalignment1028" headers="r6c1-t23 r1c2-t23"><code>LOCATION</code></td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r7c1-t23" headers="r1c1-t23">Corresponds to ...</td>
+<td class="cellalignment1028" headers="r7c1-t23 r1c2-t23"><code>REMOTE_TEMPLATE</code> and <code>REGISTER</code> columns of the <code>V$ARCHIVE_DEST</code> view</td>
+</tr>
+</tbody>
+</table>
+<br /></div>
+<!-- class="inftblruleinformal" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1077"></a>Usage Notes</p>
+<ul>
+<li>
+<p>The <code>TEMPLATE</code> attribute is optional. If <code>TEMPLATE</code> is not specified, archived redo logs are named using the value of the <code>LOG_ARCHIVE_FORMAT</code> initialization parameter.</p>
+</li>
+<li>
+<p>The <code>TEMPLATE</code> attribute overrides the <code>LOG_ARCHIVE_FORMAT</code> initialization parameter setting at the remote archival destination.</p>
+</li>
+<li>
+<p>The <code>TEMPLATE</code> attribute is valid only with remote destinations (that is, destinations specified with the <code>SERVICE</code> attribute).</p>
+</li>
+<li>
+<p>The value you specify for filename_template must contain the %s, %t, and %r directives described in <a href="#BABFAFID">Table 15-1</a>.</p>
+<div id="SBYDB5116" class="tblformal">
+<p class="titleintable"><a id="sthref1078"></a><a id="BABFAFID"></a>Table 15-1 Directives for the TEMPLATE Attribute</p>
+<table class="cellalignment1035" title="Directives for the TEMPLATE Attribute" summary="Directives for the TEMPLATE attribute" dir="ltr">
+<thead>
+<tr class="cellalignment1022">
+<th class="cellalignment1032" id="r1c1-t24">Directive</th>
+<th class="cellalignment1032" id="r1c2-t24">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r2c1-t24" headers="r1c1-t24">
+<p>%t</p>
+</td>
+<td class="cellalignment1028" headers="r2c1-t24 r1c2-t24">
+<p>Substitute the instance thread number.</p>
+</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r3c1-t24" headers="r1c1-t24">
+<p>%T</p>
+</td>
+<td class="cellalignment1028" headers="r3c1-t24 r1c2-t24">
+<p>Substitute the instance thread number, zero filled.</p>
+</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r4c1-t24" headers="r1c1-t24">
+<p>%s</p>
+</td>
+<td class="cellalignment1028" headers="r4c1-t24 r1c2-t24">
+<p>Substitute the log file sequence number.</p>
+</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r5c1-t24" headers="r1c1-t24">
+<p>%S</p>
+</td>
+<td class="cellalignment1028" headers="r5c1-t24 r1c2-t24">
+<p>Substitute the log file sequence number, zero filled.</p>
+</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r6c1-t24" headers="r1c1-t24">
+<p>%r</p>
+</td>
+<td class="cellalignment1028" headers="r6c1-t24 r1c2-t24">
+<p>Substitute the resetlogs ID.</p>
+</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r7c1-t24" headers="r1c1-t24">
+<p>%R</p>
+</td>
+<td class="cellalignment1028" headers="r7c1-t24 r1c2-t24">
+<p>Substitute the resetlogs ID, zero filled.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<br /></div>
+<!-- class="tblformal" --></li>
+<li>
+<p>The filename_template value is transmitted to the destination, where it is translated and validated before creating the filename.</p>
+</li>
+</ul>
+</div>
+<!-- class="refsubsect" --></div>
+<!-- class="refsect1" -->
+<a id="i83986"></a>
+<div id="SBYDB01116" class="refsect1">
+<h2 class="refsect1">V<a id="sthref1079"></a><a id="sthref1080"></a><a id="sthref1081"></a>ALID_FOR<a id="sthref1082"></a><a id="sthref1083"></a></h2>
+<p>Specifies whether redo data will be written to a destination, based on the following factors:</p>
+<ul>
+<li>
+<p>Whether the database is <span class="italic">currently</span> running in the primary or the standby role</p>
+</li>
+<li>
+<p>Whether online redo log files, standby redo log files, or both are <span class="italic">currently</span> being archived on the database at this destination</p>
+</li>
+</ul>
+<div class="inftblruleinformal">
+<table class="cellalignment1031" title="Setting Values for the VALID_FOR Attribute" summary="Shows the minimum and maximum attribute values, and provides other statistics for the VALID_FOR attribute." dir="ltr">
+<thead>
+<tr class="cellalignment1022">
+<th class="cellalignment1032" id="r1c1-t25">Category</th>
+<th class="cellalignment1032" id="r1c2-t25">VALID_FOR=(<span class="variable">redo_log_type, database_role</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r2c1-t25" headers="r1c1-t25">Data Type</td>
+<td class="cellalignment1028" headers="r2c1-t25 r1c2-t25">String value</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r3c1-t25" headers="r1c1-t25">Valid values</td>
+<td class="cellalignment1028" headers="r3c1-t25 r1c2-t25">Not applicable</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r4c1-t25" headers="r1c1-t25">Default Value</td>
+<td class="cellalignment1028" headers="r4c1-t25 r1c2-t25"><code>VALID_FOR=(ALL_LOGFILES, ALL_ROLES)</code></td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r5c1-t25" headers="r1c1-t25">Requires attributes</td>
+<td class="cellalignment1028" headers="r5c1-t25 r1c2-t25">None</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r6c1-t25" headers="r1c1-t25">Conflicts with attributes</td>
+<td class="cellalignment1028" headers="r6c1-t25 r1c2-t25">None</td>
+</tr>
+<tr class="cellalignment1022">
+<td class="cellalignment1028" id="r7c1-t25" headers="r1c1-t25">Corresponds to</td>
+<td class="cellalignment1028" headers="r7c1-t25 r1c2-t25"><code>VALID_NOW</code>, <code>VALID_TYPE</code>, and <code>VALID_ROLE</code> columns in the <code>V$ARCHIVE_DEST</code> view</td>
+</tr>
+</tbody>
+</table>
+<br /></div>
+<!-- class="inftblruleinformal" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1084"></a>Usage Notes</p>
+<ul>
+<li>
+<p>The <code>VALID_FOR</code> attribute is optional. However, Oracle recommends that the <code>VALID_FOR</code> attribute be specified for each redo transport destination at each database in a Data Guard configuration so that redo transport continues after a role transition to any standby database in the configuration.</p>
+</li>
+<li>
+<p>To configure these factors for each <code>LOG_ARCHIVE_DEST_</code><code><span class="codeinlineitalic">n</span></code> destination, you specify this attribute with a pair of keywords: <code>VALID_FOR=(</code><span class="variable">redo_log_type</span><code>,</code><span class="variable">database_role</span><code>)</code>:</p>
+<ul>
+<li>
+<p>The <span class="variable">redo_log_type</span> keyword identifies the destination as valid for archiving one of the following:</p>
+<ul>
+<li>
+<p><code>ONLINE_LOGFILE</code>&mdash;This destination is valid only when archiving online redo log files.</p>
+</li>
+<li>
+<p><code>STANDBY_LOGFILE</code>&mdash;This destination is valid only when archiving standby redo log files.</p>
+</li>
+<li>
+<p><code>ALL_LOGFILES</code>&mdash; This destination is valid when archiving either online redo log files or standby redo log files.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>The <span class="variable">database_role</span> keyword identifies the role in which this destination is valid for archiving:</p>
+<ul>
+<li>
+<p><code>PRIMARY_ROLE</code>&mdash;This destination is valid only when the database is running in the primary role.</p>
+</li>
+<li>
+<p><code>STANDBY_ROLE</code>&mdash;This destination is valid only when the database is running in the standby role.</p>
+</li>
+<li>
+<p><code>ALL_ROLES</code>&mdash;This destination is valid when the database is running in either the primary or the standby role.</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>If you do not specify the <code>VALID_FOR</code> attribute for a destination, by default, archiving online redo log files and standby redo log files is enabled at the destination, regardless of whether the database is running in the primary or the standby role. This default behavior is equivalent to setting the <code>(ALL_LOGFILES,ALL_ROLES)</code> keyword pair on the <code>VALID_FOR</code> attribute.</p>
+</li>
+<li>
+<p>The <code>VALID_FOR</code> attribute enables you to use the same initialization parameter file for both the primary and standby roles.</p>
+</li>
+</ul>
+</div>
+<!-- class="refsubsect" -->
+<div class="refsubsect">
+<p class="titleinrefsubsect"><a id="sthref1085"></a>Example</p>
+<p>The following example shows the default <code>VALID_FOR</code> keyword pair:</p>
+<pre>
+LOG_ARCHIVE_DEST_1='LOCATION=/disk1/oracle/oradata VALID_FOR=(ALL_LOGFILES, ALL_ROLES)'
+</pre>
+<p>When this database is running in either the primary or standby role, destination 1 archives all log files to the <code>/disk1/oracle/oradata</code> local directory location.</p>
+</div>
+<!-- class="refsubsect" --></div>
+<!-- class="refsect1" --></div>
+<!-- class="refentry" --></div>
+<!-- class="chapter" --></div>
+<!-- class="ind" -->
+<!-- Start Footer -->
+</div>
+<!-- add extra wrapper close div-->
+<footer><!--
+<hr />
+<table class="cellalignment1021">
+<tr>
+<td class="cellalignment1028">
+<table class="cellalignment1026">
+<tr>
+<td class="cellalignment1025"><a href="init_params.htm"><img width="24" height="24" src="../../dcommon/gifs/leftnav.gif" alt="Go to previous page" /><br />
+<span class="icon">Previous</span></a></td>
+<td class="cellalignment1025"><a href="sql_stmts.htm"><img width="24" height="24" src="../../dcommon/gifs/rightnav.gif" alt="Go to next page" /><br />
+<span class="icon">Next</span></a></td>
+</tr>
+</table>
+</td>
+<td class="cellalignment-copyrightlogo"><img width="144" height="18" src="../../dcommon/gifs/oracle.gif" alt="Oracle" /><br />
+Copyright&nbsp;&copy;&nbsp;1999, 2014,&nbsp;Oracle&nbsp;and/or&nbsp;its&nbsp;affiliates.&nbsp;All&nbsp;rights&nbsp;reserved.<br />
+<a href="../../dcommon/html/cpyr.htm">Legal Notices</a></td>
+<td class="cellalignment1030">
+<table class="cellalignment1024">
+<tr>
+<td class="cellalignment1025"><a href="../../index.htm"><img width="24" height="24" src="../../dcommon/gifs/doclib.gif" alt="Go to Documentation Home" /><br />
+<span class="icon">Home</span></a></td>
+<td class="cellalignment1025"><a href="../../nav/portal_booklist.htm"><img width="24" height="24" src="../../dcommon/gifs/booklist.gif" alt="Go to Book List" /><br />
+<span class="icon">Book List</span></a></td>
+<td class="cellalignment1025"><a href="toc.htm"><img width="24" height="24" src="../../dcommon/gifs/toc.gif" alt="Go to Table of Contents" /><br />
+<span class="icon">Contents</span></a></td>
+<td class="cellalignment1025"><a href="index.htm"><img width="24" height="24" src="../../dcommon/gifs/index.gif" alt="Go to Index" /><br />
+<span class="icon">Index</span></a></td>
+<td class="cellalignment1025"><a href="../../nav/mindx.htm"><img width="24" height="24" src="../../dcommon/gifs/masterix.gif" alt="Go to Master Index" /><br />
+<span class="icon">Master Index</span></a></td>
+<td class="cellalignment1025"><a href="../../dcommon/html/feedback.htm"><img width="24" height="24" src="../../dcommon/gifs/feedbck2.gif" alt="Go to Feedback page" /><br />
+<span class="icon">Contact Us</span></a></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+--></footer>
+</body>
+</html>

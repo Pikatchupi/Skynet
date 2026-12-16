@@ -1,0 +1,92 @@
+# SKY-KNOWLEDGE01 — Instalación limpia: comandos, versiones y configuraciones (HERMES-INGESTION-05)
+Fecha: 2026-12-16. Host: CT255 "haystack" (prxsky1), GPU RTX4060Ti 16GB. LAB/POC.
+Fuentes de evidencia: install-uv.sh, mineru-install.log, mineru-requirements.lock, run.sh,
+mineru-config.yaml, runbook C05 (2538e13), checkpoint R04 (f0d1f12), verificaciones R05 in situ.
+
+## 1. Gestor de entornos: uv 0.13.15
+- Instalador: `install-uv.sh` (script oficial uv, APP_VERSION="0.13.15") conservado en
+  $BASE=/opt/haystack/experiments/qmd-structure/k24-converters. Binario resultante:
+  /root/.local/bin/uv → `uv 0.13.15 (x86_64-unknown-linux-gnu)` (verificado R05).
+- Evidencia de uso: mineru-install.log registra "Resolved 115 packages" y construcción de
+  jieba==0.42.1 durante la instalación del venv.
+
+## 2. Venv MinerU (evidenciado)
+- Entorno: `$BASE/mineru` sobre Python 3.12.16 (mineru-install.log: "Using Python 3.12.16
+  environment at: $BASE/mineru"). `python --version` → Python 3.12.16 (verificado R05).
+- Instalación desde lock: 115 paquetes resueltos e instalados (mineru-requirements.lock,
+  115 líneas; log de instalación termina con la lista "+ paquete==versión").
+- Reconstrucción estándar (comandos no conservados literalmente en history; forma típica uv,
+  marcada como reconstrucción, NO verificada byte a byte):
+  `uv venv --python 3.12 $BASE/mineru`
+  `uv pip install --python $BASE/mineru/bin/python -r $BASE/mineru-requirements.lock`
+
+## 3. Versiones fijadas (mineru-requirements.lock, 115 paquetes)
+Clave (verificadas R05 en venv/lock):
+- mineru==4.4.6 · docvortex==0.8.9 · mineru-vl-utils==2.1.0
+- onnxruntime==1.32.0 · numpy==2.5.5 · openai==2.54.0 · modelscope==1.40.3 · pypdf==7.2.0
+- gradio==6.33.0 · fastapi==0.168.0 · cryptography==51.0.1
+Lock completo: $BASE/mineru-requirements.lock (copiar el archivo íntegro; es la fuente de verdad).
+
+## 4. Configuración de conversión (fase 1)
+- `$RUN/mineru-config.yaml`:
+  ```yaml
+  model:
+    source: huggingface
+    small_backend: onnx
+    onnx_device: gpu
+  ```
+  Exportar `MINERU_CONFIG=$RUN/mineru-config.yaml` antes de mineru-kit.
+- Launcher (run.sh c04g-volume-20261216-155429, conservado): por documento
+  ```
+  $BASE/mineru/bin/mineru-kit parse <PDF> --tier advanced --ocr-mode txt --pages all \
+      --format zip --output outputs/<doc>.zip
+  ```
+  Validación: RC=0 + `python -m zipfile -t <zip>`; registro en results.tsv.
+  ADVERTENCIA: run.sh deriva RUN de su propio directorio y sobrescribe outputs/results.tsv;
+  campañas nuevas → directorio/run propio o reutilizar ZIPs.
+- Modelos: descargados de Hugging Face durante la campaña (log models-standard-download.log);
+  en instalación limpia se descargan de nuevo en el primer parse (requiere red).
+- Auditoría: `$BASE/mineru/bin/python audit-volume.py <run_dir>`.
+
+## 5. Posproceso (fase 2) — sin GPU del CT255
+- LLM: qwen4-base en CT250 Basalt, `http://192.168.0.164:8134/v1`.
+  Health: `curl -s http://192.168.0.164:8134/v1/models` (verificado R05: model loaded, n_ctx 131072).
+- Config: api_key="***", enable_thinking=False, max_concurrency=1;
+  temperaturas nativas cells 0.1 / titles 0.7; sin patch de prompts.
+- Interfaces version-pinned (docvortex.schema.MiddleJson, mineru.config.LLMAidedConfig/
+  LLMAidedFeaturesConfig, mineru.backend.postprocess.llm_aided, mineru.render.markdown).
+- Serialización: to_dict(skip_defaults=True) + roundtrip MiddleJson.from_dict.
+
+## 6. title_leveling.py — estado del parche (crítico para instalación limpia)
+- Parche aplicado en C05 para niveles de encabezado fuera de rango; R04 restauró el archivo
+  instalado. SHA256 verificado R05 in situ:
+  09ba367f6f8e1ae230e7c4c88ab739809845744d9e6b9b21b5adf95a7c351607
+  (site-packages/mineru/backend/postprocess/title_leveling.py) — coincide con checkpoint R04.
+- R04: `uv cache clean mineru` nativo eliminó 735 archivos; no queda title_leveling.py en la
+  caché UV; import mineru OK; sin reinstalación.
+- REGLA: una instalación limpia (lock 4.4.6) trae title_leveling.py NATIVO del paquete.
+  NO llevar el parche a instalaciones limpias; el hash anterior NO es válido tras reinstalar.
+  Los defectos de niveles 7/8 que motivaron el parche (oracle-db_19c_performance-tuning 2/16,
+  postgresql 6/150) son conocidos y se documentan, no se tapan con parches.
+
+## 7. Checklist de verificación post-instalación limpia
+1. `uv --version` → 0.13.15.
+2. `$BASE/mineru/bin/python --version` → 3.12.x (objetivo 3.12.16).
+3. `$BASE/mineru/bin/python -m pip list` ⊇ versiones §3 (mineru 4.4.6, docvortex 0.8.9,
+   mineru-vl-utils 2.1.0, onnxruntime 1.32.0).
+4. `sha256sum .../mineru/backend/postprocess/title_leveling.py` → DIFFERENTE de 09ba367f...
+   (esperado: nativo; si coincide con el parche, el entorno NO es limpio).
+5. `$BASE/mineru/bin/python -c "import mineru, docvortex"` OK.
+6. Health Basalt: `curl -s http://192.168.0.164:8134/v1/models` devuelve qwen4-base.
+7. Smoke de conversión (opcional, requiere GPU libre y Basalt sin carga): un PDF pequeño →
+   RC0 + ZIP íntegro. NO ejecutar dentro de fase 2 cerrada sin autorización.
+
+## 8. Conectividad segura (sin exponer claves)
+- Acceso CT255: `ssh -i ~/.ssh/skynet-ingestion_ed25519 -o BatchMode=yes root@192.168.0.170`
+  (único puerto abierto: 22; sin exec por API PVE ni guest agent).
+- Repo Pikatchupi/Skynet (GitHub privado): clone en CT255:/opt/skynet-repo, remote
+  git@github-skynet:Pikatchupi/Skynet.git (SSH alias con IdentityFile propia).
+  Lectura sin tocar working tree: `git fetch origin main && git show origin/main:<path>`.
+- Endpoints internos: Basalt CT250 192.168.0.164:8134/v1 (LLM posproceso); 9119/9120 son del
+  gateway/dashboard Hermes (no usar para esta fase).
+- Ninguna clave privada se copia ni registra en este documento.
