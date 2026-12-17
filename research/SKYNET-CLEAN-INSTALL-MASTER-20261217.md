@@ -120,3 +120,19 @@ Primera ejecución (2026-12-17, con aprobación): PUT 201 → GET 21 → DELETE 
 - Escrituras: solo DNS estático, solo con aprobación humana previa y prueba reversible; resto de menús (firewall, NAT, VPN, DHCP, interfaces, rutas, usuarios, scripts, certificados) = solo lectura o fuera de alcance.
 - Prohibido: consultar menús con posibles credenciales (`user`, `script`, `certificate`), leer/mostrar/versionar secretos, desactivar validación TLS, instalar herramientas adicionales o desarrollar MCP propio.
 - Evidencia: respuestas API originales a fichero (no transcribir); manifiesto con códigos HTTP; persistir tras cada hito.
+
+---
+
+## Correcciones verificadas en vivo — HERMES-INSTALL01 (2026-12-17)
+
+Fuente: research/HERMES-INSTALL01-AUDIT-20261217.md (auditoría read-only, commit 31fac3e).
+
+1. CT251 Hermes: gateway WS escucha en 9120 (config.yaml gateway.port=9120) y dashboard en 9119 (unidad hermes-dashboard.service --port 9119). Los valores "dashboard 9120 / gateway 9119" de secciones anteriores están invertidos respecto al estado vivo verificado.
+2. CT257 openwebui-clean: Open WebUI responde en :8080 (/health {"status":true}); el puerto :8090 no responde.
+3. CT250 llama-cpp: el endpoint activo es :8134 (qwen4-base loaded, n_ctx 131072). :8080 no responde; las entradas de config de Hermes que lo referencian (Qwen3.6-35B, gpt-oss-20b) son históricas.
+4. CT253 vision-lfm: :8080 activo (LFM2.5-VL-3B-Q4_K_M.gguf); :8081 no responde.
+5. CT256 tei: TEI 1.8.2 (d7af1fc); los puertos :6380/:6381/:8080/:8081 no responden externamente el 2026-12-17; verificación interna pendiente (sin SSH).
+6. Inventario: añadir VM205 SKYNECITO (Win11, 16 GiB, 954 GiB, pool INFRA-PROD, no onboot) y VM258 codex-agent (Linux, 8 GiB, 64 GiB, onboot=false), ausentes de esta guía.
+7. QMD: build activo K22-A = npm @tobilu/qmd@2.9.0 + parche dist/store.js; hashes SHA256 verificados en vivo y coincidentes con OW03 y con EXPECTED_SHA del runner benchmark/qmd-k13h-quoted-passages-20261213.py. Patch preservado en research/artifacts/qmd-k22a/.
+8. Backups: único job (backup-c61c1a43-6f8a) DISABLED cubriendo 250/251/252; 13/16 huéspedes sin respaldo; PBS-BCK2TB estado "unknown". Biblioteca 44 PDFs de CT255 (170M) sin respaldo verificable → pendiente de decisión del usuario.
+9. Artefactos preservados en este repo (commit 31fac3e): infra/systemd/{hermes-gateway,hermes-dashboard,skynet-qmd-mcp,hayhooks}.service, infra/nft/qmd-mcp.nft, infra/python/requirements-haystack.lock, research/artifacts/qmd-k22a/.
