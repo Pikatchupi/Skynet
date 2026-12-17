@@ -40,7 +40,7 @@ Solo estos menús, solo lectura. Cualquier otro endpoint GET requiere aprobació
 ## Menús prohibidos
 
 - `/user`, `/system/script`, `/system/certificate`, `/system/routerboard` (series): posibles credenciales/datos sensibles.
-- `/interface/wireguard` completo: el GET devuelve TODAS las propiedades, incluida `private-key` (ocurrió en dic-2026 y se saneó el fichero local). Regla general: REST no permite selección de propiedades; cualquier menú con campos sensibles está prohibido en GET íntegro. Si un caso legítimo lo exigiera: GET puntual → saneamiento inmediato del campo sensible ANTES de persistir → nunca volcar a stdout/logs/repo.
+- `/interface/wireguard` en GET íntegro (sin `.proplist`): devuelve `private-key` (ocurrió en dic-2026 y se saneó el fichero local). **Regla obligatoria: en toda consulta a menús autorizados que puedan contener campos sensibles, usar SIEMPRE `.proplist` con selección explícita de las propiedades no sensibles** (p. ej. `.proplist=name,running,disabled` — verificado directamente contra el dispositivo 2026-12-17: HTTP 200 y solo los campos solicitados más `.id`). Nunca recuperar secretos para sanearlos después: la selección se hace antes, en la consulta. Un menú que requiera campos sensibles sin `.proplist` sigue prohibido.
 - Firewall/NAT: fuera de alcance operativo.
 
 ## Mapeo API REST ↔ consola (verificado en dic-2026; reconfirmar con manual.mikrotik.com/docs/developer-guides/rest-api)
