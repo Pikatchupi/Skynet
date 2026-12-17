@@ -1,0 +1,12 @@
+[Unit]
+Description=Skynet - Basalt B15-D inference
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/basalt-ada
+ExecStart=/opt/basalt-ada/bin/basalt serve --config /root/skynet-lab/b15d-operational.json --max-running 1 --health-loading 503
+
+[Install]
+WantedBy=multi-user.target

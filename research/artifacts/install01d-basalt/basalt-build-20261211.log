@@ -1,0 +1,23 @@
+[0/2] Re-checking globbed directories...
+[1/26] Refreshing the commit stamp
+[2/23] Building CXX object CMakeFiles/basalt-plan.dir/src/models/qwen4exp/plan/plan_main.cpp.o
+[3/23] Building CXX object CMakeFiles/basalt-device.dir/src/models/qwen4exp/plan/device_main.cpp.o
+[4/23] Linking CXX executable basalt-device
+[5/23] Building CXX object CMakeFiles/basalt-load.dir/src/models/qwen4exp/plan/load_main.cpp.o
+[6/23] Building CXX object CMakeFiles/basalt-dequant.dir/src/artifact/dequant.cpp.o
+[7/23] Linking CXX executable basalt-dequant
+[8/23] Linking CXX executable basalt-plan
+[9/23] Linking CXX executable basalt-load
+[10/23] Building CXX object CMakeFiles/basalt-gguf.dir/src/artifact/gguf_reader.cpp.o
+[11/23] Building CXX object tools/vision/CMakeFiles/basalt-vision.dir/vision.cpp.o
+[12/23] Linking CXX executable /opt/basalt-ada/bin/basalt-vision
+[13/23] Building CUDA object CMakeFiles/prefill_fp8.dir/src/prefill/fp8_gemm.cu.o
+[14/23] Linking CXX static library libprefill_fp8.a
+[15/23] Building CXX object CMakeFiles/basalt_probe_objects.dir/src/program/probe_main.cpp.o
+[16/23] Linking CXX executable /opt/basalt-ada/bin/basalt-probe
+[17/23] Building CXX object CMakeFiles/basalt_bench_objects.dir/src/program/quality_suite.cpp.o
+[18/23] Linking CXX executable basalt-gguf
+[19/23] Building CXX object CMakeFiles/expert_tier.dir/src/core/expert_tier.cpp.o
+[20/23] Linking CXX static library libexpert_tier.a
+[21/23] Building CXX object CMakeFiles/basalt_bench_objects.dir/src/program/bench_main.cpp.o
+[22/23] Linking CXX executable /opt/basalt-ada/bin/basalt-bench

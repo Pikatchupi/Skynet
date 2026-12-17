@@ -1,0 +1,27 @@
+{
+    "version": 2,
+    "models": [
+        {
+            "model": "/mnt/modelos/basalt/dflash2-experiments/basalt-final-20261212T104324Z/Qwen4-35B-A3B-UD-Q4_K_XL-v3-DFlash2.basalt",
+            "gpu": "0",
+            "max-context": 131072,
+            "kv": "int8",
+            "alias": "qwen4-base"
+        }
+    ],
+    "engine": {
+        "expert-profile": "/opt/basalt-ada/data/profiles/qwen4exp-40x256.prof",
+        "resident-experts": true,
+        "pool-workers": 4,
+        "ram-reserve-mib": 6144,
+        "prefill-cpu-share": 0.6,
+        "spec": 8,
+        "ple-io": "ram",
+        "vram-reserve-mib": 1024,
+        "drafter": "dflash2"
+    },
+    "server": {
+        "host": "0.0.0.0",
+        "port": 8134
+    }
+}
