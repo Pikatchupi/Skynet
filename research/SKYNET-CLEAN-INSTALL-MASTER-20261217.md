@@ -110,7 +110,9 @@ Esperado: `200` y 20 registros (dic-2026). TLS siempre con `--cacert`; prohibido
 
 ### 8.4 Prueba de escritura reversible (patrón aprobado para DNS)
 
-Registrar `skynet01-prueba.pika.com.es` A 192.168.0.254 TTL 1h comment "prueba reversible - eliminar" → verificar 201/21 registros → DELETE (204) → verificar 200/20 registros. Nunca modificar registros existentes sin autorización explícita. Resultado de la primera ejecución: verificada 2026-12-17 con aprobación (PUT 201 → GET 21 → DELETE → GET 20); detalle en informe SKY-NET01 §6.1 y skill.
+Patrón obligatorio (skill mikrotik-management): 1) PRE-CHECK GET del inventario DNS completo y comprobar que el nombre temporal NO existe; 2) PUT con TTL 60s, nombre inequívoco y comment "prueba reversible - eliminar" → esperar 201 y extraer `.id` de `Location`; 3) DELETE exclusivamente por esa ID, capturando el código HTTP; 4) POST-CHECK: comparar el inventario final COMPLETO con el original (todos los campos), no solo el contador. Nunca modificar registros existentes sin autorización explícita.
+
+Primera ejecución (2026-12-17, con aprobación): PUT 201 → GET 21 → DELETE (código no capturado por typo en `-w`; no se declara 204 verificado) → GET 20 con el temporal ausente. Rollback verificado por estado final; los 20 registros originales resultaron idénticos campo a campo. Detalle: informe SKY-NET01 §6.1 y skill.
 
 ### 8.5 Restricciones operativas (skill mikrotik-management)
 

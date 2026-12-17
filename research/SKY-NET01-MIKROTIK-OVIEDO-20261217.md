@@ -5,7 +5,7 @@ Fecha: 2026-12-17 (UTC). Estado: inventario de solo lectura completado; prueba d
 ## 1. Acceso y método
 
 - API REST RouterOS: `https://192.168.0.254:445/rest/` (servicio `www-ssl` puerto 445, certificado `oviedo-https`).
-- TLS validado siempre con `--cacert /root/.hermes/secrets/skynet-ca.crt` (nunca `-k`).
+- TLS validado siempre con `--cacert /root/.hermes/secrets/skynet-ca.crt` (nunca `-k`). Transparencia: el primer borrador del helper local incluía `-k`; se corrigió ANTES de ninguna captura de datos y la evidencia `dns_static.json` se regeneró con TLS estricto — todas las respuestas persistidas son de llamadas con validación TLS activa.
 - Autenticación: `--netrc-file /root/.hermes/secrets/mikrotik-oviedo.netrc` (usuario dedicado `herminio`, restringido a la IP de CT251; permisos declarados read,write,api,rest-api; el efectivo se ejercita solo en la prueba de escritura aprobada).
 - Solo GET. No se consultaron menús con posibles credenciales (`user`, `script`, `certificate`) ni firewall/NAT (fuera de alcance).
 - Script de trabajo: `/root/SKY-NET01/mt.sh` (guarda cuerpo + código HTTP). Evidencia cruda: `/root/SKY-NET01/data/` (15 endpoints, todos HTTP 200; ver `data/MANIFEST.md`). Respuestas API originales conservadas sin transcribir.
@@ -120,16 +120,17 @@ Reversibilidad total: el registro es nuevo, con TTL 1h, nombre inequívoco y com
 |---|---|---|
 | 1 | `PUT /rest/ip/dns/static` (registro temporal) | HTTP 201, `Location: .../ip/dns/static/*16` |
 | 2 | `GET /rest/ip/dns/static` | HTTP 200, 21 registros, temporal presente (`.id=*16`, ttl 1h) |
-| 3 | `DELETE /rest/ip/dns/static/*16` | ejecutado (cuerpo vacío; código no capturado por typo en `-w`, estado verificado en paso 4) |
-| 4 | `GET /rest/ip/dns/static` | HTTP 200, 20 registros, `skynet01-prueba` ausente → rollback verificado |
+| 3 | `DELETE /rest/ip/dns/static/*16` | ejecutado (cuerpo vacío; **código HTTP no capturado** por typo en `-w` — no se declara 204 verificado) |
+| 4 | `GET /rest/ip/dns/static` | HTTP 200, 20 registros, `skynet01-prueba` ausente → rollback verificado por estado final |
 
-Conclusión: permiso `write` del usuario `herminio` efectivo vía REST. Evidencia: `data/wtest1_put_body.json`, `wtest1_put_headers.txt`, `wtest2_get_list.json`, `wtest3_delete_body.json`, `wtest4_get_final.json`.
+Conclusión: permiso `write` del usuario `herminio` efectivo vía REST. Verificación adicional de no-ingerencia (comparación campo a campo de inventarios completos): los 20 registros originales son IDÉNTICOS antes y después de la prueba (nombre, tipo, dato, comment, disabled, ttl y `.id`); `wtest2_get_list.json` = originales + el temporal único. Evidencia: `data/wtest1_put_body.json`, `wtest1_put_headers.txt`, `wtest2_get_list.json`, `wtest3_delete_body.json`, `wtest4_get_final.json`.
 
 ## 7. Evidencia
 
 - `/root/SKY-NET01/data/*.json` — respuestas API originales (15 endpoints, HTTP 200), `MANIFEST.md`.
 - `/root/SKY-NET01/reconciliation.json` — matriz N1–N15.
-- `/root/SKY-NET01/mt.sh` — procedimiento reproducible de consulta.
+- `/root/SKY-NET01/mt.sh` — procedimiento reproducible de consulta (helper opcional; la skill incluye ejemplos curl autocontenidos sin dependencia del helper).
+- Saneamiento: `data/wireguard.json` contenía `private-key` (GET íntegro de `/interface/wireguard`); eliminado el campo el 2026-12-17 tras la revisión de la skill. Menú prohibido en GET íntegro a partir de ahora.
 - Datos SKY-IPAM01 reutilizados en `/root/SKY-IPAM01/data/`.
 
 ## 8. Límites
