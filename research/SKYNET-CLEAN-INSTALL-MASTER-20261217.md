@@ -8,14 +8,15 @@ Reconstruir Skynet desde contenedores nuevos, sin copiar entornos experimentales
 ## 2. Inventario de partida (contrastar en vivo)
 | Nodo/CT | Componente | Evidencia y pendiente |
 |---|---|---|
-| prxsky1 / 250 | Basalt, Qwen4, DFlash2 | checkpoint CTX128; verificar configuración y modelos |
+| prxsky1 / 102 | SearXNG | NATIVO (no Docker): searxng.service + gunicorn, venv /usr/local/searxng/venv (Py 3.13.5), bind .168:8080; versión SearXNG, settings.yml y /opt/openserp pendientes (INSTALL01-C §5.1) |
+| prxsky1 / 250 | Basalt, Qwen4, DFlash2 | skynet-inference.service → /opt/basalt-ada/bin/basalt (entry point Python sobre sistema 3.13.5) + drop-in 90-lab-concurrency (--max-running 8); git 4dfb546; binarios compilados bin-multi/ sin rastrear; b15d-operational.json por recuperar (INSTALL01-C §2) |
 | prxsky1 / 251 | Hermes, QMD MCP | checkpoint CTX128; exportar skills y configuración saneada, QMD índice y versiones |
-| prxsky1 / 253 | Vision Bridge | recuperar receta real y smoke test |
+| prxsky1 / 253 | Vision Bridge | vision-lfm.service; llama.cpp 1.0.0-dev commit 7e960f4, CPU (-ngl 0), :8080; LFM2.5-VL-3B Q4_K_M 1.6G + mmproj Q8_0 557M (SHA256 pendientes) |
 | prxsky1 / 255 | Haystack, MinerU, corpus | runbooks R05; preservar lock y scripts exactos |
-| prxsky1 / 256 | TEI | verificar uso, modelo y receta |
-| prxsky1 / 257 | Open WebUI | recuperar branding, perfiles, configuración y multiusuario |
-| prxsky1 / 259 | Hound/Donsetch | verificar servicio, versión, skill y configuración |
-| prxsky1 / 260 | Open Terminal | recuperar ofimática, aislamiento multiusuario |
+| prxsky1 / 256 | TEI | build desde fuente (no deb): router 1.8.2, git d7af1fc + Cargo.lock, binario ORT, Debian 12; tei-cpu :6381; reranker bge = servicio TRANSITORIO; ExecStart de tei-cpu por recuperar (INSTALL01-C §3, §5.4) |
+| prxsky1 / 257 | Open WebUI | NATIVO (no Docker): open-webui.service, venv uv Py 3.12.16, open-webui 0.14.0, :8080; datos /opt/open-webui-data; branding y env saneado pendientes |
+| prxsky1 / 259 | Forage + DonSeTch MCP | forage.service (:3672, git ead0b21) + donsetch-mcp.service (Rust 5.7.13, :8765); NO hay servicio hound independiente (hound-lab = lab); qmd-dev/validation = entorno dev QMD (INSTALL01-C §4, §5.6) |
+| prxsky1 / 260 | Open Terminal | open-terminal.service 0.19.2, venv, :8000, LibreOffice 26.8.3.1, usuario root; service.env y /opt/skynet-office pendientes |
 | prxovi1 / 107,110 | NPM y phpIPAM | dependencia externa; HTTPS y GET autenticado verificados; escritura no probada |
 | prxsky1 / 100 | ovol8vm01 | VM QEMU stopped (ISO Oracle R8), lab, onboot=false |
 | prxsky1 / 205 | SKYNECITO | VM QEMU Win11 running, 16 GiB/954 GiB, pool INFRA-PROD, onboot no activo (auditoría 31fac3e) |
@@ -27,7 +28,7 @@ No asumir que todos los CT históricos son necesarios. CT252 y otros recursos: c
 A. Proxmox, almacenamiento, red, DNS interno, firewall, GPU passthrough/driver y PBS. PBS-BCK2TB observado inaccesible y tarea de backup deshabilitada; verificar copias y restauración antes de intervención destructiva.
 B. Inferencia Basalt CT250: modelo y drafter exactos, perfil de expertos, config y unidad systemd. Referencia [CTX128](SKY-HERMES-CTX128-INSTALL-CHECKPOINT-20261216.md). Validar /health, /v1/models, generación y contexto largo. El checkpoint es histórico: contrastar estado posterior; no reproducir ajustes candidatos como aceptados.
 C. Servicios de conocimiento, búsqueda y herramientas: QMD, Haystack, TEI, Hound, Vision Bridge, Open Terminal. Determinar cuáles son operativos/experimentales, dependencias reales y modelos; restaurar datos e índices por mecanismos nativos. No sobrescribir índice QMD operativo durante pruebas.
-D. Hermes: versión, proveedor, MCP, permisos, skills, memoria autorizada, credenciales nuevas; verificar herramienta real y aislamiento. Compresión 128K: aceptación funcional CTX-COMP03-B en una sesión real con dos compresiones automáticas consecutivas, 17.717 s y 66.714 s, rearme confirmado por proveedor y sin reset observado. Configuración de referencia: umbral 81920, poda 65536, auxiliar main/qwen4-base, reasoning_effort none, extra_body.enable_thinking false; véase [checkpoint CTX-COMP03-B](SKY-HERMES-CTX-COMP03-B-20261217.md) (commit 4bde890). Contador explícito de reasoning tokens de Hermes y reconstrucción limpia pendientes; no extrapolar aceptación universal. CTX128 anterior es histórico. Umbral 106496 y límite nativo de resumen son candidatos, no reproducir como aceptados. Candidato histórico reasoning budget 16K no demostrado efectivo.
+D. Hermes: versión, proveedor, MCP, permisos, skills, memoria autorizada, credenciales nuevas; verificar herramienta real y aislamiento. Compresión 128K: aceptación funcional CTX-COMP03-B en una sesión real con dos compresiones automáticas consecutivas, 17.717 s y 66.714 s, rearme confirmado por proveedor y sin reset observado. Configuración de referencia: umbral 81920, poda 65536, auxiliar main/qwen4-base, reasoning_effort none, extra_body.enable_thinking false; véase [checkpoint CTX-COMP03-B](SKY-HERMES-CTX-COMP03-B-20261217.md) (commit 4bde890). Contador explícito de reasoning tokens de Hermes y reconstrucción limpia pendientes; no extrapolar aceptación universal. CTX128 anterior es histórico. Umbral 106496 (CTX-COMP04): APLICADO en evaluación tras CTX-COMP03-B (no modificar desde Hermes; sin compactación manual); límite nativo de resumen sigue candidato, no reproducir como aceptado. Candidato histórico reasoning budget 16K no demostrado efectivo.
 E. Open WebUI: perfiles, conexiones, autenticación, branding, multiusuario. Validar desde cliente.
 F. Integraciones externas: GitHub, Proxmox, phpIPAM y otras aprobadas. Crear credenciales fuera de GitHub. phpIPAM: URL https://ipadm.pika.com.es/api/herminio/; token en archivo protegido de Hermes. No publicar secretos. Verificar DNS real sin --resolve, saneamiento de cabeceras proxy y permisos API efectivos; GET 200 verificado con --resolve. No dar por verificada escritura. Auditar permisos antes de reproducir acceso.
 
@@ -135,8 +136,24 @@ Fuente: research/HERMES-INSTALL01-AUDIT-20261217.md (auditoría read-only, commi
 2. CT257 openwebui-clean: Open WebUI responde en :8080 (/health {"status":true}); el puerto :8090 no responde.
 3. CT250 llama-cpp: el endpoint activo es :8134 (qwen4-base loaded, n_ctx 131072). :8080 no responde; las entradas de config de Hermes que lo referencian (Qwen3.6-35B, gpt-oss-20b) son históricas.
 4. CT253 vision-lfm: :8080 activo (LFM2.5-VL-3B-Q4_K_M.gguf); :8081 no responde.
-5. CT256 tei: TEI 1.8.2 (d7af1fc); los puertos :6380/:6381/:8080/:8081 no responden externamente el 2026-12-17; verificación interna pendiente (sin SSH).
+5. CT256 tei: TEI 1.8.2 (d7af1fc); la sonda externa del 2026-12-17 a :6380/:6381/:8080/:8081 no obtuvo respuesta, pero la inspección interna INSTALL01-C muestra text-embeddings escuchando en 0.0.0.0:6381 (tei-cpu) y 192.168.0.171:6382 (reranker transitorio) → el socket está abierto; posible hang del proceso o límite de la sonda. Re-sondear desde dentro del CT antes de declarar caído.
 6. Inventario: añadir VM205 SKYNECITO (Win11, 16 GiB, 954 GiB, pool INFRA-PROD, no onboot) y VM258 codex-agent (Linux, 8 GiB, 64 GiB, onboot=false), ausentes de esta guía.
 7. QMD: build activo K22-A = npm @tobilu/qmd@2.9.0 + parche dist/store.js; hashes SHA256 verificados en vivo y coincidentes con OW03 y con EXPECTED_SHA del runner benchmark/qmd-k13h-quoted-passages-20261213.py. Patch preservado en research/artifacts/qmd-k22a/.
 8. Backups: único job (backup-c61c1a43-6f8a) DISABLED cubriendo 250/251/252; 13/16 huéspedes sin respaldo; PBS-BCK2TB estado "unknown". Biblioteca 44 PDFs de CT255 (170M) sin respaldo verificable → pendiente de decisión del usuario.
 9. Artefactos preservados en este repo (commit 31fac3e): infra/systemd/{hermes-gateway,hermes-dashboard,skynet-qmd-mcp,hayhooks}.service, infra/nft/qmd-mcp.nft, infra/python/requirements-haystack.lock, research/artifacts/qmd-k22a/.
+
+---
+
+## Correcciones verificadas — HERMES-INSTALL01-C (2026-12-17, evidencia interna del operador)
+
+Fuente: research/HERMES-INSTALL01C-EVIDENCE-20261217.md (5 salidas del operador en research/artifacts/install01c-evidence/).
+
+1. Docker: NO existe en Skynet. Los 7 LXC inspeccionados no tienen docker en PATH (confirmación adicional: ninguno de los 9 LXC activos de prxsky1 lo tiene). Todo nativo systemd.
+2. CT257 Open WebUI: nativo, NO Docker. open-webui.service + venv uv Python 3.12.16, open-webui 0.14.0, :8080, datos /opt/open-webui-data.
+3. CT102 SearXNG: nativo, NO Docker. searxng.service + gunicorn del venv /usr/local/searxng/venv, bind .168:8080. Versión SearXNG pendiente (git con ownership "dubious").
+4. CT256 TEI: build desde fuente (git d7af1fc + Cargo.lock), binario ORT /opt/tei/ort/bin/text-embeddings-router 1.8.2, Debian 12. El reranker bge-2048-lab es un servicio TRANSITORIO (systemd API, no persiste tras reinicio): recuperar su comando de arranque antes de reiniciar el CT.
+5. CT259: no hay servicio "Hound" independiente. Operativos: forage.service (:3672, git ead0b21) y donsetch-mcp.service (binario Rust DonSeTch 5.7.13, git a4bad42, :8765). hound-lab y qmd-dev/runtime/validation = entornos lab/dev.
+6. CT250 Basalt: el binario operativo es /opt/basalt-ada/bin/basalt, un entry point Python ejecutado por el Python del SISTEMA (3.13.5); repo git 4dfb546; los binarios compilados (bin-multi/, 137M) no están en git; la unidad tiene drop-in 90-lab-concurrency.conf que eleva --max-running de 1 a 8; la config operativa /root/skynet-lab/b15d-operational.json está pendiente de recuperar (crítico).
+7. CT253: llama.cpp 1.0.0-dev commit 7e960f4, inferencia SOLO CPU (-ngl 0), modelos LFM2.5-VL-3B Q4_K_M (1.6G) + mmproj Q8_0 (557M).
+8. Inventarios pip de 4 venvs preservados en infra/python/inventory-*.txt (33/268/78/49 paquetes): snapshots puntuales, NO lockfiles reproducibles.
+9. CTX-COMP04 (umbral 106496): aplicado en evaluación; no modificar ni ejecutar compactación manual desde Hermes.
