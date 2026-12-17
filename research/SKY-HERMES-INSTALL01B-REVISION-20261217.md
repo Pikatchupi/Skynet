@@ -7,7 +7,7 @@ Modo: solo lectura sobre infraestructura; escritura limitada a este repositorio.
 
 Re-verificación ejecutada en esta sesión con evidencia visible:
 
-1. QMD K22-A — CONFIRMADO con evidencia de esta sesión: sha256 del store.js instalado = 3601654db4fb43b107b2989d384813cf5c84603fe29a4d6cf93836fb36e270d2; original npm = fe52319fad22f35114facd1808253908dfcc69faf8343bc33e3ab7449aa2b824 = EXPECTED_SHA del runner benchmark/qmd-k13h-quoted-passages-20261213.py (línea 23). Patch preservado: 127 líneas. Reconstrucción determinista mantada: npm @tobilu/qmd@2.9.0 + patch del runner.
+1. QMD K22-A — CONFIRMADO con evidencia de esta sesión: sha256 del store.js instalado = 3601654db4fb43b107b2989d384813cf5c84603fe29a4d6cf93836fb36e270d2; original npm = fe52319fad22f35114facd1808253908dfcc69faf8343bc33e3ab7449aa2b824 = EXPECTED_SHA del runner benchmark/qmd-k13h-quoted-passages-20261213.py (línea 23). Patch preservado: 127 líneas. Reconstrucción determinista mantenida: npm @tobilu/qmd@2.9.0 + patch del runner.
 2. Backups — RE-VERIFICADO vía MCP: 1 solo job, id backup-c61c1a43-6f8a, enabled:false, schedule 01:00, mode snapshot, vmids 250/251/252, storage PBS-BCK2TB. 13/16 huéspedes sin respaldo se mantiene (lista unbacked previa). PBS-BCK2TB: la inspección directa falla con HTTP 403 (Datastore.Allocate) para el token MCP → el estado "unknown" del cluster NO puede resolverse desde Hermes; queda PENDIENTE de operador (pvesm status / pvesm list, §6).
 3. VM205/VM258 en la guía — REFINADO: la tabla §2 de la guía maestra no los lista (afirmación correcta), pero el commit f4b48b4 ya menciona "VM254/VM258/VM100 reclasificados QEMU" → existen en historial git; la sección de inventario de la guía sigue incompleta también para VM254 y VM100. La corrección 6c7cdcd §6 cubre VM205/VM258; añadir VM254/VM100 queda como pendiente documental menor.
 4. Unidad OpenSearch (CT255) — CORRECCIÓN: NO es una unidad custom. FragmentPath real = /usr/lib/systemd/system/opensearch.service (unidad del paquete deb). No hay nada custom que preservar; reconstrucción vía apt install opensearch + configuración del paquete. El fichero de 0 bytes generado por un scp fallido en la auditoría original no se preservó (correcto) y se elimina del workspace.
@@ -113,7 +113,7 @@ pvesh get /cluster/backup --output-format json
 ## 7. Disponibilidad y preservación (objetivo 6)
 
 - Biblioteca 44 PDFs (170M, CT255 /opt/haystack/library): SIN respaldo verificable. Job de backup disabled (re-verificado), PBS-BCK2TB inspeccionable solo por operador (403 MCP). HUECO CRÍTICO — decisión del usuario: reactivar job, restaurar acceso PBS o exportar a almacén externo. No ejecutar sin autorización.
-- Modelos GGUF: qwen4-base (CT250 :8134, loaded) y LFM2.5-VL-3B (CT253 :8080) disponibles en vivo; los GGUF históricos (Qwen3.6-35B-A3B-UD-IQ3_S, gpt-oss-20b-MXFP4) referenciados en config pero endpoint muerto. Ningún modelo ni checksum está registrado en git → registrar rutas+tamaño+SHA256 cuando el operador ejecutese §6 (los ficheros son grandes; git solo debería guardar manifiestos con hashes).
+- Modelos GGUF: qwen4-base (CT250 :8134, loaded) y LFM2.5-VL-3B (CT253 :8080) disponibles en vivo; los GGUF históricos (Qwen3.6-35B-A3B-UD-IQ3_S, gpt-oss-20b-MXFP4) referenciados en config pero endpoint muerto. Ningún modelo ni checksum está registrado en git → registrar rutas+tamaño+SHA256 cuando el operador ejecute §6 (los ficheros son grandes; git solo debería guardar manifiestos con hashes).
 - Corpus HTML Oracle: preservado en git con SHA256SUMS-mirror-20261216.txt. OK.
 - QMD índice activo k18: ruta documentada; el índice binario no está en git (regenerable desde corpus admitido + procedimientos QMD; no sobrescribir el operativo durante pruebas).
 - Skills/plugins Hermes: 17 categorías + 6 plugins solo en CT251 (~/.hermes/). Guía §2 exige exportación saneada — PENDIENTE.
@@ -133,8 +133,18 @@ PENDIENTE (documental/técnico, sin bloqueo):
 4. Exportar skills/plugins de Hermes saneados + plantilla de configuración sin secretos.
 5. Localizar lock 115 paquetes MinerU; preservar launcher C04G y audit-volume.py.
 6. Decidir preservación vs descarte de pipelines skynet-tecnico/-v2 (CT255).
-7. Añadir VM254/VM100 a la tabla §2 de la guía maestra.
+7. ~~Añadir VM254/VM100 a la tabla §2 de la guía maestra~~ COMPLETADO:VM100, VM205, VM254 y VM258 añadidos a la tabla §2 de la guía maestra en este hito (evidencia: auditoría 31fac3e §2, sin repetir inventario Proxmox).
 8. Registrar manifiesto de modelos (rutas+tamaños+SHA256) cuando exista acceso a CT250/253.
 9. Actualizar clon de CT255 (339 behind) con autorización.
 
 Conclusión: los artefactos preservados son coherentes y libres de secretos, pero la reconstrucción integral desde GitHub sigue requiriendo los pendientes 1-9. La revisión corrige los puntos señalados y acota el alcance real de la auditoría original.
+
+## 9. Verificación de segunda pasada (mismo día, ejecución adicional)
+
+Comprobaciones reales ejecutadas sin repetir inventario Proxmox:
+
+1. Repo sincronizado: `git fetch origin` + `git merge --ff-only origin/main` → ya actualizado en b0c2526; main == origin/main (push publicado).
+2. Artefactos presentes y legibles: infra/systemd/ (4 unidades), infra/nft/qmd-mcp.nft, infra/python/{requirements-haystack.lock (65 pins), requirements-qmd-structure.lock (11 paquetes)}, research/artifacts/qmd-k22a/{README.md, store-js.patch (127 líneas)}.
+3. Scan de secretos sobre los diffs completos de 31fac3e, 6c7cdcd y b0c2526 (claves privadas, ghp_/github_pat_/sk-/AKIA, password/token con valor): sin coincidencias.
+4. Hito documental completado en este commit: filas VM100/VM205/VM254/VM258 añadidas a la tabla §2 de la guía maestra (cierra pendiente 7) y correcciones tipográficas en este informe.
+5. Sin cambios en: compresión (umbral 81920 aceptado; 106496 sigue candidato en evaluación, no aplicado, /compact no ejecutado), servicios, redes, claves SSH, memoria ni configuración de Hermes.

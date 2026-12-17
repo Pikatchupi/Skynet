@@ -17,6 +17,10 @@ Reconstruir Skynet desde contenedores nuevos, sin copiar entornos experimentales
 | prxsky1 / 259 | Hound/Donsetch | verificar servicio, versión, skill y configuración |
 | prxsky1 / 260 | Open Terminal | recuperar ofimática, aislamiento multiusuario |
 | prxovi1 / 107,110 | NPM y phpIPAM | dependencia externa; HTTPS y GET autenticado verificados; escritura no probada |
+| prxsky1 / 100 | ovol8vm01 | VM QEMU stopped (ISO Oracle R8), lab, onboot=false |
+| prxsky1 / 205 | SKYNECITO | VM QEMU Win11 running, 16 GiB/954 GiB, pool INFRA-PROD, onboot no activo (auditoría 31fac3e) |
+| prxsky1 / 254 | ragflow | VM QEMU stopped, conservada, onboot=false |
+| prxsky1 / 258 | codex-agent | VM QEMU Linux running, 8 GiB/64 GiB, onboot=false |
 No asumir que todos los CT históricos son necesarios. CT252 y otros recursos: clasificar tras auditoría. Hardware de referencia Ryzen 9 7900, 192 GB RAM, RTX4060Ti 16GB, ZFS NVMe; verificar antes de dimensionar.
 
 ## 3. Orden propuesto (validar grafo de dependencias en auditoría)
