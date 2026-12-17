@@ -1,0 +1,29 @@
+{
+ "task": "SKY-NET02",
+ "date": "2026-12-17",
+ "scope": "Oviedo 192.168.0.0/24",
+ "sources": {
+  "phpipam": "GET addresses/all,subnets,devices,sections (51 dirs, 30 Oviedo)",
+  "mikrotik": "GET ip/arp(64), ip/dhcp-server/lease(29), ip/dns/static(20), ip/address, system/resource — todos 200",
+  "proxmox": "MCP list_guests 16 invitados (estados idénticos a SKY-IPAM01); IP/MAC de tabla SKY-IPAM01"
+ },
+ "nuevos_vs_sky_net01": [
+  "0.133 KeyLight (3C:6A:9D Dexatek) lease bound nuevo; no estaba en SKY-NET01",
+  "0.156 CR10-WLAN (DC:84:03, MAC local) reserva Oviedo sin registro phpIPAM — par LAN/WLAN del CR10 also en Oviedo (cf C6 Gijón)",
+  "ARP residuales con MACs de equipos conocidos: 0.2=haov01, 0.5=toshS1, 0.7=Tas-sky, 0.8=CT254, 0.9/0.12=VM258, 0.59=toshH1, 0.169=CT254, 0.172=CT257",
+  "0.3=Realtek, 0.11=Ugreen, 0.44=Amazon, 0.241=Changwang (DNS nas), 0.245=ASUS (nodo prxsky1), 0.225=Proxmox-OUI",
+  "0.242: ARP vivo f0:12:04:61:98:8b (IEEE RA) vs reserva/phpIPAM d4:3d:7e — conflicto N4 persiste"
+ ],
+ "resueltos": [
+  "N7/V1: 0.111 w11ov1 MAC phpIPAM 1b:c2:41:13:29:ab INCORRECTA; ARP+DHCP+PVE convergen bc:24:11:32:9a:0b",
+  "0.110 ovol8vm01: ARP vivo bc:24:11:8d:14:65 = CT100 → identidad confirmada, MAC completible",
+  "0.171 tei, 0.201 sftpgo: MAC observadas en ARP vivo completibles",
+  "V10/N11/C5: 0.254 sigue mal nombrado MikrotikJG en phpIPAM (dispositivo 1 MikrotikOvi sin IP)"
+ ],
+ "sin_cambio": [
+  "N1 remote→0.158+0.165 duplicado persiste; 0.158 sin lease/ARP/registro",
+  "N2 endert/cr10t→0.137 vs phpIPAM Tas-enderwire=0.135/Tas-CR10=0.136; 0.135 sin evidencia",
+  "V4: 0.161/0.162 sin ARP ni lease (pendiente prxovi1)",
+  "C8: lastSeen epoch 1 (phpIPAM sin descubrimiento)"
+ ]
+}
