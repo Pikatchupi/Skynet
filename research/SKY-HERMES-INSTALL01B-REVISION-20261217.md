@@ -27,6 +27,8 @@ Ficheros del commit 31fac3e (9): research/HERMES-INSTALL01-AUDIT-20261217.md, in
 
 ## 3. Matriz de trazabilidad por componente
 
+> ACTUALIZACIÓN INSTALL01-D: el objetivo de migración se ha rectificado — 7 LXC nuevos agrupados por función, migración solo de componentes seleccionados y retiro de experimentos previa verificación de dependencias. Matriz actual→objetivo y receta de Basalt recuperada: research/HERMES-INSTALL01D-TARGET-ARCH-20261217.md. La matriz siguiente describe la ARQUITECTURA ACTUAL (evidencia INSTALL01-A/B/C).
+
 Leyenda de estado: VALIDADO (verificado en vivo esta sesión o evidencia verificable en repo) / PRESERVADO (artefacto en git) / PENDIENTE / BLOQUEADO / HISTÓRICO (no reproducir).
 
 | Componente | Procedimiento instalación | Versiones | Configuración | Dependencias | Datos | Modelos | Pruebas | Rollback | Carencias | Estado |

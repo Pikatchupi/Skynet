@@ -8,13 +8,13 @@ Fuentes: /root/skynet-install01-c-evidence.tar.gz → 5 salidas preservadas en r
 - skynet-install01-c3a-audit.txt (64 l.): versiones y commits de cada componente.
 - skynet-install01-c3b-audit.txt (478 l.): estado git, binarios, fuente TEI e inventarios pip freeze de 4 venvs.
 
-Docker: sección vacía en los 7 CT y-confirmación adicional del operador: ninguno de los nueve LXC activos de prxsky1 tiene Docker en PATH. Conclusión anterior errónea: no existe despliegue Docker en Skynet; todo es nativo systemd.
+Docker: sección vacía en los 7 CT y-confirmación adicional del operador: ninguno de los nueve LXC activos de prxsky1 tiene Docker en PATH. Conclusión anterior errónea: no existe despliegue Docker en los LXC inspeccionados; todo es nativo systemd. Alcance acotado (INSTALL01-D): VMs 100/205/254/258 y prxovi1 sin evidence sobre Docker.
 
 ## 1. Correcciones a conclusiones anteriores
 
 1. CT257 Open WebUI: NO es Docker. Nativo: unidad open-webui.service, venv /opt/open-webui-venv con Python 3.12.16 gestionado por uv (/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu), open-webui==0.14.0, bind 0.0.0.0:8080, EnvironmentFile /etc/open-webui/open-webui.env, UMask=0077, datos en /opt/open-webui-data. 268 paquetes en el venv (incl. torch 2.15.0 + stack nvidia-cu13).
 2. CT102 SearXNG: NO es Docker. Nativo: searxng.service con gunicorn del venv /usr/local/searxng/venv (Python 3.13.5), app en /usr/local/searxng/app (repo git con ownership "dubious" → versión/commit NO capturados), bind 192.168.0.168:8080, usuario searxng. Existe /opt/openserp (contenido sin inspeccionar).
-3. CT256 TEI: NO es paquete deb. Build desde fuente: text-embeddings-router 1.8.2, repo git d7af1fcc509902d8cc66cebf5a61c5e8e000e442 con Cargo.lock (148K) en /opt/tei/src; binario activo /opt/tei/ort/bin/text-embeddings-router (backend ORT); logs de build cpu/ort/gpu presentes; modelo bge-m3 (y bge-reranker-v2-m3, mmarco-minilm) en /opt/tei/models. Sistema operativo distinto: Debian 12 bookworm, Python sistema 3.11.2.
+3. CT256 TEI: build desde fuente; NO se evidenceció paquete deb (no hay salida dpkg en el tar). text-embeddings-router 1.8.2, repo git d7af1fcc509902d8cc66cebf5a61c5e8e000e442 con Cargo.lock (148K) en /opt/tei/src; binario activo /opt/tei/ort/bin/text-embeddings-router (backend ORT); logs de build cpu/ort/gpu presentes; modelo bge-m3 (y bge-reranker-v2-m3, mmarco-minilm) en /opt/tei/models. Sistema operativo distinto: Debian 12 bookworm, Python sistema 3.11.2.
 4. CT259 Hound: NO hay servicio hound independiente. Lo operativo es donsetch-mcp.service (binario Rust /opt/donsetch-lab/v5.7.13/donsetch, "DonSeTch Hound native MCP HTTP server", mcp --http en 192.168.0.173:8765, usuario donsetch) + forage.service. hound-lab/ existe (usuario hound) sin servicio asociado → clasificar lab/histórico hasta recuperar su propósito.
 5. CT259 Forage: CONFIRMADO operativo. forage.service, venv /opt/forage/venv (Python 3.13.5, 78 paquetes: playwright 1.65.3, scrapling 0.5.3, trafilatura 2.4.0…), usuario forage, EnvironmentFile /etc/forage/forage.env, bind 0.0.0.0:3672, repo git ead0b213e09a02b9673003701f94783c71c3f742.
 6. CT256 puertos: ss muestra text-embeddings escuchando en 0.0.0.0:6381 (tei-cpu, pid 87636) y en 192.168.0.171:6382 (reranker transitorio, pid 64199). La sonda previa desde prxsky1 a 6381 informó "sin respuesta": el socket está abierto pero el proceso puede no responder HTTP → posible hang; no cerrarse a que el servicio está caído sin nueva sonda desde el propio CT.
@@ -26,9 +26,9 @@ Cadena completa verificada:
 - Unidad: /etc/systemd/system/skynet-inference.service, enabled+active, WorkingDirectory=/opt/basalt-ada, sin User (root).
 - ExecStart base: /opt/basalt-ada/bin/basalt serve --config /root/skynet-lab/b15d-operational.json --max-running 1 --health-loading 503
 - Override: drop-in /etc/systemd/system/skynet-inference.service.d/90-lab-concurrency.conf vacía ExecStart y lo reemplaza por el mismo comando con --max-running 8 (concurrencia de laboratorio). El override es parte del estado operativo actual: sin él, Basalt serviría con 1 sola petición simultánea.
-- Ejecutable real: /usr/bin/python3.13 → /opt/basalt-ada. El lanzador /opt/basalt-ada/bin/basalt es un entry point Python ejecutado por el Python del SISTEMA (3.13.5), no por un venv ni por el runtime gestionado de Hermes.
+- Ejecutable real: /usr/bin/python3.13 → /opt/basalt-ada. El lanzador /opt/basalt-ada/bin/basalt es un entry point Python ejecutado por el Python del SISTEMA (3.13.5), no por un venv ni por el runtime gestionado de Hermes. CORRECCIÓN INSTALL01-D (operador): el Python es solo el servidor HTTP; la inferencia la realiza un motor ELF nativo como proceso hijo (binarios compilados de /opt/basalt-ada/bin). Árbol de procesos en vivo: pendiente ps/tree del operador.
 - Repo origen: /opt/basalt-ada, git 4dfb546fd5e678a5f30f286abe469575a463f9b2, con bin-multi/ SIN rastrear en git.
-- Binarios compilados (no reproducibles desde git): bin-multi/{basalt 137M, basalt-bench 849K, basalt-probe 445K, basalt-vision 1.3M} (12-dic 17:14) y bin/{basalt 136M, basalt.before-restore 137M} (12-dic 19:14). Procedencia de estos binarios (build local vs descarga) NO documentada en la evidencia → pendiente.
+- Binarios compilados: bin-multi/ (78M en disco; contiene basalt de 137M, sparse) y bin/ (153M: basalt 136M + basalt.before-restore 137M). PROCEDENCIA RECUPERADA (INSTALL01-D): build desde https://github.com/KurrynDev13/Basalt-Ada.git --depth 1, CUDA 13.5, arch 89, Release, BASALT_MODELS qwen4exp(/;qwen35) — build-basalt.sh, CMakeCaches, logs de build y config operativa preservados en research/artifacts/install01d-basalt/.
 - Config operativa /root/skynet-lab/b15d-operational.json (729 B, 16-dic 22:20): NO capturada → recuperación prioritaria (define modelo, contexto y parámetros de serve).
 - El proceso que escucha en :8134 (pid 139588) es el MainPID de skynet-inference.service: confirmado que Basalt operativo = este servicio, y llama.cpp en CT250 queda como build/histórico (3 directorios: llama.cpp, llama.cpp-moe-graph, llama.cpp-v1.1.1).
 
@@ -69,10 +69,10 @@ Formato: identidad → evidencia capturada → procedimiento nativo → lagunas.
 - Lagunas: versión/commit de SearXNG (git dubious ownership → requiere git config --global --add safe.directory en el CT, decisión del operador); settings.yml; rol de /opt/openserp.
 
 ### 5.2 Basalt (CT250) — mayor prioridad
-- Identidad: skynet-inference.service + drop-in 90-lab-concurrency.conf; /opt/basalt-ada/bin/basalt serve --config /root/skynet-lab/b15d-operational.json --max-running 8 --health-loading 503; entry point Python sobre /usr/bin/python3.13; git 4dfb546.
-- Capturado: unidades+drop-in completas, lista bin-multi/bin con tamaños, commit git, puerto/proceso.
-- Reconstrucción nativa: clon basalt-ada@4dfb546 (o posterior autorizada); obtener binarios compilados (procedencia pendiente: rebuild desde repo o copia desde CT250); recuperar b15d-operational.json; unidad base + drop-in; verificar :8134.
-- Lagunas: b15d-operational.json (CRÍTICO); procedencia/build de bin-multi; dependencias Python del entry point (sistema 3.13.5 — ¿paquetes?); estado de gpu-inference-lab/, strata/, skynet-benchmark/, llama.cpp-v1.1.1.
+- Identidad: skynet-inference.service + drop-in 90-lab-concurrency.conf; /opt/basalt-ada/bin/basalt serve --config /root/skynet-lab/b15d-operational.json --max-running 8 --health-loading 503; servidor HTTP Python (sistema 3.13.5) + motor de inferencia ELF nativo hijo (corrección INSTALL01-D); git 4dfb546.
+- Capturado: unidades+drop-in completas, lista bin-multi/bin con tamaños, commit git, puerto/proceso. RECUPERADO (INSTALL01-D): b15d-operational.json íntegro (729 B), build-basalt.sh (repo Basalt-Ada, CUDA 13.5, arch 89), CMakeCaches, perfil qwen4exp-40x256.prof, logs de build → research/artifacts/install01d-basalt/.
+- Reconstrucción nativa (migración a skynet-inference): clon https://github.com/KurrynDev13/Basalt-Ada.git (o tag/commit equivalente a 4dfb546 si el repo público divergió — verificar); build con build-basalt.sh; unidad base + drop-in; config b15d-operational.json (preservada); SHA256 del artefacto .basalt pendiente.
+- Lagunas: SHA256 del artefacto .basalt y GGUF origen; árbol de procesos en vivo (Python ↔ ELF hijo); dependencias Python del wrapper HTTP (sistema 3.13.5 — pip freeze pendiente); estado de gpu-inference-lab/, strata/, skynet-benchmark/, llama.cpp-v1.1.1.
 
 ### 5.3 Vision LFM (CT253)
 - Identidad: vision-lfm.service; /opt/llama.cpp/build/bin/llama-server -m /opt/modelos/lfm/LFM2.5-VL-3B-Q4_K_M.gguf --mmproj /opt/modelos/lfm/mmproj-LFM2.5-VL-3B-Q8_0.gguf --host 0.0.0.0 --port 8080 -c 8192 -t 6 -ngl 0 --no-mmproj-offload; Restart=on-failure.
@@ -114,15 +114,15 @@ infra/python/inventory-{searxng-ct102,open-webui-ct257,forage-ct259,open-termina
 ## 7. Configuraciones, scripts y artefactos todavía por recuperar
 
 Prioridad ALTA (bloquean reconstrucción):
-1. /root/skynet-lab/b15d-operational.json (CT250) — config operativa de Basalt.
+1. ~~b15d-operational.json (CT250)~~ — RECUPERADO (INSTALL01-D): preservado íntegro en research/artifacts/install01d-basalt/b15d-operational.json (729 B).
 2. ExecStart completo de tei-cpu.service + comando de arranque del reranker transitorio (CT256) — antes de cualquier reinicio del CT.
 3. Cargo.lock de TEI (CT256 /opt/tei/src/Cargo.lock, 148K) — copiar al repo (texto, sin secretos).
-4. SHA256 de GGUF: LFM2.5-VL-3B-Q4_K_M + mmproj Q8_0 (CT253), bge-m3 (CT256), qwen4-base (CT250, pendiente previo).
+4. SHA256 de GGUF/modelos: LFM2.5-VL-3B-Q4_K_M + mmproj Q8_0 (CT253), bge-m3 (CT256), artefacto .basalt Qwen4-35B-A3B-UD-Q4_K_XL-v3-DFlash2 + GGUF origen (CT250).
 
 Prioridad MEDIA:
 5. EnvironmentFiles: /etc/open-webui/open-webui.env, /etc/forage/forage.env, /etc/donsetch/mcp.env, /etc/open-terminal/service.env — SANEADOS (sin secretos) antes de preservar; sin sanear NO entrar en git.
 6. Versión/commit SearXNG (CT102) + settings.yml + rol de /opt/openserp.
-7. Procedencia de bin-multi/bin de Basalt (build vs descarga) y dependencias Python del entry point.
+7. ~~Procedencia de bin-multi/bin de Basalt~~ — RECUPERADA (INSTALL01-D): build desde github.com/KurrynDev13/Basalt-Ada (build-basalt.sh + CMakeCaches preservados). Pendiente: pip freeze del wrapper Python del sistema en CT250.
 8. Datos persistentes: /opt/open-webui-data (DB), /var/lib/donsetch-lab, /opt/tei/models (tamaños+hashes), skynet-branding (CT257).
 9. tei-cpu-candle.service.bak y unidad tei-gpu disabled (CT256) como registro histórico.
 
@@ -135,6 +135,7 @@ Prioridad BAJA:
 - Scan de los 5 ficheros de evidencia (patrones: asignaciones api_key/token/secret/password con valor ≥12 chars, Bearer, ghp_, github_pat_, AKIA, BEGIN PRIVATE KEY): SIN coincidencias (EVIDENCE_CLEAN).
 - La evidencia NO incluye contenido de los EnvironmentFiles (solo sus rutas) → no hay secretos operativos en lo publicado.
 - Scan de los diffs de 31fac3e/6c7cdcd/b0c2526/fa90d32 con patrón estricto (claves privadas, gh_, github_pat_, AKIA, sk-): 1 coincidencia = el propio texto del informe de revisión que nombra los patrones (falso positivo). Sin secretos.
+- RE-EJECUCIÓN verificable (INSTALL01-D, 2026-12-17): grep estricto explícito sobre research/artifacts/install01c-evidence/ e infra/python/inventory-*.txt publicados → sin coincidencias (exit 1). Artefactos install01d-basalt/ escaneados igual (texto + strings sobre el binario .prof) → limpio. El escaneo original de la evidencia se apoyaba en un marcador de salida (EVIDENCE_CLEAN) de comando truncado; esta re-ejecución cierra la verificación.
 
 ## 9. Estado de compresión (registro, sin acción)
 
