@@ -1,0 +1,64 @@
+===== CT102 SEARXNG =====
+fatal: detected dubious ownership in repository at '/usr/local/searxng/app'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory /usr/local/searxng/app
+fatal: detected dubious ownership in repository at '/usr/local/searxng/app'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory /usr/local/searxng/app
+
+===== CT250 BASALT =====
+4dfb546fd5e678a5f30f286abe469575a463f9b2
+?? bin-multi/
+-rw-r--r-- 1 root root 729 Dec 16 22:20 /root/skynet-lab/b15d-operational.json
+
+===== CT253 VISION =====
+7e960f40fb0bd2eede76406f807d6bc3f7aa339c
+version: 1.0.0-dev (build 1, commit 7e960f4)
+built with GNU 14.2.0 for Linux x86_64
+total 2.1G
+-rw-r--r-- 1 root root 1.6G Nov 20 07:27 LFM2.5-VL-3B-Q4_K_M.gguf
+-rw-r--r-- 1 root root 557M Nov 20 07:27 mmproj-LFM2.5-VL-3B-Q8_0.gguf
+
+===== CT256 TEI =====
+text-embeddings-router 1.8.2
+total 60K
+drwxr-xr-x  7 root root   15 Dec  6 16:16 .
+drwxr-xr-x  3 root root    3 Dec  6 11:29 ..
+-rw-r--r--  1 root root   99 Dec  6 11:42 .crates.toml
+-rw-r--r--  1 root root  480 Dec  6 11:42 .crates2.json
+drwxr-xr-x  2 root root    3 Dec  6 11:42 bin
+-rw-r--r--  1 root root 1.8K Dec  6 15:49 build-cpu-native.log
+-rw-r--r--  1 root root 4.7K Dec  6 16:12 build-cpu-ort.log
+-rw-r--r--  1 root root 5.8K Dec  6 15:46 build-cpu.log
+-rw-r--r--  1 root root  27K Dec  6 11:42 build.log
+drwxr-xr-x  3 root root    5 Dec  6 15:49 cpu
+drwxr-xr-x  5 root root    5 Dec 11 10:20 models
+drwxr-xr-x  3 root root    5 Dec  6 16:12 ort
+drwxr-xr-x 14 root root   36 Dec  6 11:30 src
+-rw-r--r--  1 root root 6.6K Dec  6 11:54 startup-gpu.log
+-rw-r--r--  1 root root  591 Dec  6 15:55 tei-cpu-candle.service.bak
+
+===== CT257 OPEN WEBUI =====
+0.14.0
+
+===== CT259 HOUND / FORAGE =====
+  ◆ DonSeTch 5.7.13  x86_64-unknown-linux-gnu
+  ━━━━━━────────────────────────────────────────────────────────
+
+  binary           /opt/donsetch-lab/v5.7.13/donsetch
+  target           x86_64-unknown-linux-gnu
+  profile          chrome-156 (detected)
+  features         http, ocr
+  pdfium           static, chromium/7809
+  git              a4bad42
+
+  ⚠ update available: 5.7.13 → 5.7.15
+    Run `donsetch update` to upgrade.
+
+  ──────────────────────────────────────────────────────────────
+ead0b213e09a02b9673003701f94783c71c3f742
+
+===== CT260 OPEN TERMINAL =====
+0.19.2

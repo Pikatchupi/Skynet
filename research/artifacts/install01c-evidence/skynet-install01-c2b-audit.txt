@@ -1,0 +1,217 @@
+
+===== CT 102 / searxng.service =====
+--- DEFINICION SYSTEMD ---
+# /etc/systemd/system/searxng.service
+[Unit]
+Description=SearXNG Search Engine
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=searxng
+Group=searxng
+WorkingDirectory=/usr/local/searxng/app
+ExecStart=/usr/local/searxng/venv/bin/gunicorn --workers 2 --bind 192.168.0.168:8080 --timeout 30 --access-logfile - --error-logfile - searx.webapp:app
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
+
+--- EJECUTABLE REAL ---
+/usr/bin/python3.13
+/usr/local/searxng/app
+
+===== CT 250 / skynet-inference.service =====
+--- DEFINICION SYSTEMD ---
+# /etc/systemd/system/skynet-inference.service
+[Unit]
+Description=Skynet - Basalt B15-D inference
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/basalt-ada
+ExecStart=/opt/basalt-ada/bin/basalt serve --config /root/skynet-lab/b15d-operational.json --max-running 1 --health-loading 503
+
+[Install]
+WantedBy=multi-user.target
+
+# /etc/systemd/system/skynet-inference.service.d/90-lab-concurrency.conf
+[Service]
+ExecStart=
+ExecStart=/opt/basalt-ada/bin/basalt serve --config /root/skynet-lab/b15d-operational.json --max-running 8 --health-loading 503
+
+--- EJECUTABLE REAL ---
+/usr/bin/python3.13
+/opt/basalt-ada
+
+===== CT 253 / vision-lfm.service =====
+--- DEFINICION SYSTEMD ---
+# /etc/systemd/system/vision-lfm.service
+[Unit]
+Description=LFM2.5-VL Vision Server (llama.cpp)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/opt/llama.cpp/build/bin/llama-server -m /opt/modelos/lfm/LFM2.5-VL-3B-Q4_K_M.gguf --mmproj /opt/modelos/lfm/mmproj-LFM2.5-VL-3B-Q8_0.gguf --host 0.0.0.0 --port 8080 -c 8192 -t 6 -ngl 0 --no-mmproj-offload
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
+
+--- EJECUTABLE REAL ---
+/opt/llama.cpp/build/bin/llama-server
+/
+
+===== CT 256 / tei-cpu.service =====
+--- DEFINICION SYSTEMD ---
+# /etc/systemd/system/tei-cpu.service
+[Unit]
+Description=Skynet - TEI BGE-M3 CPU
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/tei
+
+
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
+--- EJECUTABLE REAL ---
+/opt/tei/ort/bin/text-embeddings-router
+/opt/tei
+
+===== CT 256 / tei-reranker-bge-2048-lab.service =====
+--- DEFINICION SYSTEMD ---
+# /run/systemd/transient/tei-reranker-bge-2048-lab.service
+# This is a transient unit file, created programmatically via the systemd API. Do not edit.
+[Unit]
+
+[Service]
+MemoryMax=10737418240
+CPUQuota=400%
+ExecStart=
+
+--- EJECUTABLE REAL ---
+/opt/tei/ort/bin/text-embeddings-router
+/
+
+===== CT 257 / open-webui.service =====
+--- DEFINICION SYSTEMD ---
+# /etc/systemd/system/open-webui.service
+[Unit]
+Description=Open WebUI - Skynet
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt
+EnvironmentFile=/etc/open-webui/open-webui.env
+ExecStart=/opt/open-webui-venv/bin/open-webui serve --host 0.0.0.0 --port 8080
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=60
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
+
+--- EJECUTABLE REAL ---
+/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12
+/opt
+
+===== CT 259 / donsetch-mcp.service =====
+--- DEFINICION SYSTEMD ---
+# /etc/systemd/system/donsetch-mcp.service
+[Unit]
+Description=DonSeTch Hound native MCP HTTP server
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=donsetch
+Group=donsetch
+WorkingDirectory=/var/lib/donsetch-lab
+EnvironmentFile=/etc/donsetch/mcp.env
+ExecStart=/opt/donsetch-lab/v5.7.13/donsetch mcp --http --host 192.168.0.173 --port 8765
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
+
+--- EJECUTABLE REAL ---
+/opt/donsetch-lab/v5.7.13/donsetch
+/var/lib/donsetch-lab
+
+===== CT 259 / forage.service =====
+--- DEFINICION SYSTEMD ---
+# /etc/systemd/system/forage.service
+[Unit]
+Description=Forage self-hosted web search and extraction
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=forage
+Group=forage
+WorkingDirectory=/opt/forage
+EnvironmentFile=/etc/forage/forage.env
+RuntimeDirectory=forage
+StateDirectory=forage
+ExecStart=/opt/forage/venv/bin/python -m app.main
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+TasksMax=1024
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
+
+--- EJECUTABLE REAL ---
+/usr/bin/python3.13
+/opt/forage
+
+===== CT 260 / open-terminal.service =====
+--- DEFINICION SYSTEMD ---
+# /etc/systemd/system/open-terminal.service
+[Unit]
+Description=Skynet Office - Open Terminal
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+EnvironmentFile=/etc/open-terminal/service.env
+WorkingDirectory=/opt/open-terminal
+ExecStart=/opt/open-terminal/venv/bin/open-terminal run --host 192.168.0.174 --port 8000
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+
+--- EJECUTABLE REAL ---
+/usr/bin/python3.13
+/opt/open-terminal

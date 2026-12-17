@@ -1,0 +1,94 @@
+
+===== CT 102 / searxng.service =====
+MainPID=91
+WorkingDirectory=/usr/local/searxng/app
+User=searxng
+Group=searxng
+ActiveState=active
+FragmentPath=/etc/systemd/system/searxng.service
+DropInPaths=
+UnitFileState=enabled
+
+===== CT 250 / skynet-inference.service =====
+MainPID=139588
+WorkingDirectory=/opt/basalt-ada
+User=
+Group=
+ActiveState=active
+FragmentPath=/etc/systemd/system/skynet-inference.service
+DropInPaths=/etc/systemd/system/skynet-inference.service.d/90-lab-concurrency.conf
+UnitFileState=enabled
+
+===== CT 253 / vision-lfm.service =====
+MainPID=94
+WorkingDirectory=
+User=
+Group=
+ActiveState=active
+FragmentPath=/etc/systemd/system/vision-lfm.service
+DropInPaths=
+UnitFileState=enabled
+
+===== CT 256 / tei-cpu.service =====
+MainPID=87636
+WorkingDirectory=/opt/tei
+User=
+Group=
+ActiveState=active
+FragmentPath=/etc/systemd/system/tei-cpu.service
+DropInPaths=
+UnitFileState=enabled
+
+===== CT 256 / tei-reranker-bge-2048-lab.service =====
+MainPID=64199
+WorkingDirectory=
+User=
+Group=
+ActiveState=active
+FragmentPath=/run/systemd/transient/tei-reranker-bge-2048-lab.service
+DropInPaths=
+UnitFileState=transient
+
+===== CT 257 / open-webui.service =====
+MainPID=90580
+EnvironmentFiles=/etc/open-webui/open-webui.env (ignore_errors=no)
+WorkingDirectory=/opt
+User=
+Group=
+ActiveState=active
+FragmentPath=/etc/systemd/system/open-webui.service
+DropInPaths=
+UnitFileState=enabled
+
+===== CT 259 / donsetch-mcp.service =====
+MainPID=131549
+EnvironmentFiles=/etc/donsetch/mcp.env (ignore_errors=no)
+WorkingDirectory=/var/lib/donsetch-lab
+User=donsetch
+Group=donsetch
+ActiveState=active
+FragmentPath=/etc/systemd/system/donsetch-mcp.service
+DropInPaths=
+UnitFileState=enabled
+
+===== CT 259 / forage.service =====
+MainPID=16884
+EnvironmentFiles=/etc/forage/forage.env (ignore_errors=no)
+WorkingDirectory=/opt/forage
+User=forage
+Group=forage
+ActiveState=active
+FragmentPath=/etc/systemd/system/forage.service
+DropInPaths=
+UnitFileState=enabled
+
+===== CT 260 / open-terminal.service =====
+MainPID=10196
+EnvironmentFiles=/etc/open-terminal/service.env (ignore_errors=no)
+WorkingDirectory=/opt/open-terminal
+User=root
+Group=
+ActiveState=active
+FragmentPath=/etc/systemd/system/open-terminal.service
+DropInPaths=
+UnitFileState=enabled
