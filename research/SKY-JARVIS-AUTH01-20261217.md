@@ -1,0 +1,5 @@
+# SKY-JARVIS-AUTH01 — autorización verbal
+
+Estado: pendiente de diseño e implementación, acordado 2026-12-17. No modifica la campaña actual de Hermes.
+
+Para futuras interfaces de voz domésticas de Jarvis: las operaciones sensibles deberán requerir autorización adicional, mediante un código verbal de ejemplo (no una credencial real). Preferir mecanismos nativos de aprobación de Hermes. Vincular aprobación a una única operación concreta, con caducidad propuesta de 60 segundos. Validación y enforcement fuera del LLM, sin almacenar el secreto en memoria, prompt, transcripciones o logs accesibles al agente. Evitar vías alternativas de ejecución que eludan el control. Una clave verbal fija puede escucharse o reproducirse: protección doméstica frente a accidentes y bromas, no autenticación fuerte. Para acciones de alto impacto conservar aprobación autenticada externa. Evaluar reconocimiento de voz solo si aporta valor; no es requisito actual. Mantener permisos mínimos y separar interfaces familiares de credenciales administrativas. No se ha elegido implementación ni activado nada.
