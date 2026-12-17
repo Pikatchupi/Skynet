@@ -1,0 +1,19 @@
+[Unit]
+Description=Hayhooks - Haystack API Server
+After=network-online.target opensearch.service
+Wants=network-online.target
+Requires=opensearch.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/haystack
+Environment=HAYHOOKS_RUNTIME_DEPLOY_ENABLED=false
+Environment=HAYHOOKS_SHOW_TRACEBACKS=false
+Environment=LOG=INFO
+ExecStart=/opt/haystack/venv/bin/hayhooks run --host 192.168.0.170 --port 1416 --pipelines-dir /opt/haystack/pipelines --workers 1
+Restart=on-failure
+RestartSec=10
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

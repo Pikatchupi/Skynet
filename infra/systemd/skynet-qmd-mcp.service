@@ -1,0 +1,24 @@
+[Unit]
+Description=Skynet QMD 2.9.0 K22-A native MCP HTTP
+Wants=network-online.target
+Requires=nftables.service
+After=network-online.target nftables.service
+
+[Service]
+Type=simple
+WorkingDirectory=/
+Environment=PATH=/opt/skynet-qmd-lab-v1/runtime/node-v24.24.0-linux-x64/bin:/usr/local/bin:/usr/bin:/bin
+Environment=INDEX_PATH=/opt/skynet-qmd-lab-v1/k18-library-20261213-193035/index.sqlite
+Environment=QMD_CONFIG_DIR=/opt/skynet-qmd-lab-v1/k18-library-20261213-193035/config
+Environment=QMD_FORCE_CPU=1
+Environment=QMD_ALLOWED_HOSTS=192.168.0.165
+Environment=XDG_CACHE_HOME=/opt/skynet-qmd-lab-v1/k18-library-20261213-193035/cache
+Environment=XDG_CONFIG_HOME=/opt/skynet-qmd-lab-v1/k18-library-20261213-193035/config
+ExecStartPre=/usr/sbin/nft -f /etc/skynet/qmd-mcp.nft
+ExecStart=/opt/skynet-qmd-lab-v1/runtime/node-v24.24.0-linux-x64/bin/node /opt/skynet-qmd-lab-v1/app/node_modules/@tobilu/.qmd-skynet-k22a/dist/cli/qmd.js mcp --http --host 192.168.0.165 --port 8181
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

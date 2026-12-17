@@ -1,0 +1,127 @@
+--- /opt/skynet-qmd-lab-v1/app/node_modules/@tobilu/qmd/dist/store.js	2026-12-13 12:42:58.095430033 +0000
++++ /opt/skynet-qmd-lab-v1/app/node_modules/@tobilu/.qmd-skynet-k22a/dist/store.js	2026-12-14 08:01:32.933917284 +0000
+@@ -5411,6 +5411,53 @@
+         .map(t => t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ""))
+         .filter(t => t.length > 1 && !INTENT_STOP_WORDS.has(t));
+ }
++
++function normalizePassagePhrase(text) {
++    return normalizeCjkForFTS(text).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
++}
++
++function makePassageScorer(query, minWordLength, intent, intentWeight) {
++    const lowerQuery = query.toLowerCase();
++    const intentTerms = intent ? extractIntentTerms(intent) : [];
++    const words = [];
++    const phrases = [];
++    const loose = [];
++    if (!lowerQuery.includes('"')) {
++        words.push(...lowerQuery.split(/\s+/).filter(w => w.length >= minWordLength));
++    } else {
++        for (const match of lowerQuery.matchAll(/(-?)"([^"]*)(?:"|$)|[^\s"]+/g)) {
++            if (match[2] === undefined) {
++                if (match[0].length >= minWordLength) words.push(match[0]);
++                continue;
++            }
++            if (match[1]) continue;
++            const literal = match[2].trim();
++            if (!literal) continue;
++            const normalized = normalizePassagePhrase(literal);
++            const escaped = literal.replace(/[.*+?^\$\{\}()|[\]\\]/g, "\\$&");
++            const exact = new RegExp("(^|[^\\p{L}\\p{N}_])" + escaped +
++                "(?=$|[^\\p{L}\\p{N}_])", "u");
++            phrases.push({exact, normalized});
++            loose.push(...literal.split(/\s+/).filter(w => w.length >= minWordLength));
++        }
++    }
++    const weight = words.length + loose.length + intentTerms.length * intentWeight + 1;
++    return text => {
++        const lower = text.toLowerCase();
++        let base = 0;
++        for (const word of words) if (lower.includes(word)) base += 1;
++        for (const term of intentTerms) if (lower.includes(term)) base += intentWeight;
++        if (phrases.length) {
++            if (phrases.some(p => p.exact.test(lower))) return base + 2 * weight;
++            const tokens = " " + normalizePassagePhrase(lower) + " ";
++            if (phrases.some(p => p.normalized && tokens.includes(" " + p.normalized + " ")))
++                return base + weight;
++            for (const word of loose) if (lower.includes(word)) base += 1;
++        }
++        return base;
++    };
++}
++
+ export function extractSnippet(body, query, maxLen = 500, chunkPos, chunkLen, intent) {
+     const totalLines = body.split('\n').length;
+     let searchBody = body;
+@@ -5427,20 +5474,10 @@
+         }
+     }
+     const lines = searchBody.split('\n');
+-    const queryTerms = query.toLowerCase().split(/\s+/).filter(t => t.length > 0);
+-    const intentTerms = intent ? extractIntentTerms(intent) : [];
++    const scorePassage = makePassageScorer(query, 1, intent, INTENT_WEIGHT_SNIPPET);
+     let bestLine = 0, bestScore = -1;
+     for (let i = 0; i < lines.length; i++) {
+-        const lineLower = (lines[i] ?? "").toLowerCase();
+-        let score = 0;
+-        for (const term of queryTerms) {
+-            if (lineLower.includes(term))
+-                score += 1.0;
+-        }
+-        for (const term of intentTerms) {
+-            if (lineLower.includes(term))
+-                score += INTENT_WEIGHT_SNIPPET;
+-        }
++        const score = scorePassage(lines[i] ?? "");
+         if (score > bestScore) {
+             bestScore = score;
+             bestLine = i;
+@@ -5673,8 +5710,7 @@
+         return [];
+     // Step 5: Chunk documents, pick best chunk per doc for reranking.
+     // Reranking full bodies is O(tokens) — the critical perf lesson that motivated this refactor.
+-    const queryTerms = query.toLowerCase().split(/\s+/).filter(t => t.length > 2);
+-    const intentTerms = intent ? extractIntentTerms(intent) : [];
++    const scorePassage = makePassageScorer(query, 3, intent, INTENT_WEIGHT_CHUNK);
+     const docChunkMap = new Map();
+     const chunkStrategy = options?.chunkStrategy;
+     for (const cand of candidates) {
+@@ -5688,12 +5724,7 @@
+         let bestIdx = 0;
+         let bestScore = -1;
+         for (let i = 0; i < chunks.length; i++) {
+-            const chunkLower = chunks[i].text.toLowerCase();
+-            let score = queryTerms.reduce((acc, term) => acc + (chunkLower.includes(term) ? 1 : 0), 0);
+-            for (const term of intentTerms) {
+-                if (chunkLower.includes(term))
+-                    score += INTENT_WEIGHT_CHUNK;
+-            }
++            const score = scorePassage(chunks[i].text);
+             if (score > bestScore) {
+                 bestScore = score;
+                 bestIdx = i;
+@@ -6012,8 +6043,7 @@
+     const primaryQuery = searches.find(s => s.type === 'lex')?.query
+         || searches.find(s => s.type === 'vec')?.query
+         || searches[0]?.query || "";
+-    const queryTerms = primaryQuery.toLowerCase().split(/\s+/).filter(t => t.length > 2);
+-    const intentTerms = intent ? extractIntentTerms(intent) : [];
++    const scorePassage = makePassageScorer(primaryQuery, 3, intent, INTENT_WEIGHT_CHUNK);
+     const docChunkMap = new Map();
+     const ssChunkStrategy = options?.chunkStrategy;
+     for (const cand of candidates) {
+@@ -6027,12 +6057,7 @@
+         let bestIdx = 0;
+         let bestScore = -1;
+         for (let i = 0; i < chunks.length; i++) {
+-            const chunkLower = chunks[i].text.toLowerCase();
+-            let score = queryTerms.reduce((acc, term) => acc + (chunkLower.includes(term) ? 1 : 0), 0);
+-            for (const term of intentTerms) {
+-                if (chunkLower.includes(term))
+-                    score += INTENT_WEIGHT_CHUNK;
+-            }
++            const score = scorePassage(chunks[i].text);
+             if (score > bestScore) {
+                 bestScore = score;
+                 bestIdx = i;

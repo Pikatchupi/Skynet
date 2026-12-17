@@ -1,0 +1,13 @@
+add table inet skynet_qmd
+delete table inet skynet_qmd
+
+table inet skynet_qmd {
+    chain input {
+        type filter hook input priority -10;
+        policy accept;
+
+        tcp dport 8181 iifname "lo" accept
+        ip saddr { 192.168.0.0/24, 192.168.1.0/24 } tcp dport 8181 accept
+        tcp dport 8181 drop
+    }
+}
