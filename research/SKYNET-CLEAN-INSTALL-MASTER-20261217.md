@@ -76,3 +76,45 @@ Provisioning (repetible en una reconstrucción limpia):
 5. Verificación: `ssh -T git@github-skynet` debe responder "Hi Pikatchupi/Skynet!"; validar pushes con `git push --dry-run` antes del primero real.
 
 Reglas: la clave privada solo vive en `~/.ssh/` del contenedor; rotación = generar nueva, reemplazar la deploy key en GitHub y eliminar la anterior. Permisos efectivos de la deploy key (lectura/escritura) auditados en SKY-IPAM01 con fetch + push --dry-run; la escritura real se ejercita en el primer commit de esa auditoría.
+
+## 8. Integración MikroTik Oviedo — procedimiento reproducible (SKY-NET01, 2026-12-17)
+
+Documenta el acceso REST al router de Oviedo (MikroTik hAP ax^2, RouterOS 7.25.1, 192.168.0.254). Inventario y conciliación: `research/SKY-NET01-MIKROTIK-OVIEDO-20261217.md`. Skill de operación: `skills/mikrotik-management/SKILL.md`.
+
+### 8.1 Provisioning en el router (lado operador, sin secretos en el repo)
+
+1. Certificado TLS del router: el servicio `www-ssl` (puerto 445) usa el certificado `oviedo-https` y publica la API en `https://192.168.0.254:445/rest/`. En una reconstrucción limpia: generar/importar certificado (propio o CA interna), asociarlo a `www-ssl` y exporting la CA/fuerza del certificado a un fichero accesible desde CT251.
+2. Servicio: `www-ssl` habilitado en 445; verificar que la REST API no esté desactivada para el protocolo (si una llamada devuelve 403 HTML, revisar `rest-plain`/`rest-secure` en el webserver).
+3. Usuario dedicado:
+   - Grupo con políticas `read,write,api,rest-api` (o usuario en grupo existente con esas políticas).
+   - Usuario `herminio` con ese grupo y `address=192.168.0.165/32` (solo IP de CT251; fuera de esa IP la conexión se corta).
+   - Nota: el permiso `write` de RouterOS NO está limitado técnicamente a DNS; la restricción a DNS es operativa (skill + aprobación humana), no técnica.
+4. Secretos en CT251 (fuera del repo, chmod 600, nunca logueados ni transcritos):
+   - CA: `/root/.hermes/secrets/skynet-ca.crt`.
+   - Credencial: `/root/.hermes/secrets/mikrotik-oviedo.netrc` (máquina 192.168.0.254, login herminio).
+
+### 8.2 Verificación de acceso (CT251)
+
+```
+curl -s --max-time 30 -o /dev/null -w '%{http_code}\n' \
+  --cacert /root/.hermes/secrets/skynet-ca.crt \
+  --netrc-file /root/.hermes/secrets/mikrotik-oviedo.netrc \
+  https://192.168.0.254:445/rest/ip/dns/static
+```
+
+Esperado: `200` y 20 registros (dic-2026). TLS siempre con `--cacert`; prohibido `-k`/`--insecure`. Comprobar código HTTP y cuerpo en cada llamada.
+
+### 8.3 Mapeo API REST ↔ consola (resumen operativo)
+
+`GET`=print (200) · `PUT`=add (201 + `Location`) · `PATCH`=set (200) · `DELETE`=remove (204) · `POST`=comando de consola. Errores con `error`/`message`/`detail` en el cuerpo. Detalle: manual.mikrotik.com/docs/developer-guides/rest-api.
+
+### 8.4 Prueba de escritura reversible (patrón aprobado para DNS)
+
+Registrar `skynet01-prueba.pika.com.es` A 192.168.0.254 TTL 1h comment "prueba reversible - eliminar" → verificar 201/21 registros → DELETE (204) → verificar 200/20 registros. Nunca modificar registros existentes sin autorización explícita. Resultado de la primera ejecución: ver informe SKY-NET01 §6 y skill.
+
+### 8.5 Restricciones operativas (skill mikrotik-management)
+
+- Alcance fase actual: solo Oviedo (Gijón posterior).
+- Escrituras: solo DNS estático, solo con aprobación humana previa y prueba reversible; resto de menús (firewall, NAT, VPN, DHCP, interfaces, rutas, usuarios, scripts, certificados) = solo lectura o fuera de alcance.
+- Prohibido: consultar menús con posibles credenciales (`user`, `script`, `certificate`), leer/mostrar/versionar secretos, desactivar validación TLS, instalar herramientas adicionales o desarrollar MCP propio.
+- Evidencia: respuestas API originales a fichero (no transcribir); manifiesto con códigos HTTP; persistir tras cada hito.
