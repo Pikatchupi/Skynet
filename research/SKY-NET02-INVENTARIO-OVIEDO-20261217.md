@@ -10,10 +10,12 @@ Reutiliza SKY-IPAM01 (`SKY-IPAM01-CONCILIATION-20261217.md`) y SKY-NET01 (`SKY-N
 |---|---|---|
 | phpIPAM | `addresses/all/`, `subnets/`, `devices/`, `sections/` | 200; 51 direcciones (30 Oviedo, 21 Gijón) — idéntico a SKY-IPAM01 |
 | MikroTik Oviedo | `ip/arp` (64), `ip/dhcp-server/lease` (29), `ip/dhcp-server/network`, `ip/address`, `ip/dns/static` (20), `system/resource` | 200 todos; hAP ax^2 |
-| Proxmox | MCP `proxmox_list_guests` | 16 invitados, estados idénticos a SKY-IPAM01 (12 running, 4 stopped) |
+| Proxmox | MCP `proxmox_list_guests` + 16 `proxmox_get_vm`/`get_container` individuales (vmid 100,102,103,205,250-260,900) | 200; 16 invitados en vivo: nombre, tipo, estado, IP y MAC confirmados uno a uno (datos: `/root/SKY-NET02/data/proxmox_guests_live.json`) |
 | OUI | api.macvendors.com | 00:E0:4C Realtek · 6C:1F:F7 Ugreen · C0:95:CF Amazon · F0:12:04 IEEE RA · A8:B8:E0 Changwang · 08:BF:B8 ASUS · 3C:6A:9D Dexatek · E8:F6:0A / D4:8A:FC Espressif · BC:24:11 Proxmox |
 
 Evidencia cruda: `/root/SKY-NET02/data/` (JSON originales + `reconciliation_sky_net02.json` + `MANIFEST.md`).
+
+Corrección de trazabilidad (revisión interna): en la primera pasada del informe el mapeo IP↔MAC↔guest se reutilizó del snapshot SKY-IPAM01 (2026-12-16T23:59Z). Queda substituido por 16 consultas individuales en vivo de esta sesión; el mapeo vivo coincide con el snapshot salvo precisiones: VM254 ragflow y VM258 codex-agent son QEMU (no CT) y no tienen IP estática en config (DHCP); VM205 tampoco (lease bound 0.10); VM100 ovol8vm01 es QEMU detenido con MAC bc:24:11:8d:14:65.
 
 Regla aplicada (heredada): ninguna IP se da por obsoleta solo por no responder ping; se clasifica por evidencia convergente (ARP + lease + reservas + registros + fuente).
 
@@ -21,10 +23,10 @@ Regla aplicada (heredada): ninguna IP se da por obsoleta solo por no responder p
 
 1. **0.133 KeyLight** — lease bound nuevo (3C:6A:9D, Dexatek, comment DHCP "KeyLight"). No figuraba en SKY-NET01. Caería en subred Tasmota 0.128/28 pero no está registrado en phpIPAM.
 2. **0.156 CR10-WLAN** — reserva DHCP en Oviedo (DC:84:03:A6:5C:25, MAC local/administrada, waiting) sin registro phpIPAM. Es la interfaz WLAN del CR10 cuyo par LAN está en 0.146 (CR10L). Equivalente en Oviedo del duplicado LAN/WLAN de Gijón (C6).
-3. **ARP residuales con MACs de equipos conocidos** (caché envejecida, NO hosts activos): 0.2 = haov01 (0.202), 0.5 = toshS1 (0.65), 0.7 = Tas-sky (0.131), 0.8 y 0.169 = CT254 ragflow, 0.9 y 0.12 = VM258 codex-agent, 0.59 = toshH1 (0.66), 0.172 = CT257 openwebui-clean (MAC de 0.166, anomaly ya noted en N9/SKY-NET01). Ninguna requiere acción de inventario.
+3. **ARP residuales con MACs de equipos conocidos** (caché envejecida, NO hosts activos): 0.2 = haov01 (0.202), 0.5 = toshS1 (0.65), 0.7 = Tas-sky (0.131), 0.8 y 0.169 = VM254 ragflow (MAC confirmada en vivo: get_vm 254 = BC:24:11:71:A2:9E), 0.9 y 0.12 = VM258 codex-agent, 0.59 = toshH1 (0.66), 0.172 = CT257 openwebui-clean (MAC de 0.166, anomaly ya noted en N9/SKY-NET01). Disposición completa de las 42 IPs sin registro en el Apéndice A.
 4. **Identidad OUI de equipos activos sin registro**: 0.3 Realtek (chip cableado), 0.11 Ugreen, 0.44 Amazon ( Echo/FireTV?), 0.241 Changwang (DNS `nas` → NAS), 0.245 ASUS (NIC del nodo prxsky1), 0.225 OUI Proxmox (DNS secundario, hipótesis prxovi1 N5).
 5. **N4 persiste y se Precisa**: 0.242 prxbckov — ARP vivo f0:12:04:61:98:8b (OUI IEEE Registration Authority, típico de MAC administrada/virtual) vs reserva DHCP y phpIPAM d4:3d:7e:f1:8b:83. O la MAC de la PBS cambió, o hay otro equipo usando 0.242. Requiere verificación en sitio.
-6. **0.110 ovol8vm01 confirmado en vivo**: ARP muestra bc:24:11:8d:14:65 = MAC de CT100. El registro phpIPAM (sin MAC) es correcto y completible.
+6. **0.110 ovol8vm01 confirmado en vivo**: ARP muestra bc:24:11:8d:14:65 = MAC de VM100 (get_vm 100 en vivo). El registro phpIPAM (sin MAC) es correcto y completible.
 
 ## 3. Resoluciones de discrepancias anteriores
 
@@ -95,7 +97,7 @@ Registrar SOLO si el responsable lo acepta (nombre provisional + nota "propietar
 |---|---|---|---|---|
 | 0.111 | mac | 1b:c2:41:13:29:ab | bc:24:11:32:9a:0b | ARP+lease+PVE (N7 resuelto) |
 | 0.254 | hostname/desc/device | MikrotikJG "Router Gijon", sin device | MikrotikOvi "Router Oviedo", device 1 | SKY-NET01 N11/V10; C5 |
-| 0.110 | mac | (vacía) | bc:24:11:8d:14:65 | ARP vivo + CT100 |
+| 0.110 | mac | (vacía) | bc:24:11:8d:14:65 | ARP vivo + VM100 |
 | 0.171 | mac | (vacía) | bc:24:11:34:d5:81 | ARP vivo + CT256 |
 | 0.201 | mac | (vacía) | bc:24:11:26:fe:a1 | ARP vivo |
 | 0.129 | mac | (vacía) | d4:8a:fc:31:fd:66 | lease bound |
@@ -136,3 +138,52 @@ Registrar SOLO si el responsable lo acepta (nombre provisional + nota "propietar
 - Solo lectura en phpIPAM y MikroTik; ninguna escritura ejecutada. Las altas/modificaciones/bajas de §4 requieren aprobación (phpIPAM write no verificado; DNS router write verificado pero limitado a pruebas).
 - prxovi1 y PBS no inventoriables con el MCP actual; sus registros se tratan como fuera de alcance.
 - Gijón (1.0/24) excluido por restricción de alcance.
+
+## Apéndice A — Disposición de las 42 IPs de Oviedo sin registro en phpIPAM
+
+Toda IP de Oviedo presente en alguna fuente (ARP 64, leases 29, phpIPAM 30, Proxmox 16 en vivo) y ausente de phpIPAM: 42 IPs. Disposición: 11 ALTA infra + 13 ALTA equipo/IoT + 4 ALTA condicional + 14 ARP residual sin acción = 42. Cobertura completa.
+
+| IP | MAC | ARP | Lease | MAC pertenece a | Disposición |
+|---|---|---|---|---|---|
+| 192.168.0.1 | 14:AB:C5:8A:EF:BC | failed | — | — | ARP residual — sin acción |
+| 192.168.0.2 | BC:24:11:49:19:F7 | stale | — | haov01 VM202 (0.202) | ARP residual — sin acción |
+| 192.168.0.3 | 00:E0:4C:68:00:A5 | reachable | bound | — | ALTA cond. sin propietario (§4.3) |
+| 192.168.0.4 | 9C:97:1B:9D:76:3C | stale | — | — | ARP residual — sin acción |
+| 192.168.0.5 | 70:54:B4:43:86:19 | failed | — | toshS1 (0.65) | ARP residual — sin acción |
+| 192.168.0.6 | 9E:5A:A9:2E:B4:0C | reachable | bound | — | ALTA cond. sin propietario (§4.3) |
+| 192.168.0.7 | E8:F6:0A:17:34:2C | stale | — | Tas-sky (0.131) | ARP residual — sin acción |
+| 192.168.0.8 | BC:24:11:71:A2:9E | stale | — | ragflow VM254 (detenido) | ARP residual — sin acción |
+| 192.168.0.9 | BC:24:11:38:39:87 | stale | — | codex-agent VM258 (0.190) | ARP residual — sin acción |
+| 192.168.0.10 | BC:24:11:12:9A:13 | stale | bound | — | ALTA equipo/IoT (§4.2) |
+| 192.168.0.11 | 6C:1F:F7:24:61:84 | reachable | bound | — | ALTA cond. sin propietario (§4.3) |
+| 192.168.0.12 | BC:24:11:38:39:87 | stale | — | codex-agent VM258 (0.190) | ARP residual — sin acción |
+| 192.168.0.13 | 5A:1A:58:CD:34:D7 | failed | — | — | ARP residual — sin acción |
+| 192.168.0.14 | 2C:BE:EB:D9:D8:AF | failed | — | — | ARP residual — sin acción |
+| 192.168.0.15 | 02:72:FE:37:36:9E | stale | — | — | ARP residual — sin acción |
+| 192.168.0.44 | C0:95:CF:F9:96:7C | reachable | bound | — | ALTA cond. sin propietario (§4.3) |
+| 192.168.0.49 | — | — | waiting | — | ALTA equipo/IoT (§4.2) |
+| 192.168.0.50 | — | — | waiting | — | ALTA equipo/IoT (§4.2) |
+| 192.168.0.51 | C8:4D:44:34:56:AD | reachable | bound | — | ALTA equipo/IoT (§4.2) |
+| 192.168.0.52 | — | — | waiting | — | ALTA equipo/IoT (§4.2) |
+| 192.168.0.59 | 70:54:B4:85:E5:E6 | failed | — | toshH1 (0.66) | ARP residual — sin acción |
+| 192.168.0.64 | D4:8A:FC:34:DD:07 | stale | bound | — | ALTA equipo/IoT (§4.2) |
+| 192.168.0.97 | — | — | waiting | — | ALTA equipo/IoT (§4.2) |
+| 192.168.0.100 | ? | failed | waiting | — | ALTA equipo/IoT (§4.2) |
+| 192.168.0.101 | — | — | waiting | — | ALTA equipo/IoT (§4.2) |
+| 192.168.0.113 | 5A:70:2D:C4:16:A6 | failed | waiting | — | ALTA equipo/IoT (§4.2) |
+| 192.168.0.115 | 2C:BE:EB:52:D8:AF | failed | waiting | — | ALTA equipo/IoT (§4.2) |
+| 192.168.0.133 | 3C:6A:9D:19:19:88 | delay | bound | — | ALTA equipo/IoT (§4.2) |
+| 192.168.0.139 | ? | failed | — | — | ARP residual — sin acción |
+| 192.168.0.156 | — | — | waiting | — | ALTA equipo/IoT (§4.2) |
+| 192.168.0.164 | BC:24:11:78:02:6F | stale | — | — | ALTA infra (§4.1) |
+| 192.168.0.165 | BC:24:11:8A:DB:E3 | delay | — | — | ALTA infra (§4.1) |
+| 192.168.0.166 | BC:24:11:33:94:3B | stale | — | openwebui-clean CT257 (0.166) | ALTA infra (§4.1) |
+| 192.168.0.167 | — | — | — | — | ALTA infra (§4.1) |
+| 192.168.0.169 | BC:24:11:71:A2:9E | stale | — | ragflow VM254 (detenido) | ARP residual — sin acción |
+| 192.168.0.170 | BC:24:11:B3:12:E7 | reachable | — | — | ALTA infra (§4.1) |
+| 192.168.0.172 | BC:24:11:33:94:3B | failed | — | openwebui-clean CT257 (0.166) | ALTA infra (§4.1) |
+| 192.168.0.173 | BC:24:11:E5:33:71 | stale | — | — | ALTA infra (§4.1) |
+| 192.168.0.174 | BC:24:11:5B:E3:5D | stale | — | — | ALTA infra (§4.1) |
+| 192.168.0.225 | BC:24:11:52:B9:BC | reachable | — | — | ALTA infra (§4.1) |
+| 192.168.0.241 | A8:B8:E0:0A:24:19 | stale | — | — | ALTA infra (§4.1) |
+| 192.168.0.245 | 08:BF:B8:87:49:C2 | stale | — | — | ALTA infra (§4.1) |

@@ -25,5 +25,17 @@
   "N2 endert/cr10t→0.137 vs phpIPAM Tas-enderwire=0.135/Tas-CR10=0.136; 0.135 sin evidencia",
   "V4: 0.161/0.162 sin ARP ni lease (pendiente prxovi1)",
   "C8: lastSeen epoch 1 (phpIPAM sin descubrimiento)"
- ]
+ ],
+ "proxmox": "MCP list_guests + 16 gets individuales en vivo (vmid 100,102,103,205,250-260,900); mapeo IP/MAC re-capturado en vivo, coincide con snapshot SKY-IPAM01 salvo tipo VM254/VM258/VM100 (QEMU) y ausencia de IP estática en VM205/VM254/VM258",
+ "cobertura": {
+  "ips_oviedo_con_evidencia": 72,
+  "phpipam": 30,
+  "sin_php": 42,
+  "disposicion": {
+   "alta_infra": 11,
+   "alta_equipo_iot": 13,
+   "alta_condicional": 4,
+   "arp_residual_sin_accion": 14
+  }
+ }
 }
