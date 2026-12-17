@@ -55,3 +55,24 @@ Después de aprobación, ejecutar instalación de referencia aislada por etapas,
 - [ ] Evidencia de ejecución, versiones y commit final; aprobación humana antes de reemplazar producción.
 
 Esta guía es el índice y contrato de reconstrucción, no una receta integral ya ejecutable: las secciones sin comandos verificados son entregables obligatorios de HERMES-INSTALL01.
+
+## 7. Mecanismo de acceso a GitHub desde CT251 (documentado en SKY-IPAM01, 2026-12-17)
+
+Desde diciembre de 2026 Hermes (CT251) tiene acceso directo y permanente al repo `Pikatchupi/Skynet`. No se necesitan `gh`, tokens HTTPS ni saltos por CT255.
+
+Provisioning (repetible en una reconstrucción limpia):
+
+1. Generar clave dedicada sin passphrase: `ssh-keygen -t ed25519 -f ~/.ssh/skynet-github_ed25519 -N "" -C "hermes-ct251-deploy"`.
+2. Autorizar en GitHub: repo → Settings → Deploy keys → Add deploy key; pegar la clave pública y marcar "Allow write access". La clave pública NO es secreta; la privada nunca se copia al repo ni a logs.
+3. Configurar el alias SSH en `~/.ssh/config`:
+   ```
+   Host github-skynet
+     Hostname github.com
+     User git
+     IdentityFile ~/.ssh/skynet-github_ed25519
+     IdentitiesOnly yes
+   ```
+4. Repo local: `git clone git@github-skynet:Pikatchupi/Skynet.git /opt/skynet-repo` (o `git remote add origin git@github-skynet:Pikatchupi/Skynet.git` si ya existe).
+5. Verificación: `ssh -T git@github-skynet` debe responder "Hi Pikatchupi/Skynet!"; validar pushes con `git push --dry-run` antes del primero real.
+
+Reglas: la clave privada solo vive en `~/.ssh/` del contenedor; rotación = generar nueva, reemplazar la deploy key en GitHub y eliminar la anterior. Permisos efectivos de la deploy key (lectura/escritura) auditados en SKY-IPAM01 con fetch + push --dry-run; la escritura real se ejercita en el primer commit de esa auditoría.
