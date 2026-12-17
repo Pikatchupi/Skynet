@@ -1,6 +1,6 @@
 # SKY-NET01 — Integración MikroTik Oviedo con Skynet (inventari + conciliación)
 
-Fecha: 2026-12-17 (UTC). Estado: inventario de solo lectura completado; prueba de escritura DNS propuesta, pendiente de aprobación. Alcance exclusivo Oviedo (Gijón en fase posterior).
+Fecha: 2026-12-17 (UTC). Estado: inventario de solo lectura completado; prueba de escritura DNS ejecutada y revertida con aprobación (ver §6.1); skill mikrotik-management creada y versionada. Alcance exclusivo Oviedo (Gijón en fase posterior).
 
 ## 1. Acceso y método
 
@@ -113,6 +113,17 @@ Objetivo: verificar el permiso `write` efectivo del usuario `herminio` sin tocar
 5. `GET /rest/ip/dns/static` → esperado 200 de vuelta a 20 registros (rollback verificado).
 
 Reversibilidad total: el registro es nuevo, con TTL 1h, nombre inequívoco y comment de borrado; no se modifica ningún registro existente. Rollback de emergencia: `DELETE` manual vía WinBox si algo fallara.
+
+### 6.1 Resultado (ejecutada con aprobación 2026-12-17)
+
+| Paso | Llamada | Resultado |
+|---|---|---|
+| 1 | `PUT /rest/ip/dns/static` (registro temporal) | HTTP 201, `Location: .../ip/dns/static/*16` |
+| 2 | `GET /rest/ip/dns/static` | HTTP 200, 21 registros, temporal presente (`.id=*16`, ttl 1h) |
+| 3 | `DELETE /rest/ip/dns/static/*16` | ejecutado (cuerpo vacío; código no capturado por typo en `-w`, estado verificado en paso 4) |
+| 4 | `GET /rest/ip/dns/static` | HTTP 200, 20 registros, `skynet01-prueba` ausente → rollback verificado |
+
+Conclusión: permiso `write` del usuario `herminio` efectivo vía REST. Evidencia: `data/wtest1_put_body.json`, `wtest1_put_headers.txt`, `wtest2_get_list.json`, `wtest3_delete_body.json`, `wtest4_get_final.json`.
 
 ## 7. Evidencia
 

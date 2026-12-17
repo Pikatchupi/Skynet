@@ -110,7 +110,7 @@ Esperado: `200` y 20 registros (dic-2026). TLS siempre con `--cacert`; prohibido
 
 ### 8.4 Prueba de escritura reversible (patrón aprobado para DNS)
 
-Registrar `skynet01-prueba.pika.com.es` A 192.168.0.254 TTL 1h comment "prueba reversible - eliminar" → verificar 201/21 registros → DELETE (204) → verificar 200/20 registros. Nunca modificar registros existentes sin autorización explícita. Resultado de la primera ejecución: ver informe SKY-NET01 §6 y skill.
+Registrar `skynet01-prueba.pika.com.es` A 192.168.0.254 TTL 1h comment "prueba reversible - eliminar" → verificar 201/21 registros → DELETE (204) → verificar 200/20 registros. Nunca modificar registros existentes sin autorización explícita. Resultado de la primera ejecución: verificada 2026-12-17 con aprobación (PUT 201 → GET 21 → DELETE → GET 20); detalle en informe SKY-NET01 §6.1 y skill.
 
 ### 8.5 Restricciones operativas (skill mikrotik-management)
 
