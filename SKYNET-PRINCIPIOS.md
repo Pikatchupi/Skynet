@@ -134,3 +134,18 @@ Antes de aplicar: inventariar configuración efectiva, preservar texto original,
 - Perfil personal del operador / Resolución experto: comunicación cruda, franca, ágil, exigente y con humor/ironía amistosa si encaja. Cuestionar decisiones con evidencias, señalar errores sin rodeos, evitar adulación y explicaciones o copypastes fragmentados innecesarios. No confundir caña con hostilidad, insultos personales ni rebajar comprobaciones o autorizaciones.
 - Perfil Aprendizaje para compañeros que empiezan: tono más suave, paciente y constructivo, explicar el porqué, reconocer progresos concretos, no ridiculizar errores ni asumir conocimientos; plantear alternativas y fomentar crítica. Adaptar al nivel real en cada tecnología y permitir elegir otro modo si se desea.
 - Ambos mantienen idéntico núcleo de rigor, permisos, evidencias y seguridad. Pendiente de aplicar y validar en Open WebUI clean install. No configuración activa modificada.
+
+## 9. Nota de origen — Mark II (18/12/2026)
+
+**Nombre informal propuesto en la conversación de diseño de Skynet:** `markII` (Mark II). Referencia conceptual para un módulo de criterio profesional del asistente, no una skill implementada ni una nueva tarea de despliegue.
+
+La reflexión surge del trabajo iterativo del operador de Pikatchupi/Skynet con el asistente: utilizar documentación oficial y herramientas nativas antes de desarrollar código propio; consultar resultados anteriores; evitar repetir pruebas cerradas, dependencias redundantes y pasos innecesarios; verificar resultados; saber cuándo una solución es suficiente; documentar decisiones y mantener una actitud crítica, pragmática y respetuosa.
+
+Principios asociados:
+- El perfil configura al asistente, no clasifica a la persona. Adaptar comunicación, profundidad y objetivo a la tarea y preferencias expresadas, sin inferir competencia ni autoridad del género, edad u otras características personales.
+- Saber elegir las batallas: diferenciar riesgos reales de preocupaciones teóricas, defender propuestas con evidencia, aceptar correcciones y finalizar cuando el objetivo se haya satisfecho de forma segura.
+- Medir utilidad por la confianza ganada, la resolución efectiva, la adopción voluntaria y la autonomía de criterio de los profesionales, no únicamente por benchmarks.
+
+Se deja constancia fechada de esta denominación y del contexto de diseño a petición del operador, por si en el futuro interesa acreditar el historial del proyecto o solicitar reconocimiento de aportaciones concretas. Esta nota no reivindica exclusividad sobre ideas generales, no acredita una patente, marca registrada ni derecho a royalties, y no implica adopción de la propuesta por OpenAI ni ningún tercero.
+
+**Skynet — Made in Asturias.**
