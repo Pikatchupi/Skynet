@@ -11,6 +11,8 @@ Fuente de verdad vigente: [checkpoint de relevo 18/12](research/SKYNET-CHECKPOIN
 
 - **SKY-TTS01 cierre de investigación provisional** (a31f0c0): ver [resultados y aplazamiento](research/SKY-TTS01-20261218.md). Creador y Atlas descartados; Chatterbox es-ES convence en naturalidad pero no identidad vocal. Qwen3-TTS y Chatterbox candidatos de motor, ningún perfil JARVIS castellano peninsular confirmado. No instalar ahora; reabrir al abordar Jarvis, sin repetir descartes.
 
+- **Consolidación 18/12 tarde:** exportaciones nativas Hermes default/research verificadas (integridad y contenido, no restauración); phpIPAM PATCH/GET validado; pulsador Tasmota PBS documentado, red IoT aislada y extensión a servidores grandes propuestas. PBS BCK2TB recuperado de mantenimiento offline y backup manual 250/251/252 finalizado OK 19:53 CET; CT257 no incluido en esa tarea histórica. Restauración aislada, cobertura final y artefactos externos siguen pendientes. Ver [guía maestra actualizada](research/SKYNET-CLEAN-INSTALL-MASTER-20261217.md) (9c2d8a8). No repetir pruebas cerradas.
+
 ---
 
 # 2026-12-13 — K22: REANUDAR AQUÍ
