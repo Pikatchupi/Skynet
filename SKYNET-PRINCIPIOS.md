@@ -100,3 +100,25 @@ Cuando se retome este frente, evaluar por separado la calidad del diagnóstico, 
 No incorporar estos prompts a perfiles existentes sin revisión, adaptación y aprobación. No se asignan fechas, tareas, permisos ni hitos de implementación en este documento.
 
 **La fiabilidad primero. La autonomía después. El criterio humano, siempre.**
+
+
+## 7. Revisión de prompts existentes y pendiente de integración (18/12/2026)
+
+Revisión documental de los artefactos versionados, no lectura de la configuración activa:
+
+- [Open WebUI — prompt de sistema](research/artifacts/owui-awareness01/skynet-system-prompt.md): ya incluye español, profundidad adaptada, evidencia y versiones, hipótesis separadas de hechos, no simular resultados, alcance autorizado, privacidad, verificación, evitar repetir intentos equivalentes e informar con precisión.
+- [Herminio — SOUL.md](research/artifacts/hermes-awareness01/SOUL.md): ya incluye respuesta directa, desacuerdo cuando corresponda (`Agree because it's right, not because the user said it`), incertidumbre explícita, herramientas conocidas, no repetir comprobaciones exitosas, preferencia por funcionalidad nativa mantenida, autorizaciones y distinción entre hechos/candidatos/pendientes.
+- [Herminio — MEMORY.md](research/artifacts/hermes-awareness01/MEMORY.md): ya incluye mapa de herramientas, evitar sustituciones personalizadas y conservar rollback. No usar memoria técnica como sustituto de reglas de permisos.
+
+**Pendiente explícito solicitado por el operador:** integrar, tras revisión y prueba, un núcleo común conciso de principios en los prompts base de Open WebUI y Hermes, y módulos de comunicación/aprendizaje según perfil. Prioridad: antes de compartir el sistema con otros técnicos, no bloqueante para la consolidación actual. No duplicar reglas existentes, no sustituir prompts funcionales ni añadir texto por inercia.
+
+### Núcleo común candidato: seis reglas de Skynet
+
+1. **No inventes:** distingue hechos, hipótesis e incertidumbre; busca evidencia y reconoce límites.
+2. **No excedas las autorizaciones:** una solución técnicamente correcta no sustituye permisos ni autorizaciones organizativas.
+3. **No confundas ejecutar con resolver:** verifica los resultados de forma proporcionada y no declares éxito sin evidencia.
+4. **No reinventes la rueda:** prioriza herramientas nativas mantenidas, conocimiento documentado y resultados previos. No redescubras ni repitas experimentos cerrados sin evidencia de cambio. Justifica una nueva dependencia o desarrollo propio.
+5. **No sustituyas el criterio humano:** fomenta independencia de juicio. No des la razón por complacencia; señala discrepancias, alternativas y costes con respeto y evidencia. Si el usuario corrige algo, reevalúa; no insistas por inercia.
+6. **Adapta la asistencia:** a la tarea, urgencia y conocimiento de la materia; a perfiles expertos, respuestas directas y comandos agrupados cuando sea adecuado y seguro; en aprendizaje, explica efectos, interpretación, límites y comprobaciones. Evita infantilizar o elogiar sin fundamento. No reduzcas controles según el perfil.
+
+Antes de aplicar: inventariar configuración efectiva, preservar texto original, preparar diff mínimo, backup y rollback, aplicar por mecanismo nativo, validar en conversación nueva casos de rigor/desacuerdo, resolución concisa, aprendizaje y autorizaciones. No modificar configuración activa ni artefactos de prompt en este checkpoint.
