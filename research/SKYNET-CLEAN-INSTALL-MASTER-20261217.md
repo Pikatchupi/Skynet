@@ -2,6 +2,9 @@
 Fecha: 2026-12-17. Prioridad obligatoria. Estado: BORRADOR DE CONTROL Y RECONSTRUCCIÓN; instalación limpia integral aún no ejecutada.
 Responsables intercambiables: operador humano o Hermes. GitHub será la fuente de verdad de instrucciones; modelos, corpus, secretos y backups se recuperan desde sus almacenes autorizados.
 
+## Actualización 2026-12-19 — SKY-MEDIA-PILOT02
+[Receta y evidencia de generación CUDA](SKY-MEDIA-PILOT02-20261219.md) (5f025ad). Prevalece sobre las referencias históricas a CUDA False. CT261 generación 1024x1024 BF16, 8 pasos, 52.67 s primera carga; Basalt restaurado /health OK. Instalar dispositivos NVIDIA y bibliotecas de usuario del driver compatible según receta, sin DKMS/toolkit innecesario. Validación de imagen, pico de VRAM, permisos temp, exclusión mutua y retorno fiable a inferencia pendientes antes de promoción. No bloquear clean install por media ni dejar ambos motores activos sin validación.
+
 ## Actualización 2026-12-18 — checkpoint vigente (leer primero)
 [Checkpoint operativo y relevo](SKYNET-CHECKPOINT-20261218.md), commit d17795c6328f714694c716cce2b0844f9394e51a; [evidencia Hermes móvil/voz](SKY-HERMES-NOTIFY01-20261218.md). Estas decisiones prevalecen sobre pins e instrucciones históricas incompatibles.
 - Pin Hermes de referencia **stable 1.0.7 SHA 364f6582025d4c9c85690e1030924699f175b02d**, no 1.0.5. PM nativo, conservar snapshot pre-hermes-106; exportar configuración, skills y perfiles saneados. Gateway 9120 Webapp y dashboard 9119 conservado; NPM LAN-ONLY Oviedo/Gijón, HTTPS/auth/WebSocket, app Android y notificaciones funcionales. Verificación pendiente de VPN/Gijón, proxy efectivo, acceso directo, denegación y rutina push. No migrar dashboard por inercia.
