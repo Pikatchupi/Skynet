@@ -1,3 +1,10 @@
+# 2026-12-19 00:01 CET — REANUDAR AQUÍ: primer piloto de imagen CUDA exitoso
+
+- **SKY-MEDIA-PILOT02 PASS técnico**: CT261 ComfyUI 0.49.0 + Z-Image-Turbo BF16, cuatro dispositivos NVIDIA y cinco bibliotecas driver 620.70.06-1, CUDA validada como comfyui. Generación local 1024×1024, 8 pasos, 52.67 s primera carga, PNG 1.4M. Basalt parado temporalmente y restaurado, /health OK qwen4-base 131072. ComfyUI transitorio detenido; no concurrencia ni promoción; inspección visual, pico GPU y permisos temp pendientes. [Receta y evidencia](research/SKY-MEDIA-PILOT02-20261219.md) (5f025ad). Esta actualización prevalece sobre referencias anteriores a CUDA False. Incluir receta en clean install, no repetir prueba sin necesidad.
+- **SKY-BACKUP01 sigue pendiente:** Hermes informó CT257 no visible y PBS apagado; no ejecutó backup ni encendió PBS. No deducir que CT257 desapareció; verificar inventario PVE, identidad/token y MCP antes de cambiar permisos. ACL de backup delegado persistentes según guía maestra. Retomar consolidación mañana; no nuevas campañas.
+
+---
+
 # 2026-12-18 — REANUDAR AQUÍ: Skynet funcional, Hermes 1.0.7 y voz local
 
 Fuente de verdad vigente: [checkpoint de relevo 18/12](research/SKYNET-CHECKPOINT-20261218.md) (d17795c), [guía maestra clean install actualizada](research/SKYNET-CLEAN-INSTALL-MASTER-20261217.md) (8275753), [NOTIFY01](research/SKY-HERMES-NOTIFY01-20261218.md). Los checkpoints anteriores son históricos si entran en conflicto.
