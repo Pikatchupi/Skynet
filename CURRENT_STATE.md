@@ -1,3 +1,9 @@
+# 2026-12-19 00:30 CET — REANUDAR AQUÍ: propuesta PILOT03 (Wan 2.2 TI2V 5B) lista para revisión
+
+- **SKY-MEDIA-PILOT03 PROPUESTA (no ejecutada):** plan de vídeo local con Wan 2.2 TI2V 5B en ComfyUI CT261 documentado en [propuesta](research/SKY-MEDIA-PILOT03-PROPUESTA-20261219.md). Verificado solo lectura: CT261 running con GPU passthrough intacta, ComfyUI 0.49.0 (= último release) con soporte Wan nativo, 720P/24FPS oficial, ≈18.1 GB de modelos necesarios frente a ≈11 GiB libres en mp0 → **bloqueante de almacenamiento con 4 opciones (A ampliación de cuota recomendada, pool tiene 845 GiB libres)**. RTX 4060 Ti 16GB compatible (docs oficiales: cabe en 8GB con offloading nativo). Sin descargas, sin instalaciones, sin ampliaciones, sin tocar Basalt; se requiere decisión del operador (almacén + ventana GPU) antes de ejecutar. Revisión prevista 2026-12-19.
+
+---
+
 # 2026-12-19 00:01 CET — REANUDAR AQUÍ: primer piloto de imagen CUDA exitoso
 
 - **SKY-MEDIA-PILOT02 PASS técnico**: CT261 ComfyUI 0.49.0 + Z-Image-Turbo BF16, cuatro dispositivos NVIDIA y cinco bibliotecas driver 620.70.06-1, CUDA validada como comfyui. Generación local 1024×1024, 8 pasos, 52.67 s primera carga, PNG 1.4M. Basalt parado temporalmente y restaurado, /health OK qwen4-base 131072. ComfyUI transitorio detenido; no concurrencia ni promoción; inspección visual, pico GPU y permisos temp pendientes. [Receta y evidencia](research/SKY-MEDIA-PILOT02-20261219.md) (5f025ad). Esta actualización prevalece sobre referencias anteriores a CUDA False. Incluir receta en clean install, no repetir prueba sin necesidad.
