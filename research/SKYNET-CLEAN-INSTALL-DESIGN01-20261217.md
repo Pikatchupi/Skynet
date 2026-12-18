@@ -100,3 +100,8 @@ Checkpoint: debate avanzado hasta propuesta de almacenamiento físico y persiste
 
 ### Backlog / cajón desastre — SKY-IPAM02
 Decisión posterior del operador: saneamiento integral de phpIPAM, conciliación de asignaciones, descubrimiento nativo y seguimiento de actividad constituyen una tarea independiente de evolución de Skynet. Se trasladan al backlog, fuera del camino crítico de la clean install y del piloto multimedia. Sustituye la planificación temporal anterior de §13; se mantiene phpIPAM como objetivo de fuente de verdad. Hasta completar SKY-IPAM02, selección de IP con comprobaciones cruzadas y reserva explícita. No activar escaneos ni sanear masivamente ahora.
+
+### Backlog — SKY-BASELINE01
+Operador solicita lista común de paquetes básicos para máquinas Linux, evitando descubrir dependencias en cada intervención. Definir baseline Debian 13 reproducible, versionado e idempotente, distinguir mínimos y opcionales por rol, validar disponibilidad y no instalar servicios innecesarios. Candidatos: iproute2, iputils-ping, iputils-arping, dnsutils, traceroute, curl, wget, jq, ca-certificates, openssh-client, procps, psmisc, lsof, htop, ncdu, tcpdump, rsync, zip, unzip, zstd, python3, git, less, nano, tmux. No instalar ahora ni bloquear piloto.
+### INFRA01-I3/I4 — phpIPAM creación validada
+Desde CT251 ping .163 sin respuesta (3/3 perdidos), vecino INCOMPLETE, arping ausente. POST addresses/ con subnetId 28, IP 192.168.0.163, hostname skynet-ipam-test y descripción INFRA01-I4 TEMPORARY API WRITE TEST devolvió HTTP/JSON 201 success true id 66. GET addresses/192.168.0.163/28/ HTTP/JSON 200 confirma id, IP, subnet y marcador. Token existente permite creación; borrado exacto id 66 pendiente y verificar inventario original. No se asignó IP a dispositivo.
