@@ -7,6 +7,8 @@ Fuente de verdad vigente: [checkpoint de relevo 18/12](research/SKYNET-CHECKPOIN
 - Pirólisis ACL antiguas completada; conservar permisos de construcción hasta clean install, separar y proteger infraestructura de Skynet frente al agente al cerrar, mínimos privilegios efectivos. VM103 lab puro. No asumir seguridad por pools ni smart. CT261 ComfyUI piloto sin CUDA disponible en captura, no promover.
 - Siguiente inmediato: **SKY-TTS01** evaluar voces locales ya existentes estilo Jarvis en castellano (audición previa, CPU, sin montar otro asistente), candidatos y enlaces en checkpoint. Decidir piloto breve o consolidar. Después: artefactos/backups independientes, instalación limpia paralela, permisos definitivos y Skynet-Research aislado. Radar interno semanal preferentemente Jarvis 24/7, Hermes alternativa, todavía no instalado; solo propuestas de actualización con aprobación humana. No actualizaciones automáticas ni nuevas campañas sin necesidad. Clean install integral NO ejecutada ni certificada; no eliminar recursos vivos.
 
+- **SKY-TTS01-A (18/12)**: investigación documental registrada en [preselección y muestras](research/SKY-TTS01-20261218.md) (cc9e43c). Phonon 40M ES Q8 (Guillermo/Nuno/Iker) prioridad de escucha, Piper comunitario Miro alternativa (licencias no comerciales), Kokoro Jarvis LVM referencia de estilo inglés. Ya existe servidor Phonon nativo con OpenAI-compatible y Wyoming; Hermes 1.0.7 documenta base_url. Ninguna audición o ejecución propia ni descarga/instalación; operador decide tras escuchar muestras y licencia. No tocar STT/Basalt ni bloquear clean install por TTS.
+
 ---
 
 # 2026-12-13 — K22: REANUDAR AQUÍ
