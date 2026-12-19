@@ -114,7 +114,7 @@
     "8",
     0
    ],
-   "frame_rate": 24.0
+   "fps": 24.0
   }
  },
  "58": {
@@ -132,8 +132,7 @@
  "56": {
   "class_type": "LoadImage",
   "inputs": {
-   "image": "sky-media-pilot03_input.png",
-   "upload": "image"
+   "image": "sky-media-pilot03_input.png"
   }
  }
 }
