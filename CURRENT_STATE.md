@@ -1,3 +1,9 @@
+# 2026-12-19 09:58 CET — REANUDAR AQUÍ: PILOT03 I2V corto PASS
+
+- **SKY-MEDIA-PILOT03 smoke técnico PASS**: Wan 2.2 TI2V 5B FP16, 480×480×49@24fps configurados, primera carga incluida 73.91 s, MP4 1055932 bytes. Solo prueba corta (no T2V ni I2V largo); host orquestó parada/restauración Basalt, health OK 09:58:43 CET, ComfyUI detenido. [Resultados](research/SKY-MEDIA-PILOT03-SMOKE-20261219.md) (1550df7). Validación visual/metadata y pico VRAM pendientes; 19.3G pico RAM no VRAM. No repetir preparación ni descargas. No certificar concurrencia ni promover.
+
+---
+
 # 2026-12-19 01:05 CET — REANUDAR AQUÍ: PILOT03 runner v2 corregido, BLOQUEO VENTANA GPU (la gestiona el operador)
 
 - **SKY-MEDIA-PILOT03 (aprobado, en preparación final):** propuesta en [research](research/SKY-MEDIA-PILOT03-PROPUESTA-20261219.md) (b64dd72). Hecho: mp0 CT261 ampliado 32G→64G vía MCP resize (task OK, online); 3 modelos oficiales Wan 2.2 descargados con bytes exactos de HF y sha256 (manifiesto /root/skynet-pilot03/manifest-sha256.txt en CT261); workflows API corregidos a schema 0.49.0 (CreateVideo.fps, LoadImage.image, payload /prompt envuelto) + prueba corta I2V 480×480×49@24fps; runner v2 con verificación estricta de éxito (status_str/completed/outputs + fichero en disco) y limpieza por trap. Receta v2: [pilots/sky-media-pilot03/RECETA-PILOT03.md](pilots/sky-media-pilot03/RECETA-PILOT03.md) (§7 changelog). Acceso: SSH root@192.168.0.175 con clave /root/.hermes/secrets/sky-media-pilot01.
