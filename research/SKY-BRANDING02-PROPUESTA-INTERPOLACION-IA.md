@@ -78,3 +78,29 @@ incluida integración nativa en ComfyUI. CPU es viable para este caso (resoluci�
 ~19 pares). Recomendación: **Opción 1** si la ventana GPU y la versión de ComfyUI lo permiten;
 **Opción 2** como ruta CPU autónoma; **Opción 3** como piso garantizado. FILM para los gaps de
 movimiento grande; RIFE donde el movimiento sea moderado. Decidir tras piloto de 3 gaps.
+
+## 8. Estado de verificación (2026-12-19, presupuesto de ejecución agotado)
+
+Verificado (read-only):
+- CT261 accesible con clave dedicada `/root/.hermes/secrets/sky-media-pilot01` (root@192.168.0.175).
+  Servicio `comfyui` **inactive**; CT running (uptime 10h50m), 8 cores, 32 GB RAM (31 libres),
+  disco 21% → recursos sobran para RIFE/FILM en CPU a 352×354.
+- Modelos oficiales confirmados en HF `Comfy-Org/Frame-Interpolation`:
+  `frame_interpolation/film_net_fp16.safetensors`, `rife_v4.26.safetensors` (+ variantes
+  lite/heavy y v4.25). Ruta destino: `ComfyUI/models/frame_interpolation/`.
+- Nota operativa: varios intentos SSH con claves erróneas dispararon fail2ban en CT261
+  (baneo temporal ~10 min, resuelto solo; sin cambios en CT261 ni CT251).
+
+Pendiente (no ejecutado por límite de presupuesto):
+- Verificar versión exacta de ComfyUI en CT261 contra PR #13258 (abril 2026) y grep de los
+  nodos nativos RIFE/FILM en el código fuente; la doc oficial menciona a la vez soporte
+  nativo (PR) y "custom nodes" en la plantilla → confirmar en la máquina.
+- Arranque temporal de ComfyUI en modo CPU (`--cpu`), descarga de `rife_v4.26.safetensors` y
+  prueba FILM (ojo: `film_net_fp16.safetensors` es fp16; torch CPU tiene soporte fp16
+  limitado — posible fallo esperado de FILM en CPU; RIFE v4.26 es la apuesta segura en CPU).
+- Piloto comparativo 3 gaps (f01→f02, f05→f06, f09→f10) RIFE vs FILM vs disolución.
+
+Decisión provisional bajo la regla del operador ("si ninguna mejora claramente el original,
+conservar el GIF actual"): **se conserva el GIF actual** (original, sha256 `257ccb…cf7fd`);
+ninguna alternativa IA ha demostrado aún mejora visual verificada. La ruta de prueba queda
+documentada arriba para ejecutarla en la siguiente ventana.
