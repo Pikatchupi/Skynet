@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · OFFICE01-D smoke multiusuario PASS
+
+CT271 smoke-native.py 20d5f46: offa2026-test uid1000/home offa2026 y offb2026-test uid1001/home offb2026, ambas2770, 4/4 formatos cada una (8), DOCX/XLSX/PPTX reabiertos, PDF LibreOffice+Poppler, PRIVATE_READ_DENIED ambas direcciones; assert no-root/no sudo propio/token ausente. Python3 efectivo /usr/bin/python3 por reset sudo, ofimática funcionó por ruta explícita. [Office §I](clean-install/containers/office/README.md) 945be89. Siguiente PATH nativo sudoers Defaults:root secure_path restringido a invocador root (no permisos sudo nuevos), verificar rutas root no escritura y API python3; después bind LAN .177, auth/DNS, reboot propio y snapshot; no migrar clientes ni tocar Basalt/GPU. Aislamiento básico usuarios de confianza, no certificación hostil ni /tmp global; fixtures sintéticos conservados hasta cierre.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · OFFICE01-C runtime PASS
 
 CT271 OFFICE_IMPORTS_OK/OFFICE_RUNTIME_OK, Open Terminal0.19.2 active/enabled PID11975 bind loopback127.0.0.1:8000, token omitido env0600/401 sin o incorrecto, OpenAPI autenticado OK, rutas /execute y status, CT260/271 running. Gates pins/snapshot/SSH se alcanzaron según script set -Eeuo pipefail, no salida individual aportada. [Office §H](clean-install/containers/office/README.md) 13e92ee. Open Terminal API no SSH ni acceso admin general; pct enter Proxmox sigue disponible. Tag nativo v0.19.2 usa X-User-Id para selección cuenta y sudo -u env por petición; PATH systemd podría resetearse, comprobar. Siguiente smoke dos usuarios sintéticos via API, ofimática mínima y separación básica, no garantía aislamiento hostil. No publicar LAN, migrar clientes ni tocar Basalt/GPU.
