@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · QMD CPU recuperación local PASS
+
+Smoke aislado CT270 smoke-27u7b3: lex "coreadm" y vsearch "location of application crash dumps" recuperan mismo documento sintético Solaris #495f11, este último ejecuta expansión automática vec/hyde y consultas vectoriales CPU. Índice definitivo 220KB, cero docs/vectores, sin colecciones. [Knowledge §AC](clean-install/containers/knowledge/README.md) (43a613a). Sin pruebas de rendimiento; falta salida numérica embed/status temporal, rerank y MCP. Siguiente MCP HTTP loopback en índice temporal, validar herramientas nativas, luego endpoint autenticado DNS/TLS, NAS y primera ingesta. No cambiar servicios existentes.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · QMD instalado, modelos locales e índice vacío PASS
 
 CT270 QMD2.9.0 K22-A (store.js SHA3601654d...), node-llama-cpp3.22.3, Node24.24.0, build-essential necesario para better-sqlite3. Modelos Gemma300M Q8_0, Qwen3-reranker0.6B Q8_0, expansión QMD1.7B Q4_K_M hashes PASS y resolución nativa 3/3 por ruta absoluta como usuario skynet-qmd. QMD_FORCE_CPU=1 y EMBED_PARALLELISM=2, 8 CPU disponibles, sin QMD_LLAMA_GPU. Índice nuevo persistente 4KB, 0 docs/vectores, no colecciones, tres modelos efectivos confirmados. [Knowledge §Y–AB](clean-install/containers/knowledge/README.md) (668529d). Siguiente smoke aislado CPU de indexación/lex/vec, después MCP local y auth/DNS; no listener externo ni nuevos benchmarks, no copiar índice antiguo ni detener Basalt. R05 exacto conservado, pendiente primera ingesta real y fase2 autenticada.
