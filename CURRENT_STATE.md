@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · engines-ready snapshot PASS; NAS inventario inicial
+
+CT270 engines-ready 19:26:39 CET ambos ZFS volúmenes confirmados, previos clean-base/mineru-r05 presentes. NAS prxovi1 ZPOOL_OVI_MECH0 ONLINE, dataset AVAIL4.41T, raíz sharesmb on/sharenfs off, Samba activo, NFS inactive sin exports; CT112 SFTPGo unprivileged activo uid999/gid991 sin mp PVE listado. [Knowledge §AH](clean-install/containers/knowledge/README.md) 02dfa4d. Siguiente dataset ZPOOL_OVI_MECH0/skynet-library aislado en /srv/skynet-library, sharesmb/sharenfs off hasta configurar permisos; comprobar usershares ZFS, NFS package/IP origen, SFTPGo mount/idmap; reutilizar servicios sin modificar comparticiones antiguas. NAS aún sin cambios confirmados.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · QMD definitivo LAN PASS; NAS siguiente
 
 CT270 servicio persistente skynet-qmd-mcp active/enabled, bind 192.168.0.176:8181, PID2326; transición desde loopback limpia. CT251/257 resuelven skynet-knowledge.pika.com.es a .176 e initialize direct HTTP MCP 2/2 devuelve qmd2.9.0 protocol2025-03-26. Índice definitivo 0 documentos/vectores. Unidad versionada 5409e5d, [Knowledge §AG](clean-install/containers/knowledge/README.md) 3bed740. No cambios config de clientes ni publicación NPM, no GPU. QMD técnico operativo; falta ingesta real, get/citas y validación conjunta, backup/restore. Próximo snapshot CT270 pre-NAS, inventario NAS Oviedo prxovi1 ZPOOL_OVI_MECH0 y actuales NFS/SMB/SFTPGo (CT112), permisos y montaje, implementar Entrada/Biblioteca y procedimiento manual. No reinstalar servicios existentes.
