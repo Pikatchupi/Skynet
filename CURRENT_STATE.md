@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · QMD definitivo LAN PASS; NAS siguiente
+
+CT270 servicio persistente skynet-qmd-mcp active/enabled, bind 192.168.0.176:8181, PID2326; transición desde loopback limpia. CT251/257 resuelven skynet-knowledge.pika.com.es a .176 e initialize direct HTTP MCP 2/2 devuelve qmd2.9.0 protocol2025-03-26. Índice definitivo 0 documentos/vectores. Unidad versionada 5409e5d, [Knowledge §AG](clean-install/containers/knowledge/README.md) 3bed740. No cambios config de clientes ni publicación NPM, no GPU. QMD técnico operativo; falta ingesta real, get/citas y validación conjunta, backup/restore. Próximo snapshot CT270 pre-NAS, inventario NAS Oviedo prxovi1 ZPOOL_OVI_MECH0 y actuales NFS/SMB/SFTPGo (CT112), permisos y montaje, implementar Entrada/Biblioteca y procedimiento manual. No reinstalar servicios existentes.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · Resolución de contingencia /etc/hosts ratificada
 
 Operador ratifica IP definitivas estables y bloque SKYNET INTERNAL HOSTS gestionado en /etc/hosts de LXC Skynet, copia maestra Git e inventario phpIPAM/DNS coherentes. Aplicar al finalizar direccionamiento/construcción paralela, no anticipar aliases a CT antiguos. FQDN en aplicaciones, /etc/hosts puede prevalecer sobre DNS; cambios/rollback coordinados, preservar bloques PVE. [Arquitectura](clean-install/ARCHITECTURE.md) 4447cff. Sin cambios ejecutados. Siguiente continúa unidad QMD LAN y prueba consumidores, después NAS/ingesta.
