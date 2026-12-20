@@ -87,6 +87,7 @@ curl -fLSs --retry 3 "$URL/$UV.sha256" -o "$UV.sha256"
 awk -v f="$UV" 'NR==1 {print $1 "  " f}' "$UV.sha256" | sha256sum -c -
 tar -xzf "$UV"
 install -m 0755 uv-x86_64-unknown-linux-gnu/uv /usr/local/bin/uv
+export PATH="/usr/local/bin:$PATH"
 [[ "$(uv --version | awk '{print $2}')" == "0.13.15" ]]
 cd /opt/skynet-inference/releases/basalt-v0.8.0-ada.1-linux-x64
 uv sync --locked --no-dev --python /usr/bin/python3.13
