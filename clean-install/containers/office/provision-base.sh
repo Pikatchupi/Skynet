@@ -31,7 +31,6 @@ echo "===== BASE Y APT OFIMATICO ====="
 pct exec "$CT" -- bash -s <<'SH'
 set -Eeuo pipefail
 [[ "$(hostname -s)" == skynet-office ]]
-ip -4 addr show eth0 | grep -F '192.168.0.177/24'
 export DEBIAN_FRONTEND=noninteractive
 
 for unit in ssh.service ssh.socket; do
@@ -41,12 +40,14 @@ for unit in ssh.service ssh.socket; do
 done
 
 for i in {1..30}; do
-    if ip route show default | grep -q '^default' &&
+    if ip -4 addr show eth0 | grep -Fq '192.168.0.177/24' &&
+       ip route show default | grep -q '^default' &&
        getent ahostsv4 deb.debian.org >/dev/null; then
         break
     fi
     sleep 2
 done
+ip -4 addr show eth0 | grep -F '192.168.0.177/24'
 getent ahostsv4 deb.debian.org >/dev/null
 
 apt-get update
