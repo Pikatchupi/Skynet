@@ -37,7 +37,7 @@ pct pull 250 "$P" "$T/qwen4exp-40x256.prof"
 )
 pct exec 250 -- stat -c '%s %a %U:%G %n' /mnt/modelos/basalt/native-jesdga/Qwen4-35B-A3B-NVFP4.basalt
 pct exec 250 -- findmnt -T /mnt/modelos/basalt/native-jesdga/Qwen4-35B-A3B-NVFP4.basalt -o SOURCE,TARGET,FSTYPE,OPTIONS
-pct exec 250 -- bash -c 'dpkg-query -W -f="${Package} ${Version}\\n" "libcuda1" "libnvidia*" "libcublas*" "cuda-cudart*" 2>/dev/null | awk "NF>1" || true'
+pct exec 250 -- dpkg-query -W -f='${Package} ${Version}\n' 'libcuda1' 'libnvidia*' 'libcublas*' 'cuda-cudart*' 2>/dev/null | awk 'NF>1' || true
 
 echo "===== CREAR CT272 SIN GPU NI MONTAR PESOS ====="
 pct create "$CT" local:vztmpl/debian-13-standard_13.6-1_amd64.tar.zst \
