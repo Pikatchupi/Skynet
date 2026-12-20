@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · CT270 MinerU smoke pendiente
+
+Snapshot clean-base verificado rootfs+mp0; entorno MinerU 4.4.6/DocVortex candidato 0.8.13 con única diferencia del lock R05, hashes pesos ONNX/GGUF verificados. NVIDIA userspace host-compatible 620.70.06-1, Vulkan añadido tras primera prueba con fallback CPU explícito. Segundo smoke 58 páginas volvió a agotar 600s (RC124), Basalt restaurado y loaded=true en ambas ventanas. No hay conversión candidata aceptada y no se conoce causa del segundo timeout; QMD aún no instalado, pesos/lock/patch identificados. [Evidencia §O–T](clean-install/containers/knowledge/README.md) (34d4165). Siguiente paso: comparar logs del mismo PDF C04G/CT255 y CT270 y librerías GPU efectivas en solo lectura, no repetir smoke a ciegas; priorizar baseline R05 si candidato no aporta resultado fiable. Sin cambio ni parada adicional de servicios antiguos.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · CT270 BASE OK
 
 Primer CT nuevo creado por operador: skynet-knowledge, 192.168.0.176, DNS interno confirmado, 8 vCPU/32GiB, SATA03 rootfs64G + FIKWOT/rag datos100G, sin swap/GPU. Carrera de inicio red resuelta esperando, sin cambio. Debian/pack Vim-Poppler instalado y runtimes Node 24.24.0/npm11.21.3/uv0.13.15/Python3.12.16 confirmados; PATH no interactivo corregido, reanudación PASS. [Receta/evidencia §M–N](clean-install/containers/knowledge/README.md) (8aae2ad). Solo listener MTA loopback, SSH pendiente identidad autorizada. Siguiente: snapshot clean-base y recuperación de lock R05 y artefactos QMD reales antes de instalar motores. No tocar CT antiguos. Incidencia MikroTik de sede 1 reportada resuelta, revisión WAN/autenticación pendiente separada. No declarar Knowledge funcional hasta integración/pruebas/restore.
