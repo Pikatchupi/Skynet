@@ -1,5 +1,5 @@
 # skynet-inference — CI-02
-Origen CT250. Selección cerrada; receta reconstruida, no probada en LXC nuevo. Estado: bloqueada para despliegue por CI-01, datos/ID/IP/storage/GPU definitivos y autorización. No reinstalar el antiguo.
+Origen CT250. Selección cerrada; receta reconstruida, no probada en LXC nuevo. Estado: operador solicita construcción CPU-only 20/12 tras Office; preflight/reserva y ejecución pendientes, sin autorización de ventana GPU. No reinstalar el antiguo.
 Fuente canónica de comandos, configuración JSON, unidad systemd y benchmarks: [ADA02](../../../research/SKY-BASALT-ADA02-CLEAN-INSTALL-20261217.md). Referencia anterior [INSTALL01-D](../../../research/HERMES-INSTALL01D-TARGET-ARCH-20261217.md) solo para artefactos/rollback; no compilar motor antiguo.
 
 ## Manifest operativo
@@ -18,3 +18,6 @@ Fuente canónica de comandos, configuración JSON, unidad systemd y benchmarks: 
 5. En aceptación posterior: prueba arranque/recuperación y backup restore aislado, tolerancia a reinicios, consumidores Hermes/Chat, estabilidad representativa; luego autorización de promoción. Cambiar endpoint solo en corte explícito; preservar CT250 y unidad anterior. No habilitar ambos motores al boot. No hacer campaña E/F/G otra vez.
 
 Evidencia ADA02 ya cerrada: 161.6 t/s individual con prompt de prueba, 371.61 t/s agregados en 8 peticiones cortas, E2 12/12, F1 13/13, G1 4/4; no prueba de ocho contextos largos simultáneos ni garantía calidad técnica. No extrapolar.
+
+## INFERENCE01-A — Construcción nocturna sin GPU (20/12)
+Operador confirma MinerU nocturno aún NO lanzado; solicita avanzar inference antes de lanzarlo y dormir. No parar Basalt antiguo, no cargar nuevo modelo ni hacer doctor GPU. Candidatos CT272/.178 skynet-inference.pika.com.es, 12 cores/96GiB límite (no reserva inmediata, no autorizar carga concurrente; actual 75GiB available previo Office), swap0, rootfs32GiB tank-sata01, unprivileged/nesting1/ onboot0, SKYNET-LAB. Operador debe confirmar IPAM/DHCP y DNS interno. [provision-base.sh](provision-base.sh) 6b09935 (bash -n PASS) verifica host/CTID/DNS y artefactos históricos en CT250 solo lectura, recupera tar/profile con hashes, inventaría modelo/mount/paquetes GPU sin ejecutar motor, construye Debian13/Python3.13.5 y uv0.13.15 desde checksum, sync locked e imports; sin GPU ni bind de pesos ni unidad arrancada. No asumir release tar/profile siguen en ruta hasta evidencia; si fallo, no recrear CT ni descargar modelo. Siguiente identificar host path real Lexar y bind RO limitado, dependencias GPU userspace fijadas y unidad/config deshabilitada; ninguna prueba GPU esta noche sin autorización explícita. MinerU luego por operador. Sin ejecución todavía.
