@@ -120,6 +120,8 @@ def plan_rows(path, cat):
                 raise ValueError(f"Not a PDF source: {source}")
             if groups.setdefault(h, dest) != dest or destinations.setdefault(dest, h) != h:
                 raise ValueError(f"Conflicting mapping for {source}")
+            if h in cat and cat[h].get("status") == "excluded_by_operator":
+                raise ValueError(f"Explicitly excluded: {source}")
             if h in cat and cat[h]["destination"] != dest:
                 raise ValueError(f"Catalog destination mismatch for {h}; review separately")
             stage = confined(DATA / "staging", h + "/" + dst.name)
@@ -191,13 +193,44 @@ def apply(rows, cat):
         print(f"ARCHIVED {r['source']} -> {r['destination']}", flush=True)
 
 
+def exclude(h, reason, cat):
+    if not HEX.fullmatch(h) or h not in cat or not reason.strip():
+        raise ValueError("Exclude requires known SHA256 and explicit reason")
+    e = cat[h]
+    dest = confined(LIB / "Biblioteca", e["destination"])
+    stage = confined(DATA / "staging", h + "/" + dest.name)
+    if Path(e["staging"]) != stage:
+        raise ValueError("Unexpected staging path")
+    conversions = DATA.parent / "conversions"
+    conversions.mkdir(exist_ok=True)
+    with (conversions / ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if (conversions / h / "receipt.json").exists() or e["status"] not in ("archived_pending_conversion", "excluded_by_operator"):
+            raise ValueError("Do not remove an accepted/converted source using this command")
+        for p in (dest, stage):
+            if p.exists():
+                if digest(p) != h:
+                    raise ValueError(f"Hash mismatch: {p}")
+            elif e["status"] != "excluded_by_operator":
+                raise ValueError(f"Expected source missing: {p}")
+        e.update({"status": "excluded_by_operator", "exclude_reason": reason, "updated": datetime.now(timezone.utc).isoformat()})
+        save_catalog(cat)
+        for p in (dest, stage):
+            if p.exists():
+                if digest(p) != h:
+                    raise ValueError(f"Hash changed: {p}")
+                p.unlink()
+        print(f"EXCLUDED {h} {e['destination']}; logs retained", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["scan", "plan", "apply"])
+    parser.add_argument("action", choices=["scan", "plan", "apply", "exclude"])
     parser.add_argument("manifest", nargs="?")
+    parser.add_argument("--reason", default="")
     args = parser.parse_args()
     if (args.action == "scan") != (args.manifest is None):
-        parser.error("plan/apply require a TSV manifest; scan takes none")
+        parser.error("plan/apply require TSV; exclude requires SHA; scan takes none")
     os.umask(0o027)
     check_mount()
     DATA.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -206,6 +239,9 @@ def main():
         cat = load_catalog()
         if args.action == "scan":
             scan(cat)
+            return
+        if args.action == "exclude":
+            exclude(args.manifest, args.reason, cat)
             return
         rows = plan_rows(args.manifest, cat)
         for r, src, dst, stage in rows:
