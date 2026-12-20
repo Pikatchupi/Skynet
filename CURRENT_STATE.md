@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · Piloto R05 bloqueado por SIGABRT al cierre; Basalt recuperado
+
+Primer PDF 6p E54759: WebGPU OCR/layout y VLM GPU efectivos, inferencia 17.095s, «Parsed 1 input(s).» seguido de double free or corruption (!prev) SIGABRT. No timeout, no receipt, lote detenido. Basalt restored loaded:true y nvidia-smi confirma. [Knowledge §AQ](clean-install/containers/knowledge/README.md) (91412ec). R05 exige RC0+ZIP íntegro, no publicar. Consultados documentos R05/AUDIT01/G2D, sin firma exacta encontrada; falta buscar histórico completo Git/logs CT255 y verificar ZIP en solo lectura. No repetir ni modificar entorno aún.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · Admisión NAS completa PASS; piloto R05 preparado
 
 Intake apply CT270 47 fuentes → 46 originales únicos NAS, 46 staging local; comprobación independiente SHA de ambos y ausencia fuentes aprobadas PASS. Catálogo 46; biblioteca 204M y staging 117M du, diferencia de almacenamiento no de bytes. Piloto acordado 4 PDF/158p (Solaris intro/troubleshooting, OSB release notes/installation), 42 restantes 46.643p. convert.py 172a075, gpu-batch.sh 90b3761 preparados y sintaxis local OK; pend. ejecución real GPU y restauración Basalt, luego auditoría, fase2, K32 y QMD. [Knowledge §AP](clean-install/containers/knowledge/README.md). No conversión masiva autorizada aún; sin cambio QMD.
