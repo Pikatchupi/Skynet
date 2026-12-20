@@ -6,7 +6,8 @@ Punto de entrada operativo único para la reconstrucción. El histórico permane
 - [Preflight](PREFLIGHT.md): inventario de solo lectura y decisiones pendientes.
 - [Knowledge](containers/knowledge/README.md): primera construcción solicitada por operador 20/12; preflight y aprovisionamiento pendiente, sin intervención GPU. Token y DNS obligatorios desde principio.
 - [Inferencia](containers/inference/README.md): receta ADA02, construcción posterior; la fase 2 Knowledge requiere ruta Basalt autenticada.
-- Fichas futuras: containers/agent/, containers/media/, containers/office/, containers/chat/. Cada una tendrá README único, manifest/versiones, archivos de configuración saneados y pruebas cuando sean necesarios; reutilizar artefactos históricos por enlace.
+- [Office](containers/office/README.md): baseline OW05 recuperada; construcción paralela siguiente, preflight vivo pendiente, sin GPU ni cambios CT260.
+- Fichas futuras: containers/agent/, containers/media/, containers/chat/. Cada una tendrá README único, manifest/versiones, archivos de configuración saneados y pruebas cuando sean necesarios; reutilizar artefactos históricos por enlace.
 - Posteriormente: runbooks/ para modos GPU, red, backup/restore, promoción y rollback; evidence/ solo resultados saneados, fechados y vinculados a configuración/commit. No crear directorios vacíos ni scripts sin necesidad.
 
 ## Control de trabajo
