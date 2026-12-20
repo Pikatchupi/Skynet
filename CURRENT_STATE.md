@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · MinerU R05 congelado, QMD siguiente
+
+CT270 v3 WebGPU efectivo, 58 páginas/105.419s RC0 y recuperación Basalt PASS; comparación candidato 0.8.13 vs baseline 0.8.9 ambos 58p/roundtrip PASS, cambios Markdown (WebP, código, potencial encabezado falso # coreadm). Operador opta restaurar DocVortex0.8.9, lock 115 dependencias SHA exacto y freeze sin diferencias, pip check PASS; GPU/EGL y pesos preservados. Primera ingesta real verificará reconstrucción .9 en CT270, no otra interrupción de Basalt por ahora. [Knowledge §W–X](clean-install/containers/knowledge/README.md) (a9b4de3). Siguiente QMD: capturar configuración K31 efectiva CPU P2 y lock, instalar aislado, parche K22-A, reconstruir índice/vectores, DNS/auth efectiva; no tocar producción ni importar índice.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · CT270 conversión GPU PASS
 
 Recuperado K24-G1/G2D: faltaban libegl-nvidia0/libegl1/nvidia-egl-icd, registro EGL y vars MINERU_MODEL_ONNX_DEVICE/VK_DRIVER_FILES. Vulkan discreta RTX4060Ti PASS, tercer smoke RC0 58p/105.419s, ZIP íntegro SHA256 1bf7b122ad21e24e4560c34d81ec489d8599bc5bff4cf8d41355458ed9962a5f, Basalt restored loaded=true. [Knowledge §T–V](clean-install/containers/knowledge/README.md) (67f6004); R05 addenda 674612c; revisión K24/K31/QMD y riesgos históricos 59b4f78. Pendiente verificar proveedores efectivos y comparar ZIP candidato DocVortex0.8.13 con referencia C04G auditada, sin otro uso GPU; luego QMD nativo con K22-A y config K31 P2 verificada, autenticación DNS real. No promover aún ni tocar índices/servicios existentes.
