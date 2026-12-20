@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · Resolución de contingencia /etc/hosts ratificada
+
+Operador ratifica IP definitivas estables y bloque SKYNET INTERNAL HOSTS gestionado en /etc/hosts de LXC Skynet, copia maestra Git e inventario phpIPAM/DNS coherentes. Aplicar al finalizar direccionamiento/construcción paralela, no anticipar aliases a CT antiguos. FQDN en aplicaciones, /etc/hosts puede prevalecer sobre DNS; cambios/rollback coordinados, preservar bloques PVE. [Arquitectura](clean-install/ARCHITECTURE.md) 4447cff. Sin cambios ejecutados. Siguiente continúa unidad QMD LAN y prueba consumidores, después NAS/ingesta.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · Regla red ratificada: DNS directo + tokens nativos
 
 Operador ratifica comunicaciones internas directas por DNS, autenticación nativa cuando exista; NPM reservado a interfaces de usuario (Hermes Gateway, Open WebUI), acceso exterior sin VPN objetivo separado, ninguna apertura autorizada ahora. QMD2.9.0 corpus público, sin token/ACL IP nativos identificados: LAN directo http://skynet-knowledge.pika.com.es:8181/mcp, bind IPv4 CT270 192.168.0.176, sin NPM ni NAT WAN. Firewall si se requiere limitar orígenes, revisar antes de datos sensibles. [Arquitectura](clean-install/ARCHITECTURE.md) e3a1f24 y [Knowledge §AF](clean-install/containers/knowledge/README.md) 351a62c sustituyen plan de proxy QMD anterior. Próximo unidad definitiva y prueba de conectividad CT251/257 por DNS sin migrar clientes; luego NAS/ingesta. Sin mutaciones realizadas por esta decisión.
