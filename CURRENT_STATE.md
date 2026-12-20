@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · CT270 BASE OK
+
+Primer CT nuevo creado por operador: skynet-knowledge, 192.168.0.176, DNS interno confirmado, 8 vCPU/32GiB, SATA03 rootfs64G + FIKWOT/rag datos100G, sin swap/GPU. Carrera de inicio red resuelta esperando, sin cambio. Debian/pack Vim-Poppler instalado y runtimes Node 24.24.0/npm11.21.3/uv0.13.15/Python3.12.16 confirmados; PATH no interactivo corregido, reanudación PASS. [Receta/evidencia §M–N](clean-install/containers/knowledge/README.md) (8aae2ad). Solo listener MTA loopback, SSH pendiente identidad autorizada. Siguiente: snapshot clean-base y recuperación de lock R05 y artefactos QMD reales antes de instalar motores. No tocar CT antiguos. Incidencia MikroTik de sede 1 reportada resuelta, revisión WAN/autenticación pendiente separada. No declarar Knowledge funcional hasta integración/pruebas/restore.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · selección RAG cerrada, Research diferido
 
 Operador ratifica reproducir modelos nativos de QMD (Gemma300M Q8_0, Qwen3-Reranker 0.6B Q8_0, QMD Query Expansion 1.7B Q4_K_M; confirmar selección efectiva/hashes), sin campaña comparativa nueva. EmbeddingGemma 2 y otras optimizaciones no críticas quedan para SKYNET-RESEARCH tras finalizar clean install. Mantener lex-first, sin TEI, sin cambios de índice actual; comprobar funcionalidad y recuperación según receta, no repetir K31. [Receta Knowledge §J](clean-install/containers/knowledge/README.md) (ff208c6). Preflight físico ya aportado por operador y documentado en §H; validar ID/IP/reservas/DNS y aprovisionamiento nuevo antes de mutar. DocVortex evaluación acotada con snapshot según §I permanece separada. No instalación ni cambio de modelos realizado.
