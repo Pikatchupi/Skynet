@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · QMD MCP loopback PASS
+
+CT270 MCP native protocol 2025-03-26 server2.9.0, initialize/notifications/tools/list PASS (query/get/multi_get/status/metadata). Cliente stdlib HTTP tras ERR_MODULE_NOT_FOUND SDK Node (no instalado). Query tipada lex+vec, rerank:true, dos controles recuperados con Solaris top1 score1, 2.894s. [Knowledge §AD–AE](clean-install/containers/knowledge/README.md) (a13feaa). Sin GPU ni intervención servicios antiguos. get schema confirmado, no ejecución get; no benchmark ni producción certificada. Siguiente unidad persistente inicialmente loopback y preflight DNS/NPM/nft, publicar HTTPS solo tras autenticación y bloqueo bypass. NAS e ingesta manual después.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · QMD CPU recuperación local PASS
 
 Smoke aislado CT270 smoke-27u7b3: lex "coreadm" y vsearch "location of application crash dumps" recuperan mismo documento sintético Solaris #495f11, este último ejecuta expansión automática vec/hyde y consultas vectoriales CPU. Índice definitivo 220KB, cero docs/vectores, sin colecciones. [Knowledge §AC](clean-install/containers/knowledge/README.md) (43a613a). Sin pruebas de rendimiento; falta salida numérica embed/status temporal, rerank y MCP. Siguiente MCP HTTP loopback en índice temporal, validar herramientas nativas, luego endpoint autenticado DNS/TLS, NAS y primera ingesta. No cambiar servicios existentes.
