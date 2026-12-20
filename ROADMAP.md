@@ -1,3 +1,8 @@
+## 2026-12-20 — Research diferido: Garmin Fēnix 8 → asistente móvil → Hermes/Jarvis
+Operador comprueba en Nothing Phone (2), Android, selector Default digital assistant app: None, DuckDuckGo, Firefox, Google; Hermes Mobile no aparece en la versión instalada. No puede seleccionarse nativamente como asistente por defecto en ese dispositivo hoy. Garmin Phone Assistant usa micrófono/altavoz Bluetooth y asistente del smartphone, soporte oficial limitado a asistentes indicados por fabricante (https://support.garmin.com/sv-SE/?faq=B0n9YwrwMg4j7yEgevIWgA&productID=873008&tab=). Voz propia de Hermes Mobile no implica registro Android como asistente ni audio Bluetooth garantizado. Futuro SKYNET-RESEARCH/Jarvis tras clean install: verificar soporte upstream Android assistant role, integración nativa/atajos si existen y retorno audio vía reloj; no programar puente, no usar credenciales en automatizaciones de terceros ni modificar instalación actual para esta prueba. Sin cambios en móvil ni reloj.
+
+---
+
 ## 2026-12-20 — CI-02 Knowledge primero
 Por decisión del operador, [skynet-knowledge](clean-install/containers/knowledge/README.md) se construye antes de inference. Separar instalación de integración GPU/LLM; no autorizar parada actual ni promover índice. DNS/tokens, mínimos servicios, sin recrear descartes. CI-01 preflight específico y aprovisionamiento primero.
 
