@@ -38,6 +38,9 @@ def select(names):
         if len(found) != 1:
             raise ValueError(f"Unknown or ambiguous name: {name}")
         h, e = found[0]
+        if e.get("status") == "excluded_by_operator":
+            print(f"SKIP excluded {name}", flush=True)
+            continue
         dest = OUT / h
         receipt = dest / "receipt.json"
         if receipt.exists():
