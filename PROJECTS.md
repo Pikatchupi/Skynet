@@ -1,3 +1,8 @@
+## 2026-12-20 — Clean install: primer LXC Knowledge
+Operador solicita comenzar por Knowledge. [Receta](clean-install/containers/knowledge/README.md) documentada, preflight pendiente. No cambios de infraestructura ni de otros proyectos.
+
+---
+
 ## 2026-12-20 — Skynet: CLEAN INSTALL en diseño
 Prioridad Skynet: consolidación y construcción reproducible, no experimentación general. [Entrada operativa](clean-install/README.md) y CURRENT_STATE/ROADMAP vigentes. MARK I estable v2.3.0; MARK III fase futura; Jarvis y TTS diferidos. Primera acción inventario CI-01, sin cambios. No modifica estado de otros proyectos.
 

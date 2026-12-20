@@ -4,13 +4,14 @@ Punto de entrada operativo único para la reconstrucción. El histórico permane
 
 - [Arquitectura y decisiones](ARCHITECTURE.md): seis LXC, dependencias, límites y gates.
 - [Preflight](PREFLIGHT.md): inventario de solo lectura y decisiones pendientes.
-- [Inferencia](containers/inference/README.md): primera receta, adaptada de ADA02; aún no ejecutable sin parámetros de entorno y autorización.
-- Fichas futuras, en orden de construcción: containers/knowledge/, containers/agent/, containers/media/, containers/office/, containers/chat/. Cada una tendrá README único, manifest/versiones, archivos de configuración saneados y pruebas cuando sean necesarios; reutilizar artefactos históricos por enlace.
+- [Knowledge](containers/knowledge/README.md): primera construcción solicitada por operador 20/12; preflight y aprovisionamiento pendiente, sin intervención GPU. Token y DNS obligatorios desde principio.
+- [Inferencia](containers/inference/README.md): receta ADA02, construcción posterior; la fase 2 Knowledge requiere ruta Basalt autenticada.
+- Fichas futuras: containers/agent/, containers/media/, containers/office/, containers/chat/. Cada una tendrá README único, manifest/versiones, archivos de configuración saneados y pruebas cuando sean necesarios; reutilizar artefactos históricos por enlace.
 - Posteriormente: runbooks/ para modos GPU, red, backup/restore, promoción y rollback; evidence/ solo resultados saneados, fechados y vinculados a configuración/commit. No crear directorios vacíos ni scripts sin necesidad.
 
 ## Control de trabajo
 1. Operador + ChatGPT dirigen arquitectura, ratifican decisiones y consolidan documentación; Herminio ejecuta trabajos concretos supervisados, no la reconstrucción genérica.
-2. Puertas: CI-00 diseño; CI-01 preflight de capacidad, recursos, acceso y recuperación; CI-02 inferencia aislada; CI-03 servicios dependientes; CI-04 integración/seguridad/restore; CI-05 promoción; CI-06 retirada separadamente autorizada.
+2. Puertas: CI-00 diseño; CI-01 preflight de capacidad, recursos, acceso y recuperación; CI-02 knowledge primero (instalación aislada, fase 2 bloqueada hasta inferencia autenticada); CI-03 inferencia y resto de servicios; CI-04 integración/seguridad/restore; CI-05 promoción; CI-06 retirada separadamente autorizada.
 3. Estados por ficha: documentada / receta revisada / construida / smoke / aceptación / promovida. Nunca confundirlos.
 4. LXC nativo Proxmox, sin Docker, versiones reproducibles. Ningún cambio sobre sistema actual, ni parada GPU, ni destrucción sin autorización específica.
 5. Cada hito registra resultado, commit, riesgos, siguiente acción y modifica CURRENT_STATE, ROADMAP y PROJECTS cuando corresponda. Nunca publicar credenciales, cookies, datos corporativos o volcados de sesiones. Secretos/artefactos privados se custodian fuera de Git.

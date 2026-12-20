@@ -1,3 +1,9 @@
+# 2026-12-20 — REANUDAR AQUÍ: CLEAN INSTALL · Knowledge primero
+
+Operador ratifica integración seis LXC y solicita empezar por nuevo documental, arquitectura y selección histórica conservadas. [Receta Knowledge](clean-install/containers/knowledge/README.md) revisada y guardada; MinerU Advanced R05 + QMD K22-A, sin motores descartados, DNS y tokens reales desde comienzo. Próximo: preflight acotado y reservar ID/IP/storage/template reales; crear LXC nuevo e instalar runtimes, sin publicar QMD hasta auth verificada. Sin cambios de infraestructura ni GPU. Fase 2 MinerU bloqueada hasta acceso Basalt autenticado, no api_key ficticia. Índice QMD aislado; no tocar k18 ni TEI actual. Inferencia se construye después según nuevo orden.
+
+---
+
 # 2026-12-20 — REANUDAR AQUÍ: CLEAN INSTALL · CI-00
 
 - Fuente de verdad de construcción: [clean-install/README.md](clean-install/README.md). Baseline a6bb847 (523 archivos/207 Markdown), selección experimental general cerrada; histórico preservado. Diseño conjunto operador/ChatGPT; delegación acotada a Herminio, no instalar genéricamente. No infraestructura modificada.

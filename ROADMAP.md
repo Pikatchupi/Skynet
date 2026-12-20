@@ -1,3 +1,8 @@
+## 2026-12-20 — CI-02 Knowledge primero
+Por decisión del operador, [skynet-knowledge](clean-install/containers/knowledge/README.md) se construye antes de inference. Separar instalación de integración GPU/LLM; no autorizar parada actual ni promover índice. DNS/tokens, mínimos servicios, sin recrear descartes. CI-01 preflight específico y aprovisionamiento primero.
+
+---
+
 ## 2026-12-20 — SKYNET CLEAN INSTALL (prioridad vigente)
 CI-00: entrada [clean-install/README.md](clean-install/README.md). Consolidación histórica sin reabrir selección general; CI-01 inventario y gates, CI-02 inferencia, CI-03 resto, CI-04 integración/recuperación, CI-05 promoción, CI-06 retirada autorizada. Mantener actual operativo; ninguna autorización de mutaciones. Backlogs anteriores no son instrucciones de construcción. Ver CURRENT_STATE.
 
