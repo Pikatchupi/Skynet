@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · selección RAG cerrada, Research diferido
+
+Operador ratifica reproducir modelos nativos de QMD (Gemma300M Q8_0, Qwen3-Reranker 0.6B Q8_0, QMD Query Expansion 1.7B Q4_K_M; confirmar selección efectiva/hashes), sin campaña comparativa nueva. EmbeddingGemma 2 y otras optimizaciones no críticas quedan para SKYNET-RESEARCH tras finalizar clean install. Mantener lex-first, sin TEI, sin cambios de índice actual; comprobar funcionalidad y recuperación según receta, no repetir K31. [Receta Knowledge §J](clean-install/containers/knowledge/README.md) (ff208c6). Preflight físico ya aportado por operador y documentado en §H; validar ID/IP/reservas/DNS y aprovisionamiento nuevo antes de mutar. DocVortex evaluación acotada con snapshot según §I permanece separada. No instalación ni cambio de modelos realizado.
+
+---
+
 # 2026-12-20 — REANUDAR AQUÍ: CLEAN INSTALL · Knowledge primero
 
 Operador ratifica integración seis LXC y solicita empezar por nuevo documental, arquitectura y selección histórica conservadas. [Receta Knowledge](clean-install/containers/knowledge/README.md) revisada y guardada; MinerU Advanced R05 + QMD K22-A, sin motores descartados, DNS y tokens reales desde comienzo. Próximo: preflight acotado y reservar ID/IP/storage/template reales; crear LXC nuevo e instalar runtimes, sin publicar QMD hasta auth verificada. Sin cambios de infraestructura ni GPU. Fase 2 MinerU bloqueada hasta acceso Basalt autenticado, no api_key ficticia. Índice QMD aislado; no tocar k18 ni TEI actual. Inferencia se construye después según nuevo orden.
