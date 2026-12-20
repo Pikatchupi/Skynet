@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · E54759 reintento agotado; Basalt recuperado
+
+Segundo intento mismo PDF 6p SIGSEGV a los 21s tras precheck GPU OK; todavía sin lectura log final, no confirmar fase exacta. Primer aborto SIGABRT idéntico C02-F histórico; B02-F histórico SIGSEGV también documentado. Sin NVRM/Xid en ventana primer fallo según journal. Basalt restored loaded:true 20:37:46. No tercer intento E54759, conservar original/staging y ambos artefactos en REVIEW. [Knowledge §AR–AT](clean-install/containers/knowledge/README.md) (79eaa7c). Ver log/kernel segundo intento; si no fallo global, validar control C04G ya conocido E54840 y E95729-02, con ventana autorizada, después release notes. Sin masivo ni aceptar RC no cero. C04G histórico total 14.347s/7071p (~4h), estimación restante ~26h conversión repartida en varias noches.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · Piloto R05 bloqueado por SIGABRT al cierre; Basalt recuperado
 
 Primer PDF 6p E54759: WebGPU OCR/layout y VLM GPU efectivos, inferencia 17.095s, «Parsed 1 input(s).» seguido de double free or corruption (!prev) SIGABRT. No timeout, no receipt, lote detenido. Basalt restored loaded:true y nvidia-smi confirma. [Knowledge §AQ](clean-install/containers/knowledge/README.md) (91412ec). R05 exige RC0+ZIP íntegro, no publicar. Consultados documentos R05/AUDIT01/G2D, sin firma exacta encontrada; falta buscar histórico completo Git/logs CT255 y verificar ZIP en solo lectura. No repetir ni modificar entorno aún.
