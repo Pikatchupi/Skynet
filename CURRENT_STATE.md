@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · OFFICE01-C runtime PASS
+
+CT271 OFFICE_IMPORTS_OK/OFFICE_RUNTIME_OK, Open Terminal0.19.2 active/enabled PID11975 bind loopback127.0.0.1:8000, token omitido env0600/401 sin o incorrecto, OpenAPI autenticado OK, rutas /execute y status, CT260/271 running. Gates pins/snapshot/SSH se alcanzaron según script set -Eeuo pipefail, no salida individual aportada. [Office §H](clean-install/containers/office/README.md) 13e92ee. Open Terminal API no SSH ni acceso admin general; pct enter Proxmox sigue disponible. Tag nativo v0.19.2 usa X-User-Id para selección cuenta y sudo -u env por petición; PATH systemd podría resetearse, comprobar. Siguiente smoke dos usuarios sintéticos via API, ofimática mínima y separación básica, no garantía aislamiento hostil. No publicar LAN, migrar clientes ni tocar Basalt/GPU.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · OFFICE01-B base PASS, runtime siguiente
 
 CT271 skynet-office running .177/24 MAC BC:24:11:D2:CD:55, IPAM reservado y MikroTik DNS fijado operador, 4c/8GiB/swap512/rootfs32G SATA03/nesting1/unprivileged/onboot0. OFFICE_BASE_OK, 954MiB raíz, CT260 running. Puerto22 reapareció tras APT pese disable anterior, cerrar/mask solo CT271 y verificar. [Office §F–G](clean-install/containers/office/README.md) 77387c6; install-runtime.sh f6e15e0 preparado (bash -n PASS) recupera pins saneados CT260 y verifica hashes, cierra SSH/snapshot clean-base, sudo nativo, venv49/23, token nuevo privado, unidad inicial loopback, auth negativa/discovery; no ejecución confirmada. Upstream security policy multiusuario compartido no garantiza aislamiento hostil, solo usuarios de confianza; UMask0077 propuesta no frontera. Prueba real de dos identidades y decisión antes LAN/consumidores. No tocar GPU/CT260/QMD.
