@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · OFFICE01-B base PASS, runtime siguiente
+
+CT271 skynet-office running .177/24 MAC BC:24:11:D2:CD:55, IPAM reservado y MikroTik DNS fijado operador, 4c/8GiB/swap512/rootfs32G SATA03/nesting1/unprivileged/onboot0. OFFICE_BASE_OK, 954MiB raíz, CT260 running. Puerto22 reapareció tras APT pese disable anterior, cerrar/mask solo CT271 y verificar. [Office §F–G](clean-install/containers/office/README.md) 77387c6; install-runtime.sh f6e15e0 preparado (bash -n PASS) recupera pins saneados CT260 y verifica hashes, cierra SSH/snapshot clean-base, sudo nativo, venv49/23, token nuevo privado, unidad inicial loopback, auth negativa/discovery; no ejecución confirmada. Upstream security policy multiusuario compartido no garantiza aislamiento hostil, solo usuarios de confianza; UMask0077 propuesta no frontera. Prueba real de dos identidades y decisión antes LAN/consumidores. No tocar GPU/CT260/QMD.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · OFFICE01-A preflight local revisado
 
 [Office §E](clean-install/containers/office/README.md) f8dc77a: CT260 running, Debian13.6/Python3.13.5, Open Terminal0.19.2 y 49 paquetes pip check PASS, Office 23 paquetes pip check PASS (pins b6806bd/b7d60a1). LibreOffice26.8.3.1 Debian exacto y Poppler25.03.0; config nativa confirmada, root service, PrivateTmp=no, UMask0022, /tmp/var/tmp1777. Host 75GiB available/SATA03 891GiB free, CT271 no listado local/.177 ping sin respuesta, DNS aún parking. Pendiente verificar cluster ID, IPAM/reservas y crear DNS interno antes de CT271; no declarar IP libre. Lock GPU sin salida, sección servicio/timer no aportada; no confirmar estado campaña y no tocar Basalt/GPU. Próximo aprovisionamiento y base nativa tras reserva/autorización, CT260 intacto, ningún cliente migrado.
