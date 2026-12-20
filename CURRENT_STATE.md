@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · CT270 conversión GPU PASS
+
+Recuperado K24-G1/G2D: faltaban libegl-nvidia0/libegl1/nvidia-egl-icd, registro EGL y vars MINERU_MODEL_ONNX_DEVICE/VK_DRIVER_FILES. Vulkan discreta RTX4060Ti PASS, tercer smoke RC0 58p/105.419s, ZIP íntegro SHA256 1bf7b122ad21e24e4560c34d81ec489d8599bc5bff4cf8d41355458ed9962a5f, Basalt restored loaded=true. [Knowledge §T–V](clean-install/containers/knowledge/README.md) (67f6004); R05 addenda 674612c; revisión K24/K31/QMD y riesgos históricos 59b4f78. Pendiente verificar proveedores efectivos y comparar ZIP candidato DocVortex0.8.13 con referencia C04G auditada, sin otro uso GPU; luego QMD nativo con K22-A y config K31 P2 verificada, autenticación DNS real. No promover aún ni tocar índices/servicios existentes.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · CT270 MinerU smoke pendiente
 
 Snapshot clean-base verificado rootfs+mp0; entorno MinerU 4.4.6/DocVortex candidato 0.8.13 con única diferencia del lock R05, hashes pesos ONNX/GGUF verificados. NVIDIA userspace host-compatible 620.70.06-1, Vulkan añadido tras primera prueba con fallback CPU explícito. Segundo smoke 58 páginas volvió a agotar 600s (RC124), Basalt restaurado y loaded=true en ambas ventanas. No hay conversión candidata aceptada y no se conoce causa del segundo timeout; QMD aún no instalado, pesos/lock/patch identificados. [Evidencia §O–T](clean-install/containers/knowledge/README.md) (34d4165). Siguiente paso: comparar logs del mismo PDF C04G/CT255 y CT270 y librerías GPU efectivas en solo lectura, no repetir smoke a ciegas; priorizar baseline R05 si candidato no aporta resultado fiable. Sin cambio ni parada adicional de servicios antiguos.
