@@ -1,0 +1,21 @@
+[Unit]
+Description=Skynet Knowledge - QMD native MCP
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=skynet-qmd
+Group=skynet-qmd
+WorkingDirectory=/opt/skynet/qmd/app
+EnvironmentFile=/etc/skynet/knowledge/qmd.env
+Environment=QMD_ALLOWED_HOSTS=skynet-knowledge.pika.com.es,192.168.0.176
+UnsetEnvironment=QMD_LLAMA_GPU
+ExecStart=/usr/local/bin/node /opt/skynet/qmd/app/node_modules/@tobilu/qmd/dist/cli/qmd.js mcp --http --host 192.168.0.176 --port 8181
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
