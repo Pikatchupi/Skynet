@@ -1,6 +1,6 @@
 # SKY-AUTH01c — Piloto Chromium persistente: informe de instalación y validación
 
-Fecha: 2026-12-20 (UTC) · Estado: **implementación completa; prueba 3 verificada** (reanudada 10:25 UTC con el método validado de la skill `incidencias-pendientes`); pruebas 4–6 (intervalos) pendientes. Presupuesto por turno ampliado 600→1800 s (SKY-HERMES-BUDGET01).
+Fecha: 2026-12-20 (UTC) · Estado: **implementación completa; prueba 3 verificada** (reanudada 10:25 UTC con el método validado de la skill `incidencias-pendientes`); pruebas 4–6 (intervalos) pendientes. Presupuesto por turno ampliado 600→1800 s (SKY-HERMES-BUDGET01). Sanearado 20/12/2026 (SKY-AUTH03): dominio de instancia ServiceNow y handle de vault enmascarados; el historial de git NO se reescribe.
 
 ## 1. Instalación (verificada)
 
@@ -26,8 +26,8 @@ Fecha: 2026-12-20 (UTC) · Estado: **implementación completa; prueba 3 verifica
 - `browser_exec` operó el navegador persistente (about:blank inicial de la unidad).
 
 ### Prueba 2 — Autenticación ServiceNow vía vault: ✅ VERIFICADA
-- Navegación a `itsmasturias.service-now.com` → redirect a login (perfil dedicado nuevo).
-- `browser_vault` (handle `vault_30c65ecc0883`): 2 campos rellenados, submit → `/now/nav/ui/home` «Inicio | ServiceNow».
+- Navegación a `[INSTANCIA-SN]` (dominio corporativo enmascarado bajo SKY-AUTH03) → redirect a login (perfil dedicado nuevo).
+- `browser_vault` (handle `vault_[OCULTO]`): 2 campos rellenados, submit → `/now/nav/ui/home` «Inicio | ServiceNow».
 - Duración wall login+consulta inicial: ~37 s. **Una única autenticación**, sin encadenar.
 
 ### Prueba 3 — Consulta de incidencias: ✅ VERIFICADA (reanudada 10:25 UTC)
