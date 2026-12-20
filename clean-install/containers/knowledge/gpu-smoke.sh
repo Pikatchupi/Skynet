@@ -75,13 +75,17 @@ pct set 270 \
     --dev0 /dev/nvidia0,mode=0666 \
     --dev1 /dev/nvidiactl,mode=0666 \
     --dev2 /dev/nvidia-uvm,mode=0666 \
-    --dev3 /dev/nvidia-uvm-tools,mode=0666
+    --dev3 /dev/nvidia-uvm-tools,mode=0666 \
+    --dev4 /dev/nvidia-modeset,mode=0666 \
+    --dev5 /dev/dri/renderD129,mode=0666 \
+    --dev6 /dev/dri/card2,mode=0666
 pct start 270
 for i in {1..20}; do
     if pct exec 270 -- test -c /dev/nvidia0; then break; fi
     sleep 2
 done
-pct exec 270 -- ls -l /dev/nvidia0 /dev/nvidiactl /dev/nvidia-uvm
+pct exec 270 -- ls -l /dev/nvidia0 /dev/nvidiactl /dev/nvidia-uvm /dev/dri/renderD129 /dev/dri/card2
+pct exec 270 -- bash -c 'ldconfig -p | grep -q "libvulkan.so.1"'
 
 echo "===== VENTANA GPU ====="
 RESTORE=1
