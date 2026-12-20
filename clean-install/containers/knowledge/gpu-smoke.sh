@@ -14,8 +14,10 @@ gpu_used() {
 }
 health() {
     for i in {1..60}; do
-        if pct exec 250 -- curl -fsS --max-time 4 http://127.0.0.1:8134/health; then
-            echo
+        local body
+        if body=$(pct exec 250 -- curl -fsS --max-time 4 http://127.0.0.1:8134/health 2>/dev/null) &&
+           printf "%s" "$body" | python3 -c 'import json,sys; sys.exit(0 if json.load(sys.stdin).get("loaded") is True else 1)'; then
+            printf "%s\n" "$body"
             return 0
         fi
         sleep 2
