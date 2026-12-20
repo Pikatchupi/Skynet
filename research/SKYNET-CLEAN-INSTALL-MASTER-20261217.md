@@ -244,3 +244,36 @@ Decisión del operador: extender progresivamente el mecanismo de encendido remot
 ### Decisión de permisos de backup persistentes — 18/12/2026
 Operador confirma que la capacidad de backup delegado debe conservarse en la clean install, no concederse y retirarse para cada copia. En prxsky1 se aplicó y verificó: rol HermesBackupTest (`VM.Backup`) asignado a hermes-adm@pve en /vms/257, y rol nativo PVEDatastoreUser (`Datastore.AllocateSpace,Datastore.Audit`) en /storage/PBS-BCK2TB. Token api con privsep=0 hereda ambos; salida de permisos efectivos confirma los privilegios. No se concedió Datastore.Allocate ni PVEVMAdmin sobre CT257. Mantener estas ACL actuales hasta revisión definitiva por decisión del operador; no caducan automáticamente.
 En reconstrucción limpia reproducir **la capacidad funcional** de ejecutar y consultar backups autorizados, no copiar ACL literalmente ni asumir que los IDs serán iguales. Elegir identidad/token de backup con separación de privilegios y alcance por recurso o pool autorizado, adaptar nombres, destinos y roles a la topología definitiva, revisar el alcance real de VM.Backup y Datastore.AllocateSpace (no son una autorización por operación; aplicar restricciones externas si se requiere solo crear copias). Verificar prueba positiva sobre el recurso autorizado y negativa fuera de ese ámbito. No ampliar permisos a otros CT ni a administración de datastores por esta decisión. Piloto de ejecución CT257 todavía pendiente de resultado tras el cambio. 
+
+### SKY-HERMES-BUDGET01 — Presupuesto de ejecución por turno — 20/12/2026
+- Cambio autorizado: `agent.run_budget_seconds: 600 -> 1800` aplicado con `hermes config set agent.run_budget_seconds 1800`.
+- Backup previo: `~/.hermes/config.yaml.bak-BUDGET01-20261220` (sha256 `e68bfe2e…5b2`, idéntico al original). Verificación: `hermes config get agent.run_budget_seconds` = 1800; diff = única línea 1462.
+- Motivo: SKY-AUTH01c quedó interrumpido por el aviso wrap-up al 80 % del presupuesto wall-clock por turno (log: `budget=600s, elapsed=487s`). 1800 s permite tareas administrativas/instalación y pruebas con intervalos en un turno.
+- Sin cambios: `max_turns: 50`, guardrails de bucle (warn 2/3/2, hard-stop 3/5/3), compresión (threshold 0.50, target_ratio 0.20), timeouts implícitos del proveedor, contexto del motor (131072) y `reasoning_budget_tokens` (16384).
+- Clean install: reproducir `agent.run_budget_seconds: 1800` en config.yaml (o CLI nativa equivalente).
+- Rollback: `cp ~/.hermes/config.yaml.bak-BUDGET01-20261220 ~/.hermes/config.yaml` o `hermes config set agent.run_budget_seconds 600`.
+- Referencia piloto: SKY-AUTH01c (Chromium persistente systemd + `browser.cdp_url`) — informe en `SKY-AUTH01c-INFORME.md` (raíz del repo).
+
+### SKY-AUTH02 — Consulta consolidada de incidencias: candidata v2.2.1 (lab) — 20/12/2026
+
+**Candidata instalada como skill independiente**: `incidencias-pendientes-lab`, alias `/incislab`. La estable `incidencias-pendientes` (v2.2.0) queda INTACTA y sigue siendo la usada por selección automática. La candidata solo se ejecuta bajo petición expresa. Condiciones autorizadas: solo lectura, mismo ámbito, sin modificar Chromium/Hermes/Basalt, sin dependencias adicionales, sin promoción todavía.
+
+**Comportamiento de Chromium persistente (observado en esta tarea)**:
+- El daemon de navegador y la sesión persisten entre llamadas `browser_exec`: una sesión ServiceNow iniciada sigue válida en llamadas posteriores sin re-login (verificado en dos días de pruebas).
+- Las pestañas creadas persisten entre llamadas; el script de la candidata reutiliza la pestaña real (`ensure_real_tab`+`goto_url`) y no acumula pestañas en uso normal.
+- Navegar a `/login.do` con sesión viva NO re-renderiza el formulario de login: la rama de autenticación de la candidata no puede validarse de forma no destructiva. **Prueba de autenticación PENDIENTE hasta que la sesión caduque naturalmente** (no cerrar la sesión a propósito para probarla).
+- Timeout de herramienta: el flujo completo cabe holgadamente en el presupuesto por defecto de `browser_exec`; suites multi-modalidad usar timeout ~500 s.
+
+**Nuevo presupuesto de ejecución medido (20/12/2026)**:
+- Estable v2.2.0 (3 llamadas navegador): 4,1 s en-llamada en modalidad de una página; wall-clock con carga de skill y turnos intermedios: 19,2 s (línea base SKY-AUTH02).
+- Candidata v2.2.1 (1 llamada navegador): ~6-7 s por modalidad de una página; ~+7 s por página adicional de paginación. Suite completa validada: 5 modalidades, 55 filas, 45,2 s en UNA llamada.
+- Con `agent.run_budget_seconds: 1800` (SKY-HERMES-BUDGET01) hay margen amplio para la candidata y sus reintentos.
+
+**Validación de la candidata (evidencia, 20/12/2026)**:
+- Comparativa estable vs candidata en modalidad `sin_asignar`: resultados idénticos.
+- Suite candidata 5/5 modalidades `ok`, incluyendo `mis_criticas` (adición solicitada en la validación; no existe en v2.2.0), paginación de `grupos` con 3 páginas y bordes continuos sin duplicados, y coherencia de la lista de grupos dinámicos.
+- Deficiencias corregidas respecto a la primera versión candidata: modalidad parametrizada, validación de breadcrumb por cláusulas esperadas/prohibidas por modalidad, sin truncado de filas, cobertura de agregados explícita, gates de estado estrictos (nunca `ok` con discrepancias de recuento) y manejo de pérdida/re-render del formulario tras vault.
+- Tests sintéticos superados: regex de recuento, gate de estado, cobertura de agregados y orden de salida.
+- Bugs hallados por la propia regresión (corregidos antes de instalar): llaves espurias del f-string en la construcción del regex de recuento; lectura prematura del recuento tras paginar (falso `count_drift`, fix: poll hasta reaparición).
+
+**Clean install**: reproducir el patrón — skill estable (selección automática) + skill lab (petición expresa) con script consolidado de una llamada; validar en vivo recuento/breadcrumb/paginación antes de aceptar una candidata; dejar la prueba de caducidad pendiente hasta caducidad natural. Detalle operativo en la propia skill `incidencias-pendientes-lab`.
