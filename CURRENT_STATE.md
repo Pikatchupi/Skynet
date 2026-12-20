@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · Piloto MinerU R05 3/3 PASS, Basalt recuperado
+
+CT270 pilot-v3 E54840 58p 91.87s, E95729-02 77p 189.71s, E97645-02 17p 37.41s: 152p, 318.99s, tres receipts/ZIP íntegros, roundtrip y WebGPU verificados, RC0, Basalt loaded=true 20:46:43. E54759 excluido por decisión operador, pendiente borrar dos PDF con nuevo intake exclude 7cfa4b3; convert 5597ca4 salta tombstone. [Knowledge §AW](clean-install/containers/knowledge/README.md). Próximo ejecutar exclusión y recuperar auditor R05/fase2 C05, auditoría y postprocesado antes de publicar QMD; sin conversión masiva autorizada aún. SKYNET-IDENTITY01 y MAP01 diferidos al cierre según prioridad.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · E54759 reintento agotado; Basalt recuperado
 
 Segundo intento mismo PDF 6p SIGSEGV a los 21s tras precheck GPU OK; todavía sin lectura log final, no confirmar fase exacta. Primer aborto SIGABRT idéntico C02-F histórico; B02-F histórico SIGSEGV también documentado. Sin NVRM/Xid en ventana primer fallo según journal. Basalt restored loaded:true 20:37:46. No tercer intento E54759, conservar original/staging y ambos artefactos en REVIEW. [Knowledge §AR–AT](clean-install/containers/knowledge/README.md) (79eaa7c). Ver log/kernel segundo intento; si no fallo global, validar control C04G ya conocido E54840 y E95729-02, con ventana autorizada, después release notes. Sin masivo ni aceptar RC no cero. C04G histórico total 14.347s/7071p (~4h), estimación restante ~26h conversión repartida en varias noches.
