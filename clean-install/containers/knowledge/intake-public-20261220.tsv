@@ -1,0 +1,48 @@
+source	sha256	destination	evidence
+816-4554.pdf	394ec1a8747c46bdf27bd22a65ff8f0195f3d979527ea22e59f6304e0a2cb044	solaris/10/solaris_10_ip-services_816-4554-22.pdf	portada/metadatos; texto interior y referencia Oracle
+817-0403.pdf	7233a0e7b29f7c9dbc974840a7b26ba0f376ab32b6a893a0bd949d754b539b1a	solaris/10/solaris_10_advanced-administration_817-0403-19.pdf	portada/metadatos; texto interior y referencia Oracle
+E29492.pdf	a31b1bca8f0932ec44fad3c86ad75ff4f5e44125bbe0abad0e8121552fb0d881	solaris/10/solaris_10_basic-administration_E29492-03.pdf	portada/metadatos; texto interior y referencia Oracle
+E54745.pdf	15d248c77ea09d725f097d4b335cf47797f46d8e1b763948ab319a28a73306d7	solaris/11.3/solaris_11.3_network-components_E54745.pdf	portada/metadatos de PDF público
+E54759.pdf	5fb334ed7bbe4c0b552b00c346023275d1a1fbea4cf702dc871c0a00f7c67a61	solaris/11.3/solaris_11.3_introduction-to-administration_E54759.pdf	portada/metadatos de PDF público
+E54785.pdf	4359d1ffdcb7cceff79701d865bde5cdb1105433faaf4584905d8f24ff401c14	solaris/11.3/solaris_11.3_file-systems_E54785.pdf	portada/metadatos de PDF público
+E54798.pdf	de8ce61c899b5009d33a580fecbd743bb86bad6f58c185f5e8ba361cd99ee340	solaris/11.3/solaris_11.3_system-information-processes-and-performance_E54798.pdf	portada/metadatos de PDF público
+E54799.pdf	fd39da1d76e4f04ea7118a9c9d3d5eb5abf8188386e712568ffd00ef34be490d	solaris/11.3/solaris_11.3_system-services_E54799.pdf	portada/metadatos de PDF público
+E54801.pdf	b5fe70d34f4faeaf32f4ad7dbcdd604fb732c4071f3fdee9e48ef7a0e5c33338	solaris/11.3/solaris_11.3_zfs-file-systems_E54801.pdf	portada/metadatos de PDF público
+E54807.pdf	eb201125d1a789b4d81a568e06b9ce645f0be85cb489dbe27172b9527297a1a2	solaris/11.3/solaris_11.3_security-and-hardening_E54807.pdf	portada/metadatos de PDF público
+E54818.pdf	d68397d1ea3d8bad24e4ceb045eb590c36102c57ec9e16a76c62e377cd9efd71	solaris/11.3/solaris_11.3_tunable-parameters_E54818.pdf	portada/metadatos de PDF público
+E54840.pdf	1d6b29bbe07108ad8a068c1f6bbb811ee512dc5105c80cd6730665dd87c3c123	solaris/11.3/solaris_11.3_troubleshooting_E54840.pdf	portada/metadatos de PDF público
+MariaDBServerKnowledgeBase.pdf	8a43a03d532c109c143abbfd15fb01f1ad45b2d5fc1c9ea8569bee4802134131	mariadb/mariadb_server-documentation_2025-06.pdf	portada/metadatos de PDF público
+administering-oracle-fusion-middleware-fusion-middleware-control.pdf	9b5ada59a184a599e9e6d72c7263f7c0f0b184d62ac92e4b6ac5f0593112a35f	oracle-fmw/12.2.1.3.0/oracle-fmw_12.2.1.3.0_administering-fusion-middleware-control_E95750-03.pdf	portada/metadatos de PDF público
+administering-oracle-service-bus.pdf	c2432e71977da7abd6cb030a46a0d291fc621596b2836197f96c462f86f39ffb	oracle-fmw/12.2.1.3.0/oracle-fmw_12.2.1.3.0_osb-administration_E97644-03.pdf	portada/metadatos de PDF público
+automatic-storage-management-administrators-guide.pdf	6079a65c6f7be3a19ef679ee2c8721055f5dcd2ddc5e8a6014489edba51a0e5d	oracle-db/19c/oracle-db_19c_asm-administrators-guide_F34287-06.pdf	portada/metadatos de PDF público
+clusterware-administration-and-deployment-guide.pdf	273eea7a00378c467db038f928a27312cb67478471bc28875a29a69e88a90474	oracle-db/19c/oracle-db_19c_clusterware-administration-and-deployment-guide_E95727-14.pdf	portada/metadatos de PDF público
+clusterware-administration-and-deployment-guide_122.pdf	462a5c499f7ae65f4ce665cc8bdd4ee33ddb06d05cf08b890452d7af10c1e52a	oracle-db/12.2/oracle-db_12.2_clusterware-administration-and-deployment-guide_E85822-02.pdf	portada/metadatos de PDF público
+data-guard-concepts-and-administration.pdf	291a40741e96c3a3ce0941e0e8345a11bcda6aa9c4a16e9d32feef71b5776b17	oracle-db/19c/oracle-db_19c_data-guard-concepts-and-administration_E96244-04.pdf	portada/metadatos de PDF público
+data-guard-concepts-and-administration_122.pdf	1b5d8c92d33183c33814d24eeada0135a4f8a0868f1e51bff43824f3b3816abc	oracle-db/12.2/oracle-db_12.2_data-guard-concepts-and-administration_E85767-01.pdf	portada/metadatos de PDF público
+database-administrators-guide.pdf	c915bd330d420e9275cddea21ad22b2b9f55f9b18faf29ffeabdb58e18d572db	oracle-db/19c/oracle-db_19c_administrators-guide_E96348-21.pdf	portada/metadatos de PDF público
+database-backup-and-recovery-reference.pdf	1b2858bfdbfbff31c1d15a7ace45020aadf4a5b9584d5b3dc88caf0accb2bac7	oracle-db/19c/oracle-db_19c_backup-and-recovery-reference_E96242-14.pdf	portada/metadatos de PDF público
+database-backup-and-recovery-reference_122.pdf	d15f3940524753995ee966f8bcded273884a1f7d95f1bf10bafd870e3957bb7c	oracle-db/12.2/oracle-db_12.2_backup-and-recovery-reference_E85640-04.pdf	portada/metadatos de PDF público
+database-backup-and-recovery-users-guide_122.pdf	e8ca1bd399b1e0eabbcad4d05f8ac75de42535d44b9ecb90b01e3b81291d61a6	oracle-db/12.2/oracle-db_12.2_backup-and-recovery-users-guide_E85627-04.pdf	portada/metadatos de PDF público
+database-error-messages_19c.pdf	62d721a5533461977890a6443567d1d5e0e87590ab62652d1341d25f13a79407	oracle-db/19c/oracle-db_19c_error-messages_E95938-07.pdf	portada/metadatos de PDF público
+database-performance-tuning-guide.pdf	b13757a0056361bf413c1fff809977c17151448456fb76b4272a1ec297885aed	oracle-db/19c/oracle-db_19c_performance-tuning_E96347-05.pdf	portada/metadatos de PDF público
+database-reference.pdf	cb30dd56f991452d09c6f8006fded5ce7d1049272ae322cdd3ed726b9c7e464d	oracle-db/19c/oracle-db_19c_reference_E96196-45.pdf	portada/metadatos de PDF público
+database-reference_122.pdf	788ba11a83a9098d377523238c8a79eba142663b26eaffa5ab089abc4b82a148	oracle-db/12.2/oracle-db_12.2_reference_E85634-25.pdf	portada/metadatos de PDF público
+e10642.pdf	7c394edd345b06100a3db37437bb5b004b573f00d98029850ef3629c6fd86d0a	oracle-db/11.2/oracle-db_11.2_backup-and-recovery-users-guide_E10642-03.pdf	portada/metadatos de PDF público
+e10643.pdf	1b2e84e61be3d4ce57957e18f6619e5e1f9c0766e63de14d55d252cc5943f489	oracle-db/11.2/oracle-db_11.2_backup-and-recovery-reference_E10643-03.pdf	portada/metadatos de PDF público
+e40402.pdf	be8220c9b2fc7fc07b3085bdc87f0ac12b5f8ea63cb1025a6515b21d67a3b0c0	oracle-db/11.2/oracle-db_11.2_reference_E40402-18.pdf	portada/metadatos de PDF público
+e41134.pdf	21ad318fb4a0bfec3f99652b794bc6804ef03fd0d000d2a34577a56cb25f0064	oracle-db/11.2/oracle-db_11.2_data-guard-concepts-and-administration_E41134-03.pdf	portada/metadatos de PDF público
+e41959.pdf	127939f29d22836d17c9b89b329f367879aecdf16a70f13458015e509d787b2d	oracle-db/11.2/oracle-db_11.2_clusterware-administration-and-deployment-guide_E41959-04.pdf	portada/metadatos de PDF público
+e41960.pdf	097a1546f85db87c82c85239ca4d6faa05e7ab31e17db9d16dda7f790ebb88aa	oracle-db/11.2/oracle-db_11.2_rac-administration-and-deployment-guide_E41960-04.pdf	portada/metadatos de PDF público
+installing-and-configuring-oracle-service-bus.pdf	81d66cbc0f8303790c28459d4fa328536a591f17e459c5f7a76e661c57c6b321	oracle-fmw/12.2.1.3.0/oracle-fmw_12.2.1.3.0_osb-installation_E95729-02.pdf	portada/metadatos de PDF público
+oracle-ai-database-backup-and-recovery-users-guide.pdf	a53dee9d3d1db2aed9624321c0d176ba8de3ba87f19d8eb2d659932e9f82532e	oracle-db/19c/oracle-db_19c_backup-and-recovery-users-guide_E96241-23.pdf	portada/metadatos de PDF público
+oracle-db_19c_error-messages_E95938-07.pdf	62d721a5533461977890a6443567d1d5e0e87590ab62652d1341d25f13a79407	oracle-db/19c/oracle-db_19c_error-messages_E95938-07.pdf	portada/metadatos de PDF público
+postgresql-14-A4.pdf	d1cac7b5ac41c901fadab55c6af28ad3875278e3be9638069f7837487500d0f5	postgresql/14.25/postgresql_14.25_documentation.pdf	portada/metadatos de PDF público
+postgresql-15-A4.pdf	65832e1c3ad4ecd2af461435ee2801f9cb9d25b320b0901d73b2ad2c63e65ff0	postgresql/15.20/postgresql_15.20_documentation.pdf	portada/metadatos de PDF público
+postgresql-16-A4.pdf	4cf9a4f56001191572e07959396120de0d61ca65d29072df66f9e656c24ae568	postgresql/16.16/postgresql_16.16_documentation.pdf	portada/metadatos de PDF público
+postgresql-17-A4.pdf	5546b8f52250ea574e5ce9c216571516d16950a73d2ec3ed7de26d2e7559f575	postgresql/17.12/postgresql_17.12_documentation.pdf	portada/metadatos de PDF público
+postgresql-18-A4.pdf	58311c9709cf28503cd9f58b85f3918d643b81d1503aeecbe96d0ebb1c175ca8	postgresql/18.7/postgresql_18.7_documentation.pdf	portada/metadatos de PDF público
+real-application-clusters-administration-and-deployment-guide_122.pdf	4bd12ece1f68f8d10025c415ac88e1a96af5b37536b877c9d0503972eb29063d	oracle-db/12.2/oracle-db_12.2_rac-administration-and-deployment-guide_E85842-02.pdf	portada/metadatos de PDF público
+red_hat_enterprise_linux-9-configuring_and_managing_high_availability_clusters-en-us.pdf	75481b392038a1bf3ce7a5655c8dd8d09bac3024c6813df591ce85579f2f3002	rhel/9.0/rhel_9.0_high-availability-clusters.pdf	portada/metadatos de PDF público
+release-notes-oracle-service-bus.pdf	c766989b2b869ec126a8380ea37af87ffd7d6f25ffaacf747300fc1e7480b4a6	oracle-fmw/12.2.1.3.0/oracle-fmw_12.2.1.3.0_osb-release-notes_E97645-02.pdf	portada/metadatos de PDF público
+sql-tuning-guide.pdf	42f95c434cb36c1c2dc5d1e767ac229565f3171057aee2d0b2854c31af30ba4b	oracle-db/19c/oracle-db_19c_sql-tuning-guide_E96095-19.pdf	portada/metadatos de PDF público
+wlst-command-reference-oracle-soa-suite.pdf	cdd55b71d00d1d39b779c11ed4abad1a18e8ef4c0b84f5d641a0c88a289a64de	oracle-fmw/12.2.1.3.0/oracle-fmw_12.2.1.3.0_soa-wlst-reference_E96877-03.pdf	portada/metadatos de PDF público
