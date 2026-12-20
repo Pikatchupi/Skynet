@@ -1,4 +1,16 @@
-# 2026-12-20 — CLEAN INSTALL · Intake v1.0 preparado, a validar en CT270\n\nScript intake.py e3702d5 y plan de 47 manuales públicos 2d6efa4 en clean-install/containers/knowledge. Scan/plan/apply manual, hashes, guarda NFS, no sobrescritura, staging verificado, catálogo privado, duplicados y reanudación. Prueba sintética local PASS, no ejecutado en NAS aún. Siguiente desplegar desde commits fijados y plan sin mover; confirmar antes de apply. No cambios GPU/QMD. Ver Knowledge §AN.\n\n---\n\n# 2026-12-20 — CLEAN INSTALL · Primera tanda NAS inventariada, Solaris 10 corregido
+# 2026-12-20 — CLEAN INSTALL · Admisión NAS completa PASS; piloto R05 preparado
+
+Intake apply CT270 47 fuentes → 46 originales únicos NAS, 46 staging local; comprobación independiente SHA de ambos y ausencia fuentes aprobadas PASS. Catálogo 46; biblioteca 204M y staging 117M du, diferencia de almacenamiento no de bytes. Piloto acordado 4 PDF/158p (Solaris intro/troubleshooting, OSB release notes/installation), 42 restantes 46.643p. convert.py 172a075, gpu-batch.sh 90b3761 preparados y sintaxis local OK; pend. ejecución real GPU y restauración Basalt, luego auditoría, fase2, K32 y QMD. [Knowledge §AP](clean-install/containers/knowledge/README.md). No conversión masiva autorizada aún; sin cambio QMD.
+
+---
+
+# 2026-12-20 — CLEAN INSTALL · Intake v1.0 preparado, a validar en CT270
+
+Script intake.py e3702d5 y plan de 47 manuales públicos 2d6efa4 en clean-install/containers/knowledge. Scan/plan/apply manual, hashes, guarda NFS, no sobrescritura, staging verificado, catálogo privado, duplicados y reanudación. Prueba sintética local PASS, no ejecutado en NAS aún. Siguiente desplegar desde commits fijados y plan sin mover; confirmar antes de apply. No cambios GPU/QMD. Ver Knowledge §AN.
+
+---
+
+# 2026-12-20 — CLEAN INSTALL · Primera tanda NAS inventariada, Solaris 10 corregido
 
 CT112 SFTPGo bind PASS y operador confirma virtual folder/asignación y subida; CT270 lee Entrada NFS, 47 PDF/52.579 páginas, un duplicado exacto Oracle Error Messages 19c E95938-07 (recuperado desde CT255 con SHA verificado, original antiguo intacto), 46 únicos/46.801 páginas. Oracle DB 22, Solaris 12, FMW 5, PostgreSQL 5, MariaDB 1, RHEL 1. Tres Solaris históricos con unknown (816-4554-22, E29492-03, 817-0403-19) ahora identificados Solaris 10 por evidencia interior y documentación Oracle. Reutilizar catálogo histórico por SHA, no reclasificar identidades conocidas salvo metadatos ausentes o erróneos. [Knowledge §AM](clean-install/containers/knowledge/README.md) (4f7a4ac). Sin movimientos/eliminaciones ni conversión/indexación real todavía; avisos Poppler deben validarse durante conversión. Próximo procedimiento manual reutilizable scan/plan/apply, manifiesto persistente privado, staging local y archivo NAS seguro antes de MinerU/QMD; deduplicar tras verificar canónico. No GPU ni cortes Basalt para clasificación. Prueba separada Samba/SFTPGo de escritura cruzada, backup NAS y recuperación siguen no confirmadas.
 
