@@ -1,0 +1,39 @@
+# Arquitectura CI-00 — 2026-12-20
+Topología recomendada para ratificación final: seis LXC nuevos, misma arquitectura candidata acordada el 17/12, incorporando evidencia posterior. No crear CT todavía.
+| LXC | Componentes / origen | Dependencias | Estado y evidencia |
+|---|---|---|---|
+| skynet-inference | CT250 Basalt-Ada 0.8.0-ada.1, Qwen4 35B A3B NVFP4 DFlash2, 128K INT8 8 slots | GPU, modelo local, red | Selección cerrada ADA02. [Receta](containers/inference/README.md) |
+| skynet-knowledge | CT255 MinerU Advanced 4.4.6/DocVortex 0.8.9; QMD 2.9.0 de CT251, embeddings/reranker nativos | NAS, índice local, Basalt para fase 2, GPU por ventana | Conversión/posproceso aceptados; índice nuevo aislado y validación nativa pendientes. [R05](../research/SKY-KNOWLEDGE01-CLEAN-INSTALL-R05-20261216.md), [EFFICIENCY](../research/SKY-HERMES-EFFICIENCY01-20261217.md) |
+| skynet-agent | CT251 Hermes stable 1.0.7 SHA 364f6582025d4c9c85690e1030924699f175b02d; CT259 DonSeTch 5.7.13 stdio + HTTP; BladeBro/Chromium | Inferencia, QMD, herramientas, accesos externos | Convivencia HTTP/stdio a demostrar, alternativa mantener separación. [EFFICIENCY](../research/SKY-HERMES-EFFICIENCY01-20261217.md), [checkpoint](../research/SKYNET-CHECKPOINT-20261218.md) |
+| skynet-chat | CT257 Open WebUI 0.14.0, Vision Bridge, marca y perfiles | Inferencia, QMD, DonSeTch HTTP, media, office | Identidad/visibilidad CT257 verificar; persistencia, permisos por usuario y restauración. [Contexto](../research/SKY-CONTEXT-CLEAN-INSTALL-20261217.md), [principios](../SKYNET-PRINCIPIOS.md) |
+| skynet-media | CT253 llama.cpp/LFM2.5-VL-3B CPU, CT261 ComfyUI 0.49.0 | Modelos, GPU solo en ventanas | LFM operativo con límites de exactitud; ComfyUI CPU/CUDA smoke imagen e I2V corto PASS técnico, sin aceptación visual, simultaneidad ni promoción. [Vision](../research/OW04-VISION-BRIDGE-CONSOLIDATION-20261215.md), [PILOT02](../research/SKY-MEDIA-PILOT02-20261219.md), [PILOT03](../research/SKY-MEDIA-PILOT03-SMOKE-20261219.md) |
+| skynet-office | CT260 Open Terminal 0.19.2 y LibreOffice 26.8.3.1, Poppler/Python | Datos de usuario aislados | Taller compartido, Hermes conserva terminal nativo. Aislamiento real, no acceso administrativo desde usuario normal. [OW05](../research/OW05-OFFICE-MULTIUSER-CONSOLIDATION-20261215.md) |
+
+## Reconciliación
+- No volver a siete LXC como objetivo por defecto, no duplicar búsqueda ni reinstalar SearXNG, Forage, Haystack, Hayhooks, OpenSearch, RAGFlow, verifier, grounded-citations. TEI se excluye del objetivo pero se conserva hasta que QMD nativo e inventario de consumidores acrediten sustitución. No borrar legado.
+- ADA02 (0.8.0-ada.1) sustituye B15-D/0.7.2 y Gemma como referencia operativa. Mantener modelo/servicio anterior para rollback.
+- Hermes 1.0.7 sustituye 1.0.5. CTX-COMP04: cap 106496, efectivo observado 98304, poda 65536, auxiliar none/thinking false; comprobar configuración efectiva porque BUDGET01 describe también threshold relativo. Principal 16K/low; run_budget_seconds 1800, conservar max_turns 50. Exportaciones default/research verificadas en integridad/contenido, no restore.
+- ServiceNow MARK I estable incidencias-pendientes v2.3.0, una llamada, 5/5 modalidades, selección natural; PC/móvil y ~16.7s reportados por operador; relogin natural pendiente. Guardar directorio y script privado completo, backup independiente y hashes; no Git. No reutilizar cookies. MARK II reservado; MARK III futuro ServiceNow + BookStack + correo histórico inicialmente sin QMD; ejecución autorizada, verificación y aviso guardia después. MARK XLIII reservado como broma de diseño. No son bloqueantes.
+- Split DNS resolvió 403 Gijón según operador; NPM CT107 y Access List intacta. DNS multisede autónomo diferenciado LAN/WG/Internet; validar resoluciones de red y acceso negativo WAN, preparar API de ambos routers con permisos delimitados. No ampliar permisos RouterOS globales como solución.
+- Jarvis futuro N100, modelo pequeño, voz/domótica y coordinación externa; no requisito inicial. Pikachu multimedia, TTS, Research, K8/N150 cuelgues e inventario multisede completo quedan en paralelo o backlog. Mantener principios de rigor/aprendizaje; perfiles nativos en Chat.
+- QMD: no confundir k18 118805 unidades/11 colecciones histórico con corpus nuevo o PDFs. Inventariar índice/colecciones/versión efectiva, parche K22-A y modelos nativos. No promover k30 experimental ni asumir que conversión = indexación. Reconciliar R05: 8 PDF admitidos/6552 p + 2 fuentes recuperadas vía HTML (519 p originales); conservar cuarentena/evidencia.
+
+## Recursos y persistencia — candidatos históricos, NO cupos aprobados
+| LXC | vCPU/RAM límite GiB/rootfs GiB | Pool raíz candidato |
+|---|---|---|
+| inference | 12 / 96 / 32 | SATA01 |
+| agent | 6 / 12 / 32 | SATA01 |
+| knowledge | 12 / 48 / 64 | SATA03 |
+| chat | 4 / 8 / 24 | SATA02 |
+| media | 8 / 16 / 32 | SATA02 |
+| office | 4 / 8 / 32 | SATA03 |
+187 GiB visibles en captura previa, límites suman 188 GiB sin host ni invitados actuales. No son un presupuesto simultáneo. Recalcular según medición, ARC y reservas, servicios existentes y modos. Pools NVMe separados, NO espejo: FIKWOT staging/índice QMD, Lexar modelos verificados compartidos read-only. NAS Oviedo biblioteca dedicada (“entrada/originales/procesados/revision/informes”, nombres provisionales), NFS Knowledge, SMB/SFTPGo. Un escritor activo; procesamiento reanudable, hashes, originales protegidos, no ingerir ficheros parciales. PVE-managed volumes para datos persistentes cuando proceda; inventariar bind mounts, propietario, backup explícito y restauración independiente. No copiar venv ni cachés de lab, no escribir deliberadamente sobre datos de producción.
+
+## Orden y modos
+Preflight host/almacenamiento/red/backup → inference instalada pero detenida → prueba GPU autorizada y vuelta a antiguo → knowledge (índice aislado) → agent → media/office independientes → chat integra todo → prueba conjunta/restore → promoción. Pueden construirse en paralelo sin carga GPU; no basta con arrancar un CT.
+Normal: Basalt activo, QMD lectura CPU, LFM CPU, MinerU y ComfyUI GPU inactivos. Ingestión: drenar y bloquear admisión, parar Basalt, comprobar VRAM libre, MinerU fase 1, restaurar Basalt para fase 2; indexar en aislamiento/ventana según backend y reabrir tras salud. Media: ventana exclusiva y retorno verificado. Control externo al LLM y recuperación manual independiente; mecanismo nativo por elegir tras revisar infra/gpu/skynet-gpu-mode.sh y servicios existentes. No depender de Hermes para recuperar su propio modelo.
+
+## Seguridad, backup y promoción
+DNS nombres de servicio separados de hostname, IDs/IP temporales sin colisión; HTTPS NPM, LAN/VPN según autorización, nada de API/CDP/QMD/terminal público. Denegar tráfico lateral no necesario, tokens separados por consumidor, permisos externos reales. Secretos fuera de Git, nuevas credenciales en paralelo, relogin navegador, rotar/revocar construcción al promover. SKYNET-LAB para construcción, INFRA-PROD tras aprobación; conservar separación, revisar privilegios root intraguest, storage y SSH, controles negativos. Sin root del host para agente.
+PBS nocturno/bajo demanda, inventariar tarea deshabilitada y último backup, CT257 no visible no equivale a desaparición. Respaldar configs, datos únicos, índices y perfiles; pesos públicos excluidos por defecto con revisión/hash/recuperación verificada, no excluir artefactos irreproducibles. Probar restauración aislada, cobertura bind mounts y rollback. Gijón PBS futuro no bloquea construcción sin riesgo, sí evitar retirada sin recuperación verificada.
+Promover solo tras aceptación por servicio, prueba de consumidores y acceso, reinicio/recuperación y backup restore; quiesce datos mutables, migración final, cambiar DNS/NPM/URLs, comprobar y registrar rollback de rutas y escrituras. No retirar antiguo hasta autorización separada y ventana de observación.

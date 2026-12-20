@@ -1,3 +1,8 @@
+## 2026-12-20 — Skynet: CLEAN INSTALL en diseño
+Prioridad Skynet: consolidación y construcción reproducible, no experimentación general. [Entrada operativa](clean-install/README.md) y CURRENT_STATE/ROADMAP vigentes. MARK I estable v2.3.0; MARK III fase futura; Jarvis y TTS diferidos. Primera acción inventario CI-01, sin cambios. No modifica estado de otros proyectos.
+
+---
+
 ## 2026-12-08 — Skynet: estado vigente y próximos hitos
 
 Entorno de trabajo: proyecto Coding Skynet en VM 258 `codex-agent` (Debian 13, usuario sin privilegios de administrador), conectado por SSH. GitHub `Pikatchupi/Skynet` validado en lectura y escritura mediante clave dedicada. Acceso SSH a CT255 validado con una segunda clave y la cuenta `codex`. El propietario puede revocar futuras conexiones retirando la clave de `authorized_keys` en CT255. Queda pendiente comprobar la revocación y reconexión bajo demanda, y contrastar la huella del servidor por un canal independiente antes de persistirla. Los resultados experimentales se guardan bajo el directorio privado de la cuenta en CT255.

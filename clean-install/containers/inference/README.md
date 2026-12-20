@@ -1,0 +1,20 @@
+# skynet-inference — CI-02
+Origen CT250. Selección cerrada; receta reconstruida, no probada en LXC nuevo. Estado: bloqueada para despliegue por CI-01, datos/ID/IP/storage/GPU definitivos y autorización. No reinstalar el antiguo.
+Fuente canónica de comandos, configuración JSON, unidad systemd y benchmarks: [ADA02](../../../research/SKY-BASALT-ADA02-CLEAN-INSTALL-20261217.md). Referencia anterior [INSTALL01-D](../../../research/HERMES-INSTALL01D-TARGET-ARCH-20261217.md) solo para artefactos/rollback; no compilar motor antiguo.
+
+## Manifest operativo
+- Basalt-Ada v0.8.0-ada.1 linux x64 release tar, SHA256 dba6dcebca08d82062e8dfe08c35611297c71d5111f37146a23518bb8aefa681; contraste digest upstream pendiente.
+- Modelo jesdga/Qwen4-35B-A3B-Basalt revision e986e975935d96b01f491dd9f9bf4ca9dce112d5, Qwen4-35B-A3B-NVFP4.basalt, 34384266513 bytes, SHA256 09bc931b1a7b8e2544fcc2b9d8c567f72e778fd4b4cbad0d7c21f7a74e3d07c0. Reutilizar modelo verificado existente read-only; NO ejecutar wget -O sobre mount compartido.
+- Perfil experto [artefacto versionado](../../../research/artifacts/install01d-basalt/qwen4exp-40x256.prof), SHA256 esperado ac2ea85465dc54f66cd829cc1d9bbfb322978048c5c14a6d506136bb38c5a40b; cotejar bytes.
+- GPU RTX4060Ti 16GB, driver 620.70.06, CUDA13.5 y cuBLAS13.10.0 observados. Python 3.13.5, uv 0.13.15, sync --locked --no-dev; no copiar venv. Verificar librerías/dispositivos y acceso bajo identidad de servicio sin DKMS dentro LXC.
+- Alias qwen4-base, puerto interno 8134 /v1, max-context 131072, kv int8, spec8, drafter dflash2, max-running 8. resident-experts true, pool-workers4, prefill-cpu-share 0.6, ram-reserve-mib 6144, vram-reserve-mib 1024, ple-io ram. Conservar configuración sin retuning.
+- Recursos candidatos 12 vCPU / 96 GiB límite / 32 GiB rootfs SATA01; no asignar antes de medir capacidad. Modelo Lexar compartido inmutable; aplicaciones, logs, caché y config separados.
+
+## Secuencia de construcción (por ratificar)
+1. Operador confirma preflight, nueva identidad CT, recursos, firewall, backup recuperable y versión de plantilla; Herminio puede crear CT e IP/DNS de prueba con límites exactos solamente bajo misión concreta. No acceso al CT250 ni host general.
+2. Preparar rootfs y entorno nativo nuevo, instalar tar y verificar hashes, uv lock e imports, perfil experto copiado y configuración JSON con rutas definitivas, modelo read-only. Definir identidad de servicio y permisos mínimos; auditar passthrough real sin englobar dispositivos innecesarios. No arrancar ni habilitar servicio GPU todavía. Pruebas que observen GPU sin reservarla se revisarán antes.
+3. Crear unidad adaptada ADA02, sin Conflicts inexistente, validar systemd-analyze verify; comprobar ldd/versión, rutas y permisos. Bind y ACL a consumidores autorizados, no WAN; autenticación nativa si existe, de otro modo proxy/ACL adecuados. Credenciales nuevas por canal privado. Dejar servicio disabled/stopped y onboot seguro.
+4. Ventana separada autorizada por operador: drenar usuarios, conservar unidad/estado anterior, parar ADA02 antiguo de forma controlada, comprobar VRAM libre y ausencia de otros procesos GPU; arrancar nuevo, health loaded=true y API /v1/models alias correcto, smoke generación corta y tool roundtrip/JSON/thinking (no campaña), logs sin secretos, RAM/VRAM, conexión exclusivamente cliente de prueba. Verificar denegación desde origen no autorizado. Parar nuevo, verificar liberación GPU y restaurar CT250 con health + generación + cliente. Si falla cualquier paso, detener nuevo y restaurar viejo; no reintentar indefinidamente.
+5. En aceptación posterior: prueba arranque/recuperación y backup restore aislado, tolerancia a reinicios, consumidores Hermes/Chat, estabilidad representativa; luego autorización de promoción. Cambiar endpoint solo en corte explícito; preservar CT250 y unidad anterior. No habilitar ambos motores al boot. No hacer campaña E/F/G otra vez.
+
+Evidencia ADA02 ya cerrada: 161.6 t/s individual con prompt de prueba, 371.61 t/s agregados en 8 peticiones cortas, E2 12/12, F1 13/13, G1 4/4; no prueba de ocho contextos largos simultáneos ni garantía calidad técnica. No extrapolar.

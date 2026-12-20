@@ -1,3 +1,8 @@
+## 2026-12-20 — SKYNET CLEAN INSTALL (prioridad vigente)
+CI-00: entrada [clean-install/README.md](clean-install/README.md). Consolidación histórica sin reabrir selección general; CI-01 inventario y gates, CI-02 inferencia, CI-03 resto, CI-04 integración/recuperación, CI-05 promoción, CI-06 retirada autorizada. Mantener actual operativo; ninguna autorización de mutaciones. Backlogs anteriores no son instrucciones de construcción. Ver CURRENT_STATE.
+
+---
+
 ## SKY-HERMES-PROFILE01 — Perfil oficial de Hermes para Skynet (2026-12-16)
 
 **Estado:** pendiente, diferido por decisión del usuario; no implementar ahora.

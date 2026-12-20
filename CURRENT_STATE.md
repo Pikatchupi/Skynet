@@ -1,3 +1,12 @@
+# 2026-12-20 — REANUDAR AQUÍ: CLEAN INSTALL · CI-00
+
+- Fuente de verdad de construcción: [clean-install/README.md](clean-install/README.md). Baseline a6bb847 (523 archivos/207 Markdown), selección experimental general cerrada; histórico preservado. Diseño conjunto operador/ChatGPT; delegación acotada a Herminio, no instalar genéricamente. No infraestructura modificada.
+- Topología base seis LXC y convivencia paralela intacta; [arquitectura](clean-install/ARCHITECTURE.md) reconcilia ADA02, Hermes 1.0.7, QMD, media, office, chat, MARK I y decisiones de red. Recursos, IDs/IP/rutas y gates siguen candidatos.
+- SKY-AUTH04 estable v2.3.0 5/5, selección natural 3/3 documentada, PC/móvil reportados; relogin natural pendiente. BUDGET01 1800 s; no copiar scripts corporativos al repo. Split DNS Gijón resuelto según operador; comprobar accesos en nuevo despliegue, no tocar NPM/ACL actual.
+- Siguiente exacto: [CI-01 preflight de solo lectura](clean-install/PREFLIGHT.md) en prxsky1; validar capacidad y CT257/CT250, luego ratificar recursos y [receta de inferencia](clean-install/containers/inference/README.md). No arrancar GPU nueva ni detener actual sin autorización. Jarvis, Research, TTS, Pikachu y MARK III aplazados; no bloquear clean install por ellos.
+
+---
+
 # 2026-12-19 09:58 CET — REANUDAR AQUÍ: PILOT03 I2V corto PASS
 
 - **SKY-MEDIA-PILOT03 smoke técnico PASS**: Wan 2.2 TI2V 5B FP16, 480×480×49@24fps configurados, primera carga incluida 73.91 s, MP4 1055932 bytes. Solo prueba corta (no T2V ni I2V largo); host orquestó parada/restauración Basalt, health OK 09:58:43 CET, ComfyUI detenido. [Resultados](research/SKY-MEDIA-PILOT03-SMOKE-20261219.md) (1550df7). Validación visual/metadata y pico VRAM pendientes; 19.3G pico RAM no VRAM. No repetir preparación ni descargas. No certificar concurrencia ni promover.
