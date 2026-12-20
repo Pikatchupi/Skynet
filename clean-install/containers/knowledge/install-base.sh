@@ -1,5 +1,6 @@
 #!/bin/bash
 set -Eeuo pipefail
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 [[ "$(hostname -s)" == skynet-knowledge ]]
 [[ "$(dpkg --print-architecture)" == amd64 ]]
@@ -45,6 +46,7 @@ URL=https://nodejs.org/dist/v24.24.0
 curl -fLSs --retry 3 "$URL/$NODE" -o "$NODE"
 curl -fLSs --retry 3 "$URL/SHASUMS256.txt" -o SHASUMS256.txt
 awk -v f="$NODE" '$2==f {print $1 "  " f}' SHASUMS256.txt | sha256sum -c -
+sha256sum "$NODE" > /var/lib/skynet/knowledge/install-manifest/runtime-downloads.sha256
 tar -xJf "$NODE" -C /opt/skynet
 for cmd in node npm npx; do
     ln -sfn "/opt/skynet/node-v24.24.0-linux-x64/bin/$cmd" "/usr/local/bin/$cmd"
@@ -57,6 +59,7 @@ URL=https://github.com/astral-sh/uv/releases/download/0.13.15
 curl -fLSs --retry 3 "$URL/$UV" -o "$UV"
 curl -fLSs --retry 3 "$URL/$UV.sha256" -o "$UV.sha256"
 awk -v f="$UV" 'NR==1 {print $1 "  " f}' "$UV.sha256" | sha256sum -c -
+sha256sum "$UV" >> /var/lib/skynet/knowledge/install-manifest/runtime-downloads.sha256
 tar -xzf "$UV"
 install -m 0755 uv-x86_64-unknown-linux-gnu/uv /usr/local/bin/uv
 install -m 0755 uv-x86_64-unknown-linux-gnu/uvx /usr/local/bin/uvx
@@ -69,7 +72,6 @@ test "$("$PY" --version)" = "Python 3.12.16"
 
 echo "===== MANIFIESTO Y VERIFICACION ====="
 M=/var/lib/skynet/knowledge/install-manifest
-sha256sum "$NODE" "$UV" > "$M/runtime-downloads.sha256"
 apt-mark showmanual > "$M/apt-manual.txt"
 dpkg-query -W -f='${Package}\t${Version}\n' > "$M/debian-packages.tsv"
 printf 'node=%s\nnpm=%s\nuv=%s\npython=%s\npython_path=%s\n' \
