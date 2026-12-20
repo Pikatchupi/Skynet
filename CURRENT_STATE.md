@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · OFFICE01-A preflight local revisado
+
+[Office §E](clean-install/containers/office/README.md) f8dc77a: CT260 running, Debian13.6/Python3.13.5, Open Terminal0.19.2 y 49 paquetes pip check PASS, Office 23 paquetes pip check PASS (pins b6806bd/b7d60a1). LibreOffice26.8.3.1 Debian exacto y Poppler25.03.0; config nativa confirmada, root service, PrivateTmp=no, UMask0022, /tmp/var/tmp1777. Host 75GiB available/SATA03 891GiB free, CT271 no listado local/.177 ping sin respuesta, DNS aún parking. Pendiente verificar cluster ID, IPAM/reservas y crear DNS interno antes de CT271; no declarar IP libre. Lock GPU sin salida, sección servicio/timer no aportada; no confirmar estado campaña y no tocar Basalt/GPU. Próximo aprovisionamiento y base nativa tras reserva/autorización, CT260 intacto, ningún cliente migrado.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · Office recuperación documental
 
 OW05, OW06, INSTALL01-C/D, unidad e inventario Python históricos, arquitectura CI y procedimiento Knowledge contrastados. [Office](clean-install/containers/office/README.md) e48904e: baseline Open Terminal0.19.2 y LibreOffice26.8.3.1, Poppler, dos venv independientes, multiusuario root servicio/no-root ejecución. Preflight vivo pendiente: campaña nocturna CT270, recursos/ID/IP/DNS, configuración nativa saneada y locks efectivos de CT260. CT271/.177 exclusivamente candidatos, sin reserva ni creación. No tocar CT260, Basalt/GPU, PBS, ni migrar consumidores; aislamiento de temporales requiere solución/verificación antes de aceptación; no repetir OW05/OW06. Próximo bloque de solo lectura ejecutado por operador y validar salida antes de aprovisionar.
