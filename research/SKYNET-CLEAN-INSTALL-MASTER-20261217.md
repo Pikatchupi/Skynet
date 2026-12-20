@@ -277,3 +277,23 @@ En reconstrucción limpia reproducir **la capacidad funcional** de ejecutar y co
 - Bugs hallados por la propia regresión (corregidos antes de instalar): llaves espurias del f-string en la construcción del regex de recuento; lectura prematura del recuento tras paginar (falso `count_drift`, fix: poll hasta reaparición).
 
 **Clean install**: reproducir el patrón — skill estable (selección automática) + skill lab (petición expresa) con script consolidado de una llamada; validar en vivo recuento/breadcrumb/paginación antes de aceptar una candidata; dejar la prueba de caducidad pendiente hasta caducidad natural. Detalle operativo en la propia skill `incidencias-pendientes-lab`.
+
+### SKY-AUTH03 — Reutilización de procedimiento vía script asociado a la skill (lab) — 20/12/2026
+
+**Autorización**: SKY-AUTH03 (20/12/2026); adaptación autorizada exclusivamente de la skill `incidencias-pendientes-lab` a candidata v2.3.0. La estable `incidencias-pendientes` (v2.2.0) queda INTACTA. NO promocionar todavía; la selección automática sigue siendo la estable.
+
+**Mecanismo nativo evaluado (sin nuevos motores/plugins/MCP)**:
+- `agent_helpers.py` del workspace del navegador: auto-import nativo en cada `browser_exec`, pero el workspace es por tarea (`_workspace_dir(task_id)`) y NO persiste entre conversaciones → descartado para este fin.
+- Vía adoptada: script asociado a la skill (`scripts/incislab.py`), persistente por perfil, ejecutado mediante un loader fijo de ~14 líneas en UNA llamada `browser_exec`. El procedimiento validado v2.2.1 se conservó byte-idéntico (8.259 bytes, sha256 `4a7a7053fc980b434c4e9c1e6134de19b400861755de0dce1469c002aae0c4d0`, permisos 444).
+- Gates del loader (obligatorios): modalidad dentro de los valores permitidos; permisos 444; integridad sha256; plantilla `MODES` única. Todas las validaciones de la candidata (breadcrumb EXPECT/FORBID, recuento, paginación, orden, gates de estado) y el flujo de vault nativo (`browser_vault`) se conservan íntegros en el script.
+- Escrituras realizadas con las herramientas nativas trazadas de Hermes: `skill_manage` con aprobación nativa (`skills.write_approval` activo, revisión `/skills pending`); la guía vía repo.
+
+**Medición en conversación nueva (`hermes chat -q`, 3 ejecuciones, modalidad `sin_asignar`)**: Duration 20 s / 12 s / 17 s; navegador 6,3-7,1 s; resultado idéntico al validado (ok, n=1). Referencias: 31,7 s candidata con regeneración inline del código; 19,2 s estable v2.2.0. Código generado por consulta: ~450 bytes frente a ~8,3 KB.
+
+**Restauración en clean install (skill + script asociado)**:
+1. Respaldo previo según convención existente: copia privada del directorio completo `/root/.hermes/skills/web/incidencias-pendientes-lab/` (`SKILL.md` + `scripts/incislab.py`) en `/root/skynet-backups/` con SHA256SUMS. El script NO se sube a GitHub (contiene identificadores corporativos); en GitHub solo vive esta documentación.
+2. Restauración: copiar el directorio completo de vuelta a `/root/.hermes/skills/web/incidencias-pendientes-lab/`.
+3. Integridad: `sha256sum scripts/incislab.py` debe coincidir con `4a7a7053fc980b434c4e9c1e6134de19b400861755de0dce1469c002aae0c4d0`.
+4. Permisos: `SKILL.md` 644; `scripts/incislab.py` 444 (solo lectura).
+5. Prueba de humo: `/incislab` modalidad `sin_asignar` → UNA llamada `browser_exec`, gates del loader OK, `status=ok`.
+6. La estable se restaura por su propia vía (respaldo existente); no modificarla desde la lab. Si el script cambia de versión legítimamente, actualizar el `SHA` del loader y revalidar antes de usarlo.
