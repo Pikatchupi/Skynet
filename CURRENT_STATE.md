@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · Primera tanda NAS inventariada, Solaris 10 corregido
+
+CT112 SFTPGo bind PASS y operador confirma virtual folder/asignación y subida; CT270 lee Entrada NFS, 47 PDF/52.579 páginas, un duplicado exacto Oracle Error Messages 19c E95938-07 (recuperado desde CT255 con SHA verificado, original antiguo intacto), 46 únicos/46.801 páginas. Oracle DB 22, Solaris 12, FMW 5, PostgreSQL 5, MariaDB 1, RHEL 1. Tres Solaris históricos con unknown (816-4554-22, E29492-03, 817-0403-19) ahora identificados Solaris 10 por evidencia interior y documentación Oracle. Reutilizar catálogo histórico por SHA, no reclasificar identidades conocidas salvo metadatos ausentes o erróneos. [Knowledge §AM](clean-install/containers/knowledge/README.md) (4f7a4ac). Sin movimientos/eliminaciones ni conversión/indexación real todavía; avisos Poppler deben validarse durante conversión. Próximo procedimiento manual reutilizable scan/plan/apply, manifiesto persistente privado, staging local y archivo NAS seguro antes de MinerU/QMD; deduplicar tras verificar canónico. No GPU ni cortes Basalt para clasificación. Prueba separada Samba/SFTPGo de escritura cruzada, backup NAS y recuperación siguen no confirmadas.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · NAS NFS al CT270 PASS
 
 NAS dataset /srv/skynet-library Entrada/Biblioteca identity skynet-library uid100999/gid100991, NFS server 2.8.3-1 export solo prxsky1 .245 all_squash, root_squash. NFSv4.2 mount DNS nas.pika.com.es lectura/escritura host PASS, fstab nofail timeout20s, dir subyacente chmod000; CT270 bind mp1 /srv/skynet/library en caliente, nfs4 y UID999/GID991 confirmados; mp0 local backup1 intacto. [Knowledge §AI–AK](clean-install/containers/knowledge/README.md) (8b4b2e2). Próximo Samba nuevo share Skynet sin tocar anteriores y SFTPGo bind/virtual folder autorizados, comprobar escritura CT270 y acceso cruzado, luego ingesta. Cold boot/caída NAS, backup NAS y restore aún no validados.
