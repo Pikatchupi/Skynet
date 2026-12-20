@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · Regla red ratificada: DNS directo + tokens nativos
+
+Operador ratifica comunicaciones internas directas por DNS, autenticación nativa cuando exista; NPM reservado a interfaces de usuario (Hermes Gateway, Open WebUI), acceso exterior sin VPN objetivo separado, ninguna apertura autorizada ahora. QMD2.9.0 corpus público, sin token/ACL IP nativos identificados: LAN directo http://skynet-knowledge.pika.com.es:8181/mcp, bind IPv4 CT270 192.168.0.176, sin NPM ni NAT WAN. Firewall si se requiere limitar orígenes, revisar antes de datos sensibles. [Arquitectura](clean-install/ARCHITECTURE.md) e3a1f24 y [Knowledge §AF](clean-install/containers/knowledge/README.md) 351a62c sustituyen plan de proxy QMD anterior. Próximo unidad definitiva y prueba de conectividad CT251/257 por DNS sin migrar clientes; luego NAS/ingesta. Sin mutaciones realizadas por esta decisión.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · QMD MCP loopback PASS
 
 CT270 MCP native protocol 2025-03-26 server2.9.0, initialize/notifications/tools/list PASS (query/get/multi_get/status/metadata). Cliente stdlib HTTP tras ERR_MODULE_NOT_FOUND SDK Node (no instalado). Query tipada lex+vec, rerank:true, dos controles recuperados con Solaris top1 score1, 2.894s. [Knowledge §AD–AE](clean-install/containers/knowledge/README.md) (a13feaa). Sin GPU ni intervención servicios antiguos. get schema confirmado, no ejecución get; no benchmark ni producción certificada. Siguiente unidad persistente inicialmente loopback y preflight DNS/NPM/nft, publicar HTTPS solo tras autenticación y bloqueo bypass. NAS e ingesta manual después.
