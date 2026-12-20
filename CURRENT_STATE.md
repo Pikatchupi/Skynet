@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · Auditoría piloto R05 PASS
+
+Auditoría piloto CT270 PASS: campaign-5i_0mhqm/audit-20261220-200648, 3 documentos/152 páginas/34 tablas, 0 errores auditoría, 3/3 STRUCTURAL True. E54840 1 warning/1 drop, 49 páginas evaluables todas >=95%; OSB E95729-02 6 warnings/drops, 75 evaluables una <95% ninguna <90%, 3 registros de identificadores (4 ocurrencias found_elsewhere), 1 candidato tabla; E97645-02 3 warnings/drops, 16 evaluables todas >=95%. No identificadores unresolved registrados. Revisar evidencia, no certificar fidelidad por métricas. E54759 excluido efectivamente. Scripts fase2: postprocess_doc.py 4d63dc2 adapta texto P01/P02 recibido, sustituye credencial omitida y endpoint/model por env explícito; lógica nativa histórica sin cambios, no copia byte a byte. postprocess.py ebb4abd prepara intento por documento desde auditoría y receipt, verifica huellas, genera report/assessment y conserva errores; sin admisión automática. Basalt actual local API sin auth (health api_key:false); `local` es solo valor SDK histórico, no token real, no habilitar auth en servicio viejo durante piloto. Endpoint directo CT250, sin parar Basalt. Pendiente ejecución fase2 y revisión, corpus QMD K32 por recuperar antes de indexar.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · Piloto MinerU R05 3/3 PASS, Basalt recuperado
 
 CT270 pilot-v3 E54840 58p 91.87s, E95729-02 77p 189.71s, E97645-02 17p 37.41s: 152p, 318.99s, tres receipts/ZIP íntegros, roundtrip y WebGPU verificados, RC0, Basalt loaded=true 20:46:43. E54759 excluido por decisión operador, pendiente borrar dos PDF con nuevo intake exclude 7cfa4b3; convert 5597ca4 salta tombstone. [Knowledge §AW](clean-install/containers/knowledge/README.md). Próximo ejecutar exclusión y recuperar auditor R05/fase2 C05, auditoría y postprocesado antes de publicar QMD; sin conversión masiva autorizada aún. SKYNET-IDENTITY01 y MAP01 diferidos al cierre según prioridad.
