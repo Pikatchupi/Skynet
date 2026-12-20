@@ -1,3 +1,9 @@
+# 2026-12-20 — CLEAN INSTALL · NAS NFS al CT270 PASS
+
+NAS dataset /srv/skynet-library Entrada/Biblioteca identity skynet-library uid100999/gid100991, NFS server 2.8.3-1 export solo prxsky1 .245 all_squash, root_squash. NFSv4.2 mount DNS nas.pika.com.es lectura/escritura host PASS, fstab nofail timeout20s, dir subyacente chmod000; CT270 bind mp1 /srv/skynet/library en caliente, nfs4 y UID999/GID991 confirmados; mp0 local backup1 intacto. [Knowledge §AI–AK](clean-install/containers/knowledge/README.md) (8b4b2e2). Próximo Samba nuevo share Skynet sin tocar anteriores y SFTPGo bind/virtual folder autorizados, comprobar escritura CT270 y acceso cruzado, luego ingesta. Cold boot/caída NAS, backup NAS y restore aún no validados.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · engines-ready snapshot PASS; NAS inventario inicial
 
 CT270 engines-ready 19:26:39 CET ambos ZFS volúmenes confirmados, previos clean-base/mineru-r05 presentes. NAS prxovi1 ZPOOL_OVI_MECH0 ONLINE, dataset AVAIL4.41T, raíz sharesmb on/sharenfs off, Samba activo, NFS inactive sin exports; CT112 SFTPGo unprivileged activo uid999/gid991 sin mp PVE listado. [Knowledge §AH](clean-install/containers/knowledge/README.md) 02dfa4d. Siguiente dataset ZPOOL_OVI_MECH0/skynet-library aislado en /srv/skynet-library, sharesmb/sharenfs off hasta configurar permisos; comprobar usershares ZFS, NFS package/IP origen, SFTPGo mount/idmap; reutilizar servicios sin modificar comparticiones antiguas. NAS aún sin cambios confirmados.
