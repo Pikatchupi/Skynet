@@ -282,6 +282,8 @@ En reconstrucción limpia reproducir **la capacidad funcional** de ejecutar y co
 
 **Autorización**: SKY-AUTH03 (20/12/2026); adaptación autorizada exclusivamente de la skill `incidencias-pendientes-lab` a candidata v2.3.0. La estable `incidencias-pendientes` (v2.2.0) queda INTACTA. NO promocionar todavía; la selección automática sigue siendo la estable.
 
+**Actualización (20/12/2026)**: la candidata fue promocionada como estable v2.3.0 el mismo día tras pasar las pruebas de las cinco modalidades; ver sección SKY-AUTH04. La estable v2.2.0 quedó respaldada como rollback.
+
 **Mecanismo nativo evaluado (sin nuevos motores/plugins/MCP)**:
 - `agent_helpers.py` del workspace del navegador: auto-import nativo en cada `browser_exec`, pero el workspace es por tarea (`_workspace_dir(task_id)`) y NO persiste entre conversaciones → descartado para este fin.
 - Vía adoptada: script asociado a la skill (`scripts/incislab.py`), persistente por perfil, ejecutado mediante un loader fijo de ~14 líneas en UNA llamada `browser_exec`. El procedimiento validado v2.2.1 se conservó byte-idéntico (8.259 bytes, sha256 `4a7a7053fc980b434c4e9c1e6134de19b400861755de0dce1469c002aae0c4d0`, permisos 444).
@@ -297,3 +299,30 @@ En reconstrucción limpia reproducir **la capacidad funcional** de ejecutar y co
 4. Permisos: `SKILL.md` 644; `scripts/incislab.py` 444 (solo lectura).
 5. Prueba de humo: `/incislab` modalidad `sin_asignar` → UNA llamada `browser_exec`, gates del loader OK, `status=ok`.
 6. La estable se restaura por su propia vía (respaldo existente); no modificarla desde la lab. Si el script cambia de versión legítimamente, actualizar el `SHA` del loader y revalidar antes de usarlo.
+
+### SKY-AUTH04 — Promoción de la candidata v2.3.0 a skill principal `incidencias-pendientes` — 20/12/2026
+
+**Autorización**: usuario (20/12/2026): «Consolidación y aceptación final. Autorizo preparar la promoción de la candidata v2.3.0 como skill principal incidencias-pendientes»; promocionar mediante el mecanismo nativo de aprobación solo si las pruebas son correctas. Predecesora: SKY-AUTH03. Condiciones: conservar todas las restricciones de ámbito, validaciones, paginación y seguridad; no incluir información corporativa en GitHub; no iniciar nuevas investigaciones.
+
+**Qué se promovió (20/12/2026)**:
+- La skill estable `incidencias-pendientes` pasó de v2.2.0 a **v2.3.0 (definitiva)**: selección automática por frases naturales («mis incis», «incis asignadas a mí», «incis sin asignar», «las de mis grupos», «incidencias críticas», «mis críticas»), sin exigir alias ni mencionar el nombre de la skill; el alias `/incis` queda como atajo opcional.
+- La candidata `incidencias-pendientes-lab` queda como registro histórico (solo ejecución bajo petición expresa, `/incislab`).
+- Sin cambios respecto a v2.2.0: política de alcance (solo mis grupos con filtro dinámico / mi usuario; nunca consulta global ni de todo el tenant; sin asignar siempre acotado), plantillas fijas dentro del script, gates del loader (modalidad permitida, permisos 444, sha256, plantilla MODES única), breadcrumb EXPECT/FORBID por modalidad, recuento, paginación (`sysparm_first_row` + `ORDERBYnumber`), gates de estado estrictos, vault nativo (`browser_vault`) con un solo intento de login y enmascarado en chat.
+- El script `scripts/incislab.py` se copió byte-idéntico desde la candidata a la skill estable (mismo sha256 `4a7a7053…0c4d0`, permisos 444): copia de un artefacto ya aprobado en SKY-AUTH03, sin cambios de contenido. El SKILL.md anterior queda como `SKILL.md.bak-v2.2.0` dentro del directorio.
+
+**Pasos ejecutados (orden)**:
+1. Respaldo completo previo a tocar nada: `/root/skynet-backups/incidencias-promocion-20261220-111231/` (`stable-v2.2.0/` + `lab-v2.3.0/` + `SHA256SUMS`). Verificado: `sha256sum -c` OK; prueba de restauración `cp -a` a directorio temporal + `diff -r` OK; permisos del script preservados (444).
+2. Pruebas de la candidata antes de promocionar: cinco modalidades en UNA llamada `browser_exec` — 5/5 `ok`, 56 filas (8+1+46+1+0), `grupos` con 3 páginas sin duplicados y coherencia de grupos dinámicos. Wall-clock 46,5 s (6,7-20,0 s por modalidad según páginas).
+3. Promoción mediante el mecanismo nativo de aprobación de Hermes: `skill_manage` stageó la escritura (pendiente `28d43d0e`); aplicada con `/skills approve` en el REPL interactivo (sin tmux: PTY background + `process_manage`).
+4. Selección automática verificada en conversaciones nuevas (`hermes chat -q`, frases naturales sin alias ni nombre de skill): «Mírame mis incis» → `mis_incis` n=8 (49 s); «Mírame las incidencias críticas» → `criticas` n=1 (19 s); «Mírame incis sin asignar» → `sin_asignar` n=1 (14 s). Modalidad y resultado correctos en 3/3.
+5. Documentación en esta guía y commit; sin información corporativa en el repo (instancia, sys_id, grupos, handle de vault y nombres de usuario omitidos).
+
+**Rollback a v2.2.0**:
+1. Copiar `/root/skynet-backups/incidencias-promocion-20261220-111231/stable-v2.2.0/` de vuelta a `/root/.hermes/skills/web/incidencias-pendientes/` (SKILL.md 644 + SKILL.md.bak-v2.1.0) y eliminar `scripts/` (no existía en v2.2.0). También hay copia dentro del directorio: `SKILL.md.bak-v2.2.0`.
+2. Integridad: `sha256sum SKILL.md` = `54be52cd628be665329a70233826f02c74dbd9c43c95e8692729a845a7290782`.
+3. Prueba de humo: «mis incis» o `/incis` → flujo v2.2.0 (3 llamadas navegador) con resultado correcto.
+(`lab-v2.3.0/` conserva la candidata pre-promoción por si se necesita revalidar.)
+
+**Pendiente expreso**: la validación del relogin optimizado tras caducidad natural SIGUE PENDIENTE (rama no destructiva; no cerrar la sesión a propósito para probarla). Si la sesión caduca antes de validarla, usar el procedimiento conocido de autenticación de la estable v2.2.0 (documentado en la sección de autenticación del SKILL.md promovido). Al validarla, actualizar esta guía y la sección de autenticación de la skill.
+
+**Clean install (versión definitiva)**: restaurar la skill estable `incidencias-pendientes` v2.3.0: `SKILL.md` (644) + `scripts/incislab.py` (444, sha256 `4a7a7053fc980b434c4e9c1e6134de19b400861755de0dce1469c002aae0c4d0`). El script NO va a GitHub (contiene identificadores corporativos); esta documentación es el único artefacto en el repo. La candidata `incidencias-pendientes-lab` es opcional (registro histórico, mismo script). El alias nativo `/incis` → `/incidencias-pendientes` en config.yaml es opcional: la selección automática funciona sin él.
