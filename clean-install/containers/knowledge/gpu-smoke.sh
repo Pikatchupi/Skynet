@@ -87,6 +87,12 @@ done
 pct exec 270 -- ls -l /dev/nvidia0 /dev/nvidiactl /dev/nvidia-uvm /dev/dri/renderD129 /dev/dri/card2
 pct exec 270 -- bash -c 'ldconfig -p | grep -q "libvulkan.so.1"'
 
+echo "===== VULKAN PRECHECK (sin detener Basalt) ====="
+VULKAN=$(pct exec 270 -- env VK_DRIVER_FILES=/usr/share/vulkan/icd.d/nvidia_icd.json vulkaninfo --summary 2>&1)
+printf '%s\n' "$VULKAN"
+grep -q 'PHYSICAL_DEVICE_TYPE_DISCRETE_GPU' <<< "$VULKAN"
+grep -q 'NVIDIA GeForce RTX 4060 Ti' <<< "$VULKAN"
+
 echo "===== VENTANA GPU ====="
 RESTORE=1
 pct exec 250 -- systemctl stop "$SERVICE"
@@ -103,6 +109,8 @@ pct exec 270 -- bash -s <<'INNER'
 set -Eeuo pipefail
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 export MINERU_CONFIG=/etc/skynet/knowledge/mineru-config.yaml
+export MINERU_MODEL_ONNX_DEVICE=gpu
+export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/nvidia_icd.json
 S=/var/lib/skynet/knowledge/smoke
 R="$S/candidate-$(date +%Y%m%d-%H%M%S)"
 mkdir "$R"
