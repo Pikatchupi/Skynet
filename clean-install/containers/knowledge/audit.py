@@ -63,9 +63,13 @@ summaries = json.loads((out / "02-summary.json").read_text())
 print((out / "09-summary.tsv").read_text())
 if errors or len(summaries) != len(rows):
     raise SystemExit(f"Audit execution incomplete: {errors}")
+structural = True
 for s in summaries:
-    print(s["document"], "STRUCTURAL",
-          all(s[k] for k in ("zip_ok", "middle_coverage_ok",
-                              "structured_coverage_ok", "full_document")),
+    ok = all(s[k] for k in ("zip_ok", "middle_coverage_ok",
+                             "structured_coverage_ok", "full_document"))
+    structural = structural and ok
+    print(s["document"], "STRUCTURAL", ok,
           "IDENTIFIERS", s["identifier_discrepancies"])
+if not structural:
+    raise SystemExit("Structural audit failed; no admission")
 print("AUDIT_EXECUTION_OK; semantic review still pending")
