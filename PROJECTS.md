@@ -1,3 +1,9 @@
+## 2026-12-20 — CLEAN INSTALL: Knowledge y Office en paralelo
+
+CT270 Knowledge construido, piloto QMD 308 secciones review-only sin promoción; campaña MinerU nocturna preparada, comprobar estado vivo. CT271 Office construido y validado local/LAN/reboot (OFFICE_READY_OK, 23:51 CET), [receta](clean-install/containers/office/README.md); CT260 conservado. CI-04 integración y backup/restore pendientes. Próxima pieza por decisión del operador; conservar GPU/servicios actuales. Ver CURRENT_STATE y [entrada CI](clean-install/README.md).
+
+---
+
 ## 2026-12-20 — Clean install: primer LXC Knowledge
 Operador solicita comenzar por Knowledge. [Receta](clean-install/containers/knowledge/README.md) documentada, preflight pendiente. No cambios de infraestructura ni de otros proyectos.
 
