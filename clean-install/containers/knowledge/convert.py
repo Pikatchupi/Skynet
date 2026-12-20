@@ -27,7 +27,7 @@ def sha(p):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def select(names):
+def select(names, nightly=False):
     for package, version in EXPECTED.items():
         if importlib.metadata.version(package) != version:
             raise ValueError(f"{package}: expected {version}")
@@ -49,6 +49,9 @@ def select(names):
             if r["source_sha256"] != h or r["config_sha256"] != sha(CONFIG) or r["versions"] != EXPECTED or sha(result) != r["zip_sha256"]:
                 raise ValueError(f"Receipt inconsistent: {name}")
             print(f"SKIP converted {name}", flush=True)
+            continue
+        if nightly and (dest / "review.json").exists():
+            print(f"SKIP review {name}", flush=True)
             continue
         p = Path(e["staging"])
         if sha(p) != h:
@@ -103,32 +106,120 @@ def convert(item):
     print(f"CONVERTED {p.name} pages={pages} seconds={receipt['seconds']} ZIP={receipt['zip_sha256']}", flush=True)
 
 
+def fits(item, deadline, now=None):
+    if deadline is None:
+        return True
+    now = now or datetime.now(timezone.utc)
+    remaining = (deadline - now).total_seconds()
+    pages = item[3]
+    if remaining <= 0 or (remaining <= 3600 and pages > 500) or (remaining <= 7200 and pages > 1000):
+        return False
+    # Historical C04G: 1.65-2.46 s/page. Estimate only; never interrupt
+    # a normal running document to meet this soft cutoff.
+    return remaining >= max(120, pages * 3 + 120)
+
+
+def gpu_sane():
+    env = dict(os.environ, VK_DRIVER_FILES="/usr/share/vulkan/icd.d/nvidia_icd.json",
+               PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin")
+    p = subprocess.run(["vulkaninfo", "--summary"], env=env, text=True,
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)
+    return (p.returncode == 0 and "PHYSICAL_DEVICE_TYPE_DISCRETE_GPU" in p.stdout
+            and "NVIDIA GeForce RTX 4060 Ti" in p.stdout)
+
+
+def mark_review(item, reason, attempts):
+    dest = OUT / item[0]
+    dest.mkdir(exist_ok=True)
+    tmp = dest / "review.tmp"
+    tmp.write_text(json.dumps({"source_sha256": item[0], "document": item[2].name,
+                "status": "conversion_review", "reason": reason, "attempts": attempts,
+                "timestamp": datetime.now(timezone.utc).isoformat()}, indent=2)+"\n")
+    os.replace(tmp, dest / "review.json")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", action="store_true")
-    parser.add_argument("names", nargs="+")
+    parser.add_argument("--nightly", action="store_true")
+    parser.add_argument("--deadline", help="ISO8601 soft cutoff with explicit timezone")
+    parser.add_argument("names", nargs="*")
     a=parser.parse_args()
-    if len(set(a.names)) != len(a.names):
-        parser.error("Duplicate requested names")
+    if a.nightly != bool(a.deadline):
+        parser.error("--nightly and --deadline must be supplied together")
+    deadline = datetime.fromisoformat(a.deadline) if a.deadline else None
+    if deadline is not None and deadline.utcoffset() is None:
+        parser.error("Deadline must include timezone offset")
+    if a.nightly and not a.names:
+        cat = json.loads(CAT.read_text())
+        a.names = [Path(e["destination"]).name for e in cat.values()]
+    if not a.names or len(set(a.names)) != len(a.names):
+        parser.error("Supply distinct names or --nightly")
     os.umask(0o027)
     OUT.mkdir(exist_ok=True)
     with (OUT/".lock").open("a") as f:
         fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        items=select(a.names)
-        print(f"PENDING_DOCS={len(items)} PAGES={sum(i[3] for i in items)}",flush=True)
-        if a.plan or not items:
+        items=select(a.names, nightly=a.nightly)
+        if a.nightly:
+            items.sort(key=lambda i: (-i[3], i[2].name))
+        eligible = [i for i in items if fits(i, deadline)]
+        print(f"PENDING_DOCS={len(eligible)} PAGES={sum(i[3] for i in eligible)}",flush=True)
+        if a.plan or not eligible:
             return
         failures=0
+        consecutive=0
+        completed=0
         for item in items:
+            if not fits(item, deadline):
+                print("DEFER window", item[2].name, item[3], flush=True)
+                continue
             try:
                 convert(item)
-            except Exception as error:
+                completed+=1
+                consecutive=0
+                continue
+            except subprocess.CalledProcessError as error:
+                if not a.nightly:
+                    raise
+                # Only previously observed native exit signals qualify for
+                # one bounded retry. Unexpected errors stop the GPU window.
+                if error.returncode not in (-6, -11, 134, 139):
+                    mark_review(item, repr(error), 1)
+                    raise
+                print("NATIVE_EXIT", item[2].name, error.returncode, flush=True)
+                if not gpu_sane():
+                    mark_review(item, repr(error)+"; Vulkan check failed", 1)
+                    raise RuntimeError("GPU health check failed") from error
+                reason=repr(error)
+                attempts=1
+                if fits(item, deadline):
+                    print("RETRY_ONCE", item[2].name, flush=True)
+                    attempts=2
+                    try:
+                        convert(item)
+                        completed+=1
+                        consecutive=0
+                        continue
+                    except subprocess.CalledProcessError as retry:
+                        reason=repr(retry)
+                        if retry.returncode not in (-6,-11,134,139) or not gpu_sane():
+                            mark_review(item, reason, attempts)
+                            raise
+                    except Exception as retry:
+                        mark_review(item, repr(retry), attempts)
+                        raise
+                mark_review(item, reason, attempts)
                 failures+=1
-                print(f"REVIEW {item[2].name}: {error}",file=sys.stderr,flush=True)
-                # Stop on GPU or environment failure; do not loop through the batch.
-                break
+                consecutive+=1
+                print("REVIEW ISOLATED", item[2].name, flush=True)
+                if consecutive >= 2:
+                    raise RuntimeError("Consecutive native failures in different documents")
+            except Exception:
+                # Validation/configuration errors are not presumed local.
+                raise
+        print(f"NIGHTLY_SUMMARY converted={completed} review={failures}", flush=True)
         if failures:
-            sys.exit(1)
+            sys.exit(2)
 
 
 if __name__=="__main__":
