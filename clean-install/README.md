@@ -1,16 +1,18 @@
 # SKYNET — CLEAN INSTALL
-Fecha: 2026-12-21. Estado: los seis LXC construidos, CI-04 integración/aceptación y recuperación pendientes; no promoción. [Runbook y checklist POST-CLEAN](runbooks/REINSTALL-20261221.md).
+Fecha: 2026-12-22 (cierre 21/12). Estado: los seis LXC construidos, CI-04 parcial (Chat funcional salvo QMD, post-infra y accesos validados), recuperación privada cifrada y copia externa verificadas; no promoción formal. [Runbook y checklist POST-CLEAN](runbooks/REINSTALL-20261221.md).
 Punto de entrada operativo único para la reconstrucción. El histórico permanece íntegro; no mover ni duplicar experimentos. Ante discrepancia, contrastar última evidencia verificable, no fecha del encabezado ni memoria de chat.
 
 - [Arquitectura y decisiones](ARCHITECTURE.md): seis LXC, dependencias, límites y gates.
 - [Preflight](PREFLIGHT.md): inventario de solo lectura y decisiones pendientes.
-- [Knowledge](containers/knowledge/README.md): CT270 operativo, campaña documental en curso; QMD LAN, no confundir conversión con indexación.
+- [Knowledge](containers/knowledge/README.md): CT270 operativo, campaña fase 1 parcial; QMD LAN sin documentos ni vectores en índice definitivo, no confundir conversión con indexación.
 - [Inferencia](containers/inference/README.md): CT272 [K25 técnico PASS, exactitud REVIEW](containers/inference/ACCEPTANCE-20261221.md).
 - [Office](containers/office/README.md): CT271 REST multiusuario y [MCP/SFTP Hermes](containers/office/OFFICE02-MCP-20261221.md), cuatro formatos validados; REST key independiente rotada durante Chat.
 - [Agent](containers/agent/README.md): CT274 Hermes 1.0.8, WebApp, MCP, SFTP, comportamiento y DonSeTch HTTP.
 - [Media](containers/media/README.md): CT275 LFM CPU operativo y ComfyUI CPU en reserva.
-- [Chat](containers/chat/README.md): CT276 Open WebUI 0.14.0 configuración/branding G9 PASS; aceptación end-to-end pendiente.
-- [Reinstalación y POST-CLEAN](runbooks/REINSTALL-20261221.md): scripts con orden, prerequisitos y limitaciones; NETWORK01 aplazado, DNS/hosts y recuperación pendientes.
+- [Chat](containers/chat/README.md): CT276 Open WebUI 0.14.0, [CHAT02 aceptación funcional](containers/chat/ACCEPTANCE-20261221.md) salvo QMD; calidad/eficiencia pendientes.
+- [Reinstalación y POST-CLEAN](runbooks/REINSTALL-20261221.md): scripts con orden, prerequisitos y limitaciones; NETWORK01 integral y restore de servicio pendientes.
+- [POST-INFRA y accesos](runbooks/POST-INFRA-ACCESS-20261221.md): pools, arranque, ACL, inventario, identidades separadas, validación real y políticas.
+- [Custodia privada](runbooks/PRIVATE-RECOVERY-20261221.md): respaldo cifrado local y segunda copia prxovi1 verificados; recuperación integral pendiente.
 
 ## Control de trabajo
 1. Operador + ChatGPT dirigen arquitectura, ratifican decisiones y consolidan documentación; Herminio ejecuta trabajos concretos supervisados, no la reconstrucción genérica.

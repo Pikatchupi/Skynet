@@ -1,3 +1,5 @@
+> **Cierre vigente 21–22/12/2026:** [POST-INFRA y accesos](runbooks/POST-INFRA-ACCESS-20261221.md) prevalece: seis LXC SKYNET instalados, ocho SKYDEV separados, SKYLAB experimental, identidades persistentes y ACL por pool, arranque SKYNET automático/DEV a demanda. [CHAT02](containers/chat/ACCEPTANCE-20261221.md) funcional salvo QMD aún sin corpus, [custodia cifrada](runbooks/PRIVATE-RECOVERY-20261221.md) verificada en dos hosts. CI-04 parcial, NETWORK01/restore/cold boot pendientes; no promoción formal ni retirada. GPU exclusiva. Los cuadros de diseño históricos inferiores no describen el estado actual.
+
 > **Actualización vigente 21/12/2026:** [inventario y cierre SKY-NET01](SKY-NET01-CLOSURE-20261221.md). Dos entornos SKYNET/SKYDEV independientes; seis roles objetivo, DEV conserva ocho CT. NAS datasets hermanos, índices separados, GPU exclusiva por ventana. CT257 existe. Las IP y estados anteriores de este diseño son históricos; prevalece el cierre. Sin promoción todavía.
 
 # Arquitectura CI-00 — 2026-12-20

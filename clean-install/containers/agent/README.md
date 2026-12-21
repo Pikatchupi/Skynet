@@ -8,3 +8,7 @@
 - [Contexto](../../../research/SKY-CONTEXT-CLEAN-INSTALL-20261217.md): referencia histórica, verificar efectivo en 1.0.8 antes de modificar. SOUL/MEMORY precisos del CT274 y skills todavía deben exportarse y sanearse; los artefactos históricos no equivalen a revisión actual. No versionar memoria personal, cookies, tokens, claves, sesiones ni backup completo.
 
 Los scripts añadidos son reconstrucciones syntax-check, no se han reejecutado en el CT. No alteran SKYDEV; validar existencia y usuario/unidad real antes de ejecutar. Instalación desde cero de Hermes sigue requiriendo capturar los bloques AGENT01 originales y snapshot saneado efectivo. No repetir pruebas de comportamiento ya superadas sin cambio relevante.
+
+## POST-ACCESS (cierre 21–22/12)
+
+[Identidades y alcance](../../runbooks/POST-INFRA-ACCESS-20261221.md): CT274 separado de DEV, acceso nativo TLS prxsky1/prxovi1, NPM, IPAM, MikroTik Oviedo, Git SSH; credenciales persistentes nuevas y pruebas de lectura PASS. Cuatro skills de infraestructura + skynet-repository, SOUL intacto, MEMORY actualizado; comprobar carga efectiva/límite y sincronización literal saneada con Git. [Respaldo privado cifrado](../../runbooks/PRIVATE-RECOVERY-20261221.md) verificado local y en prxovi1. No regenerar identidades ni copiar secretos DEV; no confundir read-only PASS con autorización de escrituras. CT274 protegido, onboot=1 order=30,up=15,down=120. Móvil, nueva sesión de autoconocimiento y restore aislado pendientes.

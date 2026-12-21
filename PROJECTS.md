@@ -1,3 +1,9 @@
+## 2026-12-22 (cierre sesión 21/12) — SKYNET Andúril: servicios instalados, post-infra y custodia de accesos
+
+[Post-infra y accesos](clean-install/runbooks/POST-INFRA-ACCESS-20261221.md) · [Aceptación Chat](clean-install/containers/chat/ACCEPTANCE-20261221.md) · [Recuperación cifrada](clean-install/runbooks/PRIVATE-RECOVERY-20261221.md). Seis servicios operativos, Chat02 PASS funcional salvo QMD corpus pendiente, NPM HTTPS/usuario normal/Office/visión/web y persistencia de servicio demostrados. Pool y protección/arranque configurados, identidades nuevas SKYNET persistentes y lectura validada en ambos PVE, NPM, IPAM, MikroTik, Git. Respaldo cifrado local verificado y segunda copia en prxovi1 comprobada. CI-04 parcial, NETWORK01 integral, corpus QMD, recuperación integral/arranque real y promoción formal pendientes. No tocar DEV/GPU ni retirar contenedores sin autorización; no repetir credenciales ni instalación. No modifica estado de los demás proyectos.
+
+---
+
 ## 2026-12-21 — CLEAN INSTALL: seis LXC construidos
 
 [Recetas de reinstalación y checklist CI-04](clean-install/runbooks/REINSTALL-20261221.md), [CHAT01 G9](clean-install/containers/chat/README.md), [AGENT](clean-install/containers/agent/README.md), [MEDIA](clean-install/containers/media/README.md). Inference, Knowledge, Office, Agent, Media y Chat construidos; pruebas de componente e integraciones con limitaciones documentadas. Aceptación global, backup/restore, DNS/hosts de toda la infraestructura y promoción pendientes. Scripts reconstruidos a partir de evidencia: comprobación sintáctica, no reinstalación nueva validada. Mantener SKYDEV operativo, ningún cambio en GPU. No modifica estado de los demás proyectos.
