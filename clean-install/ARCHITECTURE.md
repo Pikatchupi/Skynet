@@ -1,3 +1,5 @@
+> **Actualización vigente 21/12/2026:** [inventario y cierre SKY-NET01](SKY-NET01-CLOSURE-20261221.md). Dos entornos SKYNET/SKYDEV independientes; seis roles objetivo, DEV conserva ocho CT. NAS datasets hermanos, índices separados, GPU exclusiva por ventana. CT257 existe. Las IP y estados anteriores de este diseño son históricos; prevalece el cierre. Sin promoción todavía.
+
 # Arquitectura CI-00 — 2026-12-20
 Topología recomendada para ratificación final: seis LXC nuevos, misma arquitectura candidata acordada el 17/12, incorporando evidencia posterior. No crear CT todavía.
 | LXC | Componentes / origen | Dependencias | Estado y evidencia |
