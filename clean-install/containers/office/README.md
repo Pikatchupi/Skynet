@@ -1,3 +1,5 @@
+> **Actualización 21/12:** CT271 `skynet-office.pika.com.es` .166:8000, CT260 `skydev-office.pika.com.es` .176:8000; ambos activos, HTTP401 sin token verificado. [Migración e inventario](../../SKY-NET01-CLOSURE-20261221.md). CT271 drop-in 90-lan.conf adaptado; IP anteriores históricas. Integración autenticada de nuevos consumidores y backup/restore pendientes.
+
 # skynet-office — CLEAN INSTALL
 Fecha 2026-12-20. CI-03. Estado: CT271 creado, base, runtime, prueba multiusuario, PATH, LAN y reinicio PASS (operador); OFFICE_READY_OK. Construcción cerrada, integración y promoción pendientes. Ningún cambio sobre CT260, clientes, Basalt/GPU ni QMD. Construcción en paralelo, Debian 13 nativo, LXC no privilegiado, sin Docker.
 
