@@ -1,3 +1,9 @@
+## 2026-12-21 — SKY-NET01 completado
+
+[Red e inventario definitivo](clean-install/SKY-NET01-CLOSURE-20261221.md): SKYDEV separado, Knowledge DEV y hosts validados. No repetir migraciones ni tuning del agente antiguo. CT272 snapshot pre-GPU realizado; siguiente gate prueba GPU exclusiva y restauración CT250. Continuar Agent/Chat/Media, integración y backup/restore antes de promoción. Campaña MinerU siguiente ventana pendiente; hosts SKYNET al completar entorno. Las entradas anteriores son históricas.
+
+---
+
 ## 2026-12-20 — CI-03 Office construcción cerrada
 
 CT271 OFFICE_READY_OK, [receta y evidencias](clean-install/containers/office/README.md), CT260 conservado. No repetir OW05/instalación; CI-04 prueba positiva desde nuevo Chat/consumidor autorizado y backup/restore, CI-05 promoción explícita y CI-06 retirada separada. CT270 piloto aislado review-only, no migrar QMD hasta promoción. Próxima construcción a ratificar: agent/media/inference/chat conforme ventanas GPU y dependencias; no tocar Basalt durante conversión nocturna. Sin nuevo alcance autorizado.
