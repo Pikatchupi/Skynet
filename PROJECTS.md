@@ -1,3 +1,9 @@
+## 2026-12-22 — aceptación funcional de accesos propios Herminio
+
+[POST-ACCESS](clean-install/runbooks/POST-INFRA-ACCESS-20261221.md): lectura desde agente, credenciales nuevas, TLS y diagnóstico real PASS. Sesión reutilizada, origen móvil probable según operador; eficiencia REVIEW. Cerrar acceso lectura, pendiente nueva sesión/autoconocimiento y push/aprobaciones. Próximo NETWORK01 y resto de gates según ROADMAP. No cambia otros proyectos.
+
+---
+
 ## 2026-12-22 (cierre sesión 21/12) — SKYNET Andúril: servicios instalados, post-infra y custodia de accesos
 
 [Post-infra y accesos](clean-install/runbooks/POST-INFRA-ACCESS-20261221.md) · [Aceptación Chat](clean-install/containers/chat/ACCEPTANCE-20261221.md) · [Recuperación cifrada](clean-install/runbooks/PRIVATE-RECOVERY-20261221.md). Seis servicios operativos, Chat02 PASS funcional salvo QMD corpus pendiente, NPM HTTPS/usuario normal/Office/visión/web y persistencia de servicio demostrados. Pool y protección/arranque configurados, identidades nuevas SKYNET persistentes y lectura validada en ambos PVE, NPM, IPAM, MikroTik, Git. Respaldo cifrado local verificado y segunda copia en prxovi1 comprobada. CI-04 parcial, NETWORK01 integral, corpus QMD, recuperación integral/arranque real y promoción formal pendientes. No tocar DEV/GPU ni retirar contenedores sin autorización; no repetir credenciales ni instalación. No modifica estado de los demás proyectos.

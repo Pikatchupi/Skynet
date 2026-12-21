@@ -12,3 +12,6 @@ Los scripts añadidos son reconstrucciones syntax-check, no se han reejecutado e
 ## POST-ACCESS (cierre 21–22/12)
 
 [Identidades y alcance](../../runbooks/POST-INFRA-ACCESS-20261221.md): CT274 separado de DEV, acceso nativo TLS prxsky1/prxovi1, NPM, IPAM, MikroTik Oviedo, Git SSH; credenciales persistentes nuevas y pruebas de lectura PASS. Cuatro skills de infraestructura + skynet-repository, SOUL intacto, MEMORY actualizado; comprobar carga efectiva/límite y sincronización literal saneada con Git. [Respaldo privado cifrado](../../runbooks/PRIVATE-RECOVERY-20261221.md) verificado local y en prxovi1. No regenerar identidades ni copiar secretos DEV; no confundir read-only PASS con autorización de escrituras. CT274 protegido, onboot=1 order=30,up=15,down=120. Móvil, nueva sesión de autoconocimiento y restore aislado pendientes.
+
+
+**Actualización 22/12:** [aceptación real de accesos por Herminio](../../runbooks/POST-INFRA-ACCESS-20261221.md) PASS lectura con identidades propias; REVIEW eficiencia, contexto antiguo y origen móvil probable. No repetir acceso válido ni rediseñar; cerrar autoconocimiento en sesión nueva y validar push/aprobaciones de la instalación nueva separadamente.
