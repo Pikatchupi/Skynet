@@ -1,3 +1,5 @@
+> **Actualización 21/12:** CT270 `skynet-knowledge.pika.com.es` .162, CT273 `skydev-knowledge.pika.com.es` .172. [Clon, configuración, NAS y validaciones](../../SKY-NET01-CLOSURE-20261221.md). QMD DEV piloto 308 archivos/334 vectores activo; PROD índice principal vacío. Bibliotecas NFS independientes, misma ruta interna. QMD antiguo CT251 retirado. Lex-first CPU, sin nuevo tuning. Las IP anteriores son históricas; no reutilizar comandos de red sin adaptar. No subir índices, modelos ni instancias a Git.
+
 # skynet-knowledge — CLEAN INSTALL
 Fecha 2026-12-20. Prioridad de ejecución cambiada por operador: comenzar por Knowledge, sin depender de un nuevo Basalt para construir. Estado receta revisada, preflight pendiente; no CT creado. No tocar CT250/251/255/256/259, índice operativo ni GPU activa. LXC nativo, nuevo, sin Docker ni componentes descartados.
 
