@@ -1,3 +1,5 @@
+> **HISTÓRICO — superado el 21/12/2026.** La ejecución real, inventario definitivo, pruebas y recuperación están en [SKY-NET01 cierre](../clean-install/SKY-NET01-CLOSURE-20261221.md). En particular, CT257 sí existía y se conservó; las afirmaciones de ausencia del MCP y C6/C7 no describen el estado real final. SKYDEV es la denominación definitiva del entorno anterior. No ejecutar el plan ni sus comandos como instrucciones actuales.
+
 # SKY-NET01 — Reorganización de direccionamiento IP (auditoría y plan)
 
 Fecha: 2026-12-21 · Nodo: prxsky1 · Fase: **auditoría/planificación + baja CT264 ejecutada (autorizada 21/12)** — el resto de migraciones pendiente de aprobación del plan corregido
