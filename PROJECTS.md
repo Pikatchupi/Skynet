@@ -1,3 +1,9 @@
+## 2026-12-21 — CLEAN INSTALL: SKY-NET01 cerrado
+
+[Estado e inventario vigente](clean-install/SKY-NET01-CLOSURE-20261221.md). SKYDEV funcional en pruebas, CT273 Knowledge independiente, NAS separado y hosts comunes. SKYNET CT270/271 construidos, CT272 pre-GPU; Agent/Chat/Media pendientes. No promoción ni retirada de DEV. Siguiente validación CT272 con ventana autorizada. Git conserva documentación y recetas, no instancias.
+
+---
+
 ## 2026-12-20 — CLEAN INSTALL: Knowledge y Office en paralelo
 
 CT270 Knowledge construido, piloto QMD 308 secciones review-only sin promoción; campaña MinerU nocturna preparada, comprobar estado vivo. CT271 Office construido y validado local/LAN/reboot (OFFICE_READY_OK, 23:51 CET), [receta](clean-install/containers/office/README.md); CT260 conservado. CI-04 integración y backup/restore pendientes. Próxima pieza por decisión del operador; conservar GPU/servicios actuales. Ver CURRENT_STATE y [entrada CI](clean-install/README.md).
