@@ -1,0 +1,10 @@
+192.168.0.171 skydev-inference.pika.com.es skydev-inference
+192.168.0.172 skydev-knowledge.pika.com.es skydev-knowledge
+192.168.0.173 skydev-agent.pika.com.es skydev-agent
+192.168.0.174 skydev-chat.pika.com.es skydev-chat
+192.168.0.175 skydev-media.pika.com.es skydev-media comfyui.pika.com.es
+192.168.0.176 skydev-office.pika.com.es skydev-office
+192.168.0.177 skydev-vision.pika.com.es skydev-vision
+192.168.0.178 skydev-hound.pika.com.es skydev-hound
+192.168.0.241 prxovi1.pika.com.es prxovi1 nas.pika.com.es nas
+192.168.0.245 prxsky1.pika.com.es prxsky1
