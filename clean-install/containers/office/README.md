@@ -1,3 +1,5 @@
+> **REFERENCIA DE EQUIPARACIÓN SKYDEV → SKYNET (21/12/2026):** [OFFICE02 — receta MCP + SFTP y validación integral](OFFICE02-MCP-20261221.md). CT271/CT274 funcionalmente validados; replicar posteriormente en CT260/CT251 con DNS/IP, usuarios y credenciales propios de SKYDEV, sin copiar secretos ni modificar SKYNET. Conservar REST multiusuario, añadir MCP personal y SFTP restringido; repetir gates G1–G4/H. No ejecutar la equiparación todavía. Adjuntos web/móvil, calidad visual, persistencia y restauración pendientes de aceptación. Las secciones históricas de abajo conservan decisiones anteriores (incluido SSH enmascarado), sustituidas para esta integración por OFFICE02.
+
 > **Actualización 21/12:** CT271 `skynet-office.pika.com.es` .166:8000, CT260 `skydev-office.pika.com.es` .176:8000; ambos activos, HTTP401 sin token verificado. [Migración e inventario](../../SKY-NET01-CLOSURE-20261221.md). CT271 drop-in 90-lan.conf adaptado; IP anteriores históricas. Integración autenticada de nuevos consumidores y backup/restore pendientes.
 
 # skynet-office — CLEAN INSTALL
