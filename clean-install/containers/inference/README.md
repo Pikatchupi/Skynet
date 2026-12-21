@@ -1,3 +1,5 @@
+> **Actualización 21/12:** CT272 `skynet-inference.pika.com.es` .161, snapshot inference-pre-gpu realizado; CT250 `skydev-inference.pika.com.es` .171 operativo. [Inventario y migración](../../SKY-NET01-CLOSURE-20261221.md). Antes de prueba GPU añadir `--allowed-host skynet-inference.pika.com.es` al servicio CT272, verificar IP/FQDN y rechazo Host desconocido; no wildcard. No arrancar simultáneamente ambos motores. Las IP anteriores son históricas.
+
 # skynet-inference — CI-02
 Origen CT250. Selección cerrada; CT272 construido A/B/C PASS el 21/12, sin GPU ni servicio activo. Snapshot y validación funcional pendientes. No reinstalar el antiguo.
 Fuente canónica de comandos, configuración JSON, unidad systemd y benchmarks: [ADA02](../../../research/SKY-BASALT-ADA02-CLEAN-INSTALL-20261217.md). Referencia anterior [INSTALL01-D](../../../research/HERMES-INSTALL01D-TARGET-ARCH-20261217.md) solo para artefactos/rollback; no compilar motor antiguo.
