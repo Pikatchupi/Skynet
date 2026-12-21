@@ -1,3 +1,5 @@
+> **2026-12-21 — K25:** INFERENCE CT272 aceptación técnica PASS, exactitud REVIEW (regresión 8K conocida también en SKYDEV). Basalt 0.8.0-ada.1 SPEC8/DFlash2 restaurado, GPU exclusiva SKYNET. Continuar AGENT, CHAT, MEDIA y homogenizar SKYDEV. Futuro JARVIS independiente para campañas automatizadas y rollback, promoción humana. [Cierre y evidencias](https://github.com/Pikatchupi/Skynet/blob/main/clean-install/containers/inference/ACCEPTANCE-20261221.md). Exportación exacta de benchmarks pendiente.
+
 > **Actualización 21/12:** CT272 `skynet-inference.pika.com.es` .161, snapshot inference-pre-gpu realizado; CT250 `skydev-inference.pika.com.es` .171 operativo. [Inventario y migración](../../SKY-NET01-CLOSURE-20261221.md). Antes de prueba GPU añadir `--allowed-host skynet-inference.pika.com.es` al servicio CT272, verificar IP/FQDN y rechazo Host desconocido; no wildcard. No arrancar simultáneamente ambos motores. Las IP anteriores son históricas.
 
 # skynet-inference — CI-02
