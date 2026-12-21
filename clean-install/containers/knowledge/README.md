@@ -263,3 +263,6 @@ Operador cambia ventana a inicio inmediato y corte blando 06:00 CET. Preflight 0
 
 ## BH — Resultado primera campaña nocturna 21/12
 Evidencia journal aportada por operador: 05:53:56 CET NIGHTLY_SUMMARY converted=6 review=0; restauración Basalt 05:54:41 health status ok, loaded=true, loading=false, qwen4-base, max_context=131072; BASALT RESTAURADO, CONVERSION_RC=0, unidad desactivada correctamente. PASS operativo de ventana GPU y recuperación automática; duración desde primer START 5h38m20s, restauración 45s. Pendiente identificar seis documentos y páginas, verificar receipts, integridad y auditoría estructural antes de fase 2/indexación. No confundir review=0 con auditoría documental aprobada.
+
+### BH — Detalle de conversiones
+Journal operador: Oracle 19c Error Messages 5778p/9632.03s; PostgreSQL 18.7 3178p/5584.27s; Oracle 19c Backup and Recovery Users Guide 971p/1817.85s; Solaris 10 IP Services 894p/1548.76s; Oracle 11.2 Backup and Recovery Reference 480p/1192.16s; RHEL 9 High Availability Clusters 236p/524.54s. Total 11537p/20299.61s, 0.568p/s. Todos CONVERTED con SHA256 ZIP en journal, review=0. Acumulado incluyendo piloto 9/45 documentos, 11689/46795p; pendientes 36 documentos/35106p. Estimación lineal ~17.2h adicionales, no garantía. Auditoría estructural, receipts y fase 2 pendientes; no promover ni indexar todavía.
