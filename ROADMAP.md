@@ -1,3 +1,5 @@
+> **2026-12-21 — K25:** INFERENCE CT272 aceptación técnica PASS, exactitud REVIEW (regresión 8K conocida también en SKYDEV). Basalt 0.8.0-ada.1 SPEC8/DFlash2 restaurado, GPU exclusiva SKYNET. Continuar AGENT, CHAT, MEDIA y homogenizar SKYDEV. Futuro JARVIS independiente para campañas automatizadas y rollback, promoción humana. [Cierre y evidencias](https://github.com/Pikatchupi/Skynet/blob/main/clean-install/containers/inference/ACCEPTANCE-20261221.md). Exportación exacta de benchmarks pendiente.
+
 ## 2026-12-21 — SKY-NET01 completado
 
 [Red e inventario definitivo](clean-install/SKY-NET01-CLOSURE-20261221.md): SKYDEV separado, Knowledge DEV y hosts validados. No repetir migraciones ni tuning del agente antiguo. CT272 snapshot pre-GPU realizado; siguiente gate prueba GPU exclusiva y restauración CT250. Continuar Agent/Chat/Media, integración y backup/restore antes de promoción. Campaña MinerU siguiente ventana pendiente; hosts SKYNET al completar entorno. Las entradas anteriores son históricas.
