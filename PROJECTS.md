@@ -1,3 +1,9 @@
+## 2026-12-21 — CLEAN INSTALL: seis LXC construidos
+
+[Recetas de reinstalación y checklist CI-04](clean-install/runbooks/REINSTALL-20261221.md), [CHAT01 G9](clean-install/containers/chat/README.md), [AGENT](clean-install/containers/agent/README.md), [MEDIA](clean-install/containers/media/README.md). Inference, Knowledge, Office, Agent, Media y Chat construidos; pruebas de componente e integraciones con limitaciones documentadas. Aceptación global, backup/restore, DNS/hosts de toda la infraestructura y promoción pendientes. Scripts reconstruidos a partir de evidencia: comprobación sintáctica, no reinstalación nueva validada. Mantener SKYDEV operativo, ningún cambio en GPU. No modifica estado de los demás proyectos.
+
+---
+
 ## 2026-12-21 — CLEAN INSTALL: SKY-NET01 cerrado
 
 [Estado e inventario vigente](clean-install/SKY-NET01-CLOSURE-20261221.md). SKYDEV funcional en pruebas, CT273 Knowledge independiente, NAS separado y hosts comunes. SKYNET CT270/271 construidos, CT272 pre-GPU; Agent/Chat/Media pendientes. No promoción ni retirada de DEV. Siguiente validación CT272 con ventana autorizada. Git conserva documentación y recetas, no instancias.

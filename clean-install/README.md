@@ -1,14 +1,16 @@
 # SKYNET — CLEAN INSTALL
-Fecha: 2026-12-20. Estado: CI-02/03 construcción paralela en progreso; CT270 Knowledge piloto y CT271 Office construido/validado técnicamente, sin promoción. Baseline documental: a6bb8471cb3cec6af6702949573c408f22df0d81 (523 archivos, 207 Markdown).
+Fecha: 2026-12-21. Estado: los seis LXC construidos, CI-04 integración/aceptación y recuperación pendientes; no promoción. [Runbook y checklist POST-CLEAN](runbooks/REINSTALL-20261221.md).
 Punto de entrada operativo único para la reconstrucción. El histórico permanece íntegro; no mover ni duplicar experimentos. Ante discrepancia, contrastar última evidencia verificable, no fecha del encabezado ni memoria de chat.
 
 - [Arquitectura y decisiones](ARCHITECTURE.md): seis LXC, dependencias, límites y gates.
 - [Preflight](PREFLIGHT.md): inventario de solo lectura y decisiones pendientes.
-- [Knowledge](containers/knowledge/README.md): CT270 construido, QMD LAN operativo con índice definitivo vacío; piloto aislado 308 secciones review-only. Campaña MinerU preparada, estado vivo por comprobar; consumidores no migrados.
-- [Inferencia](containers/inference/README.md): receta ADA02, construcción posterior; la fase 2 Knowledge requiere ruta Basalt autenticada.
-- [Office](containers/office/README.md): CT271 OFFICE_READY_OK 20/12 23:51 CET: instalación nativa, 8 artefactos, separación básica, PATH y auth LAN, reboot y snapshot PASS. CT260 conservado; integración/backup/restore/promoción pendientes.
-- Fichas futuras: containers/agent/, containers/media/, containers/chat/. Cada una tendrá README único, manifest/versiones, archivos de configuración saneados y pruebas cuando sean necesarios; reutilizar artefactos históricos por enlace.
-- Posteriormente: runbooks/ para modos GPU, red, backup/restore, promoción y rollback; evidence/ solo resultados saneados, fechados y vinculados a configuración/commit. No crear directorios vacíos ni scripts sin necesidad.
+- [Knowledge](containers/knowledge/README.md): CT270 operativo, campaña documental en curso; QMD LAN, no confundir conversión con indexación.
+- [Inferencia](containers/inference/README.md): CT272 [K25 técnico PASS, exactitud REVIEW](containers/inference/ACCEPTANCE-20261221.md).
+- [Office](containers/office/README.md): CT271 REST multiusuario y [MCP/SFTP Hermes](containers/office/OFFICE02-MCP-20261221.md), cuatro formatos validados; REST key independiente rotada durante Chat.
+- [Agent](containers/agent/README.md): CT274 Hermes 1.0.8, WebApp, MCP, SFTP, comportamiento y DonSeTch HTTP.
+- [Media](containers/media/README.md): CT275 LFM CPU operativo y ComfyUI CPU en reserva.
+- [Chat](containers/chat/README.md): CT276 Open WebUI 0.14.0 configuración/branding G9 PASS; aceptación end-to-end pendiente.
+- [Reinstalación y POST-CLEAN](runbooks/REINSTALL-20261221.md): scripts con orden, prerequisitos y limitaciones; NETWORK01 aplazado, DNS/hosts y recuperación pendientes.
 
 ## Control de trabajo
 1. Operador + ChatGPT dirigen arquitectura, ratifican decisiones y consolidan documentación; Herminio ejecuta trabajos concretos supervisados, no la reconstrucción genérica.
