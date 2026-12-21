@@ -1,0 +1,20 @@
+# INFERENCE — cierre técnico 2026-12-21
+
+CT272 SKYNET, 192.168.0.161, skynet-inference.pika.com.es:8134. CT250 SKYDEV. GPU exclusiva; no conmutación automática tras pruebas durante clean install.
+
+## Configuración de referencia K25
+Basalt v0.8.0-ada.1, Qwen4-35B-A3B-NVFP4.basalt, alias qwen4-base, contexto 131072, KV int8, 8 slots, spec8, drafter dflash2. Usuario basalt, servicio skynet-inference.service activo. Modelo RO. Config /etc/skynet/inference/basalt.json; expert-profile /etc/skynet/inference/qwen4exp-40x256.prof; resident-experts true, pool-workers 4, ram-reserve-mib 6144, prefill-cpu-share 0.6, ple-io ram, vram-reserve-mib 1024. Totals /var/lib/basalt/basalt.totals.json. K25 health loaded=true; GPU 14962/16380 MiB, único proceso basalt 14884 MiB. Ambos CT running, solo SKYNET cargado según GPU. API sin clave: LAN controlada, Host allowlist no es autenticación.
+
+## Evidencias
+J3/J4 benchmark idéntico 1024 tokens, 13/13 cada motor más warmup: agregado 1/4/8 peticiones SKYDEV 146.40/299.31/353.61, SKYNET 144.72/307.16/385.84 tok/s. Variación -1.15/+2.62/+9.11%; una campaña, no garantía estadística.
+K3 8/9: API, JSON, tool call, thinking on/off, contexto 32/64/120K pasan; 8K falla. Budget no probado hasta agotamiento.
+K5 8K 7920 tokens SKYDEV 3/3 inicialmente, SKYNET 0/3; 120K real 123052 tokens correcto. K6/K7 127 archivos de release SHA iguales, Python/dependencias iguales; GLIBC distinta revisión Debian, no evidencia causal.
+K9 histórico: E1 repetitivo fallos; E2 heterogéneo 12/12. No confundir con anomalía actual.
+K12A spec8 seed42 0/3, hash prompt cdfbea8213b509952f7c7357082d8de50e767b61d80d271ce3d2f5ba7d1c65e7. K12B spec0 3/3, también cambia reparto VRAM/KV. K13 candidato 0.10.0-ada.2 spec8 0/3, no promovido. K14 logs sin diferencia causal concluyente. K15 CT250 root mismo hash y fallo 0/3; descarta exclusividad de clean install/no-root. K16 seis seeds 0/18 con cache caliente. K17 warmup 0/3, cache no desalojada. K18 spec4 efectivo6 0/3. K19 help nativo revisado. K20 reproducible 0/3. K21 prompt-cache 0: 1/3; cache no necesaria para fallo. K22 no-capture rechazado por motor (sin hook CPU pool), no prueba funcional; no aplicar no-pool. K23 restaura unidad original. No atribuir causa a slot, cache, DFlash2, cuantización o modelo sin prueba.
+K24A/B misma batería SHA256 ae8a4cfd3e998451268471892c1e811674d2c1da991214276efa53253e23bf29. Ambos 30/31 JSON exacto, 31/31 datos correctos por inspección, 16/16 inventarios 9/35/71/125K, 5/5 concurrentes. Único fallo de cada batería formato ServiceNow sintético (no skill real). Spec8 Oracle 236.5 vs spec0 70.1 tok/s, 125K V1 188.2 vs 65.2. Prefill similar. K25 restaura spec8, health OK.
+
+## Reproducción y conservación
+Host /root/skynet-acceptance: inference-benchmark.py, inference-functional.py, inference-context-final.py, inference-context-spec-ab.py, inference-quality.py; logs skynet-quality-spec8.txt y skynet-quality-spec0.txt, skynet-spec8-seed42.txt, skynet-spec0-seed42.txt, skydev-spec8-seed42-cold.txt y demás K. Ejecutar contra URL base http://skynet-inference.pika.com.es:8134. Lock /run/lock/skynet-knowledge-gpu.lock. No ejecutar dos motores GPU. Mantener scripts originales; exportación exacta de scripts sintéticos a Git pendiente (no reconstruir y afirmar mismo hash). Config backup .bak-k25-spec0. Overrides experimentales desactivados, no incorporar a receta final. Revisar snapshot pre-GPU: se escribió memlock accidentalmente en sección snapshot antes de corregir sección activa; verificar contra backup /root/272.conf.bak-pre-gpu-20261221-113641. No afirmar snapshot intacto.
+
+## Gate
+Infraestructura/rendimiento/concurrencia/capacidad PASS; exactitud REVIEW; uso crítico pendiente. Mantener spec8 como referencia provisional por rendimiento, no certificar ausencia de errores. Cerrar investigación manual y continuar AGENT, CHAT, MEDIA; homogenizar SKYDEV. JARVIS futuro N100 CPU independiente orquesta campañas GPU, rollback, evidencias; Hermes investiga candidatos e interpreta; promoción humana. Regresión 8K obligatoria. No subir instancias, modelos, índices, sesiones, secretos ni perfiles de navegador.
