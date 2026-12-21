@@ -1,3 +1,9 @@
+# 2026-12-21 — SKY-NET01 cerrado; SKYDEV operativo
+
+Inventario vigente, migraciones, recuperación y pruebas: [cierre SKY-NET01](clean-install/SKY-NET01-CLOSURE-20261221.md). SKYNET CT272/.161 inference pre-GPU, CT270/.162 knowledge, CT271/.166 office. SKYDEV CT250/.171, 273/.172, 251/.173, 257/.174, 261/.175, 260/.176, 253/.177, 259/.178. CT257 conservado. Knowledge DEV independiente, QMD piloto activo, NAS dataset hermano, consumidores probados; QMD antiguo CT251 retirado. Hosts 184/184; persistencia tras reinicio pendiente. Campaña MinerU 6 documentos/11537 páginas íntegros, 36 pendientes; no nueva ventana lanzada. Siguiente gate CT272 GPU autorizado, sin promoción todavía. Git solo documentación y recetas, no instancias ni secretos.
+
+---
+
 # 2026-12-20 — CLEAN INSTALL · OFFICE01 cerrado, CT271 OFFICE_READY_OK
 
 CT271 LAN .177:8000, token nativo nuevo privado, Open Terminal0.19.2 y 72 paquetes Python, LibreOffice26.8.3.1/Poppler25.03.0. finalize-lan.sh 915e7aa PASS: visudo, PATH API dos identidades /opt/skynet-office/venv/bin/python3, auth negativa y positiva local, bind LAN, CT251/257 DNS correcto HTTP401 sin token, reboot exclusivo CT271 y API_PATH_AUTH_OK; onboot1 solicitado exitosamente, snapshots clean-base23:43:58/office-ready23:51:03 CET, ambos CT260/271 running. [Office §J](clean-install/containers/office/README.md) 32395c5. Sin cambios clientes, GPU/Basalt ni QMD. Construcción y smoke cerrados, no promoción; CI-04 integración positiva cliente, backup/restore, control alcance red, migración/retirada CT260 aparte. Usuarios sintéticos conservados, aislamiento básico de confianza no hostil, token por HTTP LAN no cifrado. CT270 piloto QMD 308 secciones review-only; campaña nocturna estado no confirmado (lock anterior vacío, sección servicio/timer no aportada), comprobar antes de cualquier intervención GPU/LLM. Siguiente elegir agent/media/inference/chat según dependencia/ventana, sin asumir autorización de GPU ni repetir Office.
