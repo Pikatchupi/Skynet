@@ -997,3 +997,16 @@ CT256 CPU ONNX enabled, onboot1 solicitado sin error, health correcto; GPU TEI d
 
 ## 2026-12-06 — S03 abstención y criterio de usabilidad
 Usuario confirma S03 smoke V2 /opt/haystack/benchmark/results/gemma-rag-smoke-v2-20261206-172737-617246: protected0, queries[], retrieval3.77ms, contexts0, Gemma abstención correcta sin inventar causa/acción ORA-99999 ni afirmar inexistencia global, finish stop,14.28s,50.11t/s. Es control de contexto vacío, no prueba de abstención ante distractores; añadir negativo con contexto relacionado y sin ancla posteriormente. Usuario pregunta explícitamente si tendrá que hilar fino cada pregunta: criterio de aceptación es lenguaje natural coloquial, erratas, logs y abreviaturas, sin intervención manual en recuperación; complejidad interna. Próximo experimento: planificación automática de búsquedas por Gemma, conservar identificadores originales y proteger evidencia exacta, comparar planes con preguntas no vistas y sin hardcode de soluciones, antes de implementar ciclo iterativo. Separar evaluación de plan, recuperación, suficiencia y respuesta. No cambiar modelo, índice ni embeddings. Prompt revisado permite síntesis SQL de solo lectura con elementos verificados; validación general pendiente.
+
+## Post-clean checkpoint 2026-12-22
+
+- Primer backup completo SKYNET finalizado correctamente.
+- Retencion PBS ampliada a 14/8/6/1.
+- Coordinador nocturno actualizado con pools dinamicos e informes JSON.
+- Scripts originales de infraestructura conservados en Git.
+- GPU batch reconciliado con CT272 de produccion.
+- Knowledge: 20841 paginas convertidas de 46643.
+- Pendientes: validacion nocturna, restauracion, manifiestos,
+  arranque integral, eficiencia Herminio y aceptacion QMD.
+
+Detalles: clean-install/runbooks/POST-CLEAN-20261222.md

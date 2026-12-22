@@ -4,7 +4,7 @@ set -Eeuo pipefail
 
 [[ "$(hostname -s)" == prxsky1 ]]
 pct config 270 | grep -Fxq 'hostname: skynet-knowledge'
-SERVICE=skynet-inference-ada02.service
+SERVICE=skynet-inference.service
 RESTORE=0
 LOG=/root/skynet-knowledge-conversion.log
 exec > >(tee -a "$LOG") 2>&1
@@ -15,7 +15,7 @@ gpu_used() {
 health() {
     for i in {1..60}; do
         local body
-        if body=$(pct exec 250 -- curl -fsS --max-time 4 http://127.0.0.1:8134/health 2>/dev/null) &&
+        if body=$(pct exec 272 -- curl -fsS --max-time 4 http://127.0.0.1:8134/health 2>/dev/null) &&
            printf "%s" "$body" | python3 -c 'import json,sys; sys.exit(0 if json.load(sys.stdin).get("loaded") is True else 1)'; then
             printf "%s\n" "$body"
             return 0
@@ -30,7 +30,7 @@ cleanup() {
     set +e
     if (( RESTORE )); then
         echo "===== RESTAURAR BASALT ====="
-        if ! pct exec 250 -- systemctl is-active --quiet "$SERVICE"; then
+        if ! pct exec 272 -- systemctl is-active --quiet "$SERVICE"; then
             local used
             used=$(gpu_used)
             if [[ ! "$used" =~ ^[0-9]+$ ]]; then
@@ -49,7 +49,7 @@ cleanup() {
                 echo "CRITICAL: GPU no liberada; no arrancar Basalt a ciegas"
                 exit 92
             fi
-            pct exec 250 -- systemctl start "$SERVICE" || exit 93
+            pct exec 272 -- systemctl start "$SERVICE" || exit 93
         fi
         health || { echo "CRITICAL: Basalt no recupera health"; exit 94; }
         echo "BASALT RESTAURADO"
@@ -70,7 +70,7 @@ echo "===== PLAN PREVIO SIN PARAR BASALT ====="
 PLAN=$(pct exec 270 -- /opt/skynet/mineru/bin/python "$APP" --plan "$@")
 printf '%s\n' "$PLAN"
 if grep -q '^PENDING_DOCS=0 ' <<< "$PLAN"; then exit 0; fi
-pct exec 250 -- systemctl is-active --quiet "$SERVICE"
+pct exec 272 -- systemctl is-active --quiet "$SERVICE"
 health
 pct exec 270 -- ls -l /dev/nvidia0 /dev/nvidiactl /dev/nvidia-uvm /dev/dri/renderD129 /dev/dri/card2
 VULKAN=$(pct exec 270 -- env VK_DRIVER_FILES=/usr/share/vulkan/icd.d/nvidia_icd.json vulkaninfo --summary 2>&1)
@@ -80,7 +80,7 @@ grep -q 'NVIDIA GeForce RTX 4060 Ti' <<< "$VULKAN"
 
 echo "===== VENTANA GPU ====="
 RESTORE=1
-pct exec 250 -- systemctl stop "$SERVICE"
+pct exec 272 -- systemctl stop "$SERVICE"
 for i in {1..30}; do
     used=$(gpu_used)
     if [[ "$used" =~ ^[0-9]+$ ]] && (( used <= 1024 )); then break; fi
