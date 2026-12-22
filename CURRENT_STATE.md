@@ -1010,3 +1010,12 @@ Usuario confirma S03 smoke V2 /opt/haystack/benchmark/results/gemma-rag-smoke-v2
   arranque integral, eficiencia Herminio y aceptacion QMD.
 
 Detalles: clean-install/runbooks/POST-CLEAN-20261222.md
+
+## Recovery checkpoint 2026-12-22 - manifests complete
+
+- CI-MANIFEST01 a CI-MANIFEST07 completados.
+- Configuraciones y credenciales respaldadas fuera del host.
+- Modelo de produccion y binarios criticos respaldados.
+- Primer backup PBS completo correcto.
+- Restauracion real pendiente.
+- Ver clean-install/runbooks/RECOVERY-20261222.md.
