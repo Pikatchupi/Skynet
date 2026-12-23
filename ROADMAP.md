@@ -999,3 +999,12 @@ Real-use Open WebUI exports on deployed AR29-C3:
 ### AR31 — product design decision: interactive technical diagnosis (2026-12-09)
 
 User clarifies the desired product: a technical assistant that guides investigation with bounded responses and step-by-step tests, not a document library, exhaustive manual or 100-step troubleshooting guide. This is a product/acceptance criterion, not merely a token limit. Default for diagnostic work: establish context, distinguish known facts from hypotheses, prioritize a small set of plausible causes, propose the next useful safe/read-only check or a compact independent batch, then interpret actual results before deciding further dependent steps. Preserve conversational state (checks already performed, results, excluded hypotheses, outstanding uncertainties, product/version and constraints); do not repeat resolved checks. Consult official local/web evidence as required, retain verifiable references and acknowledge gaps/contradictions. Do not prescribe interventions before diagnosis and relevant safety conditions are established. For direct conceptual or command questions, answer directly and concisely rather than imposing a diagnostic workflow; expand when asked. Include essential warnings regardless of brevity. Acceptance should judge the trajectory of a multi-turn investigation: usefulness, correctness, continuity, appropriate new evidence, adaptation to observed results, efficient progression and justified conclusion, not maximal information per turn. Prefer evaluating this using existing AR29-C3 components, then target missing capabilities (notably automatic contextual web expansion) rather than add new agents or restart completed work. No implementation/model/index changes authorized or made by this documentation decision.
+
+## Deferred infrastructure provisioning (2026-12-23)
+
+- INFRA-PROVISION01: Automate ACCESS-POLICY.md
+  compliance and integrate it into the Proxmox skill.
+- INFRA-PROVISION02: Validate policy compliance
+  through an authorized LXC provisioning exercise.
+
+Neither blocks the current CLEAN INSTALL.
