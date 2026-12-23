@@ -285,7 +285,7 @@ printf '%s\n' "$LOG" | tail -n 30
 (( GPU_OBSERVED )) || { echo "ERROR: sin evidencia de GPU"; exit 7; }
 
 echo "===== ESTADO FINAL QMD ====="
-pct exec 270 --/opt/skynet/mineru/bin/python - "$OUT" "$STAMP" <<'PY'
+pct exec 270 -- /opt/skynet/mineru/bin/python - "$OUT" "$STAMP" <<'PY'
 import re,sqlite3,sys
 from pathlib import Path
 p=Path(sys.argv[1])
