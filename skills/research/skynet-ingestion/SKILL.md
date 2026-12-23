@@ -1,33 +1,106 @@
 ---
 name: skynet-ingestion
-description: Use when ingesting technical docs in Skynet. Convert/audit/postprocess via existing CT255 tools.
+description: Inspect, audit and manage SKYNET technical document ingestion, fidelity review and corpus admission using existing native tools.
 ---
 
-# Skynet — Ingestión documental autónoma (LAB/POC)
+# SKYNET - Document ingestion
 
-Proyecto Skynet: ingestión de documentación técnica pública. Entorno LAB/POC. Hermes es el orquestador Y el evaluador de calidad documental: decide con evidencia, sin aprobación por documento. No desarrollar motores de conversión/ingestión nuevos ni sistemas de gestión de tareas; orquestación mínima sobre herramientas existentes. No modificar servicios operativos de Skynet (Basalt CT250, QMD operativo); si se necesitan recursos, informar.
+## Environment and access
 
-## Acceso
+Production ingestion runs on CT270 skynet-knowledge.
+Use the configured SSH identity directly:
 
-- CT255 "haystack" (Proxmox prxsky1): `ssh -i ~/.ssh/skynet-ingestion_ed25519 -o BatchMode=yes root@192.168.0.170 '<cmd>'`. Único puerto abierto: 22. No hay exec por API PVE ni guest agent.
-- Repo Pikatchupi/Skynet (GitHub privado): clon en CT255:/opt/skynet-repo. Leer docs sin tocar working tree: `git fetch origin main && git show origin/main:<path>`. Runbook maestro: `research/SKY-KNOWLEDGE01-C05-POSTPROCESS-CLOSE-RUNBOOK-20261216.md`.
-- LLM posproceso: qwen4-base en `http://192.168.0.164:8134/v1` (CT250 Basalt; NO usar el endpoint remoto por defecto de MinerU). Health antes de campaña: `curl -s http://192.168.0.164:8134/v1/models` desde CT255.
-- GPU RTX4060Ti en CT255 compartida con Basalt: conversiones (fase 1) usan GPU; NO lanzar conversión si Basalt tiene carga GPU. Posproceso (fase 2) NO usa la GPU del CT255 (LLM remoto) → seguro reutilizar conversiones existentes.
+    ssh skynet-knowledge '<command>'
 
-## Rutas (BASE)
+Authentication, aliases and pinned host keys are configured.
+Do not create credentials or substitute access mechanisms.
+Use the local terminal for SSH.
+CT255 Haystack is historical and must not be used for production ingestion.
 
-`BASE=/opt/haystack/experiments/qmd-structure/k24-converters`, Python del venv MinerU: `$BASE/mineru/bin/python`.
+The authoritative repository is ~/skynet-repo.
+Read AGENTS.md and relevant project documentation first.
 
-- Fase 1 (conversión): `c04g-volume-20261216-155429/` — `run.sh` (batch PDF→ZIP con mineru-kit), `documents.txt`, `mineru-config.yaml` (backend ONNX), `outputs/<doc>.zip`, `results.tsv` (doc/páginas/RC/segundos/bytes/estado CONVERTED|INVALID_ZIP|FAILED), `logs/`, `audit-volume.py`, `audit-<ts>/`, `latest-audit`.
-- Fase 2 (posproceso nativo): `c05b-volume-*` (merge celdas), `c05c-title-pilot-*` (piloto títulos), `c05d-final-20261216-203614/` (campaña final: por doc `baseline.md`, `merged.md`, `enhanced.md`, `enhanced.json`, `report.json`; `summary.json`, `postprocess.log`).
-- Biblioteca de PDFs originales: `/opt/haystack/library`.
-- Corpus HTML oficial espejado (R05): CT255 `/opt/haystack/html-corpus/mirror-20261216/` (95 archivos: 41 contenido + 54 assets; `SHA256SUMS-mirror-20261216.txt` en el padre).
-- Evidencia persistente R04: CT251 `/root/skynet-evidence/hermes-ingestion-04-20261216/` y CT255 `k24-converters/r05-consolidation-20261216-2300/evidence/` (17 archivos, hashes verificados).
+## Production paths
 
-## Fase 1 — conversión y auditoría (herramientas existentes)
+On skynet-knowledge:
 
-- `run.sh <lista>` convierte cada PDF con `mineru-kit parse --tier advanced --ocr-mode txt --format zip`, valida RC+ZIP+integridad, registra en results.tsv. OJO: deriva RUN de su propio directorio, sobreescribe outputs/results.tsv por documento — para campañas nuevas usar directorio/run propio o reutilizar ZIPs existentes.
-- `audit-volume.py <run_dir>`: cobertura (middle_json/structured_content con las N páginas esperadas), recall de texto vs `pdftotext -layout`, identificadores técnicos, tablas, evidencia de peores páginas. Salida `audit-<ts>/` con 01..08 JSON + `09-summary.tsv` (document, pages, seconds, warnings, dropped_blocks, tables, headings, code, evaluable_pages, below_95/90/80/50) y `02-summary.json` (incluye counts de listas). Heurísticos = candidatos, no errores; no hay umbral numérico universal de rechazo.
+- Programs: /opt/skynet/knowledge
+- MinerU Python: /opt/skynet/mineru/bin/python
+- Data: /var/lib/skynet/knowledge
+- Intake catalog: intake/catalog.json under the data directory
+- Conversion receipts and artifacts: conversions/<source_sha256>/
+- Structural audit evidence: audits/
+- F2 attempts: postprocess/<source_sha256>/attempt-*/
+- QMD data: qmd/
+- Original document library: /srv/skynet/library
+
+Read-only access to intake, conversions, audits and postprocess
+has been validated through SSH.
+Original PDF access remains pending validation.
+Do not assume catalog destination paths are absolute.
+Resolve source paths using the catalog and native conversion code.
+
+## Native programs
+
+Inspect existing program interfaces before execution:
+
+- convert.py: F1 conversion
+- audit.py and audit-volume.py: structural audits
+- postprocess.py and postprocess_doc.py: F2 processing
+- prepare-qmd.py: corpus preparation
+
+Do not develop replacement conversion, auditing or indexing engines.
+
+## Inference and GPU
+
+LLM endpoint:
+http://skynet-inference.pika.com.es:8134/v1
+
+Model: qwen4-base.
+F1 conversion requires controlled GPU allocation.
+F2 uses remote inference.
+Never change GPU allocation or stop Basalt without authorization.
+Never launch a new campaign during a read-only review.
+
+## Fidelity review
+
+Use catalog, receipts, audit summaries and F2 reports.
+Inspect specific attempt artifacts:
+
+- baseline.md
+- merged.md
+- enhanced.md
+- merged.json
+- enhanced.json
+- report.json
+- assessment.json
+- postprocess.log
+
+Distinguish conversion success, structural validity,
+LLM operation success and semantic fidelity.
+
+Identify failed operations using selective log inspection.
+Compare affected content against the original PDF.
+Use pdftotext and page images where necessary.
+Do not infer missing content.
+Do not dump complete large logs or ZIP contents into context.
+
+For title-only failures, evaluate the cells-only merged Markdown.
+For table merge failures, evaluate baseline Markdown as a
+provisional fallback, not as proof of semantic correctness.
+
+## Historical validated procedures
+
+Read these existing repository documents before repeating research:
+
+- research/SKY-KNOWLEDGE01-C05-POSTPROCESS-CLOSE-RUNBOOK-20261216.md
+- research/SKY-KNOWLEDGE01-INGESTION-PROCEDURE-R05-20261216.md
+- research/SKY-KNOWLEDGE01-CLEAN-INSTALL-R05-20261216.md
+
+The original POC skill is preserved in HISTORICAL-POC.md.
+Its historical hosts, paths and credentials are not current
+production access instructions.
+
 
 ## Fase 2 — posproceso nativo MinerU (receta C05, interfaces version-pinned)
 Runbook maestro del repo: research/SKY-KNOWLEDGE01-INGESTION-PROCEDURE-R05-20261216.md (procedimiento end-to-end recepción→admisión/cuarentena consolidado en R05).
@@ -41,7 +114,7 @@ from mineru.backend.postprocess.llm_aided import apply_llm_aided_postprocess, LL
 from mineru.render.markdown import render_markdown
 ```
 
-Config LLM obligatoria: `api_key="***", base_url="http://192.168.0.164:8134/v1", model="qwen4-base", enable_thinking=False, max_concurrency=1`. Temperature nativas: cells 0.1, titles 0.7; no patchear prompts. Serializar SIEMPRE `obj.to_dict(skip_defaults=True)` y recargar con `MiddleJson.from_dict` (roundtrip). Con skip_defaults=False fallan validaciones continues_prev (57 errores en C05C) → enhanced.json de C05B NO es recargable; usar solo su Markdown.
+Config LLM obligatoria: `configured local inference authentication, base_url="http://skynet-inference.pika.com.es:8134/v1", model="qwen4-base", enable_thinking=False, max_concurrency=1`. Temperature nativas: cells 0.1, titles 0.7; no patchear prompts. Serializar SIEMPRE `obj.to_dict(skip_defaults=True)` y recargar con `MiddleJson.from_dict` (roundtrip). Con skip_defaults=False fallan validaciones continues_prev (57 errores en C05C) → enhanced.json de C05B NO es recargable; usar solo su Markdown.
 
 Verificaciones por documento: roundtrip OK, cambios solo en niveles de encabezado (entre merged/enhanced), hash del PDF original inmutable, diff normalizado vs baseline, contadores headings before/after. Las respuestas LLM válidas NO equivalen a exactitud semántica; la igualdad de render NO equivale a aceptación de schema/fidelidad.
 
@@ -60,16 +133,19 @@ Docs con defectos de fidelidad no resueltos: conservar TODO (original, artefacto
 - Límite explícito: el HTML oficial NO es paginado; NO se mapea página-PDF↔HTML y NO se inventan números de página. Citación canónica = URL + anclaje (GUID-i / iXXXX).
 - Indexación QMD del corpus HTML pendiente de page provenance explícito (fase siguiente).
 
-## Pitfalls
 
-- postprocess.log de campaña = 5-7 MB: parsear selectivamente (grep/tail/summary.json), nunca volcar a contexto.
-- No releer ZIPs gigantes enteros; extraer miembros concretos (middle_json.json, structured_content.json).
-- C05D: fallos de títulos conocidos en oracle-db_19c_performance-tuning (2/16) y postgresql (6/150) — causa: niveles 7/8 no válidos + key34 ausente, finish_reason stop (no truncación).
-- Markdown solo no establece citas de página; el corpus QMD necesita page provenance explícito antes de producción.
-- Corpus experimental admitido (runbook C05): 8 docs/6552 págs; cuarentena: soa-wlst-reference (183p), data-guard (336p). PostgreSQL: preferir enhanced.md de C05B (hunk setval) sobre C05D.
-- "No more conversion/postprocess runs before QMD benchmark" era restricción del cierre C05; el usuario puede autorizar pruebas explícitas — registrar siempre la autorización.
-- Decisiones LLM individuales no deterministas; el workflow completo debe ser reproducible, no cada llamada.
-- `wget -x -P <dir>` incluye el hostname en la ruta local (`<dir>/docs.oracle.com/...`); los scripts de parseo de assets deben usar esa ruta completa.
-- Referencias absolutas `/sp_common/...` de páginas OHC solo resuelven si se sirve el mirror con docs.oracle.com como raíz; las relativas `../../dcommon/...` de docs 11g resuelven nativo.
-- Evidencia de R04 estaba en scratch de CT251 (poda 24 h): preservar SIEMPRE en /root/skynet-evidence/ (CT251) + evidencia en CT255 con SHA256SUMS verificados.
-- Instalación limpia: el parche C05 de title_leveling.py (SHA256 65321bd0...) NO se lleva a instalaciones limpias; el original restaurado verificado es 09ba367f... (checkpoint R04). Checklist en research/SKY-KNOWLEDGE01-CLEAN-INSTALL-R05-20261216.md del repo.
+## Operational restrictions
+
+Historical corpus admission decisions remain valid evidence,
+but production promotion requires current validation.
+
+Reuse the official HTML mirror for SOA WLST E96877-03
+and Data Guard E41134-03. Do not admit their rejected
+MinerU Markdown or invent PDF page references for HTML.
+
+Preserve original data, evidence and previous approved indexes.
+Production changes require explicit human authorization.
+For read-only reviews, report evidence and recommendations only.
+
+Use QMD MCP for retrieval, not ingestion administration.
+Do not reconvert, postprocess, reindex or promote without authorization.

@@ -1,0 +1,49 @@
+# SKYNET agent operational map
+
+Checkpoint: 2026-12-23.
+
+## Persistent configuration
+
+Agent container: CT274.
+Runtime user: hermes.
+
+- SOUL: ~/.hermes/SOUL.md
+- Memory: ~/.hermes/memories/MEMORY.md
+- Memory limit: memory.memory_char_limit = 16384
+- CLI wrapper: /home/hermes/.local/bin/hermes
+- System CLI symlink:
+  /usr/local/bin/hermes -> /home/hermes/.local/bin/hermes
+
+The CLI symlink is installed by root.
+Run Hermes as its service user, not as root.
+
+Templates are stored in templates/.
+Restore or merge them during clean installation.
+Do not overwrite subsequently accumulated memories blindly.
+
+Install the repository skynet-ingestion skill under:
+~/.hermes/skills/research/skynet-ingestion/
+
+## Infrastructure identity
+
+The infrastructure SSH identity is henry.
+Seven SSH destinations have been validated.
+Use existing configured aliases and pinned host keys.
+Credentials and private keys must remain outside Git.
+
+The operational map is independent of Basalt and Qwen.
+The agent must load the map into its session context.
+
+## Pending acceptance
+
+- New-session memory injection and compression behavior.
+- Original PDF read access.
+- Encrypted backup of the new SSH identity.
+- Authorized privileged production modification mechanism.
+- Autonomous read-only ingestion review.
+- Final corpus acceptance and promotion.
+
+## Post-update checks
+
+Verify CLI version, symlink, memory limit, active skills,
+SSH access and effective memory availability.
