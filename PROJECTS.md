@@ -1,3 +1,8 @@
+## 2026-12-23 — CLEAN INSTALL: cierre acotado y proyectos posteriores
+
+Decisión del operador: último bloque técnico copias verificadas de los seis SKYNET en PBS1 y cierre documentado CI-04/05 con excepciones. No cambiar almacenamiento hasta recuperar Athlon/PBS Gijón; restauración integral/cold boot diferidos, sin afirmar PASS. Cartera independiente: BACKUP & DISASTER RECOVERY (condicionado a Athlon), NETWORK01 (ordenación red), Henry/Open WebUI (fiabilidad antes de INGESTION-AUTO01), SKYNET-IDENTITY01, MEDIA (visión y generación como fases separables propuestas). Consultar la definición vigente en [ROADMAP.md](ROADMAP.md) y CURRENT_STATE.md. No modificar SKYDEV ni retirar servicios. No afecta al resto del registro.
+
+
 ## 2026-12-23 — SKYNET Knowledge: campaña inicial cerrada
 
 [Cierre KNOWLEDGE09](clean-install/containers/knowledge/ACCEPTANCE-20261223.md): corpus productivo 44 fuentes, 122490 registros, 140267 vectores, 0 pendientes; Henry y Open WebUI PASS funcional con eficiencia REVIEW. [Procedimiento maestro](clean-install/containers/knowledge/INGESTION-MASTER.md) obligatorio. [Anexo operativo integral](clean-install/containers/knowledge/INGESTION-EXECUTION.md) consolidado, comandos y gates de ciclo completo. Próximo: revisión de disciplina/eficiencia Henry y Open WebUI antes de INGESTION-AUTO01; ejecución autónoma end-to-end aún pendiente; no repetir conversión, F2, K31 ni promoción. Ver CURRENT_STATE y ROADMAP. No modifica estado de los demás proyectos.
