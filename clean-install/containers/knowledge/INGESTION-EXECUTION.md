@@ -39,6 +39,22 @@ Registro de campaña persistente local (no necesariamente enviado a Git; evitar 
 
 Para HTML, sustituir hashes de artefacto por hash manifest de HTML + hashes de páginas, edición, URL/anclas y evidencia de equivalencia; mantener SHA del catálogo como identidad, no confundirlo con hash de HTML. Para REVIEW/cuarentena, no admitir, conservar todos los artefactos y motivo. Separar registro explícito de admisión de assessment.json y selection.json técnicos; no alterarlos para hacerlos decir que un REVIEW fue OK.
 
+### Parámetros del operador (resolver una vez, nunca copiar los valores históricos)
+
+| Variable | Resolución |
+|---|---|
+| ROOT, BASE, PY | ROOT=/var/lib/skynet/knowledge, BASE=/opt/skynet/knowledge, PY=/opt/skynet/mineru/bin/python (en CT270). |
+| STAMP | date -u +%Y%m%d-%H%M%S; uno por campaña; comprobar unicidad y sufijar si colisión. |
+| PLAN | TSV nuevo y revisado, en espacio de trabajo local autorizado, no en Entrada. |
+| NAME, AUDIT, ATTEMPTS | basename canónico según catálogo SHA, audit-dir asociado a ese ZIP, array Bash de paths absolutos attempt por SHA aprobados. |
+| F1_WRAPPER | Ruta host real de gpu-batch.sh revisado y cotejado con Git; si no está instalado, operador debe desplegar copia verificada en ubicación aprobada antes de ejecución. |
+| REPO, MIRROR | Checkout actualizado verificado, espejo local accesible, MIRROR apunta a html-corpus/mirror-20261216 para los dos libros históricos. No transferir nada privado a Git. |
+| OLD, DELTA, OUT | OLD=directorio padre de INDEX_PATH efectivo y QMD_CONFIG_DIR congruente; DELTA=ROOT/qmd/pilot-delta-STAMP; OUT=ROOT/qmd/pilot-approved-STAMP, ambos nuevos. Fijarlos y guardar el plan; no regenerar en cada etapa. |
+| PREVDB, MODEL, FINGERPRINT, VECEXT | Snapshot base consistente, valores nativos del índice verificados contra pin, extensión sqlite-vec efectiva de la instalación; ver F1. |
+| CONTROL_* | Colección/identificador/URI/frase/fuente verificadas de un documento nuevo, elegidas en G; fijar todas antes de H. |
+
+Ejecutar los bloques en el entorno indicado, en sesión Bash con set -Eeuo pipefail y variables resueltas; los placeholders no son instrucciones literales. Guardar comandos/plan y recibos en el directorio autorizado de campaña. Si falta un parámetro o permiso, informar qué falta y cómo comprobarlo; no inventarlo ni pasar al siguiente estado.
+
 ### Tabla de recuperación (primera etapa pendiente)
 
 | Evidencia observable | Actuación |
@@ -563,3 +579,7 @@ Si falla el gate, trap restaura env previo, reinicia unidad y espera listener. T
 Consumidores Henry CT274 y Open WebUI CT276, sesión nueva normal, pregunta natural (fuente nueva, versión específica, referencia exacta; negativo no inventar) y revisión de export de tool calls: query/get reales y fuente. No basta initialize o respuesta correcta por conocimiento interno. No pegar respuesta esperada en prompt. No tocar skills/prompts/config clientes ni hacer grep en terminal equivocado para disimular un fallo. Probar Basalt health loaded=true y qwen4-base, GPU normal. No repetir benchmark previo. 
 Entregar informe: campaña/commit, fuentes recibidas/duplicadas/omitidas/admitidas/REVIEW, etapas y hashes, página/URL y evidencia, delta y total, vectores nuevos/del total/preservados binariamente, 0 pendientes o motivo de pendiente, tiempo por etapa, GPU restore, backup/rollback y rutas efectivas, tests query/get/cliente, limitaciones y próxima acción. Registrar en Git CURRENT_STATE, ROADMAP y documento de campaña saneado (sin credenciales/PDF privados/logs que contengan texto privado). Determinar si ya se cerró la campaña o solo una etapa. No escribir PASS donde solo se propuso. 
 Para INGESTION-AUTO01: después de resolver disciplina de Henry/UI, convertir únicamente los pasos manuales necesarios en herramientas/versioned wrappers con permisos acotados, sin cambiar motores; prueba real con documento nuevo, repetición idéntica no-op sin GPU, un REVIEW aislado y recuperación de interrupción, aprobación/promotion/rollback. Verificar en entorno autorizado y no modificar SKYDEV durante trabajo de documentación. No confundir este anexo con ejecutor desplegado. Las recetas parametrizadas E2/H1 y adaptación general F requieren validación con nueva campaña, incluida preservación de vectores y paths; si alguna falla, documentar el fallo y corregir acotadamente, no volver a investigar toda la pila.
+
+## J. Verificación de esta documentación
+
+23/12/2026: 26 snippets Bash/Python/JSON (incluye Python anidado) con sintaxis verificada localmente y ejercicio sintético del ensamblado E2: dos fuentes disjuntas, copia SQLite consistente, manifest/config reconstruidos, original intacto, rechazo de entrada duplicada. No ejecución de QMD, MinerU, GPU o servicios ni acceso privilegiado al host durante esta documentación. Las etapas y gates específicos de KNOWLEDGE09 sí tienen evidencia real en ACCEPTANCE-20261223; fórmulas parametrizadas, paths nuevos y nueva campaña todavía requieren acceptance real. No presentar esa prueba sintética como cobertura completa, ni ejecutar todos estos bloques ciegamente.
