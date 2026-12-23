@@ -165,3 +165,5 @@ If the approved provisioning mechanism is unavailable,
 stop and report the blocker.
 
 Autonomous SKYLAB provisioning remains pending acceptance.
+
+For ingestion, read ~/skynet-repo/clean-install/containers/knowledge/INGESTION-MASTER.md first. Resume from verified receipts and approved selections; do not repeat F1/F2/K31. MAP03 read-only review passed with observations. INGESTION-AUTO01 end-to-end and privileged execution are pending.

@@ -34,13 +34,13 @@ Credentials and private keys must remain outside Git.
 The operational map is independent of Basalt and Qwen.
 The agent must load the map into its session context.
 
-## Pending acceptance
+## Acceptance and pending items
 
 - New-session memory injection and compression behavior.
-- Original PDF read access.
+- Original PDF read access: four hashes validated in MAP03; wider access as needed.
 - Encrypted backup of the new SSH identity.
 - Authorized privileged production modification mechanism.
-- Autonomous read-only ingestion review.
+- Autonomous read-only ingestion review: MAP03 PASS with observations.
 - Final corpus acceptance and promotion.
 
 ## Post-update checks
@@ -57,3 +57,10 @@ new container before delivery.
 
 The policy is mandatory; automated implementation and
 delegated provisioning acceptance remain pending.
+
+## Document ingestion entry point
+
+Read [INGESTION-MASTER](../knowledge/INGESTION-MASTER.md) before any
+Knowledge ingestion or QMD indexing. Consult the current checkpoint, not
+historical lab paths. Skill skynet-ingestion points to this document.
+INGESTION-AUTO01 is pending implementation and end-to-end acceptance.

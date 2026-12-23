@@ -1,3 +1,7 @@
+## 2026-12-23 — SKYNET Knowledge: INGESTION-AUTO01
+
+[Procedimiento maestro](clean-install/containers/knowledge/INGESTION-MASTER.md) para cualquier agente. Campaña inicial: MAP03 revisión de fidelidad PASS con observaciones; selección aprobada, indexación/embeddings y promoción pendientes de cierre. Ver CURRENT_STATE y ROADMAP; no repetir conversión, F2 ni K31. Automatización autónoma end-to-end pendiente, no desplegada por esta actualización.
+
 ## 2026-12-22 — aceptación funcional de accesos propios Herminio
 
 [POST-ACCESS](clean-install/runbooks/POST-INFRA-ACCESS-20261221.md): lectura desde agente, credenciales nuevas, TLS y diagnóstico real PASS. Sesión reutilizada, origen móvil probable según operador; eficiencia REVIEW. Cerrar acceso lectura, pendiente nueva sesión/autoconocimiento y push/aprobaciones. Próximo NETWORK01 y resto de gates según ROADMAP. No cambia otros proyectos.

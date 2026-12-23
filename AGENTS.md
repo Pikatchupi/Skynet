@@ -16,3 +16,12 @@ registration, inventory and functional acceptance.
 
 This policy does not grant additional operational authorization.
 Do not bypass approval requirements or expand your own privileges.
+
+## Mandatory document ingestion procedure
+
+For any SKYNET ingestion, fidelity review, QMD indexing or corpus promotion,
+read `clean-install/containers/knowledge/INGESTION-MASTER.md` before acting.
+Resume from live evidence and approved artifacts; do not repeat completed
+stages, use historical hosts or bypass ACCESS-POLICY. The master runbook
+separates working procedures from pending automation. Use the existing
+skynet-ingestion skill; do not infer authorization from a skill or memory.
