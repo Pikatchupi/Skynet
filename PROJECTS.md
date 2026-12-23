@@ -1,3 +1,7 @@
+## 2026-12-23 — Henry MOBILE01 PASS
+
+Reemparejamiento notifs CT274, push de prueba y respuesta real con teléfono bloqueado/Garmin Fénix 8; autorización humana de borrado de fichero temporal confirmada por export y operador indica aprobación desde Garmin. Smart restaurado y verificado. Evidencia y limitaciones en [Agent](clean-install/containers/agent/README.md) y CURRENT_STATE. No repetir pruebas; autoconocimiento y disciplina independientes. No cambia otros proyectos.
+
 ## 2026-12-23 — CLEAN INSTALL: PBS1 ya copia los seis CT, espera de copia final
 
 Logs operador confirman 6/6 TASK OK el 22/12 y el 23/12 (37,67 GiB lógicos el último, 310 s), volúmenes QMD y Chat incluidos, exclusiones previstas correctas. No recrear jobs ni activar el antiguo deshabilitado. Última copia anterior a promoción Knowledge. Por decisión del operador esperar ciclo habitual de la noche 23→24/12 tras trabajo de tarde, verificar copia final e integridad antes del cierre formal; no afirmar restauración ni verificación independiente aún. Ver CURRENT_STATE. No modifica otros proyectos.
