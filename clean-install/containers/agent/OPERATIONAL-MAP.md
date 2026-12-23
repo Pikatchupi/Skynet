@@ -41,7 +41,7 @@ The agent must load the map into its session context.
 - Encrypted backup of the new SSH identity.
 - Authorized privileged production modification mechanism.
 - Autonomous read-only ingestion review: MAP03 PASS with observations.
-- Final corpus acceptance and promotion.
+- Final corpus acceptance and promotion: PASS (KNOWLEDGE09; see ../knowledge/ACCEPTANCE-20261223.md). Agent efficiency REVIEW.
 
 ## Post-update checks
 
@@ -60,7 +60,8 @@ delegated provisioning acceptance remain pending.
 
 ## Document ingestion entry point
 
-Read [INGESTION-MASTER](../knowledge/INGESTION-MASTER.md) before any
+Read [INGESTION-MASTER](../knowledge/INGESTION-MASTER.md) and its mandatory
+[execution annex](../knowledge/INGESTION-EXECUTION.md) in full before any
 Knowledge ingestion or QMD indexing. Consult the current checkpoint, not
 historical lab paths. Skill skynet-ingestion points to this document.
-INGESTION-AUTO01 is pending implementation and end-to-end acceptance.
+INGESTION-AUTO01 is pending implementation and end-to-end acceptance after the agent discipline/efficiency review.
