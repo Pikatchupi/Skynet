@@ -1,3 +1,7 @@
+## 2026-12-23 — CLEAN INSTALL: PBS1 ya copia los seis CT, espera de copia final
+
+Logs operador confirman 6/6 TASK OK el 22/12 y el 23/12 (37,67 GiB lógicos el último, 310 s), volúmenes QMD y Chat incluidos, exclusiones previstas correctas. No recrear jobs ni activar el antiguo deshabilitado. Última copia anterior a promoción Knowledge. Por decisión del operador esperar ciclo habitual de la noche 23→24/12 tras trabajo de tarde, verificar copia final e integridad antes del cierre formal; no afirmar restauración ni verificación independiente aún. Ver CURRENT_STATE. No modifica otros proyectos.
+
 ## 2026-12-23 — CLEAN INSTALL: cierre acotado y proyectos posteriores
 
 Decisión del operador: último bloque técnico copias verificadas de los seis SKYNET en PBS1 y cierre documentado CI-04/05 con excepciones. No cambiar almacenamiento hasta recuperar Athlon/PBS Gijón; restauración integral/cold boot diferidos, sin afirmar PASS. Cartera independiente: BACKUP & DISASTER RECOVERY (condicionado a Athlon), NETWORK01 (ordenación red), Henry/Open WebUI (fiabilidad antes de INGESTION-AUTO01), SKYNET-IDENTITY01, MEDIA (visión y generación como fases separables propuestas). Consultar la definición vigente en [ROADMAP.md](ROADMAP.md) y CURRENT_STATE.md. No modificar SKYDEV ni retirar servicios. No afecta al resto del registro.
