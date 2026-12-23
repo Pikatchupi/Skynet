@@ -3,3 +3,16 @@ Al retomar cualquier proyecto técnico, leer primero PROJECTS.md y, para Skynet,
 
 ## Principio 0 — Conocer antes de desarrollar (2026-12-08)
 Antes de escribir código propio, investigar y agotar razonablemente las capacidades nativas, configuraciones, extensiones oficiales y soluciones existentes: documentación de las versiones instaladas, código cuando sea necesario, incidencias upstream y casos de éxito reproducibles. Verificar sobre hardware y versiones reales. El desarrollo propio no está prohibido ni necesariamente es inferior: está justificado si cubre necesidades no satisfechas o demuestra ventajas de fiabilidad, funcionalidad, rendimiento, seguridad o mantenibilidad. Documentar comparación y decisión; versionar, probar y minimizar dependencias internas de terceros; evitar parches in-place y forks innecesarios. Evaluar regresiones antes de actualizar y facilitar sustitución por soluciones mejores. Aplicar a toda la infraestructura, incluido Hermes. Mantener fiabilidad antes de velocidad; no confundir éxito de integración con exactitud técnica. No alterar servicios estables sin justificación y procedimiento de recuperación.
+
+## Mandatory infrastructure access policy
+
+Before provisioning or modifying infrastructure, read:
+
+    clean-install/infrastructure/ACCESS-POLICY.md
+
+Apply its approved access baseline to every new Linux container.
+Container delivery requires verified access, permissions, network
+registration, inventory and functional acceptance.
+
+This policy does not grant additional operational authorization.
+Do not bypass approval requirements or expand your own privileges.

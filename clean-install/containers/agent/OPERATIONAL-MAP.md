@@ -47,3 +47,13 @@ The agent must load the map into its session context.
 
 Verify CLI version, symlink, memory limit, active skills,
 SSH access and effective memory availability.
+
+## Mandatory provisioning policy
+
+See ../../infrastructure/ACCESS-POLICY.md.
+
+Apply the approved infrastructure access baseline to every
+new container before delivery.
+
+The policy is mandatory; automated implementation and
+delegated provisioning acceptance remain pending.

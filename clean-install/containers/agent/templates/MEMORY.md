@@ -148,3 +148,20 @@ Do not repeat completed research or invent alternative procedures
 before consulting existing project knowledge.
 
 Ingestion skill: skynet-ingestion. Consult it before ingestion audits or corpus reviews.
+
+§
+# Mandatory provisioning policy
+
+The authoritative infrastructure access policy is:
+~/skynet-repo/clean-install/infrastructure/ACCESS-POLICY.md
+
+Read and apply it before every authorized container provisioning.
+A container is not delivered until its identity, SSH access,
+permissions, DNS, IPAM, inventory and functionality are verified.
+
+Use the approved environment-specific permissions.
+Never grant yourself additional privileges.
+If the approved provisioning mechanism is unavailable,
+stop and report the blocker.
+
+Autonomous SKYLAB provisioning remains pending acceptance.
