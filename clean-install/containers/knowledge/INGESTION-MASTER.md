@@ -1,6 +1,8 @@
 # SKYNET — INGESTION-MASTER
 Baseline: 2026-12-23. Entrada operativa obligatoria para cualquier agente (Henry, Mirai, otros) y operador. Contrasta los scripts de producción del repositorio con R05/C05/K31/K32; no es una nueva campaña de investigación. El [README de construcción](README.md) conserva la historia e instalación; este documento gobierna la operación de ingesta.
 
+**Entrada única para ejecutar una campaña:** leer completo este master y [INGESTION-EXECUTION.md](INGESTION-EXECUTION.md), anexo operativo obligatorio (contrato, estado/reanudación, comandos por etapa, gates, preparación incremental, GPU, promoción, rollback, pruebas y entrega). No seleccionar snippets históricos ni depender de memoria del chat. El anexo explicita qué recetas parametrizadas aún requieren prueba/operador; no concede permisos ni implica executor autónomo.
+
 ## 0. Contrato de ejecución
 
 1. Leer [AGENTS.md](../../../AGENTS.md), [CURRENT_STATE.md](../../../CURRENT_STATE.md), [ROADMAP.md](../../../ROADMAP.md), [ACCESS-POLICY](../../infrastructure/ACCESS-POLICY.md) y este documento. Obtener el HEAD vigente; no ejecutar desde un checkout desactualizado. Consultar las decisiones fechadas pertinentes, no repetir experimentos históricos.
@@ -168,6 +170,8 @@ qmd status
 El piloto grande histórico no equivale al corpus definitivo ahora promovido; no ejecutar el script 42-docs otra vez ni borrar vectores calculados. En caso de CPU activo comprobar/coordinar su parada; si otro job GPU en marcha, monitorizar en vez de lanzar otro. Confirmar estado actual antes de decidir orden de update/embed; no competir por la GPU ni repetir conversiones. La revisión de MariaDB queda aislada; Solaris excluida no se recupera sin nueva decisión.
 
 ## 10. INGESTION-AUTO01 — cierre de automatización tras campaña inicial
+
+Orden acordado 23/12: documentación integral congelada ahora en master + anexo; revisar disciplina/eficiencia de Henry y UI antes de prueba autónoma y de consolidar skill/executor. No ejecutar nuevas campañas ni cambiar runtime por esta actualización. El procedimiento manual completo queda disponible para agentes tras esa revisión.
 
 La receta nativa existe y gran parte de las etapas está validada individualmente. **Todavía no existe ni se ha probado un único ejecutor autónomo end-to-end.** No confundir documentación creada con ejecución aceptada. Trabajo mínimo restante:
 - Un manifest de admisión por SHA/artefacto (decisión explícita, no alterar assessments) y planificador idempotente por etapa, con selección de pendientes F2 sin reprocesar.
