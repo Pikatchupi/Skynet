@@ -357,6 +357,66 @@ print("BINARY_VECTORS_PRESERVED",len(rows))
 ~~~
   En el primer append fueron 6608 preservados; NO usar número fijo en futuro. Para reemplazos solo comparar hashes/filas realmente inalterados (requiere verificar mapeo nativo vector_rows/collection y no asumir schema); si se modifica layout de slots sin perder vectores, demostrar igualdad por identidad nativa, no suprimir la prueba. Validar contenidos completos, 0 pendientes, vectores existentes preservados, SQLite quick_check, native status total=manifest exacto. No ejecutar embed -f, no cambiar modelos. Registrar recuentos, tiempos, estado GPU y restauración.
 
+### F1. Comprobaciones numéricas de cobertura y vectores (QMD 2.9.0)
+
+El cálculo requiere el schema de content_vectors constatado en KNOWLEDGE09 (hash, seq, pos, model, embed_fingerprint, total_chunks, embedded_at). Determinar modelo/fingerprint exactos del índice base: consultar SELECT model,embed_fingerprint,COUNT(*) FROM content_vectors GROUP BY model,embed_fingerprint en copia de solo lectura y cotejar modelo pin/nativo de Aceptación y status. No inventar el literal model ni utilizar un grupo incompatible. Si varios fingerprints, resolver la discrepancia antes de comparar. Fijarlos como MODEL y FINGERPRINT en el bloque; pasar OUT. Se ejecuta antes de reservar GPU y tras terminar, no polling agresivo. Gate de completitud suplementario a status, que comprueba todos los hashes activos y secuencias continuas (no presupone inicio 0/1).
+
+~~~bash
+"$PY" - "$OUT" "$MODEL" "$FINGERPRINT" <<'PY'
+import sqlite3,sys
+from pathlib import Path
+p=Path(sys.argv[1])
+model,fp=sys.argv[2:]
+with sqlite3.connect((p/"index.sqlite").as_uri()+"?mode=ro",uri=True) as db:
+    cols={r[1] for r in db.execute("PRAGMA table_info(content_vectors)")}
+    assert {"hash","seq","pos","model","embed_fingerprint","total_chunks","embedded_at"}<=cols
+    active={r[0] for r in db.execute("SELECT DISTINCT hash FROM documents WHERE active=1")}
+    assert None not in active
+    complete=set()
+    for h,n,unique,lo,hi,nt,minc,maxc in db.execute(
+        "SELECT hash,COUNT(*),COUNT(DISTINCT seq),MIN(seq),MAX(seq),COUNT(total_chunks),MIN(total_chunks),MAX(total_chunks) "
+        "FROM content_vectors WHERE model=? AND embed_fingerprint=? GROUP BY hash",(model,fp)):
+        if n>0 and n==unique==nt==minc==maxc and lo is not None and hi-lo+1==n:
+            complete.add(h)
+    done=active & complete
+    print("CONTENIDOS_TOTALES",len(active))
+    print("CONTENIDOS_COMPLETOS",len(done))
+    print("CONTENIDOS_PENDIENTES",len(active-done))
+    print("VECTOR_RECORDS",db.execute("SELECT COUNT(*) FROM content_vectors").fetchone()[0])
+    assert db.execute("PRAGMA quick_check").fetchall()==[("ok",)]
+PY
+~~~
+
+Con el resultado, antes de GPU no detener Basalt si 0 pendientes y status coincide; tras GPU exigir ambos 0. Si falta un chunk, no promover. Para pre/post comparación binaria append-only, fijar VECEXT a la extensión vec0 del paquete sqlite-vec realmente instalado: buscar con find /opt/skynet/qmd/app/node_modules -name vec0.so (o nombre real del módulo de la versión), verificar procedencia; si varias, elegir la que usa el runtime QMD tras comprobación, no adivinar. PREVDB ruta absoluta SQLite consistente del corpus base; nunca comparar con backup de campaña equivocada. En CT270, como operador autorizado:
+
+~~~bash
+"$PY" - "$PREVDB" "$OUT/index.sqlite" "$VECEXT" <<'PY'
+import sqlite3,sys
+from pathlib import Path
+old,new,ext=map(Path,sys.argv[1:])
+assert ext.resolve().is_relative_to(Path("/opt/skynet/qmd/app/node_modules").resolve())
+def connect(p):
+    db=sqlite3.connect(p.resolve().as_uri()+"?mode=ro",uri=True)
+    db.enable_load_extension(True)
+    db.load_extension(str(ext.resolve()))
+    db.enable_load_extension(False)
+    return db
+with connect(old) as a, connect(new) as b:
+    prior=set(a.execute("SELECT * FROM content_vectors"))
+    current=set(b.execute("SELECT * FROM content_vectors"))
+    assert prior<=current,"Vector metadata changed"
+    n=0
+    for row in a.execute("SELECT rowid,* FROM vectors_by_collection"):
+        assert b.execute("SELECT rowid,* FROM vectors_by_collection WHERE rowid=?",(row[0],)).fetchone()==row
+        n+=1
+    assert n==len(prior),"Unexpected base row mapping; inspect native schema"
+    assert b.execute("PRAGMA quick_check").fetchall()==[("ok",)]
+    print("BINARY_VECTORS_PRESERVED",n,"FINAL_VECTOR_RECORDS",len(current))
+PY
+~~~
+
+El criterio de igualdad por rowid y número de filas corresponde al caso append-only validado en KNOWLEDGE09; si cambia distribución interna no concluir pérdida semántica sin evidencia, pero no promover mientras no se demuestre preservación por identidad/hash. No comparar únicamente shadow tables después de append: pueden crecer aunque vectores anteriores estén intactos. 
+
 ## G. Recuperación documental y aceptación antes de publicación
 
 En candidato aislado, configuración CPU P2 de E3, qmd search exacto con -c colección -n 3; qmd get '#docid' (o URI devuelta), qmd vsearch solo cuando aporte evidencia. Comprobar documento nuevo por identificador técnico, pregunta natural, tabla/continuidad/código si pertinente, referencias reales (nombre/version, SHA, section, pdf_index+1 = página física, HTML URL+anchor). Registrar control positivo y negativo nuevo, y regresión acotada de fuente intacta del mismo producto/versión. Elegir controles existentes de [ACCEPTANCE](ACCEPTANCE-20261223.md), no repetir todos en cada PDF salvo cambio de pipeline. Ejemplos V$ROLLSTAT 19 columnas/WRITES, V$UNDOSTAT 21 columnas, pg_stat_activity query_start/xact_start, SOA getUnsuccessfulHCResultReport #296656, DG tabla 14-1 #7ca340. No inferir cobertura por score; no inventar páginas ni citar otra versión. Vsearch PG natural top3 fue mejorable; lex-first por colección, get/multi_get reales, no volver a reentrenar ni forzar web. Negativo: identificador único inexistente, lex exacta sin evidencia, comprobar razonablemente y abstenerse; no declarar universalmente inexistente. 
