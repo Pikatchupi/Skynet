@@ -48,5 +48,5 @@ was incorrect. The isolated pilot index exists.
 ## Index promotion
 
 Artifact selection approved.
-Corpus update, embedding completion, retrieval
-validation and production promotion remain pending.
+Historical state at time of review: corpus update, embedding completion, retrieval
+validation and production promotion were pending. These passed later that day; see [KNOWLEDGE09 acceptance](ACCEPTANCE-20261223.md). Do not repeat this fidelity review without new evidence.
