@@ -1,6 +1,6 @@
-## 2026-12-23 — SKYNET Knowledge: INGESTION-AUTO01
+## 2026-12-23 — SKYNET Knowledge: campaña inicial cerrada
 
-[Procedimiento maestro](clean-install/containers/knowledge/INGESTION-MASTER.md) para cualquier agente. Campaña inicial: MAP03 revisión de fidelidad PASS con observaciones; selección aprobada, indexación/embeddings y promoción pendientes de cierre. Ver CURRENT_STATE y ROADMAP; no repetir conversión, F2 ni K31. Automatización autónoma end-to-end pendiente, no desplegada por esta actualización.
+[Cierre KNOWLEDGE09](clean-install/containers/knowledge/ACCEPTANCE-20261223.md): corpus productivo 44 fuentes, 122490 registros, 140267 vectores, 0 pendientes; Henry y Open WebUI PASS funcional con eficiencia REVIEW. [Procedimiento maestro](clean-install/containers/knowledge/INGESTION-MASTER.md) obligatorio. Siguiente INGESTION-AUTO01, ejecución autónoma end-to-end aún pendiente; no repetir conversión, F2, K31 ni promoción. Ver CURRENT_STATE y ROADMAP. No modifica estado de los demás proyectos.
 
 ## 2026-12-22 — aceptación funcional de accesos propios Herminio
 
