@@ -100,11 +100,60 @@ export SKYNET_LLM_BASE_URL=http://skynet-inference.pika.com.es:8134/v1
 export SKYNET_LLM_MODEL=qwen4-base
 # Usar autenticación local aprobada: "local" es el valor convencional sin API key
 # de esta instalación, no una credencial a reutilizar en otros proveedores.
-: "\${SKYNET_LLM_API_KEY:?Configurar mecanismo local aprobado}"
+: "${SKYNET_LLM_API_KEY:?Configurar mecanismo local aprobado}"
 "$PY" -u "$BASE/postprocess.py" "$AUDIT"
 ~~~
 
-Para lote largo, operador lanza esa misma ejecución (con entorno explícito) en systemd-run CT270 y guarda unidad/log; no pasar secretos por argumentos ni journal. postprocess.py NO omite attempts ya válidos: si auditoría mixta contiene completos, construir previamente campaña de pendientes con los mismos ZIP/recibos (audit.py para esos pendientes solo si no existe auditoría apta; si ya auditados, conservar referencias, no readitar automáticamente; driver de selección F2 aún no generalizado → operador decide ejecución acotada sobre evidencia existente). postprocess_doc.py usa LLMAidedConfig, cross_page_table_cell_merge primero, title_leveling después en el mismo objeto; temperature nativa .1/.7, thinking false, concurrency1, render y skip_defaults=True. No modificar prompts ni títulos nativos. Verificar attempt exacto: baseline.md, merged.md/json, enhanced.md/json, report.json, assessment.json, postprocess.log; hashes zip/staging, pages, flags source_unchanged/baseline_matches_zip_md/cells_reload_ok/roundtrip_ok/only_heading_levels_changed, status/contadores y hashes de assessment. RC1 puede indicar REVIEW de una fuente; no declarar todo fallido ni rerun masivo. Sin assessment válido = incompleto. Mantener todos los attempts.
+Para lote largo, operador lanza esa misma ejecución (con entorno explícito) en systemd-run CT270 y guarda unidad/log; no pasar secretos por argumentos ni journal. postprocess.py NO omite attempts ya válidos: si auditoría mixta contiene completos, construir previamente campaña de pendientes con los mismos ZIP/recibos (audit.py para esos pendientes solo si no existe auditoría apta; si ya auditados, conservar referencias, no reauditar automáticamente; usar receta C1 para un SHA pendiente sin assessment). postprocess_doc.py usa LLMAidedConfig, cross_page_table_cell_merge primero, title_leveling después en el mismo objeto; temperature nativa .1/.7, thinking false, concurrency1, render y skip_defaults=True. No modificar prompts ni títulos nativos. Verificar attempt exacto: baseline.md, merged.md/json, enhanced.md/json, report.json, assessment.json, postprocess.log; hashes zip/staging, pages, flags source_unchanged/baseline_matches_zip_md/cells_reload_ok/roundtrip_ok/only_heading_levels_changed, status/contadores y hashes de assessment. RC1 puede indicar REVIEW de una fuente; no declarar todo fallido ni rerun masivo. Sin assessment válido = incompleto. Mantener todos los attempts.
+
+### C1. Reanudación F2 cuando el audit existente contiene varias fuentes
+
+No volver a auditar por conveniencia ni copiar un informe recortado y presentarlo como campaña original. postprocess.py carece de filtro. El operador puede reproducir la invocación por documento del driver, con la misma validación y timeout; seleccionar NAME/SHA y AUDIT ya validados, detener si hay cualquier intento íntegro previo o una revisión no resuelta. Esta receta manual deriva del código real; todavía no está validada como executor autónomo. No inventar receipt/assessment. En CT270, con entorno F2 explícito de C y autorización, usar:
+
+~~~bash
+"$PY" - "$AUDIT" "$NAME" <<'PY'
+import hashlib,json,os,subprocess,sys,tempfile
+from pathlib import Path
+root=Path("/var/lib/skynet/knowledge")
+audit=Path(sys.argv[1]).resolve(); name=sys.argv[2]
+assert audit.is_relative_to(root/"audits")
+for k in ("SKYNET_LLM_BASE_URL","SKYNET_LLM_MODEL","SKYNET_LLM_API_KEY"):
+    assert os.environ.get(k),k
+assert os.environ["SKYNET_LLM_BASE_URL"]=="http://skynet-inference.pika.com.es:8134/v1"
+assert os.environ["SKYNET_LLM_MODEL"]=="qwen4-base"
+def load(p): return json.loads(p.read_text())
+def sha(p):
+    with p.open("rb") as f: return hashlib.file_digest(f,"sha256").hexdigest()
+assert not load(audit/"08-audit-errors.json")
+summaries=load(audit/"02-summary.json")
+assert len(summaries)==len(load(audit/"01-campaign.json"))
+[s]=[s for s in summaries if s["document"]+".pdf"==name]
+assert all(s[k] for k in ("zip_ok","middle_coverage_ok","structured_coverage_ok","full_document"))
+[(h,e)]=[(h,e) for h,e in load(root/"intake/catalog.json").items() if Path(e["destination"]).name==name]
+assert e.get("status")!="excluded_by_operator"
+parent=root/"conversions"/h
+r=load(parent/"receipt.json"); archive=parent/r["artifact"]
+assert r["source_sha256"]==h and r["destination"]==e["destination"] and sha(Path(e["staging"]))==h
+assert sha(archive)==r["zip_sha256"] and r["pages"]==s["pages"]
+assert (audit.parent/"outputs"/(s["document"]+".zip")).resolve()==archive.resolve()
+dest=root/"postprocess"/h
+dest.mkdir(parents=True,exist_ok=True)
+# Any existing assessment requires an explicit reconciliation decision first.
+assert not list(dest.glob("attempt-*/assessment.json")), "Existing assessment: stop and reconcile"
+attempt=Path(tempfile.mkdtemp(prefix="attempt-",dir=dest))
+print("START",name,attempt,flush=True)
+with (attempt/"postprocess.log").open("w") as log:
+    subprocess.run([sys.executable,"-u","/opt/skynet/knowledge/postprocess_doc.py",str(archive),str(attempt)],stdout=log,stderr=subprocess.STDOUT,check=True,timeout=max(900,r["pages"]*15))
+report=load(attempt/"report.json")
+ok=(report["status"]=="OK" and report["only_heading_levels_changed"] and report["baseline_matches_zip_md"] and report["pages"]==r["pages"] and report["source"]["zip_sha256"]==r["zip_sha256"] and sha(archive)==r["zip_sha256"])
+result={"source_sha256":h,"zip_sha256":r["zip_sha256"],"audit":str(audit),"status":"postprocessed_pending_review" if ok else "review","enhanced_md_sha256":sha(attempt/"enhanced.md"),"enhanced_json_sha256":sha(attempt/"enhanced.json")}
+(attempt/"assessment.json").write_text(json.dumps(result,indent=2)+"\n")
+print(result["status"],attempt)
+if not ok: raise SystemExit("REVIEW: no admisión automática")
+PY
+~~~
+
+No borrar attempts incompletos. Si existe assessment inconsistente o intento REVIEW, no saltar guard; decidir con operador sobre evidencia. Este bloque es solo para SHA pendiente de F2 sin assessment, bajo ejecución supervisada.
 
 ## D. Decisión semántica y HTML oficial
 
@@ -128,7 +177,7 @@ Genera sources, manifest-additions.json, html-pages.json, controls.json; solo st
 En CT270: crear un pilot-delta-<stamp> nuevo bajo ROOT/qmd usando prepare-qmd.py. ATTEMPTS contiene paths aprobados uno por SHA, no carpetas globales. La opción --review-fallbacks se usa también para enhanced OK porque genera selection.json, conserva artifact_stage/f2_status y valida reconstrucción nativa. No equivale a admisión. 
 
 ~~~bash
-"$PY" -u "$BASE/prepare-qmd.py" --review-fallbacks "$DELTA" "\${ATTEMPTS[@]}"
+"$PY" -u "$BASE/prepare-qmd.py" --review-fallbacks "$DELTA" "${ATTEMPTS[@]}"
 ~~~
 
 El resultado es un delta sin index.sqlite, con processor.mjs, manifest.json, selection.json, config/index.yml JSON, sources/<collection>/<prefixSHA24>-NNNN.json. Comprobar **igualdad exacta** de los SHA/stage/md_sha256/json_sha256/zip_sha256/attempt de selection.json con el registro humano B (no basta contar). El script emite baseline automático ante merge fallido; si es distinto de la selección aprobada, NO aplicar delta. Para ese caso, operador reutiliza el generador con selección explícita aprobada, conservando checks de fallbacks y el bloque de render/sharding SIN CAMBIOS; concretamente seleccionar md_path/json_path de merged o enhanced aprobados (o miembros ZIP originales solo con decisión específica), comprobar SHA de ambos contra decisión, page inventory exacto y render_markdown(MiddleJson.from_dict(data)).strip()==md elegido, luego el mismo agrupador paragraph_title, frontmatter y key doc-SHA24-ordinal, reconstrucción total exacta, shards <=500 y <8MiB. No alterar assessment, no falsear status ni relanzar F2. La parametrización de esta excepción en prepare-qmd.py todavía no existe y se debe implementar/probar acotadamente antes de encomendarla al agente. No admitir un baseline aislado de REVIEW por defecto.
