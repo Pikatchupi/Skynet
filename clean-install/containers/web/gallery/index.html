@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKYNET Web Studio — Galería</title>
+<meta name="description" content="Galería de páginas web creativas publicadas por el estudio SKYNET Web Studio.">
+<link rel="stylesheet" href="assets/gallery.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0e14'/%3E%3Cellipse cx='14' cy='19' rx='9' ry='5.5' fill='none' stroke='%232dd4bf' stroke-width='2'/%3E%3Ccircle cx='23' cy='14' r='4.5' fill='none' stroke='%23818cf8' stroke-width='2'/%3E%3Ccircle cx='25' cy='13' r='1' fill='%23818cf8'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="site-header">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 96 64" role="img" aria-label="Capybara del estudio">
+      <defs>
+        <linearGradient id="g-mark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#818cf8"/>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#g-mark)" stroke-width="3" stroke-linecap="round">
+        <ellipse cx="40" cy="38" rx="27" ry="16"/>
+        <circle cx="70" cy="26" r="13"/>
+        <path d="M62,15 q-3,-9 6,-10 q7,-1 6,7"/>
+        <path d="M18,52 l0,7 M32,53 l0,5 M50,53 l0,5 M60,50 l0,9"/>
+      </g>
+      <circle cx="75" cy="24" r="2.2" fill="#818cf8"/>
+    </svg>
+    <div class="brand-text">
+      <h1>SKYNET <em>Web Studio</em></h1>
+      <p class="tagline">Páginas vivas, cocinadas a fuego lento en estático.</p>
+    </div>
+  </div>
+  <p class="count" id="site-count" hidden></p>
+</header>
+
+<main>
+  <section id="gallery" class="grid" aria-label="Páginas publicadas"></section>
+
+  <section id="empty" class="empty" hidden>
+    <svg class="empty-capi" viewBox="0 0 96 64" role="img" aria-label="Capybara esperando">
+      <defs>
+        <linearGradient id="g-empty" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#818cf8"/>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#g-empty)" stroke-width="2.5" stroke-linecap="round">
+        <ellipse cx="40" cy="38" rx="27" ry="16"/>
+        <circle cx="70" cy="26" r="13"/>
+        <path d="M62,15 q-3,-9 6,-10 q7,-1 6,7"/>
+        <path d="M18,52 l0,7 M32,53 l0,5 M50,53 l0,5 M60,50 l0,9"/>
+      </g>
+      <circle cx="75" cy="24" r="2.2" fill="#818cf8"/>
+    </svg>
+    <h2>El estudio está en silencio</h2>
+    <p>Aún no hay páginas publicadas. Cuando Hermes publique la primera, aparecerá aquí con su captura real.</p>
+    <p class="hint">Pídesela así: <span class="quote">«Créame la tienda de tomates de Pepe, los tomates más gordos de Asturias»</span>.</p>
+  </section>
+
+  <section id="error" class="empty error" hidden>
+    <h2>No se pudo cargar el catálogo</h2>
+    <p>Revisa <code>sites.json</code> en la raíz del estudio.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>SKYNET Web Studio · servicio interno de pika.com.es · HTML, CSS y JavaScript sin backend</p>
+</footer>
+
+<script src="assets/gallery.js"></script>
+</body>
+</html>
