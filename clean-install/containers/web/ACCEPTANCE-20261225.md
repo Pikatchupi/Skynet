@@ -1,6 +1,6 @@
 # ACCEPTANCE WEB01/WEB02 — SKYNET Creative Web Studio (2026-12-25)
 
-Estado: **ACEPTADO funcionalmente** (internamente). Pendientes externos listados en §8.
+Estado: **ACEPTADO funcionalmente**. Actualización 2026-12-26: backup confirmado, skill instalada y comprobación HTTPS positiva desde el host; endurecimiento pendiente de validación. Ver §8.
 Entorno: CT274 (agente/hermes) → CT278 skynet-web (192.168.0.167) → NPM prxovi1 (192.168.0.198).
 
 ## 1. Identidad y acceso CT278
@@ -12,10 +12,8 @@ Entorno: CT274 (agente/hermes) → CT278 skynet-web (192.168.0.167) → NPM prxo
   `SHA256:Z/rT5MfQW/wCT4brCOrD2Gbn7KMjhU2MBiCxk5cfUvs` coincide con la fingerprint
   facilitada por el operador; fijada en `~/.ssh/known_hosts_henry`,
   `StrictHostKeyChecking yes`.
-- henry: uid 5000, grupos henry / systemd-journal(999) / skynet-operators(990).
-  `sudo -n` NOPASSWD **solo dentro de CT278** (verificado). En prxsky1 henry no tiene
-  sudo salvo `skynet-host-diagnostics`. Sin escalada de privilegios; sin cambios de
-  ACL de Proxmox, SKYLAB ni red.
+- Identidad henry y pertenencia a los grupos de servicio verificadas nuevamente el 26/12; los identificadores numéricos reales prevalecen sobre los históricos y no se presuponen entre contenedores.
+- Publicación sin privilegios administrativos: escritura efectiva comprobada como henry. La adecuación final de permisos a ACCESS-POLICY requiere comprobación posterior al endurecimiento; no darlo por aplicado. Sin cambios de ACL de Proxmox, SKYLAB ni red por esta actualización.
 
 ## 2. Runtime del servicio
 
@@ -68,8 +66,7 @@ estado inválido en ningún momento.
 
 ## 5. Skill
 
-- Skill Hermes `creative-web-studio` creada con `skill_manage`: **staged, pendiente de
-  aprobación del operador** (`/skills` pending).
+- Skill Hermes `creative-web-studio`: **aprobada e instalada**. El operador confirmó `/skills Approved 1 skills write(s)` y la presencia de SKILL.md; el 26/12 se leyó la skill activa y se verificó que el frontmatter contiene la descripción entre comillas.
 - Copia de referencia en el repo: `skills/creative-web-studio/SKILL.md`.
 
 ## 6. Documentación
@@ -79,7 +76,7 @@ estado inválido en ningún momento.
   vivo), `publish-page.sh`, este documento.
 - `CURRENT_STATE.md`: entrada «2026-12-25 — WEB01/WEB02 … COMPLETADO».
 
-## 7. Backups (verificado hasta el límite de permisos de la identidad)
+## 7. Backups — PASS 2026-12-26
 
 - CT278 en pool SKYNET (API) ✓.
 - Mecanismo en prxsky1: `/etc/cron.d/vzdump` (root-only, no legible como henry),
@@ -91,18 +88,15 @@ estado inválido en ningún momento.
   `/var/lib/vz/dump` local vacío (sin respaldo SATA residente).
 - Antecedente: CURRENT_STATE 2026-12-23 «PBS1: copias de los seis SKYNET ya
   operativas».
-- **Pendiente (operador/root):** confirmar que el job incluye 278 o el pool SKYNET
-  (`cat /etc/cron.d/vzdump`, `/etc/pve/jobs.cfg`) y verificar la primera copia de
-  278 en PBS-BCK2TB tras la próxima ventana nocturna. La definición del job no es
-  legible con la identidad del agente; no se modificó nada.
+- Evidencia del operador, 26/12: tarea nocturna de los siete CT SKYNET finalizada `TASK OK`; CT278 incluido y primera copia completada en 9 s. El coordinador confirmó estado global OK, backups SKYNET e infraestructura, prune, garbage collection y apagado. SKYDEV no estaba programado en ese ciclo. Duración total del coordinador: 17 min 29 s.
+- No implica verificación independiente de integridad ni prueba de restauración. Estas permanecen en BACKUP & DISASTER RECOVERY.
 
 ## 8. Pendientes / externos
 
-1. DNS público `web.pika.com.es` (actualmente parking DonDominio 31.214.178.54):
-   cambio a cargo del usuario. La ruta interna ya está operativa.
-2. Aprobación de la skill `creative-web-studio` (`/skills` pending).
-3. Confirmación de inclusión de CT278 en el job de backups + primera copia (§7).
-4. Swap del CT inactivo dentro del guest (§2) — opcional.
+1. HTTPS de la galería desde el host: HTTP 200 el 26/12. No confundir con validación WAN desde un cliente externo; confirmar DNS público si procede.
+2. Endurecimiento: aplicar el mínimo privilegio a la identidad del publicador y verificar SSH, listado/publicación/retirada sin sudo y HTTPS después. Pendiente de evidencia del operador.
+3. Swap del CT inactivo dentro del guest (§2) — opcional.
+4. Próxima revisión de la skill: eficiencia y cambio de nombre a `skynet-web-studio`; no renombrar ni repetir la aceptación funcional ahora.
 
 ## Conclusión
 
