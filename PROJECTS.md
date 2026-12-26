@@ -1,6 +1,6 @@
-## 2026-12-26 — WEB01/WEB02: servicio funcional y primer backup PASS
+## 2026-12-26 — WEB01/WEB02: servicio funcional, primer backup y mínimo privilegio PASS
 
-Galería estática operativa, skill aprobada e instalada, copia nocturna confirmada en pool SKYNET. Coordinador PBS global OK; no repetir copias ni reabrir aceptación funcional. Pendiente validar endurecimiento de permisos del publicador; revisión de rendimiento y branding de la skill diferida a la siguiente actualización. Ver [aceptación](clean-install/containers/web/ACCEPTANCE-20261225.md) y CURRENT_STATE. Restauración independiente en su proyecto.
+Galería estática operativa, skill aprobada e instalada, copia nocturna confirmada en pool SKYNET. Coordinador PBS global OK; no repetir copias ni reabrir aceptación funcional. Endurecimiento del publicador confirmado, SSH y listado posteriores PASS; revisión de rendimiento y branding de la skill diferida a la siguiente actualización. Ver [aceptación](clean-install/containers/web/ACCEPTANCE-20261225.md) y CURRENT_STATE. Restauración independiente en su proyecto.
 
 ## 2026-12-23 — Henry MOBILE01 PASS
 
