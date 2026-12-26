@@ -31,7 +31,7 @@ usuario
 | `publish-page.sh` | Publicación/retirada de páginas: rsync + catálogo JSON validado + verificación HTTP. Desde CT274. |
 | `install-runtime.sh` | Receta idempotente del runtime (nginx, directorios, vhost, galería opcional). |
 | `ACCEPTANCE-20261225.md` | Evidencia de aceptación WEB01/WEB02. |
-| `../../skills/creative-web-studio/SKILL.md` | Skill Hermes: flujo creativo completo (diseño → construcción → validación visual → publicación). |
+| `../../../skills/creative-web-studio/SKILL.md` | Skill Hermes: flujo creativo completo (diseño → construcción → validación visual → publicación). |
 
 ## Publicación (desde CT274, usuario henry)
 
@@ -53,8 +53,7 @@ Reglas del mecanismo:
 ## Operación del servidor
 
 - SSH: alias `skynet-web` (usuario henry, host key ED25519 fijada en
-  `~/.ssh/known_hosts_henry`). `sudo -n` disponible dentro del CT para
-  operaciones de sistema (nginx, paquetes).
+  `~/.ssh/known_hosts_henry`). La publicación ordinaria no requiere sudo; las operaciones de sistema corresponden al operador autorizado según ACCESS-POLICY. La adecuación final de permisos debe verificarse después del endurecimiento.
 - nginx vhost: `/etc/nginx/sites-available/skynet-web` → root `/srv/www`,
   `autoindex off`, dotfiles denegados, `sites.json` con `Cache-Control: no-store`.
 - Permisos: `henry:skynet-operators`, directorios 2775 (setgid), ficheros 0644.
@@ -75,8 +74,4 @@ Reglas del mecanismo:
 
 ## Backups
 
-CT278 está en el pool SKYNET junto al resto de servicios. La definición concreta
-del job de copias vive en configuración root-only de prxsky1
-(`/etc/cron.d/vzdump`, `/usr/local/sbin/pbs-backup-hook.sh`), no legible con la
-identidad del agente. La inclusión de CT278 en el job existente queda pendiente
-de confirmación del operador (ver ACCEPTANCE-20261225.md).
+CT278 está en el pool SKYNET. Su primera copia se confirmó en el ciclo nocturno del 26/12 (7/7 CT SKYNET, TASK OK); el coordinador completó todas las fases programadas. Ver [aceptación](ACCEPTANCE-20261225.md). Restauración independiente pendiente en BACKUP & DISASTER RECOVERY.
