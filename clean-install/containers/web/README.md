@@ -33,7 +33,11 @@ usuario
 | `ACCEPTANCE-20261225.md` | Evidencia de aceptación WEB01/WEB02. |
 | `../../../skills/creative-web-studio/SKILL.md` | Skill Hermes: flujo creativo completo (diseño → construcción → validación visual → publicación). |
 
-## Publicación (desde CT274, usuario henry)
+## Instalación del runtime (operador autorizado)
+
+Ejecutar `install-runtime.sh` dentro de CT278 como root, con la identidad Linux ya provisionada conforme a ACCESS-POLICY. Si se aporta `gallery_dir`, debe ser una copia de confianza legible por el publicador. El script instala y configura nginx como operador y copia los recursos de la galería como henry. No concede sudo ni necesita que el agente lo tenga. Validar permisos efectivos y acceso al finalizar. Receta revisada sintácticamente el 26/12; no reinstalada sobre el servicio operativo.
+
+## Publicación (desde CT274, perfil hermes; usuario remoto henry)
 
 ```bash
 ~/skynet-repo/clean-install/containers/web/publish-page.sh publish <slug> <dir-construido> \
@@ -53,7 +57,7 @@ Reglas del mecanismo:
 ## Operación del servidor
 
 - SSH: alias `skynet-web` (usuario henry, host key ED25519 fijada en
-  `~/.ssh/known_hosts_henry`). La publicación ordinaria no requiere sudo; las operaciones de sistema corresponden al operador autorizado según ACCESS-POLICY. La adecuación final de permisos debe verificarse después del endurecimiento.
+  `~/.ssh/known_hosts_henry`). La publicación ordinaria no requiere sudo; las operaciones de sistema corresponden al operador autorizado según ACCESS-POLICY. El 26/12 se verificó la ausencia de sudo general y el acceso SSH, escritura y listado posteriores.
 - nginx vhost: `/etc/nginx/sites-available/skynet-web` → root `/srv/www`,
   `autoindex off`, dotfiles denegados, `sites.json` con `Cache-Control: no-store`.
 - Permisos: `henry:skynet-operators`, directorios 2775 (setgid), ficheros 0644.
