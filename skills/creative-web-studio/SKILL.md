@@ -44,14 +44,20 @@ valida visualmente y se publica en `https://web.pika.com.es/<slug>/`.
 - Si la marca es ficticia o de broma, que se lea así (nota en el pie o tono);
   no suplantes marcas reales.
 
+## Fotografía aportada e imágenes de catálogo (obligatorio)
+
+- Si el usuario adjunta una fotografía, usa **ese archivo real** como imagen protagonista de la página, visible en el hero o sección principal. Localiza el adjunto desde la sesión actual, verifica que se puede abrir y copia una versión optimizada a `assets/`. No la sustituyas por una persona parecida, una ilustración, una descripción de visión, una imagen generada ni una foto de otra sesión. No alteres identidad ni rasgos; recorte, encuadre y compresión son suficientes. Si el adjunto no es accesible, informa y solicita que lo reenvíe; no publiques una sustitución silenciosa.
+- Para los productos ficticios, **busca fotografías reales complementarias en Internet** con las herramientas de búsqueda de imágenes disponibles. Prioriza bancos con licencia reutilizable (p. ej. Wikimedia Commons, Pexels o Unsplash), verifica condiciones de uso y conserva las atribuciones necesarias. Selecciona una foto pertinente y distinta por producto, coherente con la estética. No uses la foto del protagonista como sustituto de fotos de catálogo ni inventes URLs.
+- Descarga las imágenes seleccionadas a `assets/` y verifica que se abren y corresponden al producto; no hagas hotlink ni uses URLs aleatorias, placeholders o iconos como sustituto. Optimiza a WebP/JPEG, conserva proporción y usa rutas relativas. No subas la foto del usuario a buscadores ni bancos de imágenes. Si no encuentras imágenes reutilizables tras una búsqueda razonable, comunica qué falta y pide permiso antes de publicar una alternativa.
+- Agrupa las búsquedas y descargas; evita repetir análisis de visión sobre la misma foto. En el render final verifica que se ve la fotografía adjunta correcta y que cada producto muestra su imagen real. Comprueba también de forma determinista los archivos y rutas; no publiques con imágenes rotas o ausentes. Publica únicamente los medios necesarios, sin metadatos personales innecesarios.
+
 ## Flujo de trabajo
 
-1. **Entrada**: fotografía (ruta) + petición. Sin foto: pedir una o continuar con
-   composición ilustrativa, declarando el supuesto.
+1. **Entrada**: petición + fotografía adjunta real (si existe). Aplicar el bloque obligatorio de imágenes; sin adjunto, pedir una o continuar con composición ilustrativa, declarando el supuesto.
 2. **Concepto**: nombre, eslogan, 3–6 artículos de catálogo, paleta (3–5 colores),
    2 tipografías (stack de sistema o embebidas), estructura (hero, catálogo,
    historia, CTA, pie) y animación firma.
-3. **Construcción**: directorio con `index.html` + `assets/`. Imágenes locales
+3. **Construcción**: descargar y verificar primero las fotos de catálogo y preparar la foto original. Directorio con `index.html` + `assets/`. Imágenes locales
    (webp/jpeg, ≤300 KB cada una), rutas relativas (la página vive en `/<slug>/`),
    sin dependencias externas en tiempo de ejecución. Responsive mobile-first,
    HTML semántico, contraste accesible.
