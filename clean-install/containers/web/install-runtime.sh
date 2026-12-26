@@ -1,34 +1,39 @@
 #!/usr/bin/env bash
 # WEB01 — Runtime de skynet-web (CT278): nginx + directorios + vhost + galería.
-# Receta idempotente. Ejecutar DENTRO del CT como henry:
-#   ssh skynet-web 'bash -s' -- <gallery_dir> < install-runtime.sh
+# Receta idempotente de administración. Ejecutar DENTRO del CT como root
+# por operador autorizado (no por el agente):
+#   bash install-runtime.sh /ruta/local/gallery
+# La identidad henry/skynet-operators debe estar provisionada según ACCESS-POLICY.
+# Los recursos de galería deben ser legibles para henry; no se concede sudo.
 # <gallery_dir> es opcional; por defecto <dir-de-este-script>/gallery si existe.
 #
 # Nota: el rsync de la galería EXCLUYE sites.json para no pisar el catálogo en
 # vivo; el catálogo inicial solo se copia si /srv/www/sites.json no existe.
 set -euo pipefail
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+[[ $EUID -eq 0 ]] || { echo 'ERROR: requiere operador root dentro del CT' >&2; exit 1; }
+id henry >/dev/null
+getent group skynet-operators >/dev/null
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || true)"
 GALLERY_DIR="${1:-${SCRIPT_DIR:-}/gallery}"
 
 echo "== paquetes (nginx, rsync) =="
 if ! dpkg -s nginx >/dev/null 2>&1; then
-  sudo -n apt-get update -qq
-  sudo -n apt-get install -y -qq nginx
+  apt-get update -qq
+  apt-get install -y -qq nginx
 fi
 if ! dpkg -s rsync >/dev/null 2>&1; then
-  sudo -n apt-get update -qq
-  sudo -n apt-get install -y -qq rsync
+  apt-get update -qq
+  apt-get install -y -qq rsync
 fi
 
 echo "== estructura /srv/www =="
-sudo -n mkdir -p /srv/www/assets /srv/www/captures
-sudo -n chown -R henry:skynet-operators /srv/www
-chmod 2775 /srv/www /srv/www/assets /srv/www/captures
+install -d -o henry -g skynet-operators -m 2775 /srv/www
+runuser -u henry -- install -d -m 2775 /srv/www/assets /srv/www/captures
 
 echo "== vhost nginx =="
-sudo -n tee /etc/nginx/sites-available/skynet-web >/dev/null <<'NGINX'
+tee /etc/nginx/sites-available/skynet-web >/dev/null <<'NGINX'
 server {
     listen 80 default_server;
     listen [::]:80 default_server;
@@ -46,21 +51,18 @@ server {
     }
 }
 NGINX
-sudo -n rm -f /etc/nginx/sites-enabled/default
-sudo -n ln -sf /etc/nginx/sites-available/skynet-web /etc/nginx/sites-enabled/skynet-web
-sudo -n nginx -t
-sudo -n systemctl enable --now nginx
-sudo -n systemctl reload nginx 2>/dev/null || sudo -n systemctl restart nginx
+rm -f /etc/nginx/sites-enabled/default
+ln -sf /etc/nginx/sites-available/skynet-web /etc/nginx/sites-enabled/skynet-web
+nginx -t
+systemctl enable --now nginx
+systemctl reload nginx 2>/dev/null || systemctl restart nginx
 
 echo "== galería =="
 if [ -d "$GALLERY_DIR" ]; then
-  rsync -a --exclude 'sites.json' "$GALLERY_DIR"/ /srv/www/
+  runuser -u henry -- rsync -a --no-owner --no-group --chmod=D2775,F0644 --exclude 'sites.json' "$GALLERY_DIR"/ /srv/www/
   if [ ! -f /srv/www/sites.json ]; then
-    rsync -a "$GALLERY_DIR"/sites.json /srv/www/
+    runuser -u henry -- rsync -a --no-owner --no-group --chmod=F0644 "$GALLERY_DIR"/sites.json /srv/www/
   fi
-  chown -R henry:skynet-operators /srv/www
-  find /srv/www -type d -exec chmod 2775 {} +
-  find /srv/www -type f -exec chmod 0644 {} +
   echo "galería desplegada desde: $GALLERY_DIR"
 else
   echo "AVISO: sin directorio de galería ($GALLERY_DIR); se omite el despliegue"

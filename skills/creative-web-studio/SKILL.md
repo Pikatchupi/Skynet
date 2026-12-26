@@ -1,6 +1,6 @@
 ---
 name: creative-web-studio
-description: Use when asked for a creative page: design through publish.
+description: "Use when asked for a creative page: design through publish."
 ---
 
 # SKYNET Creative Web Studio (WEB01)
