@@ -1,6 +1,6 @@
 # ACCEPTANCE WEB01/WEB02 — SKYNET Creative Web Studio (2026-12-25)
 
-Estado: **ACEPTADO funcionalmente**. Actualización 2026-12-26: backup confirmado, skill instalada y comprobación HTTPS positiva desde el host; endurecimiento pendiente de validación. Ver §8.
+Estado: **ACEPTADO funcionalmente**. Actualización 2026-12-26: backup confirmado, skill instalada y comprobación HTTPS positiva desde el host; endurecimiento validado. Ver §8.
 Entorno: CT274 (agente/hermes) → CT278 skynet-web (192.168.0.167) → NPM prxovi1 (192.168.0.198).
 
 ## 1. Identidad y acceso CT278
@@ -13,7 +13,7 @@ Entorno: CT274 (agente/hermes) → CT278 skynet-web (192.168.0.167) → NPM prxo
   facilitada por el operador; fijada en `~/.ssh/known_hosts_henry`,
   `StrictHostKeyChecking yes`.
 - Identidad henry y pertenencia a los grupos de servicio verificadas nuevamente el 26/12; los identificadores numéricos reales prevalecen sobre los históricos y no se presuponen entre contenedores.
-- Publicación sin privilegios administrativos: escritura efectiva comprobada como henry. La adecuación final de permisos a ACCESS-POLICY requiere comprobación posterior al endurecimiento; no darlo por aplicado. Sin cambios de ACL de Proxmox, SKYLAB ni red por esta actualización.
+- Publicación sin privilegios administrativos: escritura efectiva comprobada como henry. El operador retiró sudo general; `visudo -c` PASS, `sudo -l -U henry` deniega sudo, creación y retirada de fichero temporal como henry PASS. Nginx activo y syntax OK; galería y página existente HTTP 200. SSH desde el agente con identidad henry, prueba de escritura y `publish-page.sh list` PASS. No se repitió ciclo publish/remove tras endurecimiento; ya estaba validado con ejecución sin sudo el 25/12. Sin cambios de ACL de Proxmox, SKYLAB ni red por esta actualización.
 
 ## 2. Runtime del servicio
 
@@ -94,13 +94,12 @@ estado inválido en ningún momento.
 ## 8. Pendientes / externos
 
 1. HTTPS de la galería desde el host: HTTP 200 el 26/12. No confundir con validación WAN desde un cliente externo; confirmar DNS público si procede.
-2. Endurecimiento: aplicar el mínimo privilegio a la identidad del publicador y verificar SSH, listado/publicación/retirada sin sudo y HTTPS después. Pendiente de evidencia del operador.
-3. Swap del CT inactivo dentro del guest (§2) — opcional.
-4. Próxima revisión de la skill: eficiencia y cambio de nombre a `skynet-web-studio`; no renombrar ni repetir la aceptación funcional ahora.
+2. Swap del CT inactivo dentro del guest (§2) — opcional.
+3. Próxima revisión de la skill: eficiencia y cambio de nombre a `skynet-web-studio`; no renombrar ni repetir la aceptación funcional ahora.
 
 ## Conclusión
 
 WEB01 y WEB02 cumplen: CT278 operativo con identidad verificada, galería raíz +
 catálogo, páginas bajo `/<slug>/`, ruta HTTPS completa vía NPM, mecanismo de
 publicación con validaciones y reversibilidad, validación visual, skill y
-documentación en Git. Entrega funcional completada; pendientes externos explícitos.
+documentación en Git. Entrega funcional y mínimo privilegio confirmados; pendientes externos explícitos. Receta de instalación revisada para operador root; comprobación sintáctica, sin reinstalación nueva.
