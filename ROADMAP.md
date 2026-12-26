@@ -1,6 +1,6 @@
 ## 2026-12-26 — actualización WEB y PBS
 
-WEB01/WEB02 funcional, skill instalada y primer backup de CT278 confirmado. Queda validar endurecimiento del publicador; no repetir aceptación ni copias. Revisión de eficiencia y renombrado `skynet-web-studio` en siguiente actualización de Henry, no ahora. Ciclo coordinado PBS1 PASS para siete CT SKYNET y demás fases programadas; restauración e integridad independiente siguen en BACKUP & DISASTER RECOVERY. Ver CURRENT_STATE y [aceptación WEB](clean-install/containers/web/ACCEPTANCE-20261225.md). No declarar cierre global CI-04/05 sin sus restantes gates.
+WEB01/WEB02 funcional, skill instalada y primer backup de CT278 confirmado. Endurecimiento del publicador confirmado, SSH y listado posteriores PASS; no repetir aceptación ni copias. Revisión de eficiencia y renombrado `skynet-web-studio` en siguiente actualización de Henry, no ahora. Ciclo coordinado PBS1 PASS para siete CT SKYNET y demás fases programadas; restauración e integridad independiente siguen en BACKUP & DISASTER RECOVERY. Ver CURRENT_STATE y [aceptación WEB](clean-install/containers/web/ACCEPTANCE-20261225.md). No declarar cierre global CI-04/05 sin sus restantes gates.
 
 ## 2026-12-23 — alcance final CLEAN INSTALL y cartera posterior (decisión del operador)
 
